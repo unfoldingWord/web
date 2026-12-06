@@ -367,7 +367,9 @@ Names, colors and links come from `src/lib/portfolios.ts`.
 `title`, `visible` (how many show before "Show more voices"), and `items` with `title` (the
 person and place), `image`, `imageAlt`, `body` (narration in our voice, set in the sans face)
 and `quote` (the person's own words, set in PT Serif). Give each item a body, a quote, or both;
-never put our narration inside `quote`.
+never put our narration inside `quote`. Add `name` (the person and place, e.g. "Ibrahim, South
+Sudan") when `title` is a headline rather than a name: the headline then sits above the quote
+and the name signs it. Write quotes without quotation marks; the page adds them.
 
 The giving block takes `designation`: one line beside the form saying where the gift goes by
 default.
