@@ -1,6 +1,7 @@
 ---
 // Partner logos (docs/design-system/designs/Home.dc.html "alliance"): the
-// alliance logo beside the heading, partner logos in bordered squares.
+// alliance logo beside the heading, partner logos in bordered squares. A
+// compact supporting row, not a wall: small tiles, less vertical padding.
 import type { Block } from '../../content.config';
 import { md, mdInline, localizeHref } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
@@ -17,8 +18,8 @@ const n = block.logos.length;
 const cols = Math.max(1, Math.ceil(n / Math.ceil(n / 6)));
 ---
 
-<section class="section-y bg-white">
-  <div class="container-page flex flex-col gap-9">
+<section class="logo-section bg-white">
+  <div class="container-page flex flex-col gap-7">
     <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
       <div class="flex min-w-0 flex-[1_1_30rem] flex-col gap-3">
         <h2 class="text-[clamp(1.625rem,1.2rem+1.2vw,2.25rem)]" set:html={mdInline(block.title, locale)} />
@@ -26,22 +27,22 @@ const cols = Math.max(1, Math.ceil(n / Math.ceil(n / 6)));
       </div>
       {
         block.titleImage && (
-          <div class="shrink-0 rounded-small border border-line bg-white px-7 py-4">
-            <Picture path={block.titleImage} alt={block.titleImageAlt ?? ''} sizes="240px" widths={[240, 480]} class="!h-24 !w-auto" />
+          <div class="shrink-0 rounded-small border border-line bg-white px-6 py-3">
+            <Picture path={block.titleImage} alt={block.titleImageAlt ?? ''} sizes="240px" widths={[240, 480]} class="!h-16 !w-auto sm:!h-20" />
           </div>
         )
       }
     </div>
-    <ul class="logo-grid flex flex-wrap justify-center gap-4" style={`--cols:${cols}`}>
+    <ul class="logo-grid flex flex-wrap justify-center gap-3" style={`--cols:${cols}`}>
       {
         block.logos.map((l) => (
           <li class="overflow-hidden rounded-small border border-line bg-white p-1">
             {l.href ? (
               <a href={localizeHref(l.href, locale)} rel="noopener" class="block">
-                <Picture path={l.image} alt={l.alt} sizes="232px" widths={[232, 464]} aspect="1 / 1" class="!object-contain" />
+                <Picture path={l.image} alt={l.alt} sizes="(min-width: 40rem) 144px, 112px" widths={[160, 320]} aspect="1 / 1" class="!object-contain" />
               </a>
             ) : (
-              <Picture path={l.image} alt={l.alt} sizes="232px" widths={[232, 464]} aspect="1 / 1" class="!object-contain" />
+              <Picture path={l.image} alt={l.alt} sizes="(min-width: 40rem) 144px, 112px" widths={[160, 320]} aspect="1 / 1" class="!object-contain" />
             )}
           </li>
         ))
@@ -51,9 +52,13 @@ const cols = Math.max(1, Math.ceil(n / Math.ceil(n / 6)));
 </section>
 
 <style>
-  /* Two across on phones, three on tablets, --cols (balanced, max 6) on wide
-     screens; each tile at most 232px. */
-  .logo-grid > li { --c: 2; flex: 0 0 auto; width: min(14.5rem, calc((100% - (var(--c) - 1) * 1rem) / var(--c))); }
-  @media (min-width: 40rem) { .logo-grid > li { --c: 3; } }
-  @media (min-width: 64rem) { .logo-grid > li { --c: var(--cols); } }
+  /* Less vertical room than a full section: this row supports the page. */
+  .logo-section { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  /* Three across on phones (tiles at most 112px, a short last row centred;
+     two across left 10 logos a 1,000px wall), --cols (balanced rows, max 6:
+     10 logos are two rows of 5) from tablets up (at most 144px). The list is
+     no wider than its columns, so a row never takes more. */
+  .logo-grid { --c: 3; --t: 7rem; width: 100%; max-width: calc(var(--c) * var(--t) + (var(--c) - 1) * 0.75rem + 1px); margin-inline: auto; }
+  .logo-grid > li { flex: 0 0 auto; width: min(var(--t), calc((100% - (var(--c) - 1) * 0.75rem) / var(--c))); }
+  @media (min-width: 40rem) { .logo-grid { --c: var(--cols); --t: 9rem; } }
 </style>

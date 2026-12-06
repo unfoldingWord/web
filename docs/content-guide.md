@@ -344,11 +344,14 @@ without a cover share one row.
       imageAlt: What the photo shows
       imagePosition: 50% 20%   # optional focal point
 ```
-Visitors who prefer reduced motion, and narrow screens, see the parts stacked.
+Visitors who prefer reduced motion, and narrow screens, see the parts stacked. A part's
+`quotePosition: after` puts its quote after the body (when the quote answers the body).
 
 ### portfolioGrid — the four portfolios
 Text per portfolio (`transformation`, `innovation`, `catalyzation`, `equipping`), optional
-`title`, `intro`, `background: mist`, `equippingAction` (button label) and `equippingHref`.
+`title`, `intro`, `background: mist`, `equippingAction` (button label), `equippingHref`
+(on a page with a giving form, `'#give-form'`) and `lines` (a plain one-line meaning under each
+portfolio name: `lines: { transformation: …, innovation: …, catalyzation: …, equipping: … }`).
 Names, colors and links come from `src/lib/portfolios.ts`.
 
 ### portfolioNav — the row of the four portfolios under a portfolio page's hero (no fields)
@@ -359,6 +362,15 @@ Names, colors and links come from `src/lib/portfolios.ts`.
 
 ### beforeAfter — "By hand" / "With the tool" toggle
 `before` and `after` each have `label`, `figure`, `text`; optional `person: {name, role, image, imageAlt}`.
+
+### testimonials — voices from the field
+`title`, `visible` (how many show before "Show more voices"), and `items` with `title` (the
+person and place), `image`, `imageAlt`, `body` (narration in our voice, set in the sans face)
+and `quote` (the person's own words, set in PT Serif). Give each item a body, a quote, or both;
+never put our narration inside `quote`.
+
+The giving block takes `designation`: one line beside the form saying where the gift goes by
+default.
 
 ### giveBand — the closing give section
 `title`, `body`, `action`, `image`, `imageAlt`. Pages get one automatically (see above).

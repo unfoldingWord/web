@@ -59,6 +59,9 @@ const countLabel = (s.storiesCount as string) ?? '{count} stories';
 const countOne = (s.storiesCountOne as string) ?? '1 story';
 const countText = (n: number) => (n === 1 ? countOne : fmt(countLabel, { count: n }));
 const filterId = `story-filter-${stableId(JSON.stringify(block))}`;
+// Exactly three cards (the home page) sit in one row from tablets up, so the
+// two-column step never leaves an orphan.
+const oneRow = stories.length === 3 && !showFilter && !perPage;
 const featuredHref = featured ? localizePath(basePathFor('stories', splitId(featured.id).rest), locale) : '';
 // A short id that is the same on every build (derived from the block).
 function stableId(text: string) {
@@ -122,7 +125,7 @@ function stableId(text: string) {
       )
     }
 
-    <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class:list={['grid gap-x-6 gap-y-10', oneRow ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3']}>
       {stories.map((st) => (
         <li data-region={st.data.region}>
           <StoryCard story={st} locale={locale} headingLevel={level} />

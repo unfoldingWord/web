@@ -2,6 +2,8 @@
 // Page-opening block (docs/design-system/designs). Variants:
 //   home      — Ocean grain panel: the brand mark behind a person cut out
 //               from their photo (`cutout`), the Inspire headline beside it.
+//               On phones the photo half is short (300–340px) so the
+//               headline and both buttons fit the first screen.
 //   portfolio — the page's portfolio color as the panel, photo beside.
 //   photo, project, ocean, feature — Deep Ocean grain panel, text beside a
 //               full-bleed photo (`angles` adds the angled color layers).
@@ -77,15 +79,15 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
 {
   kind === 'home' ? (
     <section class="uw-grain on-dark flex flex-wrap overflow-hidden">
-      <div class="relative h-[420px] min-w-0 flex-[1_1_520px] overflow-hidden md:h-[680px]">
+      <div class="relative h-[300px] min-w-0 flex-[1_1_520px] overflow-hidden min-[400px]:h-[340px] md:h-[680px]">
         <div class="hero-light uw-grain-light absolute inset-0" aria-hidden="true" />
         {/* The mark stands behind the person, never over a face. */}
-        <img src="/brand/mark-512.png" alt="" aria-hidden="true" width="512" height="512" class="absolute start-[-30px] bottom-[-70px] h-[440px] w-auto max-w-none md:start-[-40px] md:bottom-[-110px] md:h-[700px]" />
+        <img src="/brand/mark-512.png" alt="" aria-hidden="true" width="512" height="512" class="absolute start-[-24px] bottom-[-50px] h-[320px] w-auto max-w-none min-[400px]:h-[360px] md:start-[-40px] md:bottom-[-110px] md:h-[700px]" />
         {block.cutout && (
-          <Picture path={block.cutout} alt={block.cutoutAlt ?? ''} eager bare sizes="(min-width: 48rem) 400px, 260px" widths={[260, 400, 520, 800]} class="absolute start-[90px] bottom-0 h-[300px] w-auto max-w-none md:start-[150px] md:h-[470px]" />
+          <Picture path={block.cutout} alt={block.cutoutAlt ?? ''} eager bare sizes="(min-width: 48rem) 400px, 260px" widths={[260, 400, 520, 800]} class="absolute start-[72px] bottom-0 h-[250px] w-auto max-w-none min-[400px]:h-[280px] md:start-[150px] md:h-[470px]" />
         )}
       </div>
-      <div class:list={[textHalf, 'gap-[26px] md:ps-[clamp(32px,3vw,48px)]']}>
+      <div class:list={[textHalf, 'gap-5 pt-8 md:gap-[26px] md:ps-[clamp(32px,3vw,48px)] md:pt-[72px]']}>
         <h1 class="headline-inspire text-[clamp(38px,4.3vw,62px)] leading-[1.08]" set:html={mdInline(title, locale)} />
         {leads.map((p) => <p class="lead max-w-[560px]" set:html={mdInline(p, locale)} />)}
         <Actions actions={actions} locale={locale} class="gap-3" />

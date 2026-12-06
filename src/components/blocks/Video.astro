@@ -1,6 +1,7 @@
 ---
 // A video: section heading, then the rounded video frame (poster with a
-// "Watch the video" pill; the player loads on press). `heading: ''` shows no
+// "Watch the video" pill; the player loads on press) with the video's title
+// under it when the heading says something else. `heading: ''` shows no
 // heading. `variant: landing` (give/* pages) keeps the heading for screen
 // readers only, on Mist.
 import type { Block } from '../../content.config';
@@ -17,16 +18,31 @@ interface Props {
 const { block, locale } = Astro.props;
 const landing = block.variant === 'landing';
 const background = landing ? 'mist' : block.background === 'tint' ? 'mist' : block.background;
+// The heading above is often vision copy; then the title shows under the frame.
+// From 1280px a visible heading stands beside the frame, so the band reads
+// as one moment rather than a second hero.
+const beside = !landing && block.heading !== '';
+const showTitle = !landing && !!block.heading && block.heading !== block.title;
 ---
 
-<Section background={background}>
-  <div class="mx-auto max-w-[960px]">
-    {block.heading !== '' && <h2 class:list={[landing ? 'sr-only' : 'mb-9 max-w-[760px] md:mb-11']} set:html={mdInline(block.heading ?? block.title, locale)} />}
-    <VideoFrame provider={block.provider} id={block.id} hash={block.hash} title={block.title} poster={block.poster} />
-    {block.caption && <p class="mt-3 text-[15px] text-ink-muted [.on-dark_&]:text-inspire-100">{block.caption}</p>}
+<Section background={background} class={background === 'ocean' ? 'py-[clamp(2.75rem,1.5rem+3.5vw,4.5rem)]' : undefined}>
+  <div class:list={['mx-auto', beside ? 'max-w-[880px] xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1fr)_880px] xl:items-center xl:gap-x-14' : 'max-w-[880px]']}>
+    {block.heading !== '' && <h2 class:list={[landing ? 'sr-only' : 'mb-6 max-w-[760px] md:mb-8 xl:mb-0']} set:html={mdInline(block.heading ?? block.title, locale)} />}
+    <figure>
+      <VideoFrame provider={block.provider} id={block.id} hash={block.hash} title={block.title} poster={block.poster} />
+      {
+        (showTitle || block.caption) && (
+          <figcaption class="mt-4 flex flex-col gap-1">
+            {/* The video's own title, when the heading above says something else. */}
+            {showTitle && <span class="font-heading text-lg leading-snug font-extrabold text-ocean [.on-dark_&]:text-white">{block.title}</span>}
+            {block.caption && <span class="text-[15px] text-ink-muted [.on-dark_&]:text-inspire-100">{block.caption}</span>}
+          </figcaption>
+        )
+      }
+    </figure>
     {
       block.transcript && (
-        <details class="uw-card-flat mt-6 rounded-small px-5 py-4 text-ink">
+        <details class="uw-card-flat mt-6 xl:col-start-2 rounded-small px-5 py-4 text-ink">
           <summary class="cursor-pointer font-heading font-extrabold text-ocean">{ui(locale).transcript}</summary>
           <div class="prose mt-4" set:html={md(block.transcript, locale)} />
         </details>

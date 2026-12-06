@@ -1,12 +1,17 @@
 ---
-// Voices from the field: a wall of white cards on Mist (photo, the person's
-// words in PT Serif, their name or a short title under them), laid out as a
-// CSS-columns masonry: one column on phones, two from md, three from lg.
-// Cards read top to bottom, column by column, in content order.
+// Voices from the field: a wall of white cards on Mist under the section
+// heading, laid out as a CSS-columns masonry: one column on phones, two from
+// md, three from lg. Cards read top to bottom, column by column, in content
+// order.
 //
-// On phones only the first four cards show, with a "Show more voices" button
-// that reveals the rest. The button and the hiding are switched on by the
-// script, so without JavaScript every voice shows.
+// Each card: photo, then our narration (`body`, sans, muted ink) and/or the
+// person's own words (`quote`, PT Serif, Ocean), then the item title as the
+// caption. A card with only a body is all sans; only a quote, all serif.
+//
+// With `visible`, only that many cards show at every width, and a "Show more
+// voices" button reveals the rest. Without it, phones show four. The button
+// and the hiding are switched on by the script, so without JavaScript every
+// voice shows.
 import type { Block } from '../../content.config';
 import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline } from '../../lib/md';
@@ -22,9 +27,13 @@ interface Props {
 const { block, locale } = Astro.props;
 const t = ui(locale) as ReturnType<typeof ui> & { showMoreVoices?: string };
 const moreLabel = t.showMoreVoices ?? 'Show more voices';
-const PHONE_COUNT = 4;
-const collapsible = block.items.length > PHONE_COUNT;
-const listId = `voices-${stableId(JSON.stringify(block))}`;
+// `visible` applies at every width; the old default (four) only on phones.
+const everyWidth = typeof block.visible === 'number';
+const shownCount = block.visible ?? 4;
+const collapsible = block.items.length > shownCount;
+const id = stableId(JSON.stringify(block));
+const listId = `voices-${id}`;
+const headingId = `voices-title-${id}`;
 // A short id that is the same on every build (derived from the block).
 function stableId(text: string) {
   let h = 0;
@@ -33,14 +42,14 @@ function stableId(text: string) {
 }
 ---
 
-<section class="section-y bg-mist">
+<section class="section-y bg-mist" aria-labelledby={block.title ? headingId : undefined}>
   <div class="container-page flex flex-col gap-9">
-    {block.title && <h2 class="max-w-[760px]" set:html={mdInline(block.title, locale)} />}
-    <ul id={listId} class="voices columns-1 gap-6 md:columns-2 lg:columns-3" data-voices>
+    {block.title && <h2 id={headingId} class="max-w-[760px]" set:html={mdInline(block.title, locale)} />}
+    <ul id={listId} class:list={['voices columns-1 gap-6 md:columns-2 lg:columns-3', everyWidth ? 'voices-all' : 'voices-phone']} data-voices>
       {
         block.items.map((item, i) => (
-          <li class:list={['mb-6 break-inside-avoid', i >= PHONE_COUNT && 'voice-extra']}>
-            <figure class="uw-card voice" tabindex={i === PHONE_COUNT ? -1 : undefined}>
+          <li class:list={['mb-6 break-inside-avoid', i >= shownCount && 'voice-extra']}>
+            <figure class="uw-card voice" tabindex={i === shownCount ? -1 : undefined}>
               {item.image && (
                 <Picture
                   path={item.image}
@@ -52,8 +61,9 @@ function stableId(text: string) {
                 />
               )}
               <div class="flex flex-col gap-3 px-[26px] pt-6 pb-7">
-                <div class="voice-words" set:html={md(item.body, locale)} />
-                <figcaption class="text-[15px] font-extrabold text-ink" set:html={mdInline(item.title, locale)} />
+                {item.body?.trim() && <div class="voice-body" set:html={md(item.body, locale)} />}
+                {item.quote?.trim() && <blockquote class="voice-quote" set:html={md(item.quote, locale)} />}
+                <figcaption class="voice-caption text-[15px] font-extrabold text-ink" set:html={mdInline(item.title, locale)} />
               </div>
             </figure>
           </li>
@@ -62,7 +72,7 @@ function stableId(text: string) {
     </ul>
     {
       collapsible && (
-        <div class="voices-more -mt-3 flex justify-center md:hidden" hidden>
+        <div class:list={['voices-more -mt-3 flex justify-center', !everyWidth && 'md:hidden']} hidden>
           <button type="button" class="uw-btn uw-btn-secondary uw-btn-md" aria-expanded="false" aria-controls={listId}>
             {moreLabel}
           </button>
@@ -77,14 +87,21 @@ function stableId(text: string) {
   .voice:focus { outline: none; }
   .voice:focus-visible { outline: 3px solid var(--color-inspire); outline-offset: 3px; }
   .voices { list-style: none; padding: 0; margin: 0; }
-  /* Phones, once the script has run: only the first four voices. */
+  /* Once the script has run: only the first `visible` voices (every width),
+     or the first four on phones when the block sets no `visible`. */
+  .voices-all.is-collapsed .voice-extra { display: none; }
   @media (max-width: 47.999rem) {
-    .voices.is-collapsed .voice-extra { display: none; }
+    .voices-phone.is-collapsed .voice-extra { display: none; }
   }
-  .voice-words { font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.45; color: var(--color-ocean); }
-  .voice-words :global(p + p) { margin-top: 0.6em; }
+  /* Our narration: the site's sans, muted ink. */
+  .voice-body { font-size: 1.0625rem; line-height: 1.55; color: var(--color-ink-muted); }
+  /* The person's own words: PT Serif in Ocean. */
+  .voice-quote { margin: 0; font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.45; color: var(--color-ocean); }
+  .voice-body :global(p + p),
+  .voice-quote :global(p + p) { margin-top: 0.6em; }
+  .voice-caption { margin-top: 0.25rem; }
   /* Non-Latin scripts need their Noto face, not PT Serif. */
-  :global(html:not([data-script='latin'], [data-script='cyrillic'])) .voice-words { font-family: var(--font-sans); }
+  :global(html:not([data-script='latin'], [data-script='cyrillic'])) .voice-quote { font-family: var(--font-sans); }
 </style>
 
 <script>

@@ -160,6 +160,9 @@
   h5 { @apply text-h5; }
   h6 { @apply text-h6; }
   p { text-wrap: pretty; }
+  /* No one-word last line in quotes and captions. */
+  blockquote, .uw-quote { text-wrap: pretty; }
+  figcaption { text-wrap: balance; }
   a { color: var(--color-link); text-decoration: none; }
   a:hover { color: var(--color-link-hover); }
   a:not([class]) { font-weight: 800; }

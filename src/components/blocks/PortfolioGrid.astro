@@ -34,17 +34,19 @@ const ep = portfolio('equipping');
     <ul class="grid gap-6 md:grid-cols-3">
       {
         tiles.map((p) => (
-          <li class:list={['flex', `pf-${p.key}`]}>
-            <a href={localizePath(p.href, locale)} class="group flex w-full flex-col overflow-hidden rounded-media border border-line text-ink no-underline hover:shadow-card">
-              <span class="pf-bg flex min-h-33 items-end px-6.5 py-5.5 font-heading text-[1.875rem] leading-tight font-black">{nav[p.navKey] ?? p.key}</span>
-              <span class="flex flex-1 flex-col gap-3 px-6.5 pt-5.5 pb-6.5">
-                <span class="prose" set:html={md(block[p.key], locale)} />
-                <span class="uw-more mt-auto">
-                  {explore ? explore.replace('{name}', nav[p.navKey] ?? p.key) : `Explore ${nav[p.navKey] ?? p.key}`}
-                  <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-1 rtl:-scale-x-100" />
-                </span>
-              </span>
-            </a>
+          <li class:list={['group relative flex flex-col overflow-hidden rounded-media border border-line text-ink transition-shadow has-[a:hover]:shadow-card', `pf-${p.key}`]}>
+            <div class="pf-bg flex min-h-33 flex-col justify-end gap-1.5 px-6.5 py-5.5">
+              <h3 class="text-[1.875rem] leading-tight">{nav[p.navKey] ?? p.key}</h3>
+              {block.lines?.[p.key] && <p class="text-[1.0625rem] font-semibold leading-snug">{block.lines[p.key]}</p>}
+            </div>
+            <div class="flex flex-1 flex-col gap-3 px-6.5 pt-5.5 pb-6.5">
+              <div class="prose" set:html={md(block[p.key], locale)} />
+              {/* The whole tile is the link's click area; its name stays short. */}
+              <a href={localizePath(p.href, locale)} class="uw-more mt-auto self-start after:absolute after:inset-0 after:rounded-media after:content-['']">
+                {explore ? explore.replace('{name}', nav[p.navKey] ?? p.key) : `Explore ${nav[p.navKey] ?? p.key}`}
+                <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-1 rtl:-scale-x-100" />
+              </a>
+            </div>
           </li>
         ))
       }
@@ -52,6 +54,7 @@ const ep = portfolio('equipping');
     <div class="pf-equipping pf-bg flex flex-wrap items-center justify-between gap-x-12 gap-y-5 rounded-media px-[clamp(1.625rem,3vw,2.75rem)] py-8">
       <div class="flex min-w-0 flex-[1_1_32rem] flex-col gap-1.5">
         <h3 class="text-[2.125rem] leading-tight">{nav[ep.navKey] ?? 'Equipping Partners'}</h3>
+        {block.lines?.equipping && <p class="text-[1.1875rem] font-semibold">{block.lines.equipping}</p>}
         <div class="prose max-w-[45rem] text-[1.1875rem]" set:html={md(block.equipping, locale)} />
       </div>
       <a href={block.equippingHref ? localizeHref(block.equippingHref, locale) : localizePath(ep.href, locale)} class="uw-btn uw-btn-primary uw-btn-lg max-w-full whitespace-normal sm:shrink-0">{block.equippingAction}</a>

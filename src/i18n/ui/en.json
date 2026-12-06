@@ -187,5 +187,7 @@
   "prayedCountOne": "You prayed for 1 request",
   "showMoreVoices": "Show more voices",
   "storiesCountOne": "1 story",
-  "earlierRequests": "Earlier requests"
+  "earlierRequests": "Earlier requests",
+  "storyPartOf": "Part {n} of {count}: {label}",
+  "givingFormFallbackAction": "Give at give.unfoldingword.org"
 }

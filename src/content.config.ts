@@ -297,6 +297,8 @@ const giving = z.object({
   variant: z.enum(['section', 'landing']).optional(),
   // compact — the 16px system-font paragraph some landing pages use.
   textStyle: z.enum(['default', 'compact']).optional(),
+  // A line beside the form naming where the gift goes by default.
+  designation: z.string().optional(),
   // landing: a line under the logo in the landing header ("Thank you! …"),
   // and a partner logo beside ours (GivingTuesday).
   tagline: z.string().optional(),
@@ -462,12 +464,18 @@ const statement = z.object({
 const testimonials = z.object({
   type: z.literal('testimonials'),
   title: z.string().optional(),
+  // How many show before "Show more voices" (the rest stay in the HTML).
+  visible: z.number().int().positive().optional(),
   items: z.array(z.object({
     title: z.string(),
-    body: z.string(),
+    // Narration about the person, in our voice (sans). Optional when the
+    // whole entry is the person's own words.
+    body: z.string().optional(),
+    // The person's own words, set in PT Serif.
+    quote: z.string().optional(),
     image: imagePath.optional(),
     imageAlt: z.string().optional(),
-  }).refine(hasImageAlt, missingAlt)).min(1),
+  }).refine(hasImageAlt, missingAlt).refine((it) => Boolean(it.body?.trim() || it.quote?.trim()), { message: 'A testimonial needs a body or a quote', path: ['quote'] })).min(1),
 });
 
 // A row of partner logos that scrolls sideways (static when the visitor
@@ -499,6 +507,8 @@ const scrollStory = z.object({
     title: z.string(),
     body: z.string().optional(),
     quote: z.string().optional(),
+    // Where the quote sits relative to the body (default: before).
+    quotePosition: z.enum(['before', 'after']).default('before'),
     image: imagePath,
     imageAlt: z.string().trim().min(5, 'Describe the photo in imageAlt'),
     imagePosition: z.string().optional(),
@@ -520,6 +530,8 @@ const portfolioGrid = z.object({
   equipping: z.string(),
   equippingAction: z.string().default('Become an Equipping Partner'),
   equippingHref: href.optional(),
+  // A plain one-line meaning under each portfolio name, for donors.
+  lines: z.object({ transformation: z.string().optional(), innovation: z.string().optional(), catalyzation: z.string().optional(), equipping: z.string().optional() }).optional(),
 });
 
 // The row of four portfolio pills under a portfolio page's hero.

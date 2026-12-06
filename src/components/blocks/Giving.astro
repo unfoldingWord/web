@@ -24,6 +24,9 @@ import type { PortfolioKey } from '../../lib/portfolios';
 import { SITE } from '../../lib/site';
 import { md, mdInline } from '../../lib/md';
 import { ui, fmt } from '../../i18n';
+import { Image } from 'astro:assets';
+import ecfa from '../../assets/images/brand/ecfa-seal.png';
+import ministrywatch from '../../assets/images/brand/ministrywatch-2026.jpg';
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
 import VirtuousListener from '../ui/VirtuousListener.astro';
@@ -39,11 +42,22 @@ const t = ui(locale);
 const landing = block.variant === 'landing';
 const Heading = landing ? 'h1' : 'h2';
 const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org</a>`;
+const footer = t.footer as Record<string, string>;
+// The seals' local copies (as Footer.astro); Candid's is its live image.
+const badgeImages = { ecfa, ministrywatch } as const;
+// Shown in the form's place when the embed has not drawn itself after 8s.
+const slowText = fmt(t.givingFormFallback, { link: '<bdi dir="ltr">give.unfoldingword.org</bdi>' });
+const fallbackAction = (t as any).givingFormFallbackAction ?? 'Give at give.unfoldingword.org';
+// "Give the Gospel *Change lives forever*": the *em* is drawn on its own line,
+// so give screen readers a spoken break before it (a hidden full stop).
+const titleHtml = block.title
+  ? mdInline(block.title).replace(/([^\s.!?:;,…—–-])(\s*)<em>/, '$1<span class="sr-only">.</span>$2<em>')
+  : '';
 ---
 
 <section id="give-form" class="giving bg-mist section-y">
-  <div class="container-page flex flex-wrap items-start gap-x-16 gap-y-12">
-    <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-6">
+  <div class="giving-row container-page flex flex-wrap items-start gap-x-16 gap-y-12">
+    <div class="giving-pitch flex min-w-0 flex-[999_1_520px] flex-col gap-6">
       {
         (block.partnerLogo || block.tagline) && (
           <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -56,27 +70,55 @@ const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org
           </div>
         )
       }
-      {block.title && <Heading class:list={['giving-title', landing ? 'text-h1' : 'text-h2']} set:html={mdInline(block.title)} />}
+      {block.title && <Heading class:list={['giving-title', landing ? 'text-h1' : 'text-h2']} set:html={titleHtml} />}
       {block.body && <div class="giving-body prose" set:html={md(block.body, locale)} />}
       {
         block.image && (
-          <div class="overflow-hidden rounded-media">
+          <div class="giving-photo overflow-hidden rounded-media">
             <Picture path={block.image} alt={block.imageAlt ?? ''} sizes="(min-width: 84rem) 800px, (min-width: 67rem) calc(100vw - 34rem), 100vw" widths={[520, 800, 1040, 1600]} class="block" />
           </div>
         )
       }
     </div>
 
-    <div class="flex w-full min-w-0 flex-[1_1_420px] flex-col gap-5 rounded-media bg-white p-5 shadow-raised sm:p-9">
+    <div class="giving-card flex w-full min-w-0 flex-[1_1_420px] flex-col gap-5 rounded-media bg-white p-5 shadow-raised sm:p-9">
+      {block.designation && <p class="rounded-small bg-kindle-50 px-4 py-3 text-[0.9375rem] font-semibold text-tech" set:html={mdInline(block.designation, locale)} />}
       <div class="virtuous-form" data-virtuous-embed data-form-id={block.formId}>
-        <p class="virtuous-loading">{t.givingFormLoading}</p>
+        <div class="virtuous-loading">
+          <p class="virtuous-loading-text" role="status" data-slow-text={slowText}>{t.givingFormLoading}</p>
+          <div class="virtuous-skeleton" aria-hidden="true">
+            <span class="sk sk-line"></span>
+            <span class="sk-grid"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></span>
+            <span class="sk sk-field"></span>
+            <span class="sk sk-field"></span>
+            <span class="sk sk-button"></span>
+          </div>
+          <a class="virtuous-fallback uw-btn uw-btn-secondary uw-btn-md" href={SITE.givingFallbackUrl} hidden>{fallbackAction}</a>
+        </div>
         <script is:inline src={SITE.virtuousEmbedSrc} data-rd={block.formId} data-organizationId={SITE.virtuousOrgId} data-type="form" defer></script>
-        <noscript><p set:html={fmt(t.givingFormFallback, { link: fallbackLink })} /></noscript>
+        <noscript><style>.virtuous-loading { display: none !important; }</style><p set:html={fmt(t.givingFormFallback, { link: fallbackLink })} /></noscript>
       </div>
       <ul class="giving-trust">
         <li class="flex items-center gap-2.5"><Icon name="lock" class="size-[18px]" />{t.secureGiving}</li>
         <li>{t.taxDeductible}</li>
         <li set:html={fmt(t.givingFormFallback, { link: fallbackLink })} />
+      </ul>
+      <ul class="giving-seals" aria-label={footer.trustSeals}>
+        {
+          SITE.trust.map((b) => (
+            <li>
+              <a href={b.href} target={b.newTab ? '_blank' : undefined} rel={b.newTab ? 'noopener' : undefined} title={b.label}>
+                {b.badge in badgeImages ? (
+                  <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt="" widths={[40, 80]} sizes="40px" loading="lazy" />
+                ) : (
+                  <img src={b.badge} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                )}
+                <span class="giving-seal-name">{b.name}</span>
+                <span class="sr-only">{`: ${b.label}`}</span>
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
 
@@ -118,13 +160,36 @@ const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org
     min-height: 0 !important;
     height: 100%;
   }
+  /* While the embed loads: a calm placeholder of the form's shape. After 8s
+     with no form, the skeleton gives way to the fallback text and button. */
   .virtuous-loading {
-    padding-block: 40px;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 547px;
+  }
+  .virtuous-loading-text {
+    margin: 0;
     font-size: 14px;
     line-height: 20px;
     color: var(--color-ink-muted);
   }
+  .virtuous-skeleton { display: flex; flex-direction: column; gap: 16px; }
+  .sk { display: block; border-radius: var(--radius-input); background: var(--color-mist); border: 1px solid var(--color-line); }
+  .sk-line { height: 24px; width: 55%; border: 0; }
+  .sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sk-grid .sk { height: 52px; }
+  .sk-field { height: 52px; }
+  .sk-button { height: 56px; margin-top: 8px; background: var(--color-line); border: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sk { animation: sk-breathe 1.8s ease-in-out infinite alternate; }
+  }
+  @keyframes sk-breathe { from { opacity: 1; } to { opacity: 0.55; } }
+  .virtuous-loading.is-slow { justify-content: center; align-items: center; text-align: center; }
+  .virtuous-loading.is-slow .virtuous-skeleton { display: none; }
+  .virtuous-loading.is-slow .virtuous-loading-text { font-size: 16px; line-height: 24px; color: var(--color-tech); }
+  .virtuous-fallback { white-space: normal; }
+  .virtuous-fallback[hidden] { display: none; }
 
   .giving-trust {
     display: flex;
@@ -138,6 +203,41 @@ const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org
     color: var(--color-ink-muted);
   }
   .giving-trust :global(a) { font-weight: 800; }
+
+  /* The accountability seals, compact, at the foot of the form card. */
+  .giving-seals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 16px 0 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+  .giving-seals a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding-inline-end: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-ocean);
+    text-decoration: none;
+  }
+  .giving-seals a:hover .giving-seal-name { color: var(--color-inspire-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .giving-seals :global(img) { display: block; width: 40px; height: 40px; object-fit: contain; border-radius: 999px; background: #fff; }
+
+  /* Phones and tablets, where the columns stack: the pitch's parts join the
+     row so the form follows the text and the photo comes after the form. */
+  @media (width < 66.0625rem) {
+    .giving-row { row-gap: 24px; }
+    .giving-pitch { display: contents; }
+    .giving-pitch > * { flex: 1 1 100%; min-width: 0; }
+    .giving-card { margin-top: 24px; }
+    .giving-photo { order: 1; margin-top: 24px; }
+    .giving-row > [role='region'] { order: 2; }
+  }
 </style>
 
 <VirtuousListener />
@@ -153,5 +253,16 @@ const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org
       });
     });
     obs.observe(document.body, { childList: true, subtree: true });
+    // If the form still has not drawn itself after 8 seconds, say so and
+    // offer the giving site as a button in the form's place.
+    setTimeout(function () {
+      document.querySelectorAll('.virtuous-loading').forEach(function (el) {
+        var text = el.querySelector('.virtuous-loading-text');
+        var link = el.querySelector('.virtuous-fallback');
+        if (text && text.dataset.slowText) text.innerHTML = text.dataset.slowText;
+        if (link) link.hidden = false;
+        el.classList.add('is-slow');
+      });
+    }, 8000);
   })();
 </script>

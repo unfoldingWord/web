@@ -8,6 +8,7 @@ import type { Block } from '../../content.config';
 import { md, mdInline } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
 import Actions from '../ui/Actions.astro';
+import { ui, fmt } from '../../i18n';
 
 type ScrollStory = Extract<Block, { type: 'scrollStory' }>;
 interface Props {
@@ -15,7 +16,14 @@ interface Props {
   locale: string;
 }
 const { block, locale } = Astro.props;
-const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-inspire' } as const;
+// Figures sit on white: 'inspire' uses Inspire ink (#0B6E9E, 5.62:1), since
+// Inspire itself (#31ADE3) is 2.56:1 on white.
+const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-inspire-ink' } as const;
+const t = ui(locale);
+const n = block.parts.length;
+const uid = block.id ?? `scroll-story-${Math.random().toString(36).slice(2, 8)}`;
+// Spoken before each part's heading, so screen readers know the story has parts.
+const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part {n} of {count}: {label}', { n: i + 1, count: n, label });
 ---
 
 <section class="bg-white" id={block.id}>
@@ -38,21 +46,25 @@ const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-insp
         <div class="scroll-story-panes">
           {
             block.parts.map((p, i) => (
-              <div class="scroll-story-pane" data-i={i}>
-                <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
-                  <p class="scroll-story-kicker text-[0.9375rem] font-extrabold text-inspire-ink">{p.label}</p>
+              <div class="scroll-story-pane" data-i={i} role="group" aria-labelledby={`${uid}-part-${i}`}>
+                <div class="scroll-story-text flex min-w-0 flex-[1_1_420px] flex-col gap-4">
+                  <p class="scroll-story-kicker text-[0.9375rem] font-extrabold text-inspire-ink" aria-hidden="true">{p.label}</p>
                   {p.figure && (
                     <p class:list={['uw-impact', tone[p.figureTone]]}>
                       {p.figure}
                       {p.unit && <span class="text-[0.4em] tracking-normal"> {p.unit}</span>}
                     </p>
                   )}
-                  <h3 class="text-[clamp(1.625rem,1.2rem+1.2vw,2.25rem)] leading-tight" set:html={mdInline(p.title, locale)} />
-                  {p.quote && <blockquote class="uw-quote max-w-[32.5rem] border-s-[3px] border-inspire ps-5 !text-[1.375rem] !leading-snug !text-ink" set:html={mdInline(p.quote, locale)} />}
+                  <h3 id={`${uid}-part-${i}`} class="text-[clamp(1.625rem,1.2rem+1.2vw,2.25rem)] leading-tight">
+                    <span class="sr-only">{partOf(i, p.label)}. </span>
+                    <Fragment set:html={mdInline(p.title, locale)} />
+                  </h3>
+                  {p.quote && p.quotePosition !== 'after' && <blockquote class="uw-quote max-w-[32.5rem] border-s-[3px] border-inspire ps-5 !text-[1.375rem] !leading-snug !text-ink" set:html={mdInline(p.quote, locale)} />}
                   {p.body && <div class="prose max-w-[32.5rem] text-[1.1875rem] text-ink-muted" set:html={md(p.body, locale)} />}
+                  {p.quote && p.quotePosition === 'after' && <blockquote class="uw-quote max-w-[32.5rem] border-s-[3px] border-inspire ps-5 !text-[1.375rem] !leading-snug !text-ink" set:html={mdInline(p.quote, locale)} />}
                   <Actions actions={p.actions} locale={locale} />
                 </div>
-                <div class="w-full min-w-0 max-w-[30rem] flex-[1_1_380px] overflow-hidden rounded-media" style={p.imagePosition ? `--op:${p.imagePosition}` : undefined}>
+                <div class="scroll-story-media w-full min-w-0 max-w-[30rem] flex-[1_1_380px] overflow-hidden rounded-media" style={p.imagePosition ? `--op:${p.imagePosition}` : undefined}>
                   <Picture path={p.image} alt={p.imageAlt} sizes="(min-width: 64rem) 480px, 100vw" widths={[480, 720, 960]} class="scroll-story-img" />
                 </div>
               </div>
@@ -77,7 +89,7 @@ const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-insp
   /* Pinned mode (set by the script) */
   .scroll-story[data-mode='pin'] { height: calc(var(--pane-h) * (var(--n) + 0.2)); }
   .scroll-story[data-mode='pin'] .scroll-story-pin { position: sticky; top: var(--header-h, 0px); height: var(--pane-h); overflow: hidden; }
-  .scroll-story[data-mode='pin'] .scroll-story-frame { height: 100%; }
+  .scroll-story[data-mode='pin'] .scroll-story-frame { height: 100%; padding-block: 40px; }
   .scroll-story[data-mode='pin'] .scroll-story-bar { display: flex; }
   .scroll-story[data-mode='pin'] .scroll-story-kicker { display: none; }
   .scroll-story[data-mode='pin'] .scroll-story-panes { position: relative; flex: 1 1 auto; min-height: 0; }
@@ -87,6 +99,12 @@ const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-insp
   }
   .scroll-story[data-mode='pin'] .scroll-story-pane[data-past] { transform: translateY(-40px); }
   .scroll-story[data-mode='pin'] .scroll-story-pane[data-current] { opacity: 1; pointer-events: auto; transform: none; }
+  /* The stage: the photo fills the pane's height on the inline-end side and
+     the words sit centred beside it, so the pin reads as one deliberate frame. */
+  .scroll-story[data-mode='pin'] .scroll-story-pane { flex-wrap: nowrap; align-items: stretch; }
+  .scroll-story[data-mode='pin'] .scroll-story-text { justify-content: center; }
+  .scroll-story[data-mode='pin'] .scroll-story-media { align-self: stretch; max-width: 32rem; }
+  .scroll-story[data-mode='pin'] :global(.scroll-story-img) { height: 100% !important; }
 </style>
 
 <script>
@@ -101,7 +119,6 @@ const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-insp
       panes.forEach((p, i) => {
         p.toggleAttribute('data-current', i === part);
         p.toggleAttribute('data-past', i < part);
-        p.inert = i !== part;
       });
       bars.forEach((b, i) => {
         b.toggleAttribute('data-on', i <= part);
@@ -112,10 +129,7 @@ const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-insp
       raf = 0;
       const pin = !reduce.matches && wide.matches;
       if (!pin) {
-        if (track.dataset.mode) {
-          delete track.dataset.mode;
-          panes.forEach((p) => (p.inert = false));
-        }
+        delete track.dataset.mode;
         return;
       }
       // The sticky site header (Header.astro sets --header-h) sits over the
@@ -130,6 +144,24 @@ const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-insp
       const p = Math.max(0, Math.min(0.999, dist > 0 ? (headerH - rect.top) / dist : 0));
       show(Math.min(n - 1, Math.floor(p * n)));
     }
+    // Every part stays in the accessibility tree and the tab order (hidden
+    // panes are only transparent). When focus moves into a part that is not
+    // on screen, scroll the window to the point where that part is current.
+    track.addEventListener('focusin', (e) => {
+      if (track.dataset.mode !== 'pin') return;
+      const pane = (e.target as HTMLElement).closest<HTMLElement>('.scroll-story-pane');
+      if (!pane) return;
+      const pin = track.querySelector<HTMLElement>('.scroll-story-pin');
+      if (pin) pin.scrollTop = 0;
+      const i = panes.indexOf(pane);
+      if (i < 0 || pane.hasAttribute('data-current')) return;
+      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+      const paneH = parseFloat(track.style.getPropertyValue('--pane-h')) || window.innerHeight;
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const dist = track.offsetHeight - paneH;
+      window.scrollTo({ top: top - headerH + ((i + 0.5) / n) * dist, behavior: 'instant' });
+      show(i);
+    });
     const queue = () => { if (!raf) raf = requestAnimationFrame(measure); };
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);

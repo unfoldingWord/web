@@ -2,6 +2,10 @@
 // A leader's words (home "leader" design): a round portrait beside the
 // quote in PT Serif, then "Name · role", on white (as Portfolio.dc.html;
 // white keeps it from running into the Mist card grids it often follows).
+//
+// When it is the last block on the page (the home page ends on Mart Green),
+// it is the closing moment: a hairline from the white block above, more room
+// above and below, a larger portrait, and clear space before the footer.
 import type { Block } from '../../content.config';
 import { mdInline } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
@@ -14,13 +18,13 @@ interface Props {
 const { block, locale } = Astro.props;
 ---
 
-<section class="section-y bg-white">
+<section class="quote-block section-y bg-white">
   <div class="container-page">
     <div class="mx-auto flex max-w-[1000px] flex-wrap items-center gap-x-14 gap-y-8">
       {
         block.image && (
-          <div class="size-[200px] shrink-0 overflow-hidden rounded-full">
-            <Picture path={block.image} alt={block.imageAlt ?? ''} sizes="200px" widths={[200, 400]} aspect="1 / 1" />
+          <div class="quote-portrait size-[200px] shrink-0 overflow-hidden rounded-full">
+            <Picture path={block.image} alt={block.imageAlt ?? ''} sizes="(min-width: 48rem) 240px, 200px" widths={[240, 480]} aspect="1 / 1" />
           </div>
         )
       }
@@ -38,3 +42,14 @@ const { block, locale } = Astro.props;
     </div>
   </div>
 </section>
+
+<style>
+  /* The page's closing block. */
+  .quote-block:last-child {
+    border-top: 1px solid var(--color-line);
+    padding-block: calc(var(--spacing-section) * 1.25) calc(var(--spacing-section) * 1.5);
+  }
+  @media (min-width: 48rem) {
+    .quote-block:last-child .quote-portrait { width: 240px; height: 240px; }
+  }
+</style>
