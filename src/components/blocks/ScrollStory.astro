@@ -50,13 +50,14 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
                 <div class="scroll-story-text flex min-w-0 flex-[1_1_420px] flex-col gap-4">
                   <p class="scroll-story-kicker text-[0.9375rem] font-extrabold text-inspire-ink" aria-hidden="true">{p.label}</p>
                   {p.figure && (
-                    <p class:list={['uw-impact', tone[p.figureTone]]}>
+                    <p class:list={['uw-impact', tone[p.figureTone]]} aria-hidden="true">
                       {p.figure}
                       {p.unit && <span class="text-[0.4em] tracking-normal"> {p.unit}</span>}
                     </p>
                   )}
-                  <h3 id={`${uid}-part-${i}`} class="text-[clamp(1.625rem,1.2rem+1.2vw,2.25rem)] leading-tight">
+                  <h3 id={`${uid}-part-${i}`} class="scroll-story-heading text-[clamp(1.625rem,1.2rem+1.2vw,2.25rem)] leading-tight">
                     <span class="sr-only">{partOf(i, p.label)}. </span>
+                    {p.figure && <span class="sr-only">{p.unit ? `${p.figure} ${p.unit}` : p.figure} </span>}
                     <Fragment set:html={mdInline(p.title, locale)} />
                   </h3>
                   {p.quote && p.quotePosition !== 'after' && <blockquote class="uw-quote max-w-[32.5rem] border-s-[3px] border-inspire ps-5 !text-[1.375rem] !leading-snug !text-ink" set:html={mdInline(p.quote, locale)} />}
@@ -82,6 +83,8 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
   .scroll-story-bar li { flex: 1 1 0; min-width: 0; border-top: 5px solid var(--color-line); padding: 14px 4px 0; color: var(--color-ink-muted); transition: border-color 0.4s ease, color 0.4s ease; }
   .scroll-story-bar li[data-on] { border-color: var(--color-inspire); }
   .scroll-story-bar li[data-current] { color: var(--color-ocean); }
+  .scroll-story-heading { scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+  .scroll-story-heading:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 6px; border-radius: 4px; }
   .scroll-story-pane { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; }
   .scroll-story-pane + .scroll-story-pane { margin-top: 88px; }
   :global(.scroll-story-img) { width: 100% !important; height: clamp(280px, 40vw, 440px) !important; object-fit: cover !important; object-position: var(--op, 50% 50%); }
@@ -95,10 +98,15 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
   .scroll-story[data-mode='pin'] .scroll-story-panes { position: relative; flex: 1 1 auto; min-height: 0; }
   .scroll-story[data-mode='pin'] .scroll-story-pane {
     position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none; transform: translateY(40px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    /* Outgoing: a quick fade, so its words are gone before the next arrive. */
+    transition: opacity 0.2s ease-out, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .scroll-story[data-mode='pin'] .scroll-story-pane[data-past] { transform: translateY(-40px); }
-  .scroll-story[data-mode='pin'] .scroll-story-pane[data-current] { opacity: 1; pointer-events: auto; transform: none; }
+  .scroll-story[data-mode='pin'] .scroll-story-pane[data-current] {
+    opacity: 1; pointer-events: auto; transform: none;
+    /* Incoming: waits for the outgoing fade, then eases in. */
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.18s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+  }
   /* The stage: the photo fills the pane's height on the inline-end side and
      the words sit centred beside it, so the pin reads as one deliberate frame. */
   .scroll-story[data-mode='pin'] .scroll-story-pane { flex-wrap: nowrap; align-items: stretch; }
@@ -114,7 +122,14 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
     const panes = [...track.querySelectorAll<HTMLElement>('.scroll-story-pane')];
     const bars = [...track.querySelectorAll<HTMLElement>('.scroll-story-bar li')];
     const n = panes.length;
+    const headings = [...track.querySelectorAll<HTMLElement>('.scroll-story-heading')];
     let raf = 0;
+    // In pinned mode only the current part is visible, and parts without a
+    // link would never take focus: each part's heading joins the tab order
+    // so Tab visits part 1, 2, 3 in turn. Stacked (and no-JS) needs no stop.
+    function focusable(on: boolean) {
+      headings.forEach((h) => (on ? h.setAttribute('tabindex', '0') : h.removeAttribute('tabindex')));
+    }
     function show(part: number) {
       panes.forEach((p, i) => {
         p.toggleAttribute('data-current', i === part);
@@ -130,8 +145,10 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
       const pin = !reduce.matches && wide.matches;
       if (!pin) {
         delete track.dataset.mode;
+        focusable(false);
         return;
       }
+      focusable(true);
       // The sticky site header (Header.astro sets --header-h) sits over the
       // top of the window: the pane pins just below it and fills the rest.
       const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
@@ -154,8 +171,11 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
       const pin = track.querySelector<HTMLElement>('.scroll-story-pin');
       if (pin) pin.scrollTop = 0;
       const i = panes.indexOf(pane);
-      if (i < 0 || pane.hasAttribute('data-current')) return;
+      if (i < 0) return;
       const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+      // Already on this part with the story pinned in the window: stay put.
+      const r = track.getBoundingClientRect();
+      if (pane.hasAttribute('data-current') && r.top <= headerH + 1 && r.bottom >= window.innerHeight - 1) return;
       const paneH = parseFloat(track.style.getPropertyValue('--pane-h')) || window.innerHeight;
       const top = track.getBoundingClientRect().top + window.scrollY;
       const dist = track.offsetHeight - paneH;

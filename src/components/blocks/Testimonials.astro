@@ -5,16 +5,21 @@
 // order.
 //
 // Each card: photo, then our narration (`body`, sans, muted ink) and/or the
-// person's own words (`quote`, PT Serif, Ocean), then the item title as the
-// caption. A card with only a body is all sans; only a quote, all serif.
+// person's own words (`quote`, PT Serif, Ocean), then the caption. A card
+// with only a body is all sans; only a quote, all serif. The component adds
+// curly quotation marks to `quote` (any the content carries are stripped).
 //
-// With `visible`, only that many cards show at every width, and a "Show more
-// voices" button reveals the rest. Without it, phones show four. The button
-// and the hiding are switched on by the script, so without JavaScript every
-// voice shows.
+// Caption: with `name` (the person and place, "Ibrahim, South Sudan"), the
+// title is a short headline above the words and `name` signs them; without
+// it, the title is the caption, as before.
+//
+// Phones show two voices; from md up, `visible` of them (all when unset). A
+// "Show more voices" button reveals the rest. The button and the hiding are
+// switched on by the script, so without JavaScript every voice shows.
 import type { Block } from '../../content.config';
 import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline } from '../../lib/md';
+import { addQuoteMarks, stripQuoteMarks } from '../../lib/quoteMarks';
 import { ui } from '../../i18n';
 import Picture from '../ui/Picture.astro';
 
@@ -27,10 +32,18 @@ interface Props {
 const { block, locale } = Astro.props;
 const t = ui(locale) as ReturnType<typeof ui> & { showMoreVoices?: string };
 const moreLabel = t.showMoreVoices ?? 'Show more voices';
-// `visible` applies at every width; the old default (four) only on phones.
-const everyWidth = typeof block.visible === 'number';
-const shownCount = block.visible ?? 4;
-const collapsible = block.items.length > shownCount;
+// Phones: two. md up: `visible` (all when unset).
+const n = block.items.length;
+const wideCount = block.visible ?? n;
+const phoneCount = Math.min(2, wideCount);
+const collapsePhone = n > phoneCount;
+const collapseWide = n > wideCount;
+const collapsible = collapsePhone || collapseWide;
+// Optional `name` (person and place), read defensively.
+const nameOf = (item: (typeof block.items)[number]) => {
+  const v = (item as { name?: unknown }).name;
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined;
+};
 const id = stableId(JSON.stringify(block));
 const listId = `voices-${id}`;
 const headingId = `voices-title-${id}`;
@@ -45,11 +58,13 @@ function stableId(text: string) {
 <section class="section-y bg-mist" aria-labelledby={block.title ? headingId : undefined}>
   <div class="container-page flex flex-col gap-9">
     {block.title && <h2 id={headingId} class="max-w-[760px]" set:html={mdInline(block.title, locale)} />}
-    <ul id={listId} class:list={['voices columns-1 gap-6 md:columns-2 lg:columns-3', everyWidth ? 'voices-all' : 'voices-phone']} data-voices>
+    <ul id={listId} class="voices columns-1 gap-6 md:columns-2 lg:columns-3" data-voices>
       {
-        block.items.map((item, i) => (
-          <li class:list={['mb-6 break-inside-avoid', i >= shownCount && 'voice-extra']}>
-            <figure class="uw-card voice" tabindex={i === shownCount ? -1 : undefined}>
+        block.items.map((item, i) => {
+          const name = nameOf(item);
+          return (
+          <li class:list={['mb-6 break-inside-avoid', i >= phoneCount && 'voice-extra-phone', i >= wideCount && 'voice-extra-wide']}>
+            <figure class="uw-card voice">
               {item.image && (
                 <Picture
                   path={item.image}
@@ -61,18 +76,24 @@ function stableId(text: string) {
                 />
               )}
               <div class="flex flex-col gap-3 px-[26px] pt-6 pb-7">
+                {name && <h3 class="voice-headline" set:html={mdInline(item.title, locale)} />}
                 {item.body?.trim() && <div class="voice-body" set:html={md(item.body, locale)} />}
-                {item.quote?.trim() && <blockquote class="voice-quote" set:html={md(item.quote, locale)} />}
-                <figcaption class="voice-caption text-[15px] font-extrabold text-ink" set:html={mdInline(item.title, locale)} />
+                {item.quote?.trim() && <blockquote class="voice-quote" set:html={addQuoteMarks(md(stripQuoteMarks(item.quote), locale))} />}
+                {name ? (
+                  <figcaption class="voice-caption text-[15px] font-extrabold text-ink">{name}</figcaption>
+                ) : (
+                  <figcaption class="voice-caption text-[15px] font-extrabold text-ink" set:html={mdInline(item.title, locale)} />
+                )}
               </div>
             </figure>
           </li>
-        ))
+          );
+        })
       }
     </ul>
     {
       collapsible && (
-        <div class:list={['voices-more -mt-3 flex justify-center', !everyWidth && 'md:hidden']} hidden>
+        <div class:list={['voices-more -mt-3 flex justify-center', !collapsePhone && 'max-md:!hidden', !collapseWide && 'md:!hidden']} hidden>
           <button type="button" class="uw-btn uw-btn-secondary uw-btn-md" aria-expanded="false" aria-controls={listId}>
             {moreLabel}
           </button>
@@ -87,12 +108,15 @@ function stableId(text: string) {
   .voice:focus { outline: none; }
   .voice:focus-visible { outline: 3px solid var(--color-inspire); outline-offset: 3px; }
   .voices { list-style: none; padding: 0; margin: 0; }
-  /* Once the script has run: only the first `visible` voices (every width),
-     or the first four on phones when the block sets no `visible`. */
-  .voices-all.is-collapsed .voice-extra { display: none; }
+  /* Once the script has run: two voices on phones, `visible` from md up. */
   @media (max-width: 47.999rem) {
-    .voices-phone.is-collapsed .voice-extra { display: none; }
+    .voices.is-collapsed .voice-extra-phone { display: none; }
   }
+  @media (min-width: 48rem) {
+    .voices.is-collapsed .voice-extra-wide { display: none; }
+  }
+  /* A short headline above the words, when the card is signed with `name`. */
+  .voice-headline { margin: 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 800; color: var(--color-ocean); text-wrap: balance; }
   /* Our narration: the site's sans, muted ink. */
   .voice-body { font-size: 1.0625rem; line-height: 1.55; color: var(--color-ink-muted); }
   /* The person's own words: PT Serif in Ocean. */
@@ -100,6 +124,8 @@ function stableId(text: string) {
   .voice-body :global(p + p),
   .voice-quote :global(p + p) { margin-top: 0.6em; }
   .voice-caption { margin-top: 0.25rem; }
+  /* Curly marks come from the component; the opening one hangs. */
+  .voice-quote :global(.qm-open) { margin-inline-start: -0.42em; }
   /* Non-Latin scripts need their Noto face, not PT Serif. */
   :global(html:not([data-script='latin'], [data-script='cyrillic'])) .voice-quote { font-family: var(--font-sans); }
 </style>
@@ -112,11 +138,17 @@ function stableId(text: string) {
     list.classList.add('is-collapsed');
     more.hidden = false;
     button.addEventListener('click', () => {
+      // The first voice hidden at this width, before revealing them.
+      const first = [...list.children].find((li) => getComputedStyle(li).display === 'none');
       list.classList.remove('is-collapsed');
       button.setAttribute('aria-expanded', 'true');
       more.hidden = true;
       // Take keyboard and screen-reader users to the first revealed voice.
-      list.querySelector<HTMLElement>('.voice-extra .voice')?.focus();
+      const voice = first?.querySelector<HTMLElement>('.voice');
+      if (voice) {
+        voice.tabIndex = -1;
+        voice.focus();
+      }
     });
   });
 </script>

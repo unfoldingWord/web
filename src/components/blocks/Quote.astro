@@ -2,12 +2,15 @@
 // A leader's words (home "leader" design): a round portrait beside the
 // quote in PT Serif, then "Name · role", on white (as Portfolio.dc.html;
 // white keeps it from running into the Mist card grids it often follows).
+// The component adds curly quotation marks (any the content carries are
+// stripped first, so they never double); the opening mark hangs.
 //
 // When it is the last block on the page (the home page ends on Mart Green),
 // it is the closing moment: a hairline from the white block above, more room
 // above and below, a larger portrait, and clear space before the footer.
 import type { Block } from '../../content.config';
 import { mdInline } from '../../lib/md';
+import { addQuoteMarks, stripQuoteMarks } from '../../lib/quoteMarks';
 import Picture from '../ui/Picture.astro';
 
 type Quote = Extract<Block, { type: 'quote' }>;
@@ -29,7 +32,7 @@ const { block, locale } = Astro.props;
         )
       }
       <figure class="flex min-w-0 flex-[1_1_440px] flex-col gap-[18px]">
-        <blockquote class="uw-quote" set:html={mdInline(block.quote, locale)} />
+        <blockquote class="uw-quote" set:html={addQuoteMarks(mdInline(stripQuoteMarks(block.quote), locale))} />
         {
           block.attribution && (
             <figcaption class="text-ink-muted">
@@ -44,6 +47,8 @@ const { block, locale } = Astro.props;
 </section>
 
 <style>
+  /* Curly marks from the component; the opening one hangs outside the text. */
+  .uw-quote :global(.qm-open) { margin-inline-start: -0.42em; }
   /* The page's closing block. */
   .quote-block:last-child {
     border-top: 1px solid var(--color-line);

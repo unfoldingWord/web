@@ -20,23 +20,10 @@ sections:
       - { label: Give now, href: '#give-form', style: give }
       - { label: See one story, href: '#one-story', style: secondary }
 
-  - type: statement
-    columns:
-      - tone: ocean
-        items:
-          - lead: Unreached people
-            text: in hard-to-reach places need the gospel. They hear it best in their language. They get it faster when the local church leads.
-          - lead: Church planters
-            text: need a way to translate Scripture into local languages that is efficient, accurate, and sustainable. *Traditional translation methods cannot meet the demand.*
-      - tone: inspire
-        items:
-          - lead: We come alongside leaders
-            text: in the global church with tools, training, and technologies to help them overcome barriers, reach the least reached, and multiply the family of God.
-
   - type: scrollStory
     id: one-story
     title: One story from Islands-Asia
-    intro: What it looks like when a church has what it needs to translate Scripture for its own people.
+    intro: Unreached people hear the gospel best in their language. They get it faster when the local church leads. This is what that looks like.
     parts:
       - label: The need
         figure: '34'
@@ -69,14 +56,14 @@ sections:
           - { label: Partner with leaders like Birhan, href: '#give-form', style: give }
           - { label: Read the story, href: /stories/the-crisis-in-islands-asia-bible-translation/, style: secondary }
 
-  - type: video
-    background: ocean
-    heading: We see a future where thriving, Great Commission churches flourish among the least reached.
-    title: 3 Things Church-Centric Bible Translation Gets Right
-    provider: vimeo
-    id: '1233404640'
-    hash: 92b6193486
-    poster: home/hero-ccbt-kenya-reading.jpg
+  - type: giving
+    title: Give the Gospel *Change lives forever*
+    body: |-
+      Birhan’s people waited 170 years for a Bible in their heart language. Now they are on the way to translating God’s Word for themselves. Your gifts equip church leaders like him to meet those needs forever.
+    formId: 16dec80a-ad5e-470e-ae62-4ed13821ccca
+    designation: Your gift goes where it is most needed, making you an Equipping Partner. You can also give to one portfolio.
+    image: what-we-do/catalyzation-hero.jpg
+    imageAlt: Men working together around a table with laptops and printed pages, one reading aloud from a sheet of paper
 
   - type: portfolioGrid
     title: What your partnership equips
@@ -91,11 +78,39 @@ sections:
       transformation: Church networks reaching their whole nation with the whole Bible
       innovation: Tools and open resources the church translates with
       catalyzation: Bringing church leaders together to own Bible translation
-      equipping: Gifts where most needed, sustaining all of the work
+
+  - type: pillars
+    title: Why this endures after we step back
+    items:
+      - title: The church owns the work
+        body: By building capacity within the Church and providing open-licensed resources, unfoldingWord catalyzes church networks to take ownership of Bible translation.
+      - title: Built to carry forward
+        body: Content, tools, training, coaching, and field partnership, designed for sustainable outcomes that local churches can own and carry forward.
+      - title: Tools they keep
+        body: Churches producing and sharing the Bible in their own languages, with tools they can keep using long after a project visit ends.
+      - title: Churches that endure
+        body: Global church leaders establish thriving, multiplying churches that endure among the least reached.
+    takeaway: We do not replace the church. We strengthen it from within by building lasting capacity.
+
+  - type: video
+    background: ocean
+    heading: We see a future where thriving, Great Commission churches flourish among the least reached.
+    title: 3 Things Church-Centric Bible Translation Gets Right
+    provider: vimeo
+    id: '1233404640'
+    hash: 92b6193486
+    poster: home/hero-ccbt-kenya-reading.jpg
+
+  - type: quote
+    quote: '"We see people coming to the Lord because they learn that God can hear their language. We''ve seen the impact and want to do every language in our nation."'
+    attribution: Rev. Tut Kony
+    role: Greater Reach Alliance, South Sudan
+    image: home/rev-tut-kony.jpg
+    imageAlt: Rev. Tut Kony, wearing glasses and a dark sweater, speaks into a microphone
 
   - type: testimonials
     title: Voices from the field
-    visible: 6
+    visible: 3
     items:
       - title: 'Charles from Benin'
         image: home/field-charles.jpg
@@ -103,6 +118,7 @@ sections:
         body: 'Charles and his team are working on five strategic languages in which Islam has recently made inroads.'
         quote: '“Our people are story-crazy people. unfoldingWord® Open Bible Stories overcomes their hostility to the message of Christ. Also, churches working with unfoldingWord materials in local languages have experienced significant spiritual and numerical growth.”'
       - title: 'Faster translations in South Sudan'
+        name: 'Ibrahim, South Sudan'
         image: home/field-ibrahim.jpg
         imageAlt: 'A smiling young man in a colorful patterned shirt in front of green foliage'
         body: 'Ibrahim from South Sudan says,'
@@ -112,68 +128,53 @@ sections:
         imageAlt: 'Pastor Tommy Lengkong in a yellow patterned batik shirt stands in front of a screen announcing a Southeast Asia regional CCBT gathering'
         body: 'Pastor Tommy Lengkong chairs the Indonesia Evangelical Alliance. The Alliance comprises 102 church denominations and 70 mission organizations.'
         quote: '“My experience at the Southeast Asia CCBT Forum has convinced me that we must shift to the new paradigm of Church-Centric Bible Translation.”'
-      - title: 'Bobby Gruenewald, Founder & CEO, YouVersion'
-        image: home/bobby-gruenewald.jpg
-        imageAlt: 'Bobby Gruenewald, smiling, in a dark polo shirt against a white background'
-        quote: '“unfoldingWord is accelerating Bible translation and empowering local believers to bring Scripture to communities that have waited generations to hear God’s Word in their heart language. We’re honored to partner with them in this important work for the Kingdom.”'
-      - title: 'Roy Peterson, Former President, American Bible Society'
-        image: home/roy-peterson.jpg
-        imageAlt: 'Roy Peterson, smiling, in a purple sweater over a light blue collared shirt'
-        quote: '“As someone who has worked in Scripture translation for decades, I can say with confidence that unfoldingWord’s Church-centric model is leading the way! They’re focused on both the transforming power of the church and the Scripture in their heart language. It’s happening! I wholeheartedly invite you to partner with them and join the epic story that God is writing around the world.”'
-      - title: 'translationCore is Amazing Software!'
-        image: home/field-boaz.jpg
-        imageAlt: 'A smiling young man in an orange shirt and white scarf standing with folded arms in a green rice field'
-        body: 'Boaz (pseudonym), from South Asia, wrote:'
-        quote: '“I just started using unfoldingWord’s translationCore for my work. It’s amazing software! It makes repetitive tasks faster and lets me focus more on the content. I really praise God for whoever is behind translationCore!”'
       - title: 'Siroos Torabi, Transform Iran'
         image: home/field-siroos-torabi.jpg
         imageAlt: 'A smiling older man in a blue checked shirt, outdoors under trees'
         quote: 'To make a clear, accurate, and natural translation, you need to know a lot of things. The unfoldingWord translation Book Packages act like a consultant. Wherever you have a question, you refer to it and find your answer. Each Book Package is more than 3,000 pages. We are translating the Book Packages into Farsi, so the other 30 languages that need a Bible in Iran can use it. You do it once and use it 30 times! Using the unfoldingWord Book Packages is almost six times faster than the old translation method.'
+      - title: 'translationCore is Amazing Software!'
+        name: 'Boaz (pseudonym), South Asia'
+        image: home/field-boaz.jpg
+        imageAlt: 'A smiling young man in an orange shirt and white scarf standing with folded arms in a green rice field'
+        body: 'Boaz (pseudonym), from South Asia, wrote:'
+        quote: '“I just started using unfoldingWord’s translationCore for my work. It’s amazing software! It makes repetitive tasks faster and lets me focus more on the content. I really praise God for whoever is behind translationCore!”'
       - title: 'Amos from South Asia'
         image: home/field-amos.jpg
         imageAlt: 'A man in a red plaid shirt with a shoulder bag standing in a sunlit city square'
         body: 'In minority language Bible translation, consultant access is limited. Time and resources are stretched. Quality cannot depend only on the next consultant visit. When used in a disciplined way, translationCore helps bridge that gap. It highlights key terms, exposes inconsistencies, and strengthens internal checking before external review.'
-      - title: 'Geof Morin, Biblica'
-        image: home/geof-morin.jpg
-        imageAlt: 'Geof Morin, smiling, wearing glasses and a blue blazer in front of a dark wooden wall'
-        quote: 'I’m so grateful that unfoldingWord is helping us identify those least-reached areas of need and equipping the indigenous church to serve as God desires and to reach that next person in places that have been closed to historic translation models in the past!'
-      - title: 'John Chesnut, Wycliffe Bible Translators'
-        image: home/john-chesnut.jpg
-        imageAlt: 'John Chesnut, smiling, in a navy blazer and checked shirt outdoors'
-        quote: '“The movement of God’s global Church engaging in Bible Translation is not just a once-in-a-lifetime opportunity. It’s really a once-in-eternity opportunity that unfoldingWord is part of. It is a joy for Wycliffe to learn and journey with you all in this process.”'
-
-  - type: quote
-    quote: '"We see people coming to the Lord because they learn that God can hear their language. We''ve seen the impact and want to do every language in our nation."'
-    attribution: Rev. Tut Kony
-    role: Greater Reach Alliance, South Sudan
-    image: home/rev-tut-kony.jpg
-    imageAlt: Rev. Tut Kony, wearing glasses and a dark sweater, speaks into a microphone
-
-  - type: giving
-    title: Give the Gospel *Change lives forever*
-    body: |-
-      1.45 billion people still do not have access to God’s Word in their heart language. Your gifts equip church planters to meet those needs forever.
-    formId: 16dec80a-ad5e-470e-ae62-4ed13821ccca
-    designation: Your gift goes where it is most needed, making you an Equipping Partner. You can also give to one portfolio.
-    image: home/give-boy-classroom.jpg
-    imageAlt: A young boy in a checked school uniform looks back over his shoulder while seated among other children
 
   - type: storyList
     title: See what God is doing!
-    background: mist
     slugs:
       - the-gospel-in-five-more-languages
       - gods-initiative-in-sudan
       - from-street-beggar-to-bold-evangelist
 
-  - type: signup
-    variant: band
-    title: Pray with us
-    body: Receive the monthly ePrayer Calendar, inspiring stories, the latest news and the eNewsletter.
-    formId: 48E8DDDB-DF9D-46F0-9715-9CDD48C535CA
-    orgId: '7243'
-    image: home/signup-students-bible.jpg
-    imageAlt: A hand rests on a red and yellow patterned book held at a woman's side, while schoolchildren in uniforms stand arm in arm on a red dirt yard behind her
+  - type: cards
+    title: What leaders in Bible translation are saying
+    variant: leaders
+    columns: 3
+    items:
+      - title: 'Mart Green, Founder & CEO, Every Tribe Every Nation'
+        image: home/mart-green.jpg
+        imageAlt: 'Mart Green, wearing round glasses and a dark blazer, smiles against a warm beige backdrop'
+        body: 'I’m excited to share unfoldingWord with you. Since 1998, I’ve partnered with different agencies to say, “How do we make sure everybody gets God’s Word?” unfoldingWord has been an incredible partner in helping Every Tribe Every Nation and coming together with other agencies. Now, we have everybody working together to eradicate Bible poverty by 2033. We won’t do it without the help of unfoldingWord.'
+      - title: 'Bobby Gruenewald, Founder & CEO, YouVersion'
+        image: home/bobby-gruenewald.jpg
+        imageAlt: 'Bobby Gruenewald, smiling, in a dark polo shirt against a white background'
+        body: '“unfoldingWord is accelerating Bible translation and empowering local believers to bring Scripture to communities that have waited generations to hear God’s Word in their heart language. We’re honored to partner with them in this important work for the Kingdom.”'
+      - title: 'Roy Peterson, Former President, American Bible Society'
+        image: home/roy-peterson.jpg
+        imageAlt: 'Roy Peterson, smiling, in a purple sweater over a light blue collared shirt'
+        body: '“As someone who has worked in Scripture translation for decades, I can say with confidence that unfoldingWord’s Church-centric model is leading the way! They’re focused on both the transforming power of the church and the Scripture in their heart language. It’s happening! I wholeheartedly invite you to partner with them and join the epic story that God is writing around the world.”'
+      - title: 'Geof Morin, Biblica'
+        image: home/geof-morin.jpg
+        imageAlt: 'Geof Morin, smiling, wearing glasses and a blue blazer in front of a dark wooden wall'
+        body: 'I’m so grateful that unfoldingWord is helping us identify those least-reached areas of need and equipping the indigenous church to serve as God desires and to reach that next person in places that have been closed to historic translation models in the past!'
+      - title: 'John Chesnut, Wycliffe Bible Translators'
+        image: home/john-chesnut.jpg
+        imageAlt: 'John Chesnut, smiling, in a navy blazer and checked shirt outdoors'
+        body: '“The movement of God’s global Church engaging in Bible Translation is not just a once-in-a-lifetime opportunity. It’s really a once-in-eternity opportunity that unfoldingWord is part of. It is a joy for Wycliffe to learn and journey with you all in this process.”'
 
   - type: logoGrid
     title: Partnering with Other Leaders in Bible Translation
@@ -192,10 +193,20 @@ sections:
       - { image: home/partners/biblica.jpg, alt: Biblica }
       - { image: home/partners/american-bible-society.jpg, alt: American Bible Society }
 
-  - type: quote
-    quote: 'I’m excited to share unfoldingWord with you. Since 1998, I’ve partnered with different agencies to say, “How do we make sure everybody gets God’s Word?” unfoldingWord has been an incredible partner in helping Every Tribe Every Nation and coming together with other agencies. Now, we have everybody working together to eradicate Bible poverty by 2033. We won’t do it without the help of unfoldingWord.'
-    attribution: Mart Green
-    role: Founder & CEO, Every Tribe Every Nation
-    image: home/mart-green.jpg
-    imageAlt: 'Mart Green, wearing round glasses and a dark blazer, smiles against a warm beige backdrop'
+  - type: signup
+    background: mist
+    variant: band
+    title: Pray with us
+    body: Receive the monthly prayer calendar, inspiring stories, the latest news and our newsletter.
+    formId: 48E8DDDB-DF9D-46F0-9715-9CDD48C535CA
+    orgId: '7243'
+    image: home/signup-students-bible.jpg
+    imageAlt: A hand rests on a red and yellow patterned book held at a woman's side, while schoolchildren in uniforms stand arm in arm on a red dirt yard behind her
+
+  - type: giveBand
+    title: Give the Gospel. *Change lives forever.*
+    body: 1.45 billion people still do not have access to God’s Word in their heart language. Your gifts equip church planters to meet those needs forever.
+    action: { label: Give now, href: '#give-form', style: give }
+    image: what-we-do/adults-study-at-table.jpg
+    imageAlt: Three adults writing in notebooks at a shared table in a room lined with bookshelves
 ---

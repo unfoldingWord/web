@@ -18,6 +18,7 @@
 import type { Block } from '../../content.config';
 import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline, localizeHref } from '../../lib/md';
+import { addQuoteMarks, stripQuoteMarks } from '../../lib/quoteMarks';
 import { ui } from '../../i18n';
 import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -91,7 +92,7 @@ const voiceCols = [0, 1, 2].map((c) => block.items.filter((_, i) => i % 3 === c)
                     <Picture path={item.image} alt={item.imageAlt ?? ''} sizes="84px" widths={[84, 168]} aspect="1 / 1" class="!size-[84px] shrink-0 rounded-full" />
                   )}
                   <div class="flex min-w-0 flex-col gap-2">
-                    {item.body && <blockquote class="leader-quote" set:html={md(item.body, locale)} />}
+                    {item.body?.trim() && <blockquote class="leader-quote" set:html={addQuoteMarks(md(stripQuoteMarks(item.body), locale))} />}
                     <figcaption class="text-[15px] text-inspire-100">
                       <strong class="font-extrabold text-cultivate">{who.name}</strong>
                       {who.rest && <>, {who.rest}</>}
@@ -268,6 +269,8 @@ const voiceCols = [0, 1, 2].map((c) => block.items.filter((_, i) => i % 3 === c)
   /* leaders */
   .leader-quote { margin: 0; font-size: 1.125rem; line-height: 1.55; color: #fff; }
   .leader-quote :global(p + p) { margin-top: 0.6em; }
+  /* Curly marks come from the component (quoteMarks); the opening one hangs. */
+  .leader-quote :global(.qm-open) { margin-inline-start: -0.42em; }
 </style>
 
 <script>

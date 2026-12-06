@@ -5,8 +5,11 @@
 // WordPress site. Only `formId` differs between giving pages.
 //
 // Layout: two columns on Mist. Start: the title, text and an optional photo.
-// End: the form in a white raised card, with the secure-giving line, the
-// tax note and the fallback link under it. On phones the two stack.
+// End: the form in a white raised card. Above the form: the designation note
+// and a one-line row of the accountability seals (ECFA, Candid,
+// MinistryWatch), so the reassurance comes before the ask. Under it: the
+// secure-giving line, the tax note and the fallback link. On phones the two
+// stack.
 //
 // `variant: landing` (give/* pages): the title is the page's h1. The
 // landing header and footer come from Base.astro (template: giving).
@@ -82,7 +85,26 @@ const titleHtml = block.title
     </div>
 
     <div class="giving-card flex w-full min-w-0 flex-[1_1_420px] flex-col gap-5 rounded-media bg-white p-5 shadow-raised sm:p-9">
-      {block.designation && <p class="rounded-small bg-kindle-50 px-4 py-3 text-[0.9375rem] font-semibold text-tech" set:html={mdInline(block.designation, locale)} />}
+      <div class="giving-assure flex flex-col gap-3">
+        {block.designation && <p class="rounded-small bg-kindle-50 px-4 py-3 text-[0.9375rem] font-semibold text-tech" set:html={mdInline(block.designation, locale)} />}
+        <ul class="giving-seals" aria-label={footer.trustSeals}>
+          {
+            SITE.trust.map((b) => (
+              <li>
+                <a href={b.href} target={b.newTab ? '_blank' : undefined} rel={b.newTab ? 'noopener' : undefined} title={b.label}>
+                  {b.badge in badgeImages ? (
+                    <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt="" widths={[24, 48]} sizes="24px" />
+                  ) : (
+                    <img src={b.badge} alt="" width="24" height="24" decoding="async" />
+                  )}
+                  <span class="giving-seal-name">{b.name}</span>
+                  <span class="sr-only">{`: ${b.label}`}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
       <div class="virtuous-form" data-virtuous-embed data-form-id={block.formId}>
         <div class="virtuous-loading">
           <p class="virtuous-loading-text" role="status" data-slow-text={slowText}>{t.givingFormLoading}</p>
@@ -102,23 +124,6 @@ const titleHtml = block.title
         <li class="flex items-center gap-2.5"><Icon name="lock" class="size-[18px]" />{t.secureGiving}</li>
         <li>{t.taxDeductible}</li>
         <li set:html={fmt(t.givingFormFallback, { link: fallbackLink })} />
-      </ul>
-      <ul class="giving-seals" aria-label={footer.trustSeals}>
-        {
-          SITE.trust.map((b) => (
-            <li>
-              <a href={b.href} target={b.newTab ? '_blank' : undefined} rel={b.newTab ? 'noopener' : undefined} title={b.label}>
-                {b.badge in badgeImages ? (
-                  <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt="" widths={[40, 80]} sizes="40px" loading="lazy" />
-                ) : (
-                  <img src={b.badge} alt="" width="40" height="40" loading="lazy" decoding="async" />
-                )}
-                <span class="giving-seal-name">{b.name}</span>
-                <span class="sr-only">{`: ${b.label}`}</span>
-              </a>
-            </li>
-          ))
-        }
       </ul>
     </div>
 
@@ -204,29 +209,33 @@ const titleHtml = block.title
   }
   .giving-trust :global(a) { font-weight: 800; }
 
-  /* The accountability seals, compact, at the foot of the form card. */
+  /* The accountability seals: one compact line above the form, beside the
+     designation note, so a giver sees them before the first field. */
   .giving-seals {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
+    align-items: center;
+    gap: 6px 14px;
     margin: 0;
-    padding: 16px 0 0;
+    padding: 0;
     list-style: none;
-    border-top: 1px solid var(--color-line);
   }
   .giving-seals a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    min-height: 32px;
     border-radius: 999px;
-    padding-inline-end: 4px;
-    font-size: 14px;
+    padding-inline-end: 2px;
+    font-size: 13px;
+    line-height: 1.2;
     font-weight: 700;
     color: var(--color-ocean);
     text-decoration: none;
+    white-space: nowrap;
   }
   .giving-seals a:hover .giving-seal-name { color: var(--color-inspire-ink); text-decoration: underline; text-underline-offset: 3px; }
-  .giving-seals :global(img) { display: block; width: 40px; height: 40px; object-fit: contain; border-radius: 999px; background: #fff; }
+  .giving-seals :global(img) { display: block; flex: none; width: 24px; height: 24px; object-fit: contain; border-radius: 999px; background: #fff; }
 
   /* Phones and tablets, where the columns stack: the pitch's parts join the
      row so the form follows the text and the photo comes after the form. */

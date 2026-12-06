@@ -33,6 +33,9 @@ const showPages = (key: string) =>
     : fmt(ui('en').nav.showPages ?? 'Show {name} pages', { name: (ui('en').nav as Record<string, string>)[key] ?? key });
 const href = (item: NavItem) => (item.external ? item.href! : localizePath(item.href!, locale));
 const current = (item: NavItem) => (!!item.href && !item.external && item.href === basePath ? 'page' : undefined);
+// On the home page the giving form is on the page itself: Give goes there,
+// the same place as every give button in the page.
+const giveHref = basePath === '/' ? '#give-form' : localizePath('/give/', locale);
 const ext = (item: NavItem) => (item.external ? { target: '_blank', rel: 'noopener' } : {});
 // A section is "current" when the page is one of its links.
 const inSection = (item: NavItem): boolean => !!item.children?.some((c) => current(c) || inSection(c));
@@ -107,7 +110,7 @@ const CHEVRON = 'm6 9 6 6 6-6';
         </ul>
       </nav>
 
-      <a href={localizePath('/give/', locale)} class="uw-btn uw-btn-give hdr-give">{t.donate}</a>
+      <a href={giveHref} class="uw-btn uw-btn-give hdr-give">{t.donate}</a>
 
       <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">
         <span class="sr-only" data-label-open>{t.menu}</span>

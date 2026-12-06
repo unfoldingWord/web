@@ -473,6 +473,9 @@ const testimonials = z.object({
     body: z.string().optional(),
     // The person's own words, set in PT Serif.
     quote: z.string().optional(),
+    // The person's name and place, shown as the attribution (then `title`
+    // is a short headline above the quote).
+    name: z.string().optional(),
     image: imagePath.optional(),
     imageAlt: z.string().optional(),
   }).refine(hasImageAlt, missingAlt).refine((it) => Boolean(it.body?.trim() || it.quote?.trim()), { message: 'A testimonial needs a body or a quote', path: ['quote'] })).min(1),

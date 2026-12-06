@@ -1,6 +1,10 @@
 ---
 // Back-to-top button: a round Ocean button fixed near the bottom corner,
 // shown after 100px of scrolling, hidden on phones (640px and below).
+// Google's reCAPTCHA badge (pages with a Virtuous form) is fixed in the
+// bottom-right corner whatever the language direction, ~60px tall from 14px
+// up; on such pages the button rises above it in LTR. In RTL the button sits
+// bottom-left and needs no offset.
 import { ui } from '../../i18n';
 
 interface Props {
@@ -42,6 +46,9 @@ const t = ui(locale);
     opacity: 1;
     visibility: visible;
     transition: opacity 0.2s, background-color 0.2s;
+  }
+  :global(html:not([dir='rtl']):has(.grecaptcha-badge)) .scroll-top {
+    bottom: 96px;
   }
   .scroll-top:hover {
     background: var(--color-ocean-700);
