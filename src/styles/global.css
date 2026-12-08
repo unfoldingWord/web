@@ -305,13 +305,6 @@
   .uw-impact { font-family: var(--font-heading); font-size: var(--text-impact); line-height: var(--text-impact--line-height); font-weight: 800; letter-spacing: -0.02em; }
   .uw-figure { font-family: var(--font-heading); font-size: var(--text-figure); line-height: 1; font-weight: 800; }
 
-  /* Pillar card notch and the four-dot takeaway marker */
-  .uw-notch { position: relative; }
-  .uw-notch::before {
-    content: ''; position: absolute; top: -10px; left: 50%; margin-left: -13px; width: 0; height: 0;
-    border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 20px solid var(--color-inspire);
-  }
-
   /* Long-form text from Markdown */
   .prose {
     @apply text-body text-ink;
@@ -417,6 +410,11 @@
   }
   .skip-link:focus { top: 1rem; }
 }
+
+/* Google's reCAPTCHA badge (loaded with the Virtuous forms) floats over
+   the page on every screen. Google allows hiding it when its notice is shown
+   near the form: Giving.astro renders that notice in the giving card. */
+.grecaptcha-badge { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

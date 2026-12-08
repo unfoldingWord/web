@@ -1,5 +1,7 @@
 ---
-// Pillar cards with the Inspire notch ("Why this endures"), on Mist.
+// Pillar cards with the Inspire notch ("Why this endures"), on Mist. The
+// notch is a short tab at the card's top inline-start: a marker for each
+// card, not an arrow toward the next one. Text follows the title directly.
 import type { Block } from '../../content.config';
 import { md, mdInline } from '../../lib/md';
 import FourDots from '../ui/FourDots.astro';
@@ -25,9 +27,10 @@ const { block, locale } = Astro.props;
     <ul class="flex flex-wrap gap-x-4 gap-y-7">
       {
         block.items.map((it) => (
-          <li class="uw-notch flex min-h-62 min-w-0 flex-[1_1_12.5rem] flex-col gap-7 rounded-media bg-white px-6 pt-10 pb-7">
+          <li class="relative flex min-w-0 flex-[1_1_12.5rem] flex-col gap-4 rounded-media bg-white px-6 pt-9 pb-7">
+            <span aria-hidden="true" class="absolute -top-1.5 start-6 h-3 w-10 rounded-[3px] bg-inspire" />
             <h3 class="text-2xl leading-tight" set:html={mdInline(it.title, locale)} />
-            <div class="prose mt-auto text-ocean" set:html={md(it.body, locale)} />
+            <div class="prose text-ocean" set:html={md(it.body, locale)} />
           </li>
         ))
       }

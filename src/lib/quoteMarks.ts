@@ -25,13 +25,21 @@ export function stripQuoteMarks(text: string): string {
   return t;
 }
 
+/** A quote inside the quote takes single marks (“… ‘Go.’ …”), pair by pair;
+ *  a lone curly mark is left as it is. Straight marks are left alone (they
+ *  may be HTML attribute quotes). */
+function nestInnerQuotes(html: string): string {
+  return html.replace(/“([^“”]*)”/g, '‘$1’');
+}
+
 /** Rendered HTML of a quote with curly marks just inside its first and last
  *  paragraph (or around it, for inline HTML without paragraphs). */
 export function addQuoteMarks(html: string): string {
   const open = `<span class="qm qm-open">${OPEN}</span>`;
   const close = `<span class="qm qm-close">${CLOSE}</span>`;
-  const first = html.indexOf('<p>');
-  const last = html.lastIndexOf('</p>');
-  if (first < 0 || last < 0) return `${open}${html.trim()}${close}`;
-  return html.slice(0, first + 3) + open + html.slice(first + 3, last) + close + html.slice(last);
+  const inner = nestInnerQuotes(html);
+  const first = inner.indexOf('<p>');
+  const last = inner.lastIndexOf('</p>');
+  if (first < 0 || last < 0) return `${open}${inner.trim()}${close}`;
+  return inner.slice(0, first + 3) + open + inner.slice(first + 3, last) + close + inner.slice(last);
 }

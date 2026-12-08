@@ -19,15 +19,14 @@ const { block, locale } = Astro.props;
 const landing = block.variant === 'landing';
 const background = landing ? 'mist' : block.background === 'tint' ? 'mist' : block.background;
 // The heading above is often vision copy; then the title shows under the frame.
-// From 1280px a visible heading stands beside the frame, so the band reads
-// as one moment rather than a second hero.
-const beside = !landing && block.heading !== '';
+// The heading always sits above the frame, across its full width, so a long
+// vision line reads in two or three lines rather than a narrow column.
 const showTitle = !landing && !!block.heading && block.heading !== block.title;
 ---
 
 <Section background={background} class={background === 'ocean' ? 'py-[clamp(2.75rem,1.5rem+3.5vw,4.5rem)]' : undefined}>
-  <div class:list={['mx-auto', beside ? 'max-w-[880px] xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1fr)_880px] xl:items-center xl:gap-x-14' : 'max-w-[880px]']}>
-    {block.heading !== '' && <h2 class:list={[landing ? 'sr-only' : 'mb-6 max-w-[760px] md:mb-8 xl:mb-0']} set:html={mdInline(block.heading ?? block.title, locale)} />}
+  <div class="mx-auto max-w-[880px]">
+    {block.heading !== '' && <h2 class:list={[landing ? 'sr-only' : 'mb-6 text-balance md:mb-8']} set:html={mdInline(block.heading ?? block.title, locale)} />}
     <figure>
       <VideoFrame provider={block.provider} id={block.id} hash={block.hash} title={block.title} poster={block.poster} />
       {
@@ -42,7 +41,7 @@ const showTitle = !landing && !!block.heading && block.heading !== block.title;
     </figure>
     {
       block.transcript && (
-        <details class="uw-card-flat mt-6 xl:col-start-2 rounded-small px-5 py-4 text-ink">
+        <details class="uw-card-flat mt-6 rounded-small px-5 py-4 text-ink">
           <summary class="cursor-pointer font-heading font-extrabold text-ocean">{ui(locale).transcript}</summary>
           <div class="prose mt-4" set:html={md(block.transcript, locale)} />
         </details>

@@ -466,6 +466,8 @@ const testimonials = z.object({
   title: z.string().optional(),
   // How many show before "Show more voices" (the rest stay in the HTML).
   visible: z.number().int().positive().optional(),
+  // A link under the voices (e.g. to all stories).
+  more: z.object({ label: z.string(), href }).optional(),
   items: z.array(z.object({
     title: z.string(),
     // Narration about the person, in our voice (sans). Optional when the
@@ -527,9 +529,9 @@ const portfolioGrid = z.object({
   title: z.string().optional(),
   intro: z.string().optional(),
   background: z.enum(['white', 'mist']).default('white'),
-  transformation: z.string(),
-  innovation: z.string(),
-  catalyzation: z.string(),
+  transformation: z.string().optional(),
+  innovation: z.string().optional(),
+  catalyzation: z.string().optional(),
   equipping: z.string(),
   equippingAction: z.string().default('Become an Equipping Partner'),
   equippingHref: href.optional(),

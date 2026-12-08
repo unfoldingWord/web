@@ -11,8 +11,9 @@
 //              HTML; without JavaScript all show).
 //   voices   — a wall of field voices: photo, the words in PT Serif, and
 //              "title · label" under them, in three columns.
-//   leaders  — quotes from leaders on Deep Ocean: round photo, words, and
-//              the name (the title up to its first comma) with the rest.
+//   leaders  — quotes from leaders on Deep Ocean: round photo, words in PT
+//              Serif, and the name (the title up to its first comma) with
+//              the rest.
 // `impact` adds a takeaway box, `logo` a small logo beside the title,
 // `donateHref` a Give button. `video` shows a video under the grid.
 import type { Block } from '../../content.config';
@@ -89,14 +90,14 @@ const voiceCols = [0, 1, 2].map((c) => block.items.filter((_, i) => i % 3 === c)
               <li class="min-w-0 flex-[1_1_320px]">
                 <figure class="flex items-start gap-[18px]">
                   {item.image && (
-                    <Picture path={item.image} alt={item.imageAlt ?? ''} sizes="84px" widths={[84, 168]} aspect="1 / 1" class="!size-[84px] shrink-0 rounded-full" />
+                    <span class="leader-photo">
+                      <Picture path={item.image} alt={item.imageAlt ?? ''} sizes="84px" widths={[84, 168, 252]} fill />
+                    </span>
                   )}
                   <div class="flex min-w-0 flex-col gap-2">
                     {item.body?.trim() && <blockquote class="leader-quote" set:html={addQuoteMarks(md(stripQuoteMarks(item.body), locale))} />}
                     <figcaption class="text-[15px] text-inspire-100">
-                      <strong class="font-extrabold text-cultivate">{who.name}</strong>
-                      {who.rest && <>, {who.rest}</>}
-                      {item.label && <> · {item.label}</>}
+                      <strong class="font-extrabold text-cultivate">{who.name}</strong>{who.rest && `, ${who.rest}`}{item.label && ` · ${item.label}`}
                     </figcaption>
                   </div>
                 </figure>
@@ -267,10 +268,15 @@ const voiceCols = [0, 1, 2].map((c) => block.items.filter((_, i) => i % 3 === c)
   :global(html:not([data-script='latin'], [data-script='cyrillic'])) .voice-words { font-family: var(--font-sans); }
 
   /* leaders */
-  .leader-quote { margin: 0; font-size: 1.125rem; line-height: 1.55; color: #fff; }
+  /* The portrait: the wrapper is the flex item, so it carries the size. */
+  .leader-photo { display: block; flex-shrink: 0; width: 84px; height: 84px; border-radius: 999px; overflow: hidden; }
+  .leader-photo :global(picture) { display: contents; }
+  /* A person's words: PT Serif, as everywhere on the site. */
+  .leader-quote { margin: 0; font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.45; color: #fff; }
   .leader-quote :global(p + p) { margin-top: 0.6em; }
   /* Curly marks come from the component (quoteMarks); the opening one hangs. */
   .leader-quote :global(.qm-open) { margin-inline-start: -0.42em; }
+  :global(html:not([data-script='latin'], [data-script='cyrillic'])) .leader-quote { font-family: var(--font-sans); }
 </style>
 
 <script>

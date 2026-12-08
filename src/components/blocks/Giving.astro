@@ -5,11 +5,14 @@
 // WordPress site. Only `formId` differs between giving pages.
 //
 // Layout: two columns on Mist. Start: the title, text and an optional photo.
-// End: the form in a white raised card. Above the form: the designation note
-// and a one-line row of the accountability seals (ECFA, Candid,
-// MinistryWatch), so the reassurance comes before the ask. Under it: the
-// secure-giving line, the tax note and the fallback link. On phones the two
-// stack.
+// End: the form in a white raised card. Above the form: the designation note,
+// a one-line row of the accountability seals (ECFA, Candid, MinistryWatch)
+// and the secure-giving line, so the reassurance comes before the ask. Under
+// it: the tax note, the fallback link and Google's reCAPTCHA notice (the
+// floating badge is hidden in global.css, which Google allows when this
+// notice is shown near the form). Below 66rem the two stack; on phones the
+// card comes straight after the title, so "Give now" lands with the form in
+// the first screen, and the text and photo follow it.
 //
 // `variant: landing` (give/* pages): the title is the page's h1. The
 // landing header and footer come from Base.astro (template: giving).
@@ -17,7 +20,8 @@
 // `contact` adds a white panel with the contact text under both columns,
 // inside the same Mist section (no extra full-padding section).
 //
-// An *em* in the title is its second line: Inspire ink on Mist, not italic.
+// An *em* in the title is its second line: Ocean at a lighter weight on
+// Mist (colour emphasis is for Ocean grounds only), not italic.
 //
 // Analytics: GTM sees the page view and the form's own events, and
 // VirtuousListener (shared with the project hero's Donate form) pushes a bare
@@ -51,6 +55,11 @@ const badgeImages = { ecfa, ministrywatch } as const;
 // Shown in the form's place when the embed has not drawn itself after 8s.
 const slowText = fmt(t.givingFormFallback, { link: '<bdi dir="ltr">give.unfoldingword.org</bdi>' });
 const fallbackAction = (t as any).givingFormFallbackAction ?? 'Give at give.unfoldingword.org';
+// Google's required notice when the reCAPTCHA badge is hidden.
+const recaptchaNotice = fmt((t as any).recaptchaNotice ?? 'This site is protected by reCAPTCHA and the Google {privacy} and {terms} apply.', {
+  privacy: `<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${(t as any).recaptchaPrivacy ?? 'Privacy Policy'}</a>`,
+  terms: `<a href="https://policies.google.com/terms" target="_blank" rel="noopener">${(t as any).recaptchaTerms ?? 'Terms of Service'}</a>`,
+});
 // "Give the Gospel *Change lives forever*": the *em* is drawn on its own line,
 // so give screen readers a spoken break before it (a hidden full stop).
 const titleHtml = block.title
@@ -93,9 +102,9 @@ const titleHtml = block.title
               <li>
                 <a href={b.href} target={b.newTab ? '_blank' : undefined} rel={b.newTab ? 'noopener' : undefined} title={b.label}>
                   {b.badge in badgeImages ? (
-                    <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt="" widths={[24, 48]} sizes="24px" />
+                    <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt="" widths={[30, 60]} sizes="30px" />
                   ) : (
-                    <img src={b.badge} alt="" width="24" height="24" decoding="async" />
+                    <img src={b.badge} alt="" width="30" height="30" decoding="async" />
                   )}
                   <span class="giving-seal-name">{b.name}</span>
                   <span class="sr-only">{`: ${b.label}`}</span>
@@ -104,6 +113,7 @@ const titleHtml = block.title
             ))
           }
         </ul>
+        <p class="giving-secure"><Icon name="lock" class="size-[18px] flex-none" />{t.secureGiving}</p>
       </div>
       <div class="virtuous-form" data-virtuous-embed data-form-id={block.formId}>
         <div class="virtuous-loading">
@@ -121,9 +131,9 @@ const titleHtml = block.title
         <noscript><style>.virtuous-loading { display: none !important; }</style><p set:html={fmt(t.givingFormFallback, { link: fallbackLink })} /></noscript>
       </div>
       <ul class="giving-trust">
-        <li class="flex items-center gap-2.5"><Icon name="lock" class="size-[18px]" />{t.secureGiving}</li>
         <li>{t.taxDeductible}</li>
         <li set:html={fmt(t.givingFormFallback, { link: fallbackLink })} />
+        <li class="giving-recaptcha" set:html={recaptchaNotice} />
       </ul>
     </div>
 
@@ -141,12 +151,12 @@ const titleHtml = block.title
 <style>
   .giving-title { margin: 0; }
   /* The *em* part is the headline's second line (e.g. "Give the Gospel /
-     Change lives forever"): its own line, Inspire ink, never italic. Kindle
-     only on Ocean grounds. */
-  .giving-title :global(em) { display: block; font-style: normal; color: var(--color-inspire-ink); }
-  :global(.on-dark) .giving-title :global(em) { color: var(--color-kindle); }
+     Change lives forever"): its own line, never italic. On light grounds it
+     stays Ocean and steps down in weight; Kindle only on Ocean grounds. */
+  .giving-title :global(em) { display: block; font-style: normal; font-weight: 600; color: var(--color-ocean); }
+  :global(.on-dark) .giving-title :global(em) { font-weight: inherit; color: var(--color-kindle); }
   .giving-title :global(small) { display: block; margin-top: 0.3em; font-size: 0.55em; line-height: 1.2; }
-  .giving-body { color: var(--color-ink-muted); font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
+  .giving-body { max-width: 29em; color: var(--color-ink-muted); font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
   .giving-contact-body { color: var(--color-ink-muted); }
 
   /* The min-height holds the form's place while it loads. */
@@ -208,6 +218,20 @@ const titleHtml = block.title
     color: var(--color-ink-muted);
   }
   .giving-trust :global(a) { font-weight: 800; }
+  .giving-trust .giving-recaptcha { font-size: 13px; }
+  .giving-recaptcha :global(a) { font-weight: 700; }
+
+  /* The secure-giving line, under the seals and above the first field. */
+  .giving-secure {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+  }
 
   /* The accountability seals: one compact line above the form, beside the
      designation note, so a giver sees them before the first field. */
@@ -215,7 +239,7 @@ const titleHtml = block.title
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 14px;
+    gap: 0 16px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -223,11 +247,11 @@ const titleHtml = block.title
   .giving-seals a {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 32px;
+    gap: 8px;
+    min-height: 44px;
     border-radius: 999px;
     padding-inline-end: 2px;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.2;
     font-weight: 700;
     color: var(--color-ocean);
@@ -235,7 +259,7 @@ const titleHtml = block.title
     white-space: nowrap;
   }
   .giving-seals a:hover .giving-seal-name { color: var(--color-inspire-ink); text-decoration: underline; text-underline-offset: 3px; }
-  .giving-seals :global(img) { display: block; flex: none; width: 24px; height: 24px; object-fit: contain; border-radius: 999px; background: #fff; }
+  .giving-seals :global(img) { display: block; flex: none; width: 30px; height: 30px; object-fit: contain; border-radius: 999px; background: #fff; }
 
   /* Phones and tablets, where the columns stack: the pitch's parts join the
      row so the form follows the text and the photo comes after the form. */
@@ -246,6 +270,23 @@ const titleHtml = block.title
     .giving-card { margin-top: 24px; }
     .giving-photo { order: 1; margin-top: 24px; }
     .giving-row > [role='region'] { order: 2; }
+  }
+  /* Phones: the card follows the title directly (it is what "Give now"
+     comes for), then the text and the photo. Nothing in the text takes
+     focus, so the tab order still matches what is seen. */
+  @media (width < 48rem) {
+    .giving-card { margin-top: 0; }
+    .giving-body { order: 1; margin-top: 8px; }
+    .giving-photo { order: 2; margin-top: 0; }
+    .giving-row > [role='region'] { order: 3; }
+  }
+  /* Small phones: a little less card padding and tighter seals, so the three
+     seals still fit on one line at full size (they wrap only below ~370px). */
+  @media (width < 40rem) {
+    .giving-card { padding: 16px; }
+    .giving-seals { justify-content: space-between; column-gap: 8px; }
+    .giving-seals a { gap: 6px; padding-inline-end: 0; }
+    .giving-seals :global(img) { width: 28px; height: 28px; }
   }
 </style>
 

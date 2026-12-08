@@ -14,7 +14,8 @@ interface Props {
 }
 const { block, locale } = Astro.props;
 // Wide screens: as many columns as keep the rows even (10 logos: 5 + 5; 11:
-// 4 + 4 + 3, not 5 + 5 + 1), at most five; a short last row is centred.
+// 4 + 4 + 3, not 5 + 5 + 1), at most five. The grid starts at the content
+// edge, under the heading.
 const n = block.logos.length;
 const cols = Math.max(1, Math.ceil(n / Math.ceil(n / 5)));
 const logoSizes = '(min-width: 64rem) 200px, (min-width: 40rem) 160px, 33vw';
@@ -24,7 +25,7 @@ const logoSizes = '(min-width: 64rem) 200px, (min-width: 40rem) 160px, 33vw';
   <div class="container-page flex flex-col gap-7">
     <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
       <div class="flex min-w-0 flex-[1_1_30rem] flex-col gap-3">
-        <h2 class="text-[clamp(1.625rem,1.2rem+1.2vw,2.25rem)]" set:html={mdInline(block.title, locale)} />
+        <h2 set:html={mdInline(block.title, locale)} />
         {block.body && <div class="prose lead max-w-[40rem]" set:html={md(block.body, locale)} />}
       </div>
       {
@@ -35,7 +36,7 @@ const logoSizes = '(min-width: 64rem) 200px, (min-width: 40rem) 160px, 33vw';
         )
       }
     </div>
-    <ul class="logo-grid flex flex-wrap justify-center" style={`--cols:${cols}`}>
+    <ul class="logo-grid flex flex-wrap" style={`--cols:${cols}`}>
       {
         block.logos.map((l) => (
           <li class="overflow-hidden rounded-small border border-line bg-white">
@@ -56,11 +57,11 @@ const logoSizes = '(min-width: 64rem) 200px, (min-width: 40rem) 160px, 33vw';
 <style>
   /* Less vertical room than a full section: this row supports the page. */
   .logo-section { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
-  /* Three across on phones (tiles up to 8rem, a short last row centred), two
+  /* Three across on phones (tiles up to 8rem), two
      on the narrowest screens; --cols (balanced rows, at most five) from
      tablets up: tiles up to 10rem, then 12.5rem (200px) on desktops. The list
      is no wider than its columns, so a row never takes more. */
-  .logo-grid { --c: 2; --t: 8rem; --g: 0.75rem; width: 100%; max-width: calc(var(--c) * var(--t) + (var(--c) - 1) * var(--g) + 1px); margin-inline: auto; gap: var(--g); }
+  .logo-grid { --c: 2; --t: 8rem; --g: 0.75rem; width: 100%; max-width: calc(var(--c) * var(--t) + (var(--c) - 1) * var(--g) + 1px); gap: var(--g); }
   .logo-grid > li { flex: 0 0 auto; width: min(var(--t), calc((100% - (var(--c) - 1) * var(--g)) / var(--c))); }
   @media (min-width: 22rem) { .logo-grid { --c: 3; } }
   @media (min-width: 40rem) { .logo-grid { --c: var(--cols); --t: 10rem; --g: 1rem; } }

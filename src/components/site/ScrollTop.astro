@@ -1,10 +1,10 @@
 ---
 // Back-to-top button: a round Ocean button fixed near the bottom corner,
-// shown after 100px of scrolling, hidden on phones (640px and below).
-// Google's reCAPTCHA badge (pages with a Virtuous form) is fixed in the
-// bottom-right corner whatever the language direction, ~60px tall from 14px
-// up; on such pages the button rises above it in LTR. In RTL the button sits
-// bottom-left and needs no offset.
+// shown after 100px of scrolling, hidden on phones (640px and below), and
+// hidden while a pinned scroll story (ScrollStory.astro, data-mode='pin')
+// fills the window, so it never sits over the story's photo.
+// Google's reCAPTCHA badge is hidden site-wide (global.css), so the button
+// needs no offset for it in either direction.
 import { ui } from '../../i18n';
 
 interface Props {
@@ -47,9 +47,6 @@ const t = ui(locale);
     visibility: visible;
     transition: opacity 0.2s, background-color 0.2s;
   }
-  :global(html:not([dir='rtl']):has(.grecaptcha-badge)) .scroll-top {
-    bottom: 96px;
-  }
   .scroll-top:hover {
     background: var(--color-ocean-700);
   }
@@ -64,9 +61,20 @@ const t = ui(locale);
 <script>
   const btn = document.querySelector<HTMLButtonElement>('[data-scroll-top]');
   if (btn) {
-    const update = () => btn.classList.toggle('is-visible', window.scrollY > 100);
+    // A pinned scroll story hides the button while the story reaches the
+    // button's corner (the last 80px of the window); the button returns as
+    // soon as the story scrolls up out of that corner.
+    const stories = [...document.querySelectorAll<HTMLElement>('.scroll-story')];
+    const pinned = () =>
+      stories.some((el) => {
+        if (el.dataset.mode !== 'pin') return false;
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > window.innerHeight - 80;
+      });
+    const update = () => btn.classList.toggle('is-visible', window.scrollY > 100 && !pinned());
     update();
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     btn.addEventListener('click', (e) => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });

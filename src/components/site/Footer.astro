@@ -84,6 +84,13 @@ const legal = [
   { href: '/terms-of-use/', label: footer.terms, attrs: fa('footer.terms') },
   { href: '/charitable-solicitation-disclosures/', label: footer.disclosures, attrs: fa('footer.disclosures') },
 ];
+// The reCAPTCHA badge is hidden (global.css), so Google's notice is shown
+// here instead, on every page that may load a Virtuous form.
+const tr = t as Record<string, unknown>;
+const recaptchaNotice = fmt((tr.recaptchaNotice as string) ?? 'This site is protected by reCAPTCHA and the Google {privacy} and {terms} apply.', {
+  privacy: `<a href="https://policies.google.com/privacy" rel="noopener">${(tr.recaptchaPrivacy as string) ?? 'Privacy Policy'}</a>`,
+  terms: `<a href="https://policies.google.com/terms" rel="noopener">${(tr.recaptchaTerms as string) ?? 'Terms of Service'}</a>`,
+});
 ---
 
 <footer class="ft uw-grain-deep on-dark mt-auto">
@@ -162,6 +169,7 @@ const legal = [
         </ul>
       </div>
       <p class="ft-security"><span {...fa('footer.security')}>{footer.security}</span></p>
+      <p class="ft-recaptcha" set:html={recaptchaNotice} />
     </div>
   </div>
 </footer>
@@ -197,4 +205,5 @@ const legal = [
   .ft-legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .ft-legal .ft-link, .ft-contact .ft-link { display: inline-flex; align-items: center; min-height: 32px; }
   .ft-security { font-style: italic; }
+  .ft-recaptcha { font-size: 12px; opacity: 0.85; }
 </style>

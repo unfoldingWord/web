@@ -29,10 +29,13 @@ interface Props {
 }
 const { block, locale } = Astro.props;
 const src = `${SITE.mediaBase}/embeds/virtuous-signup.html?form=${encodeURIComponent(block.formId)}&org=${encodeURIComponent(block.orgId)}`;
-const dark = block.background === 'ocean';
+// The section takes the content's ground; the form panel is the other light
+// ground (Mist on white, white on Mist or Ocean) so it always reads as a panel.
+const ground = { white: 'bg-white', mist: 'bg-mist', ocean: 'uw-grain on-dark' }[block.background];
+const panel = block.background === 'white' ? 'bg-mist' : 'bg-white';
 ---
 
-<section id={block.id} class:list={['section-y', dark ? 'uw-grain on-dark' : 'bg-white']}>
+<section id={block.id} class:list={['section-y', ground]}>
   {
     block.variant === 'band' ? (
       <div class="container-page grid items-center gap-x-16 gap-y-10 tablet:grid-cols-2">
@@ -41,7 +44,7 @@ const dark = block.background === 'ocean';
             {block.title && <h2 set:html={mdInline(block.title, locale)} />}
             {block.body && <div class="lead" set:html={md(block.body, locale)} />}
           </div>
-          <div class="rounded-media bg-mist p-5 sm:p-8">
+          <div class:list={['rounded-media p-5 sm:p-8', panel]}>
             <iframe
               class="signup-frame block min-h-[199px] w-full border-0"
               src={src}
@@ -63,7 +66,7 @@ const dark = block.background === 'ocean';
           {block.title && <h2 set:html={mdInline(block.title, locale)} />}
           {block.body && <div class="lead" set:html={md(block.body, locale)} />}
         </div>
-        <div class:list={['min-w-0 rounded-media p-5 sm:p-8', dark ? 'bg-white' : 'bg-mist']}>
+        <div class:list={['min-w-0 rounded-media p-5 sm:p-8', panel]}>
           <iframe
             class="signup-frame block min-h-[199px] w-full border-0"
             src={src}
