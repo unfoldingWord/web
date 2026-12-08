@@ -112,9 +112,10 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   // The header follows the menu unfoldingword.org had before November 2026
-  // (Internet Archive, 15 April to 11 October 2026): About, For Translators,
-  // Get Involved, Contact Us and Give Now, plus What We Do for the four
-  // portfolios. Each dropdown opens with its landing page.
+  // (Internet Archive, 15 April to 11 October 2026): About, Get Involved,
+  // Contact Us and Give Now, plus What We Do for the four portfolios. Its
+  // For Translators menu was dropped: the Innovation page presents the
+  // tools. Each dropdown opens with its landing page.
   {
     key: 'whatWeDo',
     children: [
@@ -135,15 +136,6 @@ export const NAV: NavItem[] = [
       { key: 'statementOfFaith', href: '/statement-of-faith/' },
       { key: 'leadership', href: '/leadership/' },
       { key: 'financial', href: '/financial-information/' },
-    ],
-  },
-  {
-    key: 'forTranslators',
-    children: [
-      { key: 'forTranslatorsHome', href: '/for-translators/' },
-      { key: 'content', href: '/for-translators/content/' },
-      { key: 'translatorTools', href: '/for-translators/tools/' },
-      { key: 'training', href: '/for-translators/training/' },
     ],
   },
   {
