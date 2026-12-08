@@ -130,7 +130,11 @@
     "pray": "دعا",
     "aboutMenu": "ما کیستیم",
     "ccbtMenu": "نمای کلی راهبردی",
-    "toolsMenu": "ابزارها"
+    "toolsMenu": "ابزارها",
+    "forTranslatorsHome": "نمای کلی",
+    "giveToday": "هدیه برای جایی که بیشترین نیاز را دارد",
+    "monthlyGiving": "هدیهٔ ماهانه",
+    "giveNow": "هدیه دهید"
   },
   "regions": {
     "africa": "آفریقا",

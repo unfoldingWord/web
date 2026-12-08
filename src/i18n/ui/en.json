@@ -101,9 +101,9 @@
     "financial": "Financial Information",
     "annualReport": "2025 Annual Report",
     "careers": "Careers",
-    "whatWeDo": "What we do",
+    "whatWeDo": "What We Do",
     "overview": "Overview",
-    "wbwn": "Whole Bible | Whole Nation",
+    "wbwn": "Whole Bible Whole Nation",
     "tools": "Tools & Technology",
     "slr": "Strategic Language Resources",
     "obs": "Open Bible Stories (OBS)",
@@ -125,7 +125,7 @@
     "equipping": "Equipping Servants",
     "gatewayLanguages": "Gateway Languages",
     "trustworthy": "Trustworthy & Trusted",
-    "uwStrategicOverview": "unfoldingWord Strategic Overview",
+    "uwStrategicOverview": "Strategic Overview",
     "glossary": "Glossary",
     "faq": "FAQ",
     "waysToGive": "Ways to Give",
@@ -147,7 +147,11 @@
     "pray": "Pray",
     "aboutMenu": "About",
     "ccbtMenu": "Our approach",
-    "showPages": "Show {name} pages"
+    "showPages": "Show {name} pages",
+    "forTranslatorsHome": "Overview",
+    "giveToday": "Give Today",
+    "monthlyGiving": "Monthly Giving",
+    "giveNow": "Give Now"
   },
   "regions": {
     "africa": "Africa",

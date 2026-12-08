@@ -130,7 +130,11 @@
     "pray": "Oração",
     "aboutMenu": "Quem somos",
     "ccbtMenu": "Visão geral estratégica",
-    "toolsMenu": "Ferramentas"
+    "toolsMenu": "Ferramentas",
+    "forTranslatorsHome": "Visão geral",
+    "giveToday": "Doe onde for mais necessário",
+    "monthlyGiving": "Doação mensal",
+    "giveNow": "Doar"
   },
   "regions": {
     "africa": "África",

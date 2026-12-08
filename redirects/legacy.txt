@@ -419,3 +419,11 @@
 /his-light                                  /global-regional-forums/
 /global-forum-25-thank-you                  /global-regional-forums/
 /our-work                                   /transformation/
+
+# The menu unfoldingword.org had before November 2026 (Internet Archive,
+# April to October 2026) linked to these addresses.
+/about/strategic-overview                   /ccbt/strategic-overview/
+/about/statement-of-faith                   /statement-of-faith/
+/about/leadership                           /leadership/
+/about/financial-information                /financial-information/
+/about/staff                                /give/staff/

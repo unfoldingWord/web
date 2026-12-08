@@ -110,7 +110,7 @@ const CHEVRON = 'm6 9 6 6 6-6';
         </ul>
       </nav>
 
-      <a href={giveHref} class="uw-btn uw-btn-give hdr-give">{t.donate}</a>
+      <a href={giveHref} class="uw-btn uw-btn-give hdr-give">{(t.nav as Record<string, string>).giveNow ?? t.donate}</a>
 
       <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">
         <span class="sr-only" data-label-open>{t.menu}</span>

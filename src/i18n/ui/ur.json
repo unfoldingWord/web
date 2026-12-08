@@ -130,7 +130,11 @@
     "pray": "دعا",
     "aboutMenu": "ہم کون ہیں",
     "ccbtMenu": "حکمتِ عملی کا جائزہ",
-    "toolsMenu": "اوزار"
+    "toolsMenu": "اوزار",
+    "forTranslatorsHome": "جائزہ",
+    "giveToday": "جہاں سب سے زیادہ ضرورت ہو وہاں عطیہ دیں",
+    "monthlyGiving": "ماہانہ عطیہ",
+    "giveNow": "عطیہ دیں"
   },
   "regions": {
     "africa": "افریقہ",

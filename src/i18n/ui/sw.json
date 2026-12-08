@@ -130,7 +130,11 @@
     "pray": "Maombi",
     "aboutMenu": "Sisi ni nani",
     "ccbtMenu": "Muhtasari wa kimkakati",
-    "toolsMenu": "Zana"
+    "toolsMenu": "Zana",
+    "forTranslatorsHome": "Muhtasari",
+    "giveToday": "Toa pale penye hitaji kubwa zaidi",
+    "monthlyGiving": "Toleo la kila mwezi",
+    "giveNow": "Changia"
   },
   "regions": {
     "africa": "Afrika",

@@ -130,7 +130,11 @@
     "pray": "Cầu nguyện",
     "aboutMenu": "Chúng tôi là ai",
     "ccbtMenu": "Tổng quan chiến lược",
-    "toolsMenu": "Công cụ"
+    "toolsMenu": "Công cụ",
+    "forTranslatorsHome": "Tổng quan",
+    "giveToday": "Dâng hiến cho nhu cầu cấp thiết nhất",
+    "monthlyGiving": "Dâng hiến hằng tháng",
+    "giveNow": "Dâng hiến"
   },
   "regions": {
     "africa": "Châu Phi",

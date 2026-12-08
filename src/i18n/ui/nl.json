@@ -130,7 +130,11 @@
     "pray": "Gebed",
     "aboutMenu": "Wie we zijn",
     "ccbtMenu": "Strategisch overzicht",
-    "toolsMenu": "Hulpmiddelen"
+    "toolsMenu": "Hulpmiddelen",
+    "forTranslatorsHome": "Overzicht",
+    "giveToday": "Geef waar het het meest nodig is",
+    "monthlyGiving": "Maandelijkse gift",
+    "giveNow": "Geven"
   },
   "regions": {
     "africa": "Afrika",

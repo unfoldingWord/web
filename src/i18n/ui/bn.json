@@ -130,7 +130,11 @@
     "pray": "প্রার্থনা",
     "aboutMenu": "আমরা কারা",
     "ccbtMenu": "কৌশলগত সংক্ষিপ্ত বিবরণ",
-    "toolsMenu": "সরঞ্জাম"
+    "toolsMenu": "সরঞ্জাম",
+    "forTranslatorsHome": "সংক্ষিপ্ত বিবরণ",
+    "giveToday": "যেখানে সবচেয়ে বেশি প্রয়োজন সেখানে দান করুন",
+    "monthlyGiving": "মাসিক দান",
+    "giveNow": "দান করুন"
   },
   "regions": {
     "africa": "আফ্রিকা",

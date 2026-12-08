@@ -130,7 +130,11 @@
     "pray": "Doa",
     "aboutMenu": "Siapa kami",
     "ccbtMenu": "Gambaran strategis",
-    "toolsMenu": "Perangkat"
+    "toolsMenu": "Perangkat",
+    "forTranslatorsHome": "Gambaran umum",
+    "giveToday": "Berdonasi untuk kebutuhan terbesar",
+    "monthlyGiving": "Donasi bulanan",
+    "giveNow": "Berdonasi"
   },
   "regions": {
     "africa": "Afrika",

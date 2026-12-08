@@ -130,7 +130,11 @@
     "pray": "الصلاة",
     "aboutMenu": "مَن نحن",
     "ccbtMenu": "نظرة استراتيجية عامة",
-    "toolsMenu": "الأدوات"
+    "toolsMenu": "الأدوات",
+    "forTranslatorsHome": "نظرة عامة",
+    "giveToday": "تبرَّع حيث الحاجة أكبر",
+    "monthlyGiving": "تبرع شهري",
+    "giveNow": "تبرَّع"
   },
   "regions": {
     "africa": "أفريقيا",

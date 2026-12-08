@@ -11,7 +11,7 @@ import Hero from '../blocks/Hero.astro';
 import Icon from '../ui/Icon.astro';
 import GiveBand from '../blocks/GiveBand.astro';
 import { ui, fmt, localizePath } from '../../i18n';
-import { NAV } from '../../lib/site';
+import { CCBT_SECTION } from '../../lib/site';
 import { portfolio as portfolioOf } from '../../lib/portfolios';
 import { getImage } from 'astro:assets';
 import { img } from '../../lib/images';
@@ -72,7 +72,7 @@ const giveBand = {
 
 // "In this section" beside the text of pages that belong to a menu group
 // with a section index (CCBT).
-const group = NAV.find((n) => (n.key === 'ccbtMenu' || n.key === 'ccbt') && n.children?.some((c) => c.href === route.basePath));
+const group = CCBT_SECTION.some((c) => c.href === route.basePath) ? { children: CCBT_SECTION } : undefined;
 const sectionNav = group?.children?.filter((c) => c.href && !c.external);
 const inThisSection = (t.inThisSection as string) ?? 'In this section';
 // Beside the text when the page has a Markdown body after its sections;

@@ -111,6 +111,10 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
+  // The header follows the menu unfoldingword.org had before November 2026
+  // (Internet Archive, 15 April to 11 October 2026): About, For Translators,
+  // Get Involved, Contact Us and Give Now, plus What We Do for the four
+  // portfolios. Each dropdown opens with its landing page.
   {
     key: 'whatWeDo',
     children: [
@@ -119,61 +123,56 @@ export const NAV: NavItem[] = [
       { key: 'innovation', href: '/innovation/' },
       { key: 'catalyzation', href: '/catalyzation/' },
       { key: 'equippingPartners', href: '/give/' },
-      { key: 'forums', href: '/global-regional-forums/' },
     ],
   },
-  {
-    key: 'toolsMenu',
-    children: [
-      { key: 'translationCore', href: '/translationcore/' },
-      { key: 'btServant', href: '/bt-servant/' },
-      { key: 'obs', href: '/obs/' },
-      {
-        key: 'forTranslators',
-        href: '/for-translators/',
-        children: [
-          { key: 'content', href: '/for-translators/content/' },
-          { key: 'translatorTools', href: '/for-translators/tools/' },
-          { key: 'training', href: '/for-translators/training/' },
-        ],
-      },
-      { key: 'publications', href: '/publications/' },
-      { key: 'sweetPublishing', href: '/sweet-publishing/' },
-    ],
-  },
-  { key: 'stories', href: '/stories/' },
-  { key: 'pray', href: '/pray/' },
   {
     key: 'aboutMenu',
     children: [
       { key: 'about', href: '/about/' },
+      { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
       { key: 'visionMission', href: '/vision-mission/' },
-      { key: 'statementOfFaith', href: '/statement-of-faith/' },
       { key: 'coreValues', href: '/our-core-values/' },
+      { key: 'statementOfFaith', href: '/statement-of-faith/' },
       { key: 'leadership', href: '/leadership/' },
-      { key: 'team', href: '/our-team/' },
       { key: 'financial', href: '/financial-information/' },
-      { key: 'annualReport', href: SITE.annualReportUrl, external: true },
-      { key: 'careers', href: '/careers/' },
-      { key: 'contact', href: '/contact/' },
     ],
   },
   {
-    key: 'ccbtMenu',
+    key: 'forTranslators',
     children: [
-      { key: 'ccbt', href: '/ccbt/' },
-      { key: 'ccbtVs', href: '/ccbt/church-centric-vs-bible-centric/' },
-      { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
-      { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
-      { key: 'establishing', href: '/ccbt/establishing-the-church/' },
-      { key: 'equipping', href: '/ccbt/equipping-servants/' },
-      { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
-      { key: 'trustworthy', href: '/ccbt/trustworthy-and-trusted/' },
-      { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
-      { key: 'glossary', href: '/ccbt/glossary/' },
-      { key: 'faq', href: '/ccbt/faq/' },
+      { key: 'forTranslatorsHome', href: '/for-translators/' },
+      { key: 'content', href: '/for-translators/content/' },
+      { key: 'translatorTools', href: '/for-translators/tools/' },
+      { key: 'training', href: '/for-translators/training/' },
     ],
   },
+  {
+    key: 'getInvolved',
+    children: [
+      { key: 'wbwn', href: '/transformation/' },
+      { key: 'pray', href: '/pray/' },
+      { key: 'giveToday', href: '/give/' },
+      { key: 'monthlyGiving', href: '/give/monthly/' },
+      { key: 'staff', href: '/give/staff/' },
+    ],
+  },
+  { key: 'contact', href: '/contact/' },
+];
+
+// The Church-Centric Bible Translation pages, in reading order: the
+// "In this section" list beside each of them (PageTemplate.astro).
+export const CCBT_SECTION: NavItem[] = [
+  { key: 'ccbt', href: '/ccbt/' },
+  { key: 'ccbtVs', href: '/ccbt/church-centric-vs-bible-centric/' },
+  { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
+  { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
+  { key: 'establishing', href: '/ccbt/establishing-the-church/' },
+  { key: 'equipping', href: '/ccbt/equipping-servants/' },
+  { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
+  { key: 'trustworthy', href: '/ccbt/trustworthy-and-trusted/' },
+  { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
+  { key: 'glossary', href: '/ccbt/glossary/' },
+  { key: 'faq', href: '/ccbt/faq/' },
 ];
 
 // Footer link columns. Headings and labels are keys into

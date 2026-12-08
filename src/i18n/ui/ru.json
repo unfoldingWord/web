@@ -130,7 +130,11 @@
     "pray": "Молитва",
     "aboutMenu": "Кто мы",
     "ccbtMenu": "Стратегический обзор",
-    "toolsMenu": "Инструменты"
+    "toolsMenu": "Инструменты",
+    "forTranslatorsHome": "Обзор",
+    "giveToday": "Пожертвовать туда, где нужнее всего",
+    "monthlyGiving": "Ежемесячное пожертвование",
+    "giveNow": "Пожертвовать"
   },
   "regions": {
     "africa": "Африка",
