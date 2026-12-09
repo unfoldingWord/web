@@ -1,6 +1,11 @@
 ---
-// Responsive, optimized image from src/assets/images/ (AVIF/WebP with a
-// srcset sized to the layout). `path` is relative to src/assets/images/.
+// Responsive, optimized image from src/assets/images/ (WebP with a srcset
+// sized to the layout). `path` is relative to src/assets/images/.
+//
+// WebP only, for both <source> and the fallback <img>: every browser the site
+// supports reads it, and each extra format multiplies build time. AVIF and a
+// JPEG fallback tripled the encoding work and pushed Cloudflare's build past
+// its 30-minute limit.
 import { Picture as AstroPicture } from 'astro:assets';
 import { img } from '../../lib/images';
 
@@ -27,7 +32,8 @@ if (!ws.length || ws[ws.length - 1] < src.width) ws.push(Math.min(src.width, 240
 <AstroPicture
   src={src}
   alt={alt}
-  formats={src.format === 'svg' ? ['svg'] : ['avif', 'webp']}
+  formats={src.format === 'svg' ? ['svg'] : ['webp']}
+  fallbackFormat={src.format === 'svg' ? 'svg' : 'webp'}
   widths={ws}
   sizes={sizes}
   loading={eager ? 'eager' : 'lazy'}
