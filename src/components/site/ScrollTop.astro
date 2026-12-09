@@ -3,8 +3,9 @@
 // shown after 100px of scrolling, hidden on phones (640px and below), and
 // hidden while a pinned scroll story (ScrollStory.astro, data-mode='pin')
 // fills the window, so it never sits over the story's photo.
-// Google's reCAPTCHA badge is hidden site-wide (global.css), so the button
-// needs no offset for it in either direction.
+// Google's reCAPTCHA badge (loaded with Virtuous forms) is pinned to the
+// bottom-right corner in every text direction, so in left-to-right pages
+// that have one the button moves up above it.
 import { ui } from '../../i18n';
 
 interface Props {
@@ -21,6 +22,7 @@ const t = ui(locale);
 </button>
 
 <style>
+  :global(html:not([dir='rtl']):has(.grecaptcha-badge)) .scroll-top { bottom: 96px; }
   .scroll-top {
     position: fixed;
     inset-inline-end: 24px;

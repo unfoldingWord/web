@@ -212,8 +212,11 @@ const CHEVRON = 'm6 9 6 6 6-6';
     height: calc(100vh - var(--header-h, 69px)); overflow-y: auto; overscroll-behavior: contain;
     padding: 8px var(--spacing-gutter) 40px;
     background: #fff;
+    /* Closed: hidden at once. A delayed fade-out here made the panel flash
+       (or, in a throttled background tab, stay) drawn open when the window
+       shrank from the desktop bar to the panel layout. Opening still fades in. */
     visibility: hidden; opacity: 0;
-    transition: opacity 0.2s, visibility 0s linear 0.2s;
+    transition: none;
   }
   @supports (height: 100dvh) { .site-header .site-nav { height: calc(100dvh - var(--header-h, 69px)); } }
   .site-header .site-nav[data-open='true'] { visibility: visible; opacity: 1; transition: opacity 0.2s, visibility 0s; }
