@@ -62,7 +62,6 @@ sections:
     body: |-
       Birhan’s people waited 170 years for a Bible in their heart language. Now they are on the way to translating God’s Word for themselves. Your gifts equip church leaders like him to meet those needs forever.
     formId: 16dec80a-ad5e-470e-ae62-4ed13821ccca
-    designation: Your gift goes where it is most needed, making you an Equipping Partner. You can also give to one portfolio.
     image: what-we-do/catalyzation-hero.jpg
     imageAlt: Men working together around a table with laptops and printed pages, one reading aloud from a sheet of paper
 

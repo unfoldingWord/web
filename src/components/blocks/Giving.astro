@@ -5,14 +5,11 @@
 // WordPress site. Only `formId` differs between giving pages.
 //
 // Layout: two columns on Mist. Start: the title, text and an optional photo.
-// End: the form in a white raised card. Above the form: the designation note,
-// a one-line row of the accountability seals (ECFA, Candid, MinistryWatch)
-// and the secure-giving line, so the reassurance comes before the ask. Under
-// it: the tax note, the fallback link and Google's reCAPTCHA notice (the
-// floating badge is hidden in global.css, which Google allows when this
-// notice is shown near the form). Below 66rem the two stack; on phones the
-// card comes straight after the title, so "Give now" lands with the form in
-// the first screen, and the text and photo follow it.
+// End: the Virtuous form alone in a white raised card, with nothing added
+// above or below it: the form carries its own security line and tax link, as
+// on the WordPress site. Below 66rem the two stack; on phones the card comes
+// straight after the title, so "Give now" lands with the form in the first
+// screen, and the text and photo follow it.
 //
 // `variant: landing` (give/* pages): the title is the page's h1. The
 // landing header and footer come from Base.astro (template: giving).
@@ -31,11 +28,7 @@ import type { PortfolioKey } from '../../lib/portfolios';
 import { SITE } from '../../lib/site';
 import { md, mdInline } from '../../lib/md';
 import { ui, fmt } from '../../i18n';
-import { Image } from 'astro:assets';
-import ecfa from '../../assets/images/brand/ecfa-seal.png';
-import ministrywatch from '../../assets/images/brand/ministrywatch-2026.jpg';
 import Picture from '../ui/Picture.astro';
-import Icon from '../ui/Icon.astro';
 import VirtuousListener from '../ui/VirtuousListener.astro';
 
 type Giving = Extract<Block, { type: 'giving' }>;
@@ -49,17 +42,9 @@ const t = ui(locale);
 const landing = block.variant === 'landing';
 const Heading = landing ? 'h1' : 'h2';
 const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org</a>`;
-const footer = t.footer as Record<string, string>;
-// The seals' local copies (as Footer.astro); Candid's is its live image.
-const badgeImages = { ecfa, ministrywatch } as const;
 // Shown in the form's place when the embed has not drawn itself after 8s.
 const slowText = fmt(t.givingFormFallback, { link: '<bdi dir="ltr">give.unfoldingword.org</bdi>' });
 const fallbackAction = (t as any).givingFormFallbackAction ?? 'Give at give.unfoldingword.org';
-// Google's required notice when the reCAPTCHA badge is hidden.
-const recaptchaNotice = fmt((t as any).recaptchaNotice ?? 'This site is protected by reCAPTCHA and the Google {privacy} and {terms} apply.', {
-  privacy: `<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${(t as any).recaptchaPrivacy ?? 'Privacy Policy'}</a>`,
-  terms: `<a href="https://policies.google.com/terms" target="_blank" rel="noopener">${(t as any).recaptchaTerms ?? 'Terms of Service'}</a>`,
-});
 // "Give the Gospel *Change lives forever*": the *em* is drawn on its own line,
 // so give screen readers a spoken break before it (a hidden full stop).
 const titleHtml = block.title
@@ -93,28 +78,7 @@ const titleHtml = block.title
       }
     </div>
 
-    <div class="giving-card flex w-full min-w-0 flex-[1_1_420px] flex-col gap-5 rounded-media bg-white p-5 shadow-raised sm:p-9">
-      <div class="giving-assure flex flex-col gap-3">
-        {block.designation && <p class="rounded-small bg-kindle-50 px-4 py-3 text-[0.9375rem] font-semibold text-tech" set:html={mdInline(block.designation, locale)} />}
-        <ul class="giving-seals" aria-label={footer.trustSeals}>
-          {
-            SITE.trust.map((b) => (
-              <li>
-                <a href={b.href} target={b.newTab ? '_blank' : undefined} rel={b.newTab ? 'noopener' : undefined} title={b.label}>
-                  {b.badge in badgeImages ? (
-                    <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt="" widths={[30, 60]} sizes="30px" />
-                  ) : (
-                    <img src={b.badge} alt="" width="30" height="30" decoding="async" />
-                  )}
-                  <span class="giving-seal-name">{b.name}</span>
-                  <span class="sr-only">{`: ${b.label}`}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="giving-secure"><Icon name="lock" class="size-[18px] flex-none" />{t.secureGiving}</p>
-      </div>
+    <div class="giving-card flex w-full min-w-0 flex-[1_1_420px] flex-col rounded-media bg-white p-5 shadow-raised sm:p-9">
       <div class="virtuous-form" data-virtuous-embed data-form-id={block.formId}>
         <div class="virtuous-loading">
           <p class="virtuous-loading-text" role="status" data-slow-text={slowText}>{t.givingFormLoading}</p>
@@ -130,11 +94,6 @@ const titleHtml = block.title
         <script is:inline src={SITE.virtuousEmbedSrc} data-rd={block.formId} data-organizationId={SITE.virtuousOrgId} data-type="form" defer></script>
         <noscript><style>.virtuous-loading { display: none !important; }</style><p set:html={fmt(t.givingFormFallback, { link: fallbackLink })} /></noscript>
       </div>
-      <ul class="giving-trust">
-        <li>{t.taxDeductible}</li>
-        <li set:html={fmt(t.givingFormFallback, { link: fallbackLink })} />
-        <li class="giving-recaptcha" set:html={recaptchaNotice} />
-      </ul>
     </div>
 
     {
@@ -206,61 +165,6 @@ const titleHtml = block.title
   .virtuous-fallback { white-space: normal; }
   .virtuous-fallback[hidden] { display: none; }
 
-  .giving-trust {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--color-ink-muted);
-  }
-  .giving-trust :global(a) { font-weight: 800; }
-  .giving-trust .giving-recaptcha { font-size: 13px; }
-  .giving-recaptcha :global(a) { font-weight: 700; }
-
-  /* The secure-giving line, under the seals and above the first field. */
-  .giving-secure {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.4;
-    font-weight: 600;
-    color: var(--color-ink-muted);
-  }
-
-  /* The accountability seals: one compact line above the form, beside the
-     designation note, so a giver sees them before the first field. */
-  .giving-seals {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .giving-seals a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    border-radius: 999px;
-    padding-inline-end: 2px;
-    font-size: 15px;
-    line-height: 1.2;
-    font-weight: 700;
-    color: var(--color-ocean);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .giving-seals a:hover .giving-seal-name { color: var(--color-inspire-ink); text-decoration: underline; text-underline-offset: 3px; }
-  .giving-seals :global(img) { display: block; flex: none; width: 30px; height: 30px; object-fit: contain; border-radius: 999px; background: #fff; }
-
   /* Phones and tablets, where the columns stack: the pitch's parts join the
      row so the form follows the text and the photo comes after the form. */
   @media (width < 66.0625rem) {
@@ -280,13 +184,9 @@ const titleHtml = block.title
     .giving-photo { order: 2; margin-top: 0; }
     .giving-row > [role='region'] { order: 3; }
   }
-  /* Small phones: a little less card padding and tighter seals, so the three
-     seals still fit on one line at full size (they wrap only below ~370px). */
+  /* Small phones: a little less card padding. */
   @media (width < 40rem) {
     .giving-card { padding: 16px; }
-    .giving-seals { justify-content: space-between; column-gap: 8px; }
-    .giving-seals a { gap: 6px; padding-inline-end: 0; }
-    .giving-seals :global(img) { width: 28px; height: 28px; }
   }
 </style>
 
