@@ -174,6 +174,7 @@ sections:
 
   - type: logoGrid
     title: Partnering with Other Leaders in Bible Translation
+    layout: marquee
     body: Through illumiNations, unfoldingWord works alongside other leaders in Bible translation.
     titleImage: home/partners/illuminations.jpg
     titleImageAlt: illumiNations, an alliance of Bible translation partners

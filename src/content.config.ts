@@ -589,6 +589,8 @@ const giveBand = z.object({
 const logoGrid = z.object({
   type: z.literal('logoGrid'),
   title: z.string(),
+  // grid: still tiles. marquee: one row that runs past on a loop (home page).
+  layout: z.enum(['grid', 'marquee']).default('grid'),
   body: z.string().optional(),
   titleImage: imagePath.optional(),
   titleImageAlt: z.string().optional(),

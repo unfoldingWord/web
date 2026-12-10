@@ -396,6 +396,9 @@ an optional `aside: {title, body}` beside them, such as terms of use. Takes an `
 
 ### logoGrid — partner logos (`title`, `body`, `titleImage`, `titleImageAlt`, `logos: [{image, alt, href}]`)
 
+`layout: marquee` (the home page) runs the logos past in one row on a loop; it stops under the
+pointer or on keyboard focus, and has a pause button. With reduced motion it stands still.
+
 Cards also take `variant: tiles` (dark project tiles; add `filter: true` and an item `label`
 such as a region for filter buttons), `voices` (testimonial wall) and `leaders` (quotes with
 round photos). `cards`, `cta`, `split` and `scrollStory` accept an `id` for in-page links.
