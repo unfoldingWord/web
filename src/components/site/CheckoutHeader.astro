@@ -1,0 +1,51 @@
+---
+// The header on giving pages (template: giving): the logo, a "Secure giving"
+// mark and the phone number for questions. No menu, search or language
+// switcher, so nothing leads away from the gift (as on the WordPress site,
+// where giving pages show the logo alone).
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/uw-logo-color.svg';
+import { localizePath, ui } from '../../i18n';
+import { SITE } from '../../lib/site';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefined>;
+---
+
+<header class="ck-hdr">
+  <div class="container-page ck-row">
+    <a href={localizePath('/', locale)} class="ck-logo" aria-label={`${t.siteName} — ${t.home}`}>
+      <Image src={logo} alt="unfoldingWord" height={32} width={Math.round((32 * logo.width) / logo.height)} loading="eager" fetchpriority="high" />
+    </a>
+    <div class="ck-end">
+      <span class="ck-secure">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+        {t.secureGiving ?? 'Secure giving'}
+      </span>
+      <span class="ck-phone">
+        <span class="ck-q">{t.questionsCall ?? 'Questions?'}</span>
+        <a href={`tel:${SITE.telephone}`}><bdi dir="ltr">{SITE.telephoneDisplay}</bdi></a>
+      </span>
+    </div>
+  </div>
+</header>
+
+<style>
+  .ck-hdr { background: #fff; border-bottom: 1px solid var(--color-line); }
+  .ck-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .ck-logo { display: flex; flex: 0 1 auto; min-width: 0; border-radius: 4px; }
+  .ck-logo :global(img) { height: 32px; width: auto; max-width: 100%; }
+  .ck-end { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 800; color: var(--color-ocean); }
+  .ck-secure { display: inline-flex; align-items: center; gap: 6px; }
+  .ck-secure svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+  .ck-phone { display: inline-flex; align-items: center; gap: 6px; }
+  .ck-phone a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+  .ck-phone a:hover { color: var(--color-inspire-ink); }
+  @media (width < 40rem) {
+    .ck-secure, .ck-q { display: none; }
+    .ck-logo :global(img) { height: 26px; }
+  }
+</style>

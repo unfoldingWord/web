@@ -1,0 +1,266 @@
+---
+// A story in parts (docs/design-system/designs/ScrollStory.dc.html). The
+// section pins while the visitor scrolls and the parts fade in turn, with a
+// progress bar of part names across the top. The HTML is the stacked
+// version: the script turns pinning on only when the page can scroll, the
+// window is wide enough and the visitor has not asked for reduced motion.
+import type { Block } from '../../content.config';
+import { md, mdInline } from '../../lib/md';
+import Picture from '../ui/Picture.astro';
+import Actions from '../ui/Actions.astro';
+import { ui, fmt } from '../../i18n';
+
+type ScrollStory = Extract<Block, { type: 'scrollStory' }>;
+interface Props {
+  block: ScrollStory;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+// Figures sit on white: 'inspire' uses Inspire ink (#0B6E9E, 5.62:1), since
+// Inspire itself (#31ADE3) is 2.56:1 on white.
+const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-inspire-ink' } as const;
+const t = ui(locale);
+const n = block.parts.length;
+// The same id on every build (as in Testimonials and VoicesCircle).
+const uid = block.id ?? `scroll-story-${stableId(JSON.stringify(block))}`;
+function stableId(text: string) {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+// Spoken before each part's heading, so screen readers know the story has parts.
+const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part {n} of {count}: {label}', { n: i + 1, count: n, label });
+---
+
+<section class="bg-white" id={block.id}>
+  {
+    (block.title || block.intro) && (
+      <div class="container-page pt-[var(--spacing-section)]">
+        <div class="flex max-w-3xl flex-col gap-3">
+          {block.title && <h2 set:html={mdInline(block.title, locale)} />}
+          {block.intro && <p class="lead" set:html={mdInline(block.intro, locale)} />}
+        </div>
+      </div>
+    )
+  }
+  <div class="scroll-story" data-parts={block.parts.length}>
+    <div class="scroll-story-pin">
+      <div class="container-page scroll-story-frame">
+        <div class="scroll-story-head" aria-hidden="true">
+          {block.title && <p class="scroll-story-title text-[0.9375rem] font-extrabold text-ocean" set:html={mdInline(block.title, locale)} />}
+          <ol class="scroll-story-bar">
+            {block.parts.map((p) => <li><span class="scroll-story-fill" /><span class="text-[0.9375rem] font-extrabold">{p.label}</span></li>)}
+          </ol>
+        </div>
+        <div class="scroll-story-panes">
+          {
+            block.parts.map((p, i) => (
+              <div class="scroll-story-pane" data-i={i} role="group" aria-labelledby={`${uid}-part-${i}`}>
+                <div class="scroll-story-text flex min-w-0 flex-[1_1_420px] flex-col gap-4">
+                  <p class="scroll-story-kicker text-[0.9375rem] font-extrabold text-inspire-ink" aria-hidden="true">{p.label}</p>
+                  {p.figure && (
+                    <p class:list={['uw-impact', tone[p.figureTone]]} aria-hidden="true">
+                      {p.figure}
+                      {p.unit && <span class="text-[0.4em] tracking-normal"> {p.unit}</span>}
+                    </p>
+                  )}
+                  <h3 id={`${uid}-part-${i}`} class="scroll-story-heading text-[clamp(1.625rem,1.2rem+1.2vw,2.25rem)] leading-tight">
+                    <span class="sr-only">{partOf(i, p.label)}. </span>
+                    {p.figure && <span class="sr-only">{p.unit ? `${p.figure} ${p.unit}` : p.figure} </span>}
+                    <Fragment set:html={mdInline(p.title, locale)} />
+                  </h3>
+                  {p.quote && p.quotePosition !== 'after' && <blockquote class="uw-quote max-w-[32.5rem] border-s-[3px] border-inspire ps-5 !text-[1.375rem] !leading-snug !text-ink" set:html={mdInline(p.quote, locale)} />}
+                  {p.body && <div class="prose max-w-[32.5rem] text-[1.1875rem] text-ink-muted" set:html={md(p.body, locale)} />}
+                  {p.quote && p.quotePosition === 'after' && <blockquote class="uw-quote max-w-[32.5rem] border-s-[3px] border-inspire ps-5 !text-[1.375rem] !leading-snug !text-ink" set:html={mdInline(p.quote, locale)} />}
+                  <Actions actions={p.actions} locale={locale} />
+                </div>
+                <div class="scroll-story-media w-full min-w-0 max-w-[30rem] flex-[1_1_380px] overflow-hidden rounded-media" style={p.imagePosition ? `--op:${p.imagePosition}` : undefined}>
+                  <Picture path={p.image} alt={p.imageAlt} sizes="(min-width: 64rem) 480px, 100vw" widths={[480, 720, 960]} class="scroll-story-img" />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scroll-story-frame { display: flex; flex-direction: column; gap: 36px; padding-block: 56px 48px; }
+  .scroll-story-head { display: none; flex-direction: column; gap: 14px; }
+  /* The block title stays in view while the story is pinned, so the frame
+     says whose story this is after the section heading has scrolled away. */
+  .scroll-story-title { margin: 0; text-wrap: balance; }
+  .scroll-story-title :global(em) { font-style: normal; }
+  .scroll-story-bar { display: flex; gap: 8px; }
+  .scroll-story-bar li { position: relative; flex: 1 1 0; min-width: 0; border-top: 5px solid var(--color-line); padding: 14px 4px 0; color: var(--color-ink-muted); transition: color 0.4s ease; }
+  /* The segment fills from the inline start in step with the scroll through
+     its part (--fill, 0 to 1, set by the script), so the pin never sits still. */
+  .scroll-story-fill { position: absolute; inset-inline: 0; top: -5px; height: 5px; background: var(--color-inspire); transform: scaleX(var(--fill, 0)); transform-origin: left center; }
+  .scroll-story-fill:dir(rtl) { transform-origin: right center; }
+  .scroll-story-bar li[data-current] { color: var(--color-ocean); }
+  .scroll-story-heading { scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+  .scroll-story-heading:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 6px; border-radius: 4px; }
+  .scroll-story-pane { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; }
+  .scroll-story-pane + .scroll-story-pane { margin-top: 88px; }
+  :global(.scroll-story-img) { width: 100% !important; height: clamp(280px, 40vw, 440px) !important; object-fit: cover !important; object-position: var(--op, 50% 50%); }
+
+  /* Pinned mode (set by the script) */
+  .scroll-story[data-mode='pin'] { height: calc(var(--pane-h) * (var(--n) + 0.2)); }
+  .scroll-story[data-mode='pin'] .scroll-story-pin { position: sticky; top: var(--header-h, 0px); height: var(--pane-h); overflow: hidden; }
+  .scroll-story[data-mode='pin'] .scroll-story-frame { height: 100%; padding-block: 40px; }
+  .scroll-story[data-mode='pin'] .scroll-story-head { display: flex; }
+  .scroll-story[data-mode='pin'] .scroll-story-kicker { display: none; }
+  .scroll-story[data-mode='pin'] .scroll-story-panes { position: relative; flex: 1 1 auto; min-height: 0; }
+  .scroll-story[data-mode='pin'] .scroll-story-pane {
+    position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none; transform: translateY(40px);
+    /* Outgoing: a quick fade, so its words are gone before the next arrive. */
+    transition: opacity 0.2s ease-out, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .scroll-story[data-mode='pin'] .scroll-story-pane[data-past] { transform: translateY(-40px); }
+  .scroll-story[data-mode='pin'] .scroll-story-pane[data-current] {
+    opacity: 1; pointer-events: auto; transform: none;
+    /* Incoming: waits for the outgoing fade, then eases in. */
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.18s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+  }
+  /* The stage: the photo fills the pane's height on the inline-end side and
+     the words sit centred beside it, so the pin reads as one deliberate frame. */
+  .scroll-story[data-mode='pin'] .scroll-story-pane { flex-wrap: nowrap; align-items: stretch; }
+  .scroll-story[data-mode='pin'] .scroll-story-text { justify-content: center; }
+  .scroll-story[data-mode='pin'] .scroll-story-media { align-self: stretch; max-width: 32rem; }
+  .scroll-story[data-mode='pin'] :global(.scroll-story-img) { height: 100% !important; }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = window.matchMedia('(min-width: 64rem) and (min-height: 40rem)');
+  document.querySelectorAll<HTMLElement>('.scroll-story').forEach((track) => {
+    const panes = [...track.querySelectorAll<HTMLElement>('.scroll-story-pane')];
+    const bars = [...track.querySelectorAll<HTMLElement>('.scroll-story-bar li')];
+    const n = panes.length;
+    const headings = [...track.querySelectorAll<HTMLElement>('.scroll-story-heading')];
+    let raf = 0;
+    // Whether every part fits the pinned pane at this window size (checked
+    // once per size): when one does not, the story stays stacked, so no
+    // words or buttons are cut off.
+    let fitKey = '';
+    let fits = true;
+    // In pinned mode only the current part is visible, and parts without a
+    // link would never take focus: each part's heading joins the tab order
+    // so Tab visits part 1, 2, 3 in turn. Stacked (and no-JS) needs no stop.
+    function focusable(on: boolean) {
+      headings.forEach((h) => (on ? h.setAttribute('tabindex', '0') : h.removeAttribute('tabindex')));
+    }
+    // `within` is how far through the current part the scroll is (0 to 1):
+    // past segments are full, the current one fills, later ones are empty.
+    function show(part: number, within = 0) {
+      panes.forEach((p, i) => {
+        p.toggleAttribute('data-current', i === part);
+        p.toggleAttribute('data-past', i < part);
+      });
+      bars.forEach((b, i) => {
+        b.toggleAttribute('data-on', i <= part);
+        b.toggleAttribute('data-current', i === part);
+        b.style.setProperty('--fill', String(i < part ? 1 : i === part ? within : 0));
+      });
+    }
+    function measure() {
+      raf = 0;
+      const pin = !reduce.matches && wide.matches;
+      if (!pin) {
+        delete track.dataset.mode;
+        focusable(false);
+        return;
+      }
+      // The sticky site header (Header.astro sets --header-h) sits over the
+      // top of the window: the pane pins just below it and fills the rest.
+      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+      const paneH = Math.max(560, window.innerHeight - headerH);
+      track.style.setProperty('--pane-h', `${paneH}px`);
+      track.style.setProperty('--n', String(n));
+      track.dataset.mode = 'pin';
+      const key = `${window.innerWidth}x${window.innerHeight}x${headerH}`;
+      if (key !== fitKey) {
+        fitKey = key;
+        fits = panes.every((pane) => pane.scrollHeight <= pane.clientHeight + 1);
+      }
+      if (!fits) {
+        delete track.dataset.mode;
+        focusable(false);
+        return;
+      }
+      focusable(true);
+      const rect = track.getBoundingClientRect();
+      const dist = rect.height - paneH;
+      const p = Math.max(0, Math.min(0.999, dist > 0 ? (headerH - rect.top) / dist : 0));
+      const part = Math.min(n - 1, Math.floor(p * n));
+      // The last part reads as complete once the scroll reaches its end.
+      show(part, p >= 0.999 ? 1 : p * n - part);
+    }
+    // Every part stays in the accessibility tree and the tab order (hidden
+    // panes are only transparent). When focus moves into a part that is not
+    // on screen, scroll the window to the point where that part is current.
+    // Keyboard focus only: a pointer press also focuses the link under it,
+    // and moving the page then would take the link out from under the click.
+    track.addEventListener('focusin', (e) => {
+      if (track.dataset.mode !== 'pin') return;
+      if (!(e.target as HTMLElement).matches(':focus-visible')) return;
+      const pane = (e.target as HTMLElement).closest<HTMLElement>('.scroll-story-pane');
+      if (!pane) return;
+      const pin = track.querySelector<HTMLElement>('.scroll-story-pin');
+      if (pin) pin.scrollTop = 0;
+      const i = panes.indexOf(pane);
+      if (i < 0) return;
+      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+      // Already on this part with the story pinned in the window: stay put.
+      const r = track.getBoundingClientRect();
+      if (pane.hasAttribute('data-current') && r.top <= headerH + 1 && r.bottom >= window.innerHeight - 1) return;
+      const paneH = parseFloat(track.style.getPropertyValue('--pane-h')) || window.innerHeight;
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const dist = track.offsetHeight - paneH;
+      window.scrollTo({ top: top - headerH + ((i + 0.5) / n) * dist, behavior: 'instant' });
+      show(i, 0.5);
+    });
+    const queue = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    reduce.addEventListener('change', queue);
+    // Header.astro sets --header-h from a ResizeObserver, possibly after
+    // this first measure: measure again when the header changes size.
+    const header = document.querySelector('.site-header');
+    if (header && 'ResizeObserver' in window) new ResizeObserver(queue).observe(header);
+    measure();
+  });
+
+  // The page scrolls smoothly to same-page anchors (global.css). A smooth
+  // scroll that runs through a pinned story flashes every part on the way
+  // (the hero's "Give now" passes the whole track), so those jumps are
+  // instant; focus then moves to the target. Other anchors stay smooth.
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href*="#"]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.hash.length < 2) return;
+    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
+    const from = window.scrollY;
+    const to = target.getBoundingClientRect().top + from;
+    const [lo, hi] = from < to ? [from, to] : [to, from];
+    const crosses = [...document.querySelectorAll<HTMLElement>('.scroll-story[data-mode="pin"]')].some((t) => {
+      const top = t.getBoundingClientRect().top + from;
+      return top < hi && top + t.offsetHeight > lo;
+    });
+    if (!crosses) return;
+    e.preventDefault();
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    root.style.scrollBehavior = prev;
+    if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
+</script>

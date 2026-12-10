@@ -37,6 +37,22 @@ hero), `noindex: true`, `updated: 2026-11-24`, `ogImage` (social image path), `s
 Markdown after the frontmatter is rendered as a prose section after the blocks
 (`bodyPosition: before` puts it first).
 
+Design system fields: `portfolio` (`transformation` · `innovation` · `catalyzation` ·
+`equipping`) colors the hero, number bands and labels of a page that belongs to one of the four
+portfolios (see `src/lib/portfolios.ts`). Every standard page ends with the give band; set
+`giveBand: false` to leave it out (giving pages and pages with a giving form or give band
+never get a second one).
+
+## Look and feel
+
+The site follows the design system in `docs/design-system/` (`README.md` is the spec). In short:
+headlines are Avenir Black in Ocean; no small uppercase "eyebrow" above a headline (the
+`eyebrow` field is accepted but not shown); a person's own words are PT Serif; the Give button is
+always Kindle; photos have rounded corners; dark heroes have a fine grain. The work is presented
+as **four portfolios**: Transformation (Cultivate), Innovation (Inspire), Catalyzation (Ocean)
+and Equipping Partners (Kindle, where-most-needed giving; never say "unrestricted" about
+giving). Strategic Language Resources and Tools & Technology are part of Innovation.
+
 ## Writing rules
 
 - **unfoldingWord** is always camelCase. Bible capitalized; biblical, church, gospel lowercase
@@ -67,9 +83,12 @@ Markdown after the frontmatter is rendered as a prose section after the blocks
 ### hero — the top of a page
 ```yaml
 - type: hero
-  variant: banner       # banner (the old site's page-title band: photo under a blue overlay, centered title; the usual opener)
-                        # | feature (the old post layout: black band with a 42px title and the photo, then `lead` as text; forms)
-                        # | project (wbwn country pages) | heading (no band) | ocean | photo | split | light
+  variant: banner       # banner (title band on Mist, photo beside it when there is one; the usual opener)
+                        # | home (the brand mark behind a person cut out from a photo: `cutout`, `cutoutAlt`)
+                        # | portfolio (the page's portfolio color, photo beside; set `portfolio` on the page)
+                        # | photo | project | ocean (Deep Ocean panel with the photo beside)
+                        # | split | light (Mist panel, rounded photo; `chips`, `quote` over the photo)
+                        # | feature | heading
   eyebrow: Ways to Give # small label above the title (optional; not used by banner)
   title: Give the Gospel. Change Lives Forever.
   lead: One or two sentences under the title. # feature: the page text, in Markdown
@@ -78,10 +97,10 @@ Markdown after the frontmatter is rendered as a prose section after the blocks
   actions:
     - { label: Give Now, href: '#give-form', style: give }   # style: primary | secondary | give
 ```
-banner only: `uppercase: false` (keep the title's case; the old site uppercases most banners),
-`lines: [...]` (more title lines), `divider: true` (a short orange rule between the lines),
-`subtitle`. The banner photo shows at its own size from the top-left corner, as on the old
-site, so use the same image file (and size) the old page used.
+In a dark hero's title, `*text*` shows in Kindle and `**text**` in white (key phrases, Ocean
+grounds only). `angles: true` lays the brand's angled color layers over the photo: use it only on
+photos where no face sits under the lower-left of the image. `lines` and `subtitle` show as
+lead text; `uppercase` and `divider` are no longer used.
 
 A page with no hero gets a banner with its `title`; `bannerImage`/`bannerImageAlt` set its photo.
 
@@ -114,7 +133,7 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   items:
     - title: Whole Bible, Whole Nation
       body: Short description.
-      href: /wbwn/
+      href: /transformation/
       linkLabel: Learn more  # optional; default "Read more"
       image: programs/wbwn.jpg
       imageAlt: …
@@ -194,6 +213,12 @@ When a page's design changes, keep the form id its old giving block or button us
   imageAlt: …
 ```
 The block renders its own `id="give-form"`, so a hero button can link to `#give-form`.
+
+Giving pages (`template: giving`) are checkout pages: their header has only the logo, "Secure
+giving" and the phone number, and their footer is one line with the legal links, so nothing leads
+away from the gift. With `variant: landing` the `tagline` follows the photo (unless there is a
+`partnerLogo`), and the trust seals and `contact` sit under the form. Keep other sections off
+these pages unless they help someone give.
 
 ### faq — questions and answers (adds FAQPage schema)
 ```yaml
@@ -304,6 +329,87 @@ without a cover share one row.
 ```
 
 ### sweetBooks — the Sweet Publishing book index
+
+## Design-system blocks
+
+### scrollStory — one story in parts, pinned while scrolling
+```yaml
+- type: scrollStory
+  id: one-story          # optional anchor
+  title: One story from Islands-Asia
+  intro: One sentence under the title.
+  parts:                 # 2 to 4
+    - label: The need    # shown in the progress bar
+      figure: '34'       # optional very large number…
+      unit: of 700+      # …and a smaller unit after it
+      figureTone: muted  # muted | ocean | inspire
+      title: language groups with a complete Bible
+      quote: '“A person’s words, in PT Serif.”'
+      body: Markdown.
+      image: stories/photo.jpg
+      imageAlt: What the photo shows
+      imagePosition: 50% 20%   # optional focal point
+```
+Visitors who prefer reduced motion, and narrow screens, see the parts stacked. A part's
+`quotePosition: after` puts its quote after the body (when the quote answers the body).
+
+### portfolioGrid — the four portfolios
+Text per portfolio (`transformation`, `innovation`, `catalyzation`, `equipping`), optional
+`title`, `intro`, `background: mist`, `equippingAction` (button label), `equippingHref`
+(on a page with a giving form, `'#give-form'`) and `lines` (a plain one-line meaning under each
+portfolio name: `lines: { transformation: …, innovation: …, catalyzation: …, equipping: … }`).
+Names, colors and links come from `src/lib/portfolios.ts`.
+
+### portfolioNav — the row of the four portfolios under a portfolio page's hero (no fields)
+
+### takeaway — one line introduced by the four-dot marker (`text`, `background`)
+
+### pillars — cards with the Inspire notch (`title`, `intro`, `items: [{title, body}]`, `takeaway`)
+
+### beforeAfter — "By hand" / "With the tool" toggle
+`before` and `after` each have `label`, `figure`, `text`; optional `person: {name, role, image, imageAlt}`.
+
+### testimonials — voices from the field
+`title`, `visible` (how many show before "Show more voices"), and `items` with `title` (the
+person and place), `image`, `imageAlt`, `body` (narration in our voice, set in the sans face)
+and `quote` (the person's own words, set in PT Serif). Give each item a body, a quote, or both;
+never put our narration inside `quote`. Add `name` (the person and place, e.g. "Ibrahim, South
+Sudan") when `title` is a headline rather than a name: the headline then sits above the quote
+and the name signs it. Write quotes without quotation marks; the page adds them.
+
+`layout: circle` (the home page) sets the portraits in a ring around one voice at a time, with
+"Previous"/"Next" buttons; `visible` is not used. Each item may add `pull`: one sentence of the
+person's own words, copied exactly (use … where you cut), shown large in the middle of the ring
+(the first sentence otherwise). `imagePosition` (e.g. `'60% 20%'`) moves the crop when a face
+sits off-centre in the round portrait.
+
+The giving block takes `designation`: one line beside the form saying where the gift goes by
+default.
+
+### popupHero — "Make something new" (Sweet Publishing page)
+`title` (the page's h1), `body` (one line in PT Serif), `original` (`sweetImage`, a Sweet
+Publishing image name such as `41_Mk_06_13_RG`; `alt`; `caption`; optional `href`) and
+`popupCaption`. The original sits like a printed photo with an arrow to the Open Bible Stories 30
+paper pop-up, which was cut from it. The pop-up (`src/components/ui/PaperStory.astro`, from
+openbiblestories.org) plays once when it scrolls into view; one per page.
+
+### downloads — files to download
+`title`, `body`, `files: [{label, note, href}]` (`note` is the size, e.g. "4GB zip file") and
+an optional `aside: {title, body}` beside them, such as terms of use. Takes an `id`.
+
+### giveBand — the closing give section
+`title`, `body`, `action`, `image`, `imageAlt`. Pages get one automatically (see above).
+
+### logoGrid — partner logos (`title`, `body`, `titleImage`, `titleImageAlt`, `logos: [{image, alt, href}]`)
+
+`layout: marquee` (the home page) runs the logos past in one row on a loop; it stops under the
+pointer or on keyboard focus, and has a pause button. With reduced motion it stands still.
+
+Cards also take `variant: tiles` (dark project tiles; add `filter: true` and an item `label`
+such as a region for filter buttons), `voices` (testimonial wall) and `leaders` (quotes with
+round photos). `cards`, `cta`, `split` and `scrollStory` accept an `id` for in-page links.
+Videos (the `video` block, and `video` inside `split` or `cards`) take an optional `poster`
+photo shown behind the play button; Vimeo has no public still, so set one.
 
 ## Stories
 

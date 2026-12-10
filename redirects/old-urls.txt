@@ -579,3 +579,11 @@
 /llms-full.txt
 /feed.xml
 /author-sitemap.xml
+# Addresses in the site menu before November 2026 (Internet Archive, April to October 2026).
+/about/strategic-overview
+/about/statement-of-faith
+/about/leadership/
+/about/financial-information
+/about/staff/
+/join-us/
+/join-us/pray/

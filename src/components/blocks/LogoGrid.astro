@@ -1,0 +1,160 @@
+---
+// Partner logos (docs/design-system/designs/Home.dc.html "alliance"): the
+// alliance logo beside the heading, partner logos in bordered squares, large
+// enough that every name reads (about 200px at desktop), in the logo's own
+// colours at full opacity. Less vertical padding than a full section.
+//
+// `layout: marquee` (the home page, as on the old site) runs the logos past in
+// one row instead, left to right on a loop. It stops while the pointer is over
+// it or a logo has keyboard focus, and a pause button below stops it for good.
+// With reduced motion, or without script (so without the pause button), it
+// stands still and scrolls sideways by hand.
+import type { Block } from '../../content.config';
+import { md, mdInline, localizeHref } from '../../lib/md';
+import Picture from '../ui/Picture.astro';
+import { ui } from '../../i18n';
+
+type LogoGrid = Extract<Block, { type: 'logoGrid' }>;
+interface Props {
+  block: LogoGrid;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+// Wide screens: as many columns as keep the rows even (10 logos: 5 + 5; 11:
+// 4 + 4 + 3, not 5 + 5 + 1), at most five. The grid starts at the content
+// edge, under the heading.
+const n = block.logos.length;
+const cols = Math.max(1, Math.ceil(n / Math.ceil(n / 5)));
+const logoSizes = '(min-width: 64rem) 200px, (min-width: 40rem) 160px, 33vw';
+const marquee = block.layout === 'marquee';
+const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefined>;
+const pauseLabel = t.pauseLogos ?? 'Pause the moving logos';
+const playLabel = t.playLogos ?? 'Play the moving logos';
+---
+
+<section class="logo-section bg-white">
+  <div class="container-page flex flex-col gap-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
+      <div class="flex min-w-0 flex-[1_1_30rem] flex-col gap-3">
+        <h2 set:html={mdInline(block.title, locale)} />
+        {block.body && <div class="prose lead max-w-[40rem]" set:html={md(block.body, locale)} />}
+      </div>
+      {
+        block.titleImage && (
+          <div class="shrink-0 rounded-small border border-line bg-white px-6 py-3">
+            <Picture path={block.titleImage} alt={block.titleImageAlt ?? ''} sizes="240px" widths={[240, 480]} class="!h-16 !w-auto sm:!h-20" />
+          </div>
+        )
+      }
+    </div>
+    {
+      marquee ? (
+        <div class="lm" data-marquee style={`--dur:${n * 4}s`}>
+          <div class="lm-viewport">
+            <div class="lm-track">
+              {[false, true].map((copy) => (
+                <ul class="lm-list" aria-hidden={copy ? 'true' : undefined}>
+                  {block.logos.map((l) => (
+                    <li class="lm-item overflow-hidden rounded-small border border-line bg-white">
+                      {l.href ? (
+                          <a href={localizeHref(l.href, locale)} rel="noopener" class="block" tabindex={copy ? -1 : undefined}>
+                            <Picture path={l.image} alt={copy ? '' : l.alt} sizes="160px" widths={[160, 320]} aspect="1 / 1" class="!object-contain" />
+                          </a>
+                        ) : (
+                          <Picture path={l.image} alt={copy ? '' : l.alt} sizes="160px" widths={[160, 320]} aspect="1 / 1" class="!object-contain" />
+                        )}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+          <button type="button" class="lm-toggle" data-marquee-toggle data-label-pause={pauseLabel} data-label-play={playLabel} aria-label={pauseLabel} hidden>
+            <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor" /><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor" /></svg>
+            <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor" /></svg>
+          </button>
+        </div>
+      ) : (
+        <ul class="logo-grid flex flex-wrap" style={`--cols:${cols}`}>
+        {
+          block.logos.map((l) => (
+            <li class="overflow-hidden rounded-small border border-line bg-white">
+              {l.href ? (
+                <a href={localizeHref(l.href, locale)} rel="noopener" class="block">
+                  <Picture path={l.image} alt={l.alt} sizes={logoSizes} widths={[200, 300]} aspect="1 / 1" class="!object-contain" />
+                </a>
+              ) : (
+                <Picture path={l.image} alt={l.alt} sizes={logoSizes} widths={[200, 300]} aspect="1 / 1" class="!object-contain" />
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  /* Less vertical room than a full section: this row supports the page. */
+  .logo-section { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  /* Three across on phones (tiles up to 8rem), two
+     on the narrowest screens; --cols (balanced rows, at most five) from
+     tablets up: tiles up to 10rem, then 12.5rem (200px) on desktops. The list
+     is no wider than its columns, so a row never takes more. */
+  .logo-grid { --c: 2; --t: 8rem; --g: 0.75rem; width: 100%; max-width: calc(var(--c) * var(--t) + (var(--c) - 1) * var(--g) + 1px); gap: var(--g); }
+  .logo-grid > li { flex: 0 0 auto; width: min(var(--t), calc((100% - (var(--c) - 1) * var(--g)) / var(--c))); }
+  @media (min-width: 22rem) { .logo-grid { --c: 3; } }
+  @media (min-width: 40rem) { .logo-grid { --c: var(--cols); --t: 10rem; --g: 1rem; } }
+  @media (min-width: 64rem) { .logo-grid { --t: 12.5rem; --g: 1.25rem; } }
+  /* The source files carry a white margin around each mark: take some of it
+     back so the name fills the tile. No filter or opacity: the logo as given. */
+  .logo-grid :global(img) { transform: scale(1.12); }
+  /* ---------- marquee ---------- */
+  .lm { position: relative; display: flex; flex-direction: column; gap: 12px; }
+  /* The row fades out at both edges. */
+  .lm-viewport { overflow: hidden; direction: ltr; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  /* Two copies of the list side by side; moving by one copy's width loops. */
+  .lm-track { display: flex; width: max-content; direction: ltr; }
+  /* It moves only once the script has put the pause button in place. */
+  .lm.is-live .lm-track { animation: lm-scroll var(--dur) linear infinite; }
+  .lm:not(.is-live) .lm-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .lm:not(.is-live) .lm-list[aria-hidden] { display: none; }
+  .lm-list { display: flex; gap: var(--g); padding-inline-end: var(--g); margin: 0; list-style: none; }
+  .lm { --g: 1rem; --t: 7.5rem; }
+  @media (min-width: 40rem) { .lm { --g: 1.25rem; --t: 10rem; } }
+  .lm-item { flex: 0 0 auto; width: var(--t); }
+  .lm-item :global(img) { transform: scale(1.12); }
+  @keyframes lm-scroll { to { transform: translateX(-50%); } }
+  /* Stops under the pointer, on keyboard focus, and when paused. */
+  .lm-viewport:hover .lm-track, .lm-viewport:focus-within .lm-track, .lm.is-paused .lm-track { animation-play-state: paused; }
+  .lm-toggle {
+    align-self: flex-end; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
+    border: 1px solid var(--color-line); background: #fff; color: var(--color-ocean);
+  }
+  .lm-toggle[hidden] { display: none; }
+  .lm-toggle:hover { background: var(--color-mist); }
+  .lm-toggle svg { width: 14px; height: 14px; }
+  .lm-toggle .i-play, .lm.is-paused .lm-toggle .i-pause { display: none; }
+  .lm.is-paused .lm-toggle .i-play { display: block; }
+  /* Reduced motion: one still row that scrolls sideways by hand. */
+  @media (prefers-reduced-motion: reduce) {
+    .lm.is-live .lm-track { animation: none; }
+    .lm-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .lm-list[aria-hidden] { display: none; }
+    .lm-toggle { display: none !important; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+    if (!btn) return;
+    btn.hidden = false;
+    root.classList.add('is-live');
+    btn.addEventListener('click', () => {
+      const paused = root.classList.toggle('is-paused');
+      btn.setAttribute('aria-label', (paused ? btn.dataset.labelPlay : btn.dataset.labelPause) ?? '');
+    });
+  });
+</script>

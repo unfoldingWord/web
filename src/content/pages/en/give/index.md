@@ -6,6 +6,7 @@ description: >-
 template: giving
 schemaType: DonatePage
 ogImage: give/where-most-needed.jpg
+portfolio: equipping
 sections:
   - type: giving
     variant: landing

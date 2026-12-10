@@ -1,7 +1,9 @@
 ---
-// Two columns of short, bold, centered statements (production home, under
-// the hero). Each item opens with a larger `lead` phrase. Ocean items are
-// 16px with a 24px lead; Inspire items are 20px with a 30px lead.
+// Short statements in one or two panels, side by side from md up and
+// stacked on phones. The `ocean` column (the problem) sits on Mist with
+// Ocean text; the `inspire` column (the response) sits on Ocean grain so it
+// reads as the answer. Each item opens with its `lead` in Avenir Black as
+// the start of the sentence.
 import type { Block } from '../../content.config';
 import { mdInline } from '../../lib/md';
 import Section from '../ui/Section.astro';
@@ -15,38 +17,26 @@ const { block, locale } = Astro.props;
 ---
 
 <Section>
-  <div class="flex flex-col items-center gap-5 md:flex-row">
+  <div class:list={['grid gap-5 md:gap-6', block.columns.length > 1 && 'md:grid-cols-2']}>
     {
-      block.columns.map((col) => (
-        <div class:list={['statement-col flex w-full flex-col gap-5 p-[10px] md:w-[48%]', `tone-${col.tone}`]}>
-          {col.items.map((item) => (
-            <p class="statement">
-              <span class="statement-lead" set:html={mdInline(item.lead, locale)} /> <span set:html={mdInline(item.text, locale)} />
-            </p>
-          ))}
-        </div>
-      ))
+      block.columns.map((col) => {
+        const answer = col.tone === 'inspire';
+        return (
+          <div
+            class:list={[
+              'flex flex-col justify-center gap-6 rounded-media px-[clamp(1.5rem,3.5vw,3rem)] py-[clamp(2rem,4vw,3.5rem)] text-start',
+              answer ? 'uw-grain on-dark' : 'bg-mist',
+            ]}
+          >
+            {col.items.map((item) => (
+              <p class:list={['max-w-[34rem]', answer ? 'text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] leading-snug text-white' : 'text-lead text-ocean']}>
+                <strong class:list={['font-heading font-black', answer ? 'text-cultivate' : 'text-ocean']} set:html={mdInline(item.lead, locale)} />{' '}
+                <span set:html={mdInline(item.text, locale)} />
+              </p>
+            ))}
+          </div>
+        );
+      })
     }
   </div>
 </Section>
-
-<style>
-  .statement {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: 16px;
-    line-height: 34px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-align: center;
-    color: var(--color-ocean);
-  }
-  .statement-lead { font-size: 24px; }
-  .tone-inspire .statement { font-size: 20px; color: var(--color-inspire); }
-  .tone-inspire .statement-lead { font-size: 30px; }
-  /* Production's Inspire column carries 20px of empty space at its foot
-     (40px on phones). */
-  .tone-inspire { padding-bottom: 50px; }
-  @media (min-width: 768px) { .tone-inspire { padding-bottom: 30px; } }
-  .statement :global(strong) { font-weight: 700; }
-</style>

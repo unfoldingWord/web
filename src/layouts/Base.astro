@@ -7,8 +7,8 @@ import { SITE } from '../lib/site';
 import { organizationNode, websiteNode, serializeGraph } from '../lib/jsonld';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
-import LandingHeader from '../components/site/LandingHeader.astro';
-import LandingFooter from '../components/site/LandingFooter.astro';
+import CheckoutHeader from '../components/site/CheckoutHeader.astro';
+import CheckoutFooter from '../components/site/CheckoutFooter.astro';
 import ScrollTop from '../components/site/ScrollTop.astro';
 import Analytics from '../components/site/Analytics.astro';
 
@@ -35,6 +35,9 @@ interface Props {
   /** Path the language switcher links to in each language, when it differs
    *  from basePath (English-only pages → '/', A/B variants → the real page). */
   switcherPath?: string;
+  /** Giving pages: a header and footer with nothing that leads away from
+   *  the gift (logo, secure mark, phone; one legal line). */
+  checkout?: boolean;
 }
 
 const {
@@ -51,6 +54,7 @@ const {
   pageType = 'page',
   experiment,
   switcherPath,
+  checkout = false,
 } = Astro.props;
 
 const def = byCode(locale);
@@ -62,8 +66,6 @@ const fullTitle = basePath === '/' ? `${SITE.name} — ${title}` : `${title} | $
 const social = ogImage ?? new URL('/brand/og-default.jpg', site).href;
 const fontHref = fontHrefFor(locale);
 const alternates = fallback ? [] : locales.filter((l) => translations.includes(l.code));
-// Giving pages (template: giving) use production's reduced landing chrome.
-const landing = pageType === 'giving';
 const graph = serializeGraph([organizationNode(), websiteNode(def.tag), ...jsonLd]);
 ---
 
@@ -112,10 +114,10 @@ const graph = serializeGraph([organizationNode(), websiteNode(def.tag), ...jsonL
   </head>
   <body class="flex min-h-dvh flex-col">
     <a class="skip-link" href="#main">{t.skipToContent}</a>
-    {landing ? <LandingHeader locale={locale} basePath={basePath} /> : <Header locale={locale} basePath={basePath} switcherPath={switcherPath ?? basePath} translations={translations} />}
+    {checkout ? <CheckoutHeader locale={locale} /> : <Header locale={locale} basePath={basePath} switcherPath={switcherPath ?? basePath} translations={translations} />}
     {
       fallback && (
-        <div class="border-b border-kindle/40 bg-kindle-50">
+        <div class="border-b border-line bg-inspire-50">
           <p class="container-page py-3 text-sm text-ink">{fmt(t.notTranslated, { language: def.name })}</p>
         </div>
       )
@@ -123,7 +125,7 @@ const graph = serializeGraph([organizationNode(), websiteNode(def.tag), ...jsonL
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none" data-pagefind-body={!fallback && !noindex && !experiment ? true : undefined} lang={fallback ? 'en' : undefined} dir={fallback && def.dir === 'rtl' ? 'ltr' : undefined}>
       <slot />
     </main>
-    {landing ? <LandingFooter locale={locale} /> : <Footer locale={locale} />}
-    <ScrollTop locale={locale} />
+    {checkout ? <CheckoutFooter locale={locale} /> : <Footer locale={locale} basePath={basePath} />}
+    {!checkout && <ScrollTop locale={locale} />}
   </body>
 </html>

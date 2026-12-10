@@ -3,19 +3,35 @@ title: Sweet Publishing Bible Illustrations
 description: Nearly 3,000 Sweet Publishing Bible illustrations from Genesis to Revelation, free to download and use in Bible translation, teaching and church resources.
 schemaType: CollectionPage
 sections:
-  - type: hero
-    variant: banner
+  - type: popupHero
+    title: Make something new
+    body: from nearly 3,000 Sweet Publishing Bible illustrations, free for churches and translation teams to adapt and share.
+    original:
+      sweetImage: 41_Mk_06_13_RG
+      alt: 'Sweet Publishing illustration: Jesus stands in a boat under a sail, looking toward a crowd waiting on the shore'
+      caption: '**The original** · Mark 6, Sweet Publishing'
+      href: /sweet-publishing/mark/
+    popupCaption: '**Something new** · Open Bible Stories 30, cut and layered from the same pictures'
+  - type: downloads
+    id: download
     title: Sweet Publishing Bible Illustrations
-    image: obs/man-reading-obs.jpg
-    imageAlt: A man in glasses and a floral shirt reads an illustrated printed copy of Open Bible Stories at a table beside a window
-  - type: prose
-    width: wide
-    body: |-
-      Nearly 3,000 line-art illustrations of Bible stories, from Genesis to Revelation, that churches and translation teams can use freely in their own resources.
+    body: You may download a zip file of all the images using one of the links below. The illustrations are organized by book(s) of the Bible, using a numeric code for each book (e.g. 01 is Genesis).
+    files:
+      - label: High Quality
+        note: 4GB zip file
+        href: https://filedn.com/lD0GfuMvTstXgqaJfpLL87S/sweet_images/SweetPublishingBibleIllustrations.zip
+      - label: Medium quality
+        note: 440MB zip file
+        href: https://filedn.com/lD0GfuMvTstXgqaJfpLL87S/sweet_images/SweetPublishingBibleIllustrations-610px.zip
+    aside:
+      title: Terms of Use for These Illustrations
+      body: |-
+        The free Bible illustrations are © [Sweet Publishing](http://sweetpublishing.com/) and are made available under the terms of the [Creative Commons Attribution-Share Alike 3.0 Unported](http://creativecommons.org/licenses/by-sa/3.0) license. This means you are free to redistribute, adapt, and use these illustrations in your own work, provided that you
 
-      The illustrations were created by Sweet Publishing and released under the [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) license. You may download, adapt and share them, including in translated Scripture and teaching materials. Please credit "Sweet Publishing" and share adaptations under the same license.
+        1. Attribute the illustrations to Sweet Publishing with a link, where possible, to [http://sweetpublishing.com](http://sweetpublishing.com/), and
+        2. Release any derivative works (what you create with them) under the same license.
 
-      Each book's page shows all of its illustrations, with links to jump to a chapter. Select an illustration to open the full-resolution original.
+        Please be sure you understand and are willing to abide by the terms of this license before using these illustrations.
   - type: sweetBooks
     title: Illustration Files
 ---

@@ -81,8 +81,28 @@ export const SITE = {
   annualReportUrl: 'https://heyzine.com/flip-book/5ebaad78c0.html',
 } as const;
 
+// Interface strings as each locale's own file has them, before English fills
+// the gaps. The header and footer use this to mark a string that falls back
+// to English with lang="en" dir="ltr", so a right-to-left page keeps its
+// punctuation on the correct side.
+const OWN_UI = import.meta.glob<Record<string, unknown>>('../i18n/ui/*.json', { eager: true, import: 'default' });
+
+/** True when `locale`'s own file has the string at `path` (e.g. 'nav.pray'). */
+export function ownsUiString(locale: string, path: string): boolean {
+  if (locale === 'en') return true;
+  let v: unknown = OWN_UI[`../i18n/ui/${locale}.json`];
+  for (const k of path.split('.')) v = v && typeof v === 'object' ? (v as Record<string, unknown>)[k] : undefined;
+  return typeof v === 'string' && v !== '';
+}
+
+/** Attributes for an element holding a UI string that may be an English fallback. */
+export function fallbackAttrs(locale: string, path: string): { lang?: string; dir?: 'ltr' } {
+  return ownsUiString(locale, path) ? {} : { lang: 'en', dir: 'ltr' };
+}
+
 // Main navigation. Labels are keys into src/i18n/ui/{locale}.json → nav.
-// Paths are English paths; the header localizes them.
+// Paths are English paths; the header localizes them. An item with children
+// is a dropdown; a child with children opens a flyout.
 export interface NavItem {
   key: string;
   href?: string;
@@ -91,84 +111,90 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  {
-    key: 'whoWeAre',
-    children: [
-      { key: 'about', href: '/about/' },
-      { key: 'visionMission', href: '/vision-mission/' },
-      { key: 'statementOfFaith', href: '/statement-of-faith/' },
-      { key: 'coreValues', href: '/our-core-values/' },
-      { key: 'leadership', href: '/leadership/' },
-      { key: 'team', href: '/our-team/' },
-      { key: 'financial', href: '/financial-information/' },
-      { key: 'annualReport', href: SITE.annualReportUrl, external: true },
-      { key: 'careers', href: '/careers/' },
-    ],
-  },
+  // The header follows the menu unfoldingword.org had before November 2026
+  // (Internet Archive, 15 April to 11 October 2026): About, Get Involved,
+  // Contact Us and Give Now, plus What We Do for the four portfolios. Its
+  // For Translators menu was dropped: the Innovation page presents the
+  // tools. Each dropdown opens with its landing page.
   {
     key: 'whatWeDo',
     children: [
       { key: 'overview', href: '/overview/' },
-      { key: 'wbwn', href: '/wbwn/' },
-      { key: 'tools', href: '/tools-technology/' },
-      { key: 'slr', href: '/strategic-language-resources/' },
-      { key: 'obs', href: '/obs/' },
+      { key: 'transformation', href: '/transformation/' },
+      { key: 'innovation', href: '/innovation/' },
       { key: 'catalyzation', href: '/catalyzation/' },
-      { key: 'stories', href: '/stories/' },
-      {
-        key: 'forTranslators',
-        href: '/for-translators/',
-        children: [
-          { key: 'content', href: '/for-translators/content/' },
-          { key: 'translatorTools', href: '/for-translators/tools/' },
-          { key: 'training', href: '/for-translators/training/' },
-        ],
-      },
+      { key: 'equippingPartners', href: '/give/' },
+    ],
+  },
+  {
+    key: 'aboutMenu',
+    children: [
+      { key: 'about', href: '/about/' },
+      { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
+      { key: 'visionMission', href: '/vision-mission/' },
+      { key: 'coreValues', href: '/our-core-values/' },
+      { key: 'statementOfFaith', href: '/statement-of-faith/' },
+      { key: 'leadership', href: '/leadership/' },
+      { key: 'financial', href: '/financial-information/' },
     ],
   },
   {
     key: 'getInvolved',
     children: [
-      { key: 'forums', href: '/global-regional-forums/' },
-      { key: 'prayer', href: '/pray/' },
-    ],
-  },
-  {
-    key: 'strategicOverview',
-    children: [
-      { key: 'ccbt', href: '/ccbt/' },
-      { key: 'ccbtVs', href: '/ccbt/church-centric-vs-bible-centric/' },
-      { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
-      { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
-      { key: 'establishing', href: '/ccbt/establishing-the-church/' },
-      { key: 'equipping', href: '/ccbt/equipping-servants/' },
-      { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
-      { key: 'trustworthy', href: '/ccbt/trustworthy-and-trusted/' },
-      { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
-      { key: 'glossary', href: '/ccbt/glossary/' },
-      { key: 'faq', href: '/ccbt/faq/' },
-    ],
-  },
-  {
-    key: 'waysToGive',
-    children: [
-      { key: 'giveWhereNeeded', href: '/give/' },
-      { key: 'monthly', href: '/give/monthly/' },
-      { key: 'planned', href: '/give/planned-giving/' },
-      { key: 'initiative', href: '/give/initiative/' },
+      { key: 'wbwn', href: '/transformation/' },
+      { key: 'pray', href: '/pray/' },
+      { key: 'giveToday', href: '/give/' },
+      { key: 'monthlyGiving', href: '/give/monthly/' },
       { key: 'staff', href: '/give/staff/' },
-      { key: 'disclosures', href: '/charitable-solicitation-disclosures/' },
     ],
   },
   { key: 'contact', href: '/contact/' },
 ];
 
-// Footer Quick Links, as production lists them. Labels are keys into nav, or
-// into footer when nav has no such key (donate).
-export const FOOTER_LINKS: NavItem[] = [
-  { key: 'whoWeAre', href: '/about/' },
-  { key: 'whatWeDo', href: '/overview/' },
-  { key: 'donate', href: '/give/' },
-  { key: 'strategicOverview', href: '/ccbt/' },
-  { key: 'contact', href: '/contact/' },
+// The Church-Centric Bible Translation pages, in reading order: the
+// "In this section" list beside each of them (PageTemplate.astro).
+export const CCBT_SECTION: NavItem[] = [
+  { key: 'ccbt', href: '/ccbt/' },
+  { key: 'ccbtVs', href: '/ccbt/church-centric-vs-bible-centric/' },
+  { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
+  { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
+  { key: 'establishing', href: '/ccbt/establishing-the-church/' },
+  { key: 'equipping', href: '/ccbt/equipping-servants/' },
+  { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
+  { key: 'trustworthy', href: '/ccbt/trustworthy-and-trusted/' },
+  { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
+  { key: 'glossary', href: '/ccbt/glossary/' },
+  { key: 'faq', href: '/ccbt/faq/' },
+];
+
+// Footer link columns. Headings and labels are keys into
+// src/i18n/ui/{locale}.json → footer. The "What we do" column is built from
+// the portfolios (src/lib/portfolios.ts) in Footer.astro.
+export interface FooterColumn {
+  key: string;
+  links: NavItem[];
+}
+
+export const FOOTER_LINKS: FooterColumn[] = [
+  {
+    key: 'getInvolved',
+    links: [
+      { key: 'waysToGive', href: '/give/' },
+      { key: 'giveMonthly', href: '/give/monthly/' },
+      { key: 'plannedGiving', href: '/give/planned-giving/' },
+      { key: 'supportStaff', href: '/give/staff/' },
+      { key: 'pray', href: '/pray/' },
+      { key: 'stories', href: '/stories/' },
+    ],
+  },
+  {
+    key: 'about',
+    links: [
+      { key: 'leadership', href: '/leadership/' },
+      { key: 'ccbt', href: '/ccbt/' },
+      { key: 'financial', href: '/financial-information/' },
+      { key: 'careers', href: '/careers/' },
+      { key: 'contact', href: '/contact/' },
+    ],
+  },
 ];
