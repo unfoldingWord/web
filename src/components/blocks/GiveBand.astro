@@ -16,7 +16,7 @@ interface Props {
 }
 const { block, locale } = Astro.props;
 const t = ui(locale);
-const action = block.action ?? { label: (t as Record<string, unknown>).giveNow as string ?? 'Give now', href: '/give/', style: 'give' as const };
+const action = block.action ?? { label: t.giveNow, href: '/give/', style: 'give' as const };
 ---
 
 <section class="uw-grain on-dark flex flex-wrap" aria-labelledby="give-band-title">

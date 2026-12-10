@@ -29,7 +29,7 @@ function stableId(text: string) {
   return (h >>> 0).toString(36);
 }
 // Spoken before each part's heading, so screen readers know the story has parts.
-const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part {n} of {count}: {label}', { n: i + 1, count: n, label });
+const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, count: n, label });
 ---
 
 <section class="bg-white" id={block.id}>

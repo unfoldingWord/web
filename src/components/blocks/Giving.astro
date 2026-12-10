@@ -27,31 +27,22 @@
 // VirtuousListener (shared with the project hero's Donate form) pushes a bare
 // `virtuous_message` event when a frame in the form posts a message.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
-import { SITE } from '../../lib/site';
 import { md, mdInline } from '../../lib/md';
-import { ui, fmt } from '../../i18n';
 import Picture from '../ui/Picture.astro';
 import TrustSeals from '../ui/TrustSeals.astro';
-import VirtuousListener from '../ui/VirtuousListener.astro';
+import VirtuousForm from '../ui/VirtuousForm.astro';
 
 type Giving = Extract<Block, { type: 'giving' }>;
 interface Props {
   block: Giving;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
-const t = ui(locale);
 const landing = block.variant === 'landing';
 const Heading = landing ? 'h1' : 'h2';
 // The tagline sits above the title beside a partner logo; on a landing
 // without one it closes the text column, after the photo.
 const taglineLast = landing && !block.partnerLogo && Boolean(block.tagline);
-const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org</a>`;
-// Shown in the form's place when the embed has not drawn itself after 8s.
-const slowText = fmt(t.givingFormFallback, { link: '<bdi dir="ltr">give.unfoldingword.org</bdi>' });
-const fallbackAction = (t as any).givingFormFallbackAction ?? 'Give at give.unfoldingword.org';
 // "Give the Gospel *Change lives forever*": the *em* is drawn on its own line,
 // so give screen readers a spoken break before it (a hidden full stop).
 const titleHtml = block.title
@@ -88,21 +79,7 @@ const titleHtml = block.title
 
     <div class="giving-side flex w-full min-w-0 flex-[1_1_420px] flex-col gap-7">
     <div class="giving-card flex flex-col rounded-media bg-white p-5 shadow-raised sm:p-9">
-      <div class="virtuous-form" data-virtuous-embed data-form-id={block.formId}>
-        <div class="virtuous-loading">
-          <p class="virtuous-loading-text" role="status" data-slow-text={slowText}>{t.givingFormLoading}</p>
-          <div class="virtuous-skeleton" aria-hidden="true">
-            <span class="sk sk-line"></span>
-            <span class="sk-grid"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></span>
-            <span class="sk sk-field"></span>
-            <span class="sk sk-field"></span>
-            <span class="sk sk-button"></span>
-          </div>
-          <a class="virtuous-fallback uw-btn uw-btn-secondary uw-btn-md" href={SITE.givingFallbackUrl} hidden>{fallbackAction}</a>
-        </div>
-        <script is:inline src={SITE.virtuousEmbedSrc} data-rd={block.formId} data-organizationId={SITE.virtuousOrgId} data-type="form" defer></script>
-        <noscript><style>.virtuous-loading { display: none !important; }</style><p set:html={fmt(t.givingFormFallback, { link: fallbackLink })} /></noscript>
-      </div>
+      <VirtuousForm formId={block.formId} locale={locale} />
     </div>
     {
       landing && (
@@ -147,53 +124,6 @@ const titleHtml = block.title
   .giving-contact-small :global(p) { margin: 0 0 0.5em; }
   .giving-contact-small :global(p:last-child:not(:first-child)) { font-size: 12.5px; margin-top: 0.75em; }
 
-  /* The min-height holds the form's place while it loads. */
-  .virtuous-form {
-    min-height: 547px;
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 400;
-  }
-  .virtuous-form :global(button) { white-space: nowrap; }
-  /* On a domain Virtuous has not registered (previews, local builds) the
-     embed draws a 900px-tall "can't be displayed" card instead of the form.
-     Let it take the form's place instead, so previews keep the page's real
-     proportions. */
-  .virtuous-form :global(.invalid-domain-card-bg) {
-    min-height: 0 !important;
-    height: 100%;
-  }
-  /* While the embed loads: a calm placeholder of the form's shape. After 8s
-     with no form, the skeleton gives way to the fallback text and button. */
-  .virtuous-loading {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-height: 547px;
-  }
-  .virtuous-loading-text {
-    margin: 0;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--color-ink-muted);
-  }
-  .virtuous-skeleton { display: flex; flex-direction: column; gap: 16px; }
-  .sk { display: block; border-radius: var(--radius-input); background: var(--color-mist); border: 1px solid var(--color-line); }
-  .sk-line { height: 24px; width: 55%; border: 0; }
-  .sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .sk-grid .sk { height: 52px; }
-  .sk-field { height: 52px; }
-  .sk-button { height: 56px; margin-top: 8px; background: var(--color-line); border: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .sk { animation: sk-breathe 1.8s ease-in-out infinite alternate; }
-  }
-  @keyframes sk-breathe { from { opacity: 1; } to { opacity: 0.55; } }
-  .virtuous-loading.is-slow { justify-content: center; align-items: center; text-align: center; }
-  .virtuous-loading.is-slow .virtuous-skeleton { display: none; }
-  .virtuous-loading.is-slow .virtuous-loading-text { font-size: 16px; line-height: 24px; color: var(--color-tech); }
-  .virtuous-fallback { white-space: normal; }
-  .virtuous-fallback[hidden] { display: none; }
-
   /* Phones and tablets, where the columns stack: the pitch's parts join the
      row so the form follows the text and the photo comes after the form. */
   @media (width < 66.0625rem) {
@@ -220,30 +150,3 @@ const titleHtml = block.title
     .giving-card { padding: 16px; }
   }
 </style>
-
-<VirtuousListener />
-
-<script is:inline>
-  (function () {
-    if (window.__uwGivingLayout) return;
-    window.__uwGivingLayout = true;
-    // Hide the loading line once Virtuous has inserted its form.
-    var obs = new MutationObserver(function () {
-      document.querySelectorAll('.virtuous-form').forEach(function (el) {
-        if (el.querySelector('[data-rd-state], iframe, form, .raise-donors')) el.querySelector('.virtuous-loading')?.remove();
-      });
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
-    // If the form still has not drawn itself after 8 seconds, say so and
-    // offer the giving site as a button in the form's place.
-    setTimeout(function () {
-      document.querySelectorAll('.virtuous-loading').forEach(function (el) {
-        var text = el.querySelector('.virtuous-loading-text');
-        var link = el.querySelector('.virtuous-fallback');
-        if (text && text.dataset.slowText) text.innerHTML = text.dataset.slowText;
-        if (link) link.hidden = false;
-        el.classList.add('is-slow');
-      });
-    }, 8000);
-  })();
-</script>

@@ -29,8 +29,8 @@ const la = (key: string) => fallbackAttrs(locale, `nav.${key}`);
 // rather than mixing two languages in one label.
 const showPages = (key: string) =>
   ownsUiString(locale, 'nav.showPages')
-    ? fmt((t.nav as Record<string, string>).showPages, { name: label(key) })
-    : fmt(ui('en').nav.showPages ?? 'Show {name} pages', { name: (ui('en').nav as Record<string, string>)[key] ?? key });
+    ? fmt(t.nav.showPages, { name: label(key) })
+    : fmt(ui('en').nav.showPages, { name: (ui('en').nav as Record<string, string>)[key] ?? key });
 const href = (item: NavItem) => (item.external ? item.href! : localizePath(item.href!, locale));
 const current = (item: NavItem) => (!!item.href && !item.external && item.href === basePath ? 'page' : undefined);
 // On the home page the giving form is on the page itself: Give goes there,
@@ -110,7 +110,7 @@ const CHEVRON = 'm6 9 6 6 6-6';
         </ul>
       </nav>
 
-      <a href={giveHref} class="uw-btn uw-btn-give hdr-give">{(t.nav as Record<string, string>).giveNow ?? t.donate}</a>
+      <a href={giveHref} class="uw-btn uw-btn-give hdr-give">{t.nav.giveNow}</a>
 
       <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">
         <span class="sr-only" data-label-open>{t.menu}</span>
@@ -168,7 +168,7 @@ const CHEVRON = 'm6 9 6 6 6-6';
     position: sticky;
     top: 0;
     z-index: 40;
-    background: #fff;
+    background: var(--color-paper);
     border-bottom: 1px solid var(--color-line);
   }
   .site-header .hdr-row {
@@ -212,7 +212,7 @@ const CHEVRON = 'm6 9 6 6 6-6';
     position: absolute; top: 100%; inset-inline: 0; z-index: 50;
     height: calc(100vh - var(--header-h, 69px)); overflow-y: auto; overscroll-behavior: contain;
     padding: 8px var(--spacing-gutter) 40px;
-    background: #fff;
+    background: var(--color-paper);
     /* Closed: hidden at once. A delayed fade-out here made the panel flash
        (or, in a throttled background tab, stay) drawn open when the window
        shrank from the desktop bar to the panel layout. Opening still fades in. */
@@ -287,7 +287,7 @@ const CHEVRON = 'm6 9 6 6 6-6';
     .site-header:not([data-collapsed]) .nav-sub {
       position: absolute; top: calc(100% + 12px); inset-inline-start: -16px; z-index: 3;
       width: max-content; min-width: 220px; max-width: 360px; padding: 8px;
-      background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-raised);
+      background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-raised);
     }
     .site-header:not([data-collapsed]) .nav-item > .nav-sub::before {
       /* Bridge the gap so the pointer can travel to the panel. */

@@ -3,7 +3,6 @@
 // file (a download icon, the label in bold, the size under it). An optional
 // `aside` sits beside them on Mist, such as terms of use. Phones stack.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline, localizeHref } from '../../lib/md';
 import Section from '../ui/Section.astro';
 import Icon from '../ui/Icon.astro';
@@ -12,7 +11,6 @@ type Downloads = Extract<Block, { type: 'downloads' }>;
 interface Props {
   block: Downloads;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 ---
@@ -55,13 +53,13 @@ const { block, locale } = Astro.props;
   @media (min-width: 40rem) { .dl-files { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .dl-file {
     height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 22px;
-    border: 2px solid var(--color-inspire-100); border-radius: var(--radius-card, 20px);
+    border: 2px solid var(--color-inspire-100); border-radius: var(--radius-card);
     color: var(--color-ocean); text-decoration: none; transition: border-color 0.2s, background-color 0.2s;
   }
   .dl-file:hover { border-color: var(--color-ocean); background: var(--color-inspire-50); }
   .dl-label { font-size: 1.25rem; font-weight: 900; }
   .dl-note { font-size: 0.9375rem; color: var(--color-ink-muted); }
-  .dl-aside { background: var(--color-mist); border-radius: var(--radius-card, 20px); padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; }
+  .dl-aside { background: var(--color-mist); border-radius: var(--radius-card); padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; }
   .dl-aside-title { margin: 0; font-size: 1.375rem; line-height: 1.25; }
   .dl-aside-body { font-size: 1rem; line-height: 1.6; }
   .dl-aside-body :global(p + p), .dl-aside-body :global(p + ol), .dl-aside-body :global(ol + p) { margin-top: 0.75em; }

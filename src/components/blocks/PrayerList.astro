@@ -7,7 +7,6 @@
 // stay hidden and the requests read as plain cards.
 import { getCollection } from 'astro:content';
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { ui, formatDate, localizePath } from '../../i18n';
 import { basePathFor, splitId } from '../../lib/routes';
 import { md, mdInline } from '../../lib/md';
@@ -17,11 +16,9 @@ type PrayerList = Extract<Block, { type: 'prayerList' }>;
 interface Props {
   block: PrayerList;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const t = ui(locale);
-const s = t as Record<string, unknown>;
 const all = await getCollection('prayer');
 const bySlug = new Map<string, (typeof all)[number]>();
 for (const p of all) {
@@ -51,14 +48,14 @@ const items = entries.map(([slug, p]) => ({
 }));
 // `i` indexes `rest`; the featured request is position 0 of the full list.
 const isEarlier = (i: number) => keepEarlier && i + 1 >= limit;
-const earlierLabel = (s.earlierRequests as string) ?? 'Earlier requests';
+const earlierLabel = t.earlierRequests;
 const listId = `prayer-items-${stableId(JSON.stringify(block))}`;
 const [featured, ...rest] = items;
 const headingId = `prayer-list-${stableId(JSON.stringify(block))}`;
-const iPrayed = (s.iPrayed as string) ?? 'I prayed for this';
-const prayed = (s.prayed as string) ?? 'Prayed';
-const countOne = (s.prayedCountOne as string) ?? 'You prayed for 1 request';
-const countMany = (s.prayedCount as string) ?? 'You prayed for {count} requests';
+const iPrayed = t.iPrayed;
+const prayed = t.prayed;
+const countOne = t.prayedCountOne;
+const countMany = t.prayedCount;
 const showAll = limit > 0 && !onPrayPage;
 // A short id that is the same on every build (derived from the block).
 function stableId(text: string) {
@@ -151,17 +148,17 @@ function stableId(text: string) {
     flex: none;
     min-height: 56px;
     padding: 14px 30px;
-    border: 2px solid #fff;
+    border: 2px solid var(--color-paper);
     border-radius: var(--radius-button);
     background: transparent;
-    color: #fff;
+    color: var(--color-paper);
     font-family: var(--font-heading);
     font-size: 1.125rem;
     font-weight: 800;
     cursor: pointer;
   }
-  .pray-toggle-lg[aria-pressed='true'] { background: #fff; color: var(--color-ocean); }
-  .pray-toggle-lg:focus-visible { outline-color: #fff; }
+  .pray-toggle-lg[aria-pressed='true'] { background: var(--color-paper); color: var(--color-ocean); }
+  .pray-toggle-lg:focus-visible { outline-color: var(--color-paper); }
 </style>
 
 <script>

@@ -5,7 +5,6 @@
 // Open Bible Stories 30 paper pop-up that was cut from it. Phones stack the
 // three (the arrow points down).
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { mdInline, localizeHref } from '../../lib/md';
 import { sweetImageUrl } from '../../lib/sweet';
 import PaperStory from '../ui/PaperStory.astro';
@@ -14,7 +13,6 @@ type PopupHero = Extract<Block, { type: 'popupHero' }>;
 interface Props {
   block: PopupHero;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const o = block.original;
@@ -56,7 +54,7 @@ const o = block.original;
 <style>
   .ph-inner { display: flex; flex-direction: column; align-items: center; gap: clamp(32px, 4vw, 48px); padding-block: clamp(48px, 6vw, 72px) clamp(56px, 7vw, 88px); }
   .ph-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-  .ph-title { margin: 0; font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.02; font-weight: 900; color: #fff; text-wrap: balance; }
+  .ph-title { margin: 0; font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.02; font-weight: 900; color: var(--color-paper); text-wrap: balance; }
   .ph-lead { margin: 0; max-width: 760px; font-family: var(--font-serif); font-size: clamp(1.1875rem, 2vw, 1.5rem); line-height: 1.4; color: var(--color-inspire-100); text-wrap: pretty; }
   :global(html:not([data-script='latin'], [data-script='cyrillic'])) .ph-lead { font-family: var(--font-sans); }
 
@@ -74,15 +72,15 @@ const o = block.original;
 
   .ph-original, .ph-popup { margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   /* The original sits like a printed photo, turned a little. */
-  .ph-print { background: #fff; padding: 10px 10px 14px; border-radius: 6px; box-shadow: 0 18px 36px rgb(0 0 0 / 0.35); transform: rotate(-3deg); }
+  .ph-print { background: var(--color-paper); padding: 10px 10px 14px; border-radius: 6px; box-shadow: 0 18px 36px rgb(0 0 0 / 0.35); transform: rotate(-3deg); }
   .ph-print img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
   .ph-stage { border-radius: 20px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55); }
   .ph-stage :global(.paper-story) { border-radius: 20px; }
 
   figcaption { font-size: 0.875rem; line-height: 1.45; color: var(--color-inspire-100); text-align: center; }
   .ph-original figcaption { margin-top: 6px; }
-  figcaption :global(strong) { color: #fff; }
+  figcaption :global(strong) { color: var(--color-paper); }
   figcaption a { color: inherit; text-decoration: none; }
-  figcaption a:hover { color: #fff; text-decoration: underline; }
+  figcaption a:hover { color: var(--color-paper); text-decoration: underline; }
   @media (min-width: 64rem) { .ph-popup figcaption { text-align: start; } }
 </style>

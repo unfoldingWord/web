@@ -11,11 +11,11 @@ interface Props {
   locale: string;
 }
 const { locale } = Astro.props;
-const t = ui(locale) as any;
+const t = ui(locale);
 const badgeImages = { ecfa, ministrywatch } as const;
 ---
 
-<ul class="trust-seals" aria-label={t.footer?.trustSeals ?? 'Trust seals'}>
+<ul class="trust-seals" aria-label={t.footer.trustSeals}>
   {
     SITE.trust.map((b) => (
       <li>
@@ -34,5 +34,5 @@ const badgeImages = { ecfa, ministrywatch } as const;
 <style>
   .trust-seals { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
   .trust-seals a { display: block; border-radius: 999px; }
-  .trust-seals img { display: block; width: 56px; height: 56px; object-fit: contain; border-radius: 999px; background: #fff; }
+  .trust-seals img { display: block; width: 56px; height: 56px; object-fit: contain; border-radius: 999px; background: var(--color-paper); }
 </style>

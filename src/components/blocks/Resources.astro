@@ -8,7 +8,6 @@
 //                 the CC BY-SA badge. The first row starts open; a link
 //                 to an anchor inside a row (#TGLS) opens that row.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline, localizeHref } from '../../lib/md';
 import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -19,7 +18,6 @@ type Resources = Extract<Block, { type: 'resources' }>;
 interface Props {
   block: Resources;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const isExternal = (h: string) => /^https?:\/\//.test(h);
@@ -111,7 +109,7 @@ const byline = (m?: string) => (!m ? '' : /^by\s/i.test(m) ? ` by ${m.slice(3)}`
   /* Accordion groups that follow each other (or a video) read as one section. */
   :global(:is(.uw-acc-section, .uw-flow) + .uw-acc-section) { padding-top: 0; }
 
-  .res-list { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: #fff; }
+  .res-list { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper); }
   .res-list > li + li { border-top: 1px solid var(--color-line); }
   .res-row { display: flex; align-items: center; gap: 18px; padding: 18px 22px; color: var(--color-ink); text-decoration: none; }
   a.res-row:hover { background: var(--color-mist); color: var(--color-ink); }
@@ -135,8 +133,8 @@ const byline = (m?: string) => (!m ? '' : /^by\s/i.test(m) ? ` by ${m.slice(3)}`
   details[open] > .acc-q .acc-sign::after { transform: rotate(0deg); }
   .acc-a { padding: 0 0 22px; color: var(--color-ink-muted); }
   /* On an Ocean ground the rows are white text. */
-  :global(.on-dark) .acc-q, :global(.on-dark) .acc-sign { color: #fff; }
-  :global(.on-dark) .acc, :global(.on-dark) .acc-item { border-color: rgb(255 255 255 / 0.25); }
+  :global(.on-dark) .acc-q, :global(.on-dark) .acc-sign { color: var(--color-paper); }
+  :global(.on-dark) .acc, :global(.on-dark) .acc-item { border-color: color-mix(in srgb, var(--color-paper) 25%, transparent); }
   :global(.on-dark) .acc-a { color: var(--color-inspire-100); }
 </style>
 

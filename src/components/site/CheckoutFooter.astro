@@ -9,7 +9,7 @@ interface Props {
   locale: string;
 }
 const { locale } = Astro.props;
-const t = ui(locale) as any;
+const t = ui(locale);
 const footer = t.footer;
 const year = new Date().getFullYear();
 const legal = [
@@ -21,7 +21,7 @@ const legal = [
 
 <footer class="ck-ft mt-auto">
   <div class="container-page ck-ft-row">
-    <p>{t.nonprofitStatement ?? 'unfoldingWord® is a 501(c)3 non-profit, a member of the Evangelical Council for Financial Accountability (ECFA) and has achieved the GuideStar Platinum Seal of Transparency.'}</p>
+    <p>{t.nonprofitStatement}</p>
     <p>{fmt(footer.copyright, { year })} · <bdi dir="ltr">{SITE.addressDisplay}</bdi></p>
     <ul>
       {legal.map((l) => <li><a href={localizePath(l.href, locale)}>{l.label}</a></li>)}
@@ -30,7 +30,7 @@ const legal = [
 </footer>
 
 <style>
-  .ck-ft { border-top: 1px solid var(--color-line); background: #fff; }
+  .ck-ft { border-top: 1px solid var(--color-line); background: var(--color-paper); }
   .ck-ft-row { display: flex; flex-direction: column; gap: 6px; padding-block: 24px; font-size: 13px; line-height: 1.6; color: var(--color-ink-muted); }
   .ck-ft p { margin: 0; }
   .ck-ft ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; }

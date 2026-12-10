@@ -19,7 +19,7 @@ interface Props {
 }
 const { provider, id, hash, title, poster: posterPath, class: cls } = Astro.props;
 const { locale } = splitLocale(Astro.url.pathname);
-const t = ui(locale) as ReturnType<typeof ui> & { watchVideo?: string };
+const t = ui(locale);
 const watch = provider === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : `https://vimeo.com/${id}${hash ? `/${hash}` : ''}`;
 const embed = provider === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : `https://player.vimeo.com/video/${id}?${hash ? `h=${hash}&` : ''}autoplay=1&dnt=1`;
 // A `poster` from the content wins. Otherwise YouTube serves stills from its
@@ -38,7 +38,7 @@ const placeholder = !posterPath && !ytPoster;
       <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-ocean transition group-hover:bg-ocean-700">
         <svg viewBox="0 0 24 24" class="size-[18px] text-white rtl:-scale-x-100" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
       </span>
-      <span>{t.watchVideo ?? 'Watch the video'}</span>
+      <span>{t.watchVideo}</span>
     </span>
     <span class="sr-only" lang={byCode(locale).tag}>{fmt(t.playVideo, { title })}</span>
   </a>

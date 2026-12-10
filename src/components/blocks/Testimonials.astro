@@ -28,7 +28,6 @@
 // `layout: circle` hands the block to VoicesCircle.astro instead (portraits
 // in a ring, one voice at a time).
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline, localizeHref } from '../../lib/md';
 import { addQuoteMarks, stripQuoteMarks } from '../../lib/quoteMarks';
 import { ui } from '../../i18n';
@@ -41,11 +40,10 @@ type Item = Testimonials['items'][number];
 interface Props {
   block: Testimonials;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
-const t = ui(locale) as ReturnType<typeof ui> & { showMoreVoices?: string };
-const moreLabel = t.showMoreVoices ?? 'Show more voices';
+const t = ui(locale);
+const moreLabel = t.showMoreVoices;
 // Phones: two. md up: `visible` (all when unset).
 const n = block.items.length;
 const wideCount = Math.min(block.visible ?? n, n);

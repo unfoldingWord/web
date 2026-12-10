@@ -439,27 +439,6 @@ const signup = z.object({
   imageAlt: z.string().optional(),
 }).refine(hasImageAlt, missingAlt);
 
-// ---------- home page blocks ----------
-// Home hero: crossfading background photos under a 50% Tech overlay.
-const heroSlideshow = z.object({
-  type: z.literal('heroSlideshow'),
-  title: z.string(),
-  subtitle: z.string().optional(),
-  body: z.string().optional(),
-  slides: z.array(z.object({ image: imagePath, imageAlt: z.string().trim().min(5, 'Describe each slide photo in imageAlt') })).min(1),
-  actions: z.array(action).default([]),
-});
-
-// Two columns of centered, bold statements. In each item `lead` is set
-// larger; `tone` picks Ocean (16px) or Inspire (20px) text.
-const statement = z.object({
-  type: z.literal('statement'),
-  columns: z.array(z.object({
-    tone: z.enum(['ocean', 'inspire']).default('ocean'),
-    items: z.array(z.object({ lead: z.string(), text: z.string() })).min(1),
-  })).min(1).max(2),
-});
-
 // Testimonial slider: photo beside a title and quote, one at a time.
 const testimonials = z.object({
   type: z.literal('testimonials'),
@@ -490,16 +469,6 @@ const testimonials = z.object({
     image: imagePath.optional(),
     imageAlt: z.string().optional(),
   }).refine(hasImageAlt, missingAlt).refine((it) => Boolean(it.body?.trim() || it.quote?.trim()), { message: 'A testimonial needs a body or a quote', path: ['quote'] })).min(1),
-});
-
-// A row of partner logos that scrolls sideways (static when the visitor
-// prefers reduced motion).
-const logoMarquee = z.object({
-  type: z.literal('logoMarquee'),
-  title: z.string(),
-  titleImage: imagePath.optional(),
-  titleImageAlt: z.string().optional(),
-  logos: z.array(z.object({ image: imagePath, alt: z.string().trim().min(2), href: href.optional() })).min(1),
 });
 
 
@@ -635,7 +604,7 @@ const downloads = z.object({
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
-  heroSlideshow, statement, testimonials, logoMarquee,
+  testimonials,
   scrollStory, portfolioGrid, portfolioNav, takeaway, pillars, beforeAfter, giveBand, logoGrid,
   popupHero, downloads,
 ]);

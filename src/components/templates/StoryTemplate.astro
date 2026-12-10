@@ -26,7 +26,6 @@ const { route, crumbs } = Astro.props;
 const entry = route.entry as CollectionEntry<'stories'>;
 const d = entry.data;
 const t = ui(route.locale);
-const s = t as Record<string, unknown>;
 const { Content } = await render(entry);
 const url = new URL(route.path, SITE.url).href;
 const og = new URL((await getImage({ src: img(d.image), width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, SITE.url).href;
@@ -36,12 +35,12 @@ const region = regions[d.region] ?? d.region;
 // Reading time at 230 words a minute, from the Markdown without tags.
 const words = (entry.body ?? '').replace(/<[^>]+>/g, ' ').replace(/[#>*_`[\]()!-]/g, ' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 230));
-const readTime = fmt((s.minuteRead as string) ?? '{n} minute read', { n: minutes });
+const readTime = fmt(t.minuteRead, { n: minutes });
 
 const PF_NAMES: Record<string, string> = { transformation: 'Transformation', innovation: 'Innovation', catalyzation: 'Catalyzation', equippingPartners: 'Equipping Partners' };
 const pf = d.portfolio ? portfolio(d.portfolio) : undefined;
 const pfName = pf ? ((t.nav as Record<string, string>)[pf.navKey] ?? PF_NAMES[pf.navKey]) : undefined;
-const security = (t.footer as Record<string, string> | undefined)?.security ?? 'Names, locations, and images may have been altered or obscured for security purposes.';
+const security = t.footer.security;
 
 // Related: the three stories the editor listed in `related`; otherwise the
 // newest stories from the same region first, then the newest of the rest.
@@ -95,7 +94,7 @@ const jsonLd = [
           {pf && <span class:list={['pf-chip', `pf-${pf.key}`]}>{pfName}</span>}
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href={localizePath('/pray/', route.locale)} class="uw-btn uw-btn-secondary">{(s.prayForThisWork as string) ?? 'Pray for this work'}</a>
+          <a href={localizePath('/pray/', route.locale)} class="uw-btn uw-btn-secondary">{t.prayForThisWork}</a>
           <a href={localizePath('/give/', route.locale)} class="uw-btn uw-btn-give">{t.donate}</a>
         </div>
       </div>
@@ -107,7 +106,7 @@ const jsonLd = [
     related.length > 0 && (
       <section class="bg-mist py-[var(--spacing-section)]" aria-labelledby="keep-reading">
         <div class="container-page flex flex-col gap-9">
-          <h2 id="keep-reading">{(s.keepReading as string) ?? 'Keep reading'}</h2>
+          <h2 id="keep-reading">{t.keepReading}</h2>
           <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((x) => (
               <li>
