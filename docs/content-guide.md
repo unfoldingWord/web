@@ -380,6 +380,17 @@ sits off-centre in the round portrait.
 The giving block takes `designation`: one line beside the form saying where the gift goes by
 default.
 
+### popupHero — "Make something new" (Sweet Publishing page)
+`title` (the page's h1), `body` (one line in PT Serif), `original` (`sweetImage`, a Sweet
+Publishing image name such as `41_Mk_06_13_RG`; `alt`; `caption`; optional `href`) and
+`popupCaption`. The original sits like a printed photo with an arrow to the Open Bible Stories 30
+paper pop-up, which was cut from it. The pop-up (`src/components/ui/PaperStory.astro`, from
+openbiblestories.org) plays once when it scrolls into view; one per page.
+
+### downloads — files to download
+`title`, `body`, `files: [{label, note, href}]` (`note` is the size, e.g. "4GB zip file") and
+an optional `aside: {title, body}` beside them, such as terms of use. Takes an `id`.
+
 ### giveBand — the closing give section
 `title`, `body`, `action`, `image`, `imageAlt`. Pages get one automatically (see above).
 

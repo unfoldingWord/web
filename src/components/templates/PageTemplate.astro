@@ -31,6 +31,7 @@ const hasBody = Boolean(entry.body?.trim());
 const firstIsHero =
   d.sections[0]?.type === 'hero' ||
   d.sections[0]?.type === 'heroSlideshow' ||
+  d.sections[0]?.type === 'popupHero' ||
   d.sections.some((s) => s.type === 'giving' && s.variant === 'landing');
 const url = new URL(route.path, SITE.url).href;
 const isHome = route.basePath === '/';

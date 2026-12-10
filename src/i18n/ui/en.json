@@ -196,5 +196,9 @@
   "givingFormFallbackAction": "Give at give.unfoldingword.org",
   "previousVoice": "Previous voice",
   "nextVoice": "Next voice",
-  "voiceCount": "{n} of {total}"
+  "voiceCount": "{n} of {total}",
+  "paperStoryLabel": "Paper cut-out scenes from Open Bible Stories 30: Jesus and his disciples cross the lake by boat, a crowd is waiting on the shore, and Jesus steps out to be with the people.",
+  "paperStoryPause": "Pause the animation",
+  "paperStoryPlay": "Play the animation",
+  "paperStoryReplay": "Play the story again"
 }

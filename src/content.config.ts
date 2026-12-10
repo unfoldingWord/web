@@ -595,11 +595,47 @@ const logoGrid = z.object({
   logos: z.array(z.object({ image: imagePath, alt: z.string().trim().min(2), href: href.optional() })).min(1),
 });
 
+// The Sweet Publishing page's opening: a heading, then one original Sweet
+// Publishing illustration with an arrow to the Open Bible Stories 30 paper
+// pop-up that was made from it ("make something new").
+const popupHero = z.object({
+  type: z.literal('popupHero'),
+  title: z.string(),
+  // One line under the heading, in PT Serif.
+  body: z.string().optional(),
+  original: z.object({
+    // A Sweet Publishing image name, e.g. 41_Mk_06_13_RG.
+    sweetImage: z.string().regex(/^\d{2}_[A-Za-z0-9]+_\d+_[0-9a-z]+_RG$/, 'Use a Sweet Publishing image name like 41_Mk_06_13_RG'),
+    alt: z.string().trim().min(5, 'Describe the illustration in alt'),
+    caption: z.string(),
+    // Optional link from the caption (e.g. the book's page).
+    href: href.optional(),
+  }),
+  popupCaption: z.string(),
+});
+
+// Files to download (zip files), with an optional box beside them, such as
+// terms of use.
+const downloads = z.object({
+  type: z.literal('downloads'),
+  id: z.string().optional(),
+  title: z.string(),
+  body: z.string().optional(),
+  files: z.array(z.object({
+    label: z.string(),
+    // Size or format, e.g. "4GB zip file".
+    note: z.string().optional(),
+    href,
+  })).min(1),
+  aside: z.object({ title: z.string(), body: z.string() }).optional(),
+});
+
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
   heroSlideshow, statement, testimonials, logoMarquee,
   scrollStory, portfolioGrid, portfolioNav, takeaway, pillars, beforeAfter, giveBand, logoGrid,
+  popupHero, downloads,
 ]);
 export type Block = z.infer<typeof block>;
 
