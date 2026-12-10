@@ -39,7 +39,7 @@
   "notFoundHome": "Go to the home page",
   "givingFormLoading": "Loading the secure giving form…",
   "givingFormFallback": "If the giving form does not load, you can give at {link}.",
-  "secureGiving": "Secure giving powered by Virtuous",
+  "secureGiving": "Secure giving",
   "taxDeductible": "unfoldingWord is a 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law.",
   "contactFormName": "Name",
   "contactFormEmail": "Email",
@@ -202,5 +202,7 @@
   "paperStoryPlay": "Play the animation",
   "paperStoryReplay": "Play the story again",
   "pauseLogos": "Pause the moving logos",
-  "playLogos": "Play the moving logos"
+  "playLogos": "Play the moving logos",
+  "questionsCall": "Questions?",
+  "nonprofitStatement": "unfoldingWord® is a 501(c)3 non-profit, a member of the Evangelical Council for Financial Accountability (ECFA) and has achieved the GuideStar Platinum Seal of Transparency."
 }

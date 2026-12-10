@@ -12,7 +12,10 @@
 // screen, and the text and photo follow it.
 //
 // `variant: landing` (give/* pages): the title is the page's h1. The
-// landing header and footer come from Base.astro (template: giving).
+// checkout header and footer come from Base.astro (template: giving). On a
+// landing the tagline follows the photo (unless there is a partner logo), and
+// the trust seals and `contact` sit under the form in its column, so the
+// page is one screen of text, photo and form with nothing leading away.
 // `partnerLogo` and `tagline` sit above the title (GivingTuesday).
 // `contact` adds a white panel with the contact text under both columns,
 // inside the same Mist section (no extra full-padding section).
@@ -29,6 +32,7 @@ import { SITE } from '../../lib/site';
 import { md, mdInline } from '../../lib/md';
 import { ui, fmt } from '../../i18n';
 import Picture from '../ui/Picture.astro';
+import TrustSeals from '../ui/TrustSeals.astro';
 import VirtuousListener from '../ui/VirtuousListener.astro';
 
 type Giving = Extract<Block, { type: 'giving' }>;
@@ -41,6 +45,9 @@ const { block, locale } = Astro.props;
 const t = ui(locale);
 const landing = block.variant === 'landing';
 const Heading = landing ? 'h1' : 'h2';
+// The tagline sits above the title beside a partner logo; on a landing
+// without one it closes the text column, after the photo.
+const taglineLast = landing && !block.partnerLogo && Boolean(block.tagline);
 const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org</a>`;
 // Shown in the form's place when the embed has not drawn itself after 8s.
 const slowText = fmt(t.givingFormFallback, { link: '<bdi dir="ltr">give.unfoldingword.org</bdi>' });
@@ -56,14 +63,14 @@ const titleHtml = block.title
   <div class="giving-row container-page flex flex-wrap items-start gap-x-16 gap-y-12">
     <div class="giving-pitch flex min-w-0 flex-[999_1_520px] flex-col gap-6">
       {
-        (block.partnerLogo || block.tagline) && (
+        (block.partnerLogo || (block.tagline && !taglineLast)) && (
           <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
             {block.partnerLogo && (
               <div class="rounded-small border border-line bg-white px-4 py-2.5">
                 <Picture path={block.partnerLogo} alt={block.partnerLogoAlt ?? ''} sizes="180px" widths={[180, 360]} class="!h-10 !w-auto" />
               </div>
             )}
-            {block.tagline && <p class="text-[15px] font-semibold text-ink-muted" set:html={mdInline(block.tagline, locale)} />}
+            {block.tagline && !taglineLast && <p class="text-[15px] font-semibold text-ink-muted" set:html={mdInline(block.tagline, locale)} />}
           </div>
         )
       }
@@ -76,9 +83,11 @@ const titleHtml = block.title
           </div>
         )
       }
+      {taglineLast && <p class="giving-tagline" set:html={mdInline(block.tagline!, locale)} />}
     </div>
 
-    <div class="giving-card flex w-full min-w-0 flex-[1_1_420px] flex-col rounded-media bg-white p-5 shadow-raised sm:p-9">
+    <div class="giving-side flex w-full min-w-0 flex-[1_1_420px] flex-col gap-7">
+    <div class="giving-card flex flex-col rounded-media bg-white p-5 shadow-raised sm:p-9">
       <div class="virtuous-form" data-virtuous-embed data-form-id={block.formId}>
         <div class="virtuous-loading">
           <p class="virtuous-loading-text" role="status" data-slow-text={slowText}>{t.givingFormLoading}</p>
@@ -95,9 +104,23 @@ const titleHtml = block.title
         <noscript><style>.virtuous-loading { display: none !important; }</style><p set:html={fmt(t.givingFormFallback, { link: fallbackLink })} /></noscript>
       </div>
     </div>
+    {
+      landing && (
+        <div class="giving-after flex flex-col gap-4 px-1 sm:px-2">
+          <TrustSeals locale={locale} />
+          {block.contact && (
+            <div role="region" aria-labelledby="giving-contact-title" class="flex flex-col gap-1">
+              <h2 id="giving-contact-title" class="text-[15px] font-extrabold text-ocean">{block.contact.title}</h2>
+              <div class="giving-contact-body giving-contact-small prose" set:html={md(block.contact.body, locale)} />
+            </div>
+          )}
+        </div>
+      )
+    }
+    </div>
 
     {
-      block.contact && (
+      !landing && block.contact && (
         <div class="flex w-full flex-[1_1_100%] flex-col gap-2 rounded-media bg-white p-6 sm:p-8" role="region" aria-labelledby="giving-contact-title">
           <h2 id="giving-contact-title" class="text-h4">{block.contact.title}</h2>
           <div class="giving-contact-body prose" set:html={md(block.contact.body, locale)} />
@@ -117,6 +140,12 @@ const titleHtml = block.title
   .giving-title :global(small) { display: block; margin-top: 0.3em; font-size: 0.55em; line-height: 1.2; }
   .giving-body { max-width: 29em; color: var(--color-ink-muted); font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
   .giving-contact-body { color: var(--color-ink-muted); }
+  .giving-tagline { margin: 0; max-width: 40em; font-size: 15px; line-height: 1.6; color: var(--color-ink-muted); }
+  /* Under the form: the contact text at a supporting size; its last
+     paragraph (a notice such as the Iran one) smaller still. */
+  .giving-contact-small { font-size: 14px; line-height: 1.6; }
+  .giving-contact-small :global(p) { margin: 0 0 0.5em; }
+  .giving-contact-small :global(p:last-child:not(:first-child)) { font-size: 12.5px; margin-top: 0.75em; }
 
   /* The min-height holds the form's place while it loads. */
   .virtuous-form {
@@ -171,17 +200,19 @@ const titleHtml = block.title
     .giving-row { row-gap: 24px; }
     .giving-pitch { display: contents; }
     .giving-pitch > * { flex: 1 1 100%; min-width: 0; }
-    .giving-card { margin-top: 24px; }
+    .giving-side { margin-top: 24px; }
     .giving-photo { order: 1; margin-top: 24px; }
+    .giving-tagline { order: 1; }
     .giving-row > [role='region'] { order: 2; }
   }
   /* Phones: the card follows the title directly (it is what "Give now"
      comes for), then the text and the photo. Nothing in the text takes
      focus, so the tab order still matches what is seen. */
   @media (width < 48rem) {
-    .giving-card { margin-top: 0; }
+    .giving-side { margin-top: 0; }
     .giving-body { order: 1; margin-top: 8px; }
     .giving-photo { order: 2; margin-top: 0; }
+    .giving-tagline { order: 2; }
     .giving-row > [role='region'] { order: 3; }
   }
   /* Small phones: a little less card padding. */

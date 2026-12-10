@@ -1,0 +1,38 @@
+---
+// The three trust seals (ECFA, Candid, MinistryWatch) as a row of linked
+// 56px badges, from SITE.trust: the same seals as the site footer.
+import { Image } from 'astro:assets';
+import { SITE } from '../../lib/site';
+import { ui } from '../../i18n';
+import ecfa from '../../assets/images/brand/ecfa-seal.png';
+import ministrywatch from '../../assets/images/brand/ministrywatch-2026.jpg';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = ui(locale) as any;
+const badgeImages = { ecfa, ministrywatch } as const;
+---
+
+<ul class="trust-seals" aria-label={t.footer?.trustSeals ?? 'Trust seals'}>
+  {
+    SITE.trust.map((b) => (
+      <li>
+        <a href={b.href} target={b.newTab ? '_blank' : undefined} rel={b.newTab ? 'noopener' : undefined} title={b.label}>
+          {b.badge in badgeImages ? (
+            <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt={b.alt} widths={[56, 112]} sizes="56px" loading="lazy" />
+          ) : (
+            <img src={b.badge} alt={b.alt} width="56" height="56" loading="lazy" decoding="async" />
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .trust-seals { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .trust-seals a { display: block; border-radius: 999px; }
+  .trust-seals img { display: block; width: 56px; height: 56px; object-fit: contain; border-radius: 999px; background: #fff; }
+</style>

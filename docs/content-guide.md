@@ -214,6 +214,12 @@ When a page's design changes, keep the form id its old giving block or button us
 ```
 The block renders its own `id="give-form"`, so a hero button can link to `#give-form`.
 
+Giving pages (`template: giving`) are checkout pages: their header has only the logo, "Secure
+giving" and the phone number, and their footer is one line with the legal links, so nothing leads
+away from the gift. With `variant: landing` the `tagline` follows the photo (unless there is a
+`partnerLogo`), and the trust seals and `contact` sit under the form. Keep other sections off
+these pages unless they help someone give.
+
 ### faq — questions and answers (adds FAQPage schema)
 ```yaml
 - type: faq
