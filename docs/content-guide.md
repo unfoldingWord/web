@@ -43,6 +43,12 @@ portfolios (see `src/lib/portfolios.ts`). Every standard page ends with the give
 `giveBand: false` to leave it out (giving pages and pages with a giving form or give band
 never get a second one).
 
+A page with a `portfolio` also gets that portfolio's **pop-up giving form**: a Give button in the
+page that links to the portfolio's giving page (the hero's button, the give band) opens the form
+over the page instead of leaving it. Which Virtuous form it shows is set per portfolio in
+`src/lib/portfolios.ts` (`formPage`, the giving page whose form it reuses). A portfolio without
+one shows a sample form until Virtuous has a form for it.
+
 ## Look and feel
 
 The site follows the design system in `docs/design-system/` (`README.md` is the spec). In short:

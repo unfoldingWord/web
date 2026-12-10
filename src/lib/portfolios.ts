@@ -13,15 +13,21 @@ export interface Portfolio {
   /** Interface-string key under nav (src/i18n/ui/*.json). */
   navKey: string;
   href: string;
-  /** Where "Give to this portfolio" goes. */
+  /** Where "Give to this portfolio" goes. On a page of the portfolio, a
+   *  link to it inside the page opens the pop-up giving form instead
+   *  (src/components/site/GiveDialog.astro). */
   giveHref: string;
+  /** The giving page whose Virtuous form the pop-up shows (its English
+   *  content id under src/content/pages/en/). Without one the pop-up shows
+   *  a sample form until Virtuous has a form for the portfolio. */
+  formPage?: string;
 }
 
 export const PORTFOLIOS: Portfolio[] = [
-  { key: 'transformation', navKey: 'transformation', href: '/transformation/', giveHref: '/give/wbwn/' },
+  { key: 'transformation', navKey: 'transformation', href: '/transformation/', giveHref: '/give/wbwn/', formPage: 'give/wbwn' },
   { key: 'innovation', navKey: 'innovation', href: '/innovation/', giveHref: '/innovation/#give' },
   { key: 'catalyzation', navKey: 'catalyzation', href: '/catalyzation/', giveHref: '/give/' },
-  { key: 'equipping', navKey: 'equippingPartners', href: '/give/', giveHref: '/give/' },
+  { key: 'equipping', navKey: 'equippingPartners', href: '/give/', giveHref: '/give/', formPage: 'give' },
 ];
 
 export const portfolio = (key: PortfolioKey) => PORTFOLIOS.find((p) => p.key === key)!;
