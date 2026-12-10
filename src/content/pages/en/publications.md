@@ -132,7 +132,7 @@ sections:
 
       We make it our goal to equip people like you to translate the Bible and other biblical content from a language you know into your own language. We have trained and helped translators in hundreds of translation projects. We are creating translation training materials, translation helps, source texts, and computer programs that will help you in this process.
 
-      This document is a quick guide to help you know how to start on your translation project and continue it on to completion. We recommend you read all the way through this document, ignoring the links, to get an overview of the process, then come back later to follow the links as needed for more detail. For a more thorough treatment of these subjects, please read [translationAcademy](/for-translators/training/#UTA).
+      This document is a quick guide to help you know how to start on your translation project and continue it on to completion. We recommend you read all the way through this document, ignoring the links, to get an overview of the process, then come back later to follow the links as needed for more detail. For a more thorough treatment of these subjects, please read [translationAcademy](https://git.door43.org/unfoldingWord/en_ta/releases/download/v91/en_ta_v91.pdf).
   - title: Free Translate License
     description: |-
       Download the [Free Translate 2.0 International Public License](https://www.dropbox.com/s/9g19oyyvwppx1oa/Free-Translate-2.0-International.pdf?dl=1).

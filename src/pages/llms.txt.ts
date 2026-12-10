@@ -8,8 +8,8 @@ import { SITE } from '../lib/site';
 const SECTIONS: { title: string; match: (p: string) => boolean }[] = [
   { title: 'About unfoldingWord', match: (p) => /^\/(about|vision-mission|statement-of-faith|our-core-values|leadership|our-team|financial-information|careers|contact)\//.test(p) },
   { title: 'Strategy: Church-Centric Bible Translation', match: (p) => p.startsWith('/ccbt/') },
-  { title: 'What we do', match: (p) => /^\/(overview|wbwn|tools-technology|strategic-language-resources|obs|open-bible-stories|catalyzation|translationcore|bt-servant|global-regional-forums|publications)\//.test(p) },
-  { title: 'For Bible translators', match: (p) => p.startsWith('/for-translators/') || p.startsWith('/sweet-publishing/') },
+  { title: 'What we do', match: (p) => /^\/(overview|transformation|innovation|wbwn|obs|open-bible-stories|catalyzation|translationcore|bt-servant|global-regional-forums|publications)\//.test(p) },
+  { title: 'For Bible translators', match: (p) => p.startsWith('/sweet-publishing/') },
   { title: 'Give', match: (p) => p.startsWith('/give/') || p === '/planned-giving/' || p === '/charitable-solicitation-disclosures/' },
   { title: 'Stories from the field', match: (p) => p.startsWith('/stories/') },
   { title: 'Prayer', match: (p) => p === '/pray/' || p.startsWith('/prayer-request/') },
