@@ -468,8 +468,17 @@ const testimonials = z.object({
   visible: z.number().int().positive().optional(),
   // A link under the voices (e.g. to all stories).
   more: z.object({ label: z.string(), href }).optional(),
+  // grid: cards in rows. circle: portraits in a ring around one voice at a
+  // time (the home page).
+  layout: z.enum(['grid', 'circle']).default('grid'),
   items: z.array(z.object({
     title: z.string(),
+    // circle: one sentence of the person's own words, copied exactly, shown
+    // large in the middle of the ring. Defaults to the first sentence.
+    pull: z.string().optional(),
+    // circle: where the face sits in the photo, as CSS object-position
+    // (e.g. '60% 20%'). Default '50% 25%'.
+    imagePosition: z.string().optional(),
     // Narration about the person, in our voice (sans). Optional when the
     // whole entry is the person's own words.
     body: z.string().optional(),

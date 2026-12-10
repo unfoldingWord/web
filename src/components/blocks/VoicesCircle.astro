@@ -1,0 +1,338 @@
+---
+// Voices from the field, "The Circle": the voices' portraits sit in a ring,
+// like a church gathered around the Word, and one voice speaks at a time.
+// Choosing a face turns the ring until that person is at the top; one
+// sentence of their own words (`pull`) shows large in the middle, and their
+// name, role, our narration and their full words show beside the ring
+// (below it on phones).
+//
+// The portraits are a tab list (arrow keys, Home and End move between them);
+// "Previous" and "Next" buttons step through the voices too. Nothing moves on
+// its own. Without JavaScript the ring is left out and every voice shows,
+// one after another. Motion is off for visitors who ask for reduced motion.
+//
+// Used by Testimonials.astro when the block has `layout: circle`.
+import type { Block } from '../../content.config';
+import { md, mdInline, localizeHref } from '../../lib/md';
+import { addQuoteMarks, stripQuoteMarks } from '../../lib/quoteMarks';
+import { ui } from '../../i18n';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type Testimonials = Extract<Block, { type: 'testimonials' }>;
+type Item = Testimonials['items'][number];
+interface Props {
+  block: Testimonials;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefined>;
+const prevLabel = t.previousVoice ?? 'Previous voice';
+const nextLabel = t.nextVoice ?? 'Next voice';
+// "{n} of {total}"
+const countPattern = t.voiceCount ?? '{n} of {total}';
+
+const items = block.items;
+const n = items.length;
+const more = block.more?.label?.trim() && block.more.href ? block.more : undefined;
+
+const nameOf = (item: Item) => (item.name?.trim() ? item.name.trim() : undefined);
+// "Mart Green, Founder & CEO, Every Tribe Every Nation" → name and the rest.
+const splitWho = (s: string) => {
+  const text = s.trim();
+  const i = text.indexOf(',');
+  return i < 0 ? { name: text, rest: '' } : { name: text.slice(0, i).trim(), rest: text.slice(i + 1).trim() };
+};
+// The line in the middle of the ring: `pull`, else the first sentence of the
+// person's words (or of the narration when there are no quoted words).
+const pullOf = (item: Item) => {
+  if (item.pull?.trim()) return stripQuoteMarks(item.pull.trim());
+  const text = stripQuoteMarks((item.quote ?? item.body ?? '').trim());
+  const m = text.match(/^.+?[.!?](?=\s|$)/);
+  return m ? m[0] : text;
+};
+
+const id = stableId(JSON.stringify(block));
+const headingId = `vc-title-${id}`;
+function stableId(text: string) {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+const count = (i: number) => countPattern.replace('{n}', String(i + 1)).replace('{total}', String(n));
+---
+
+<section
+  class="vc section-y uw-grain-deep on-dark"
+  aria-labelledby={block.title ? headingId : undefined}
+  data-vc
+  data-count-pattern={countPattern}
+  style={`--n:${n};--turn:0`}
+>
+  <div class="container-page vc-layout">
+    {block.title && <h2 id={headingId} class="vc-head" set:html={mdInline(block.title, locale)} />}
+
+    <div class="vc-stage">
+      <div class="vc-center" aria-hidden="true">
+        {items.map((item, i) => <p class:list={['vc-pull', i === 0 && 'is-active']} set:html={addQuoteMarks(mdInline(pullOf(item), locale))} />)}
+      </div>
+      <div class="vc-ring" role="tablist" aria-label={block.title ? undefined : 'Voices'} aria-labelledby={block.title ? headingId : undefined}>
+        {
+          items.map((item, i) => {
+            const who = splitWho(nameOf(item) ?? item.title);
+            return (
+              <button
+                type="button"
+                role="tab"
+                class="vc-seat"
+                id={`vc-tab-${id}-${i}`}
+                aria-controls={`vc-panel-${id}-${i}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                aria-label={who.rest ? `${who.name}, ${who.rest}` : who.name}
+                style={`--i:${i}`}
+                data-i={i}
+              >
+                <span class="vc-face" style={item.imagePosition ? `--pos:${item.imagePosition}` : undefined}>
+                  {item.image ? (
+                    <Picture path={item.image} alt="" sizes="(min-width: 64rem) 140px, 96px" widths={[96, 160, 240]} fill />
+                  ) : (
+                    <span class="vc-initial">{who.name.charAt(0)}</span>
+                  )}
+                </span>
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div class="vc-panels">
+      {
+        items.map((item, i) => {
+          const name = nameOf(item);
+          const who = splitWho(name ?? item.title);
+          return (
+            <figure
+              class:list={['vc-panel', i === 0 && 'is-active']}
+              id={`vc-panel-${id}-${i}`}
+              role="tabpanel"
+              aria-labelledby={`vc-tab-${id}-${i}`}
+              data-name={who.name}
+            >
+              <figcaption class="vc-who">
+                <strong class="vc-name">{who.name}</strong>
+                {who.rest && <span class="vc-role">{who.rest}</span>}
+              </figcaption>
+              {name && <h3 class="vc-headline" set:html={mdInline(item.title, locale)} />}
+              {item.body?.trim() && <div class="vc-body" set:html={md(item.body, locale)} />}
+              {item.quote?.trim() && <blockquote class="vc-quote" set:html={addQuoteMarks(md(stripQuoteMarks(item.quote), locale))} />}
+            </figure>
+          );
+        })
+      }
+    </div>
+
+    <div class="vc-foot">
+      <div class="vc-controls" data-vc-controls hidden>
+        <button type="button" class="vc-step" data-vc-step="-1" aria-label={prevLabel}>
+          <Icon name="arrow-right" class="size-5 -scale-x-100 rtl:scale-x-100" />
+        </button>
+        <button type="button" class="vc-step vc-step-next" data-vc-step="1" aria-label={nextLabel}>
+          <Icon name="arrow-right" class="size-5 rtl:-scale-x-100" />
+        </button>
+        <span class="vc-count" data-vc-count aria-hidden="true">{count(0)}</span>
+      </div>
+      {
+        more && (
+          <a href={localizeHref(more.href, locale)} class="uw-more">
+            {more.label}
+            <Icon name="arrow-right" class="size-[18px] rtl:-scale-x-100" />
+          </a>
+        )
+      }
+      <p class="sr-only" aria-live="polite" data-vc-live></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vc { --ease: cubic-bezier(0.16, 1, 0.3, 1); --step: calc(360deg / var(--n)); --dur: 0.8s; }
+  @media (prefers-reduced-motion: reduce) { .vc { --dur: 0s; } }
+
+  /* Phones and tablets: heading, ring, the chosen voice, controls. From lg the
+     words sit on the left and the ring on the right. */
+  .vc-layout { display: grid; gap: 28px; grid-template-areas: 'head' 'stage' 'panels' 'foot'; }
+  .vc-head { grid-area: head; margin: 0; }
+  .vc-stage { grid-area: stage; }
+  .vc-panels { grid-area: panels; }
+  .vc-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  @media (min-width: 64rem) {
+    .vc-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas: 'head stage' 'panels stage' 'foot stage';
+      column-gap: clamp(40px, 5vw, 80px);
+      row-gap: 28px;
+      align-items: start;
+    }
+    .vc-stage { align-self: center; }
+  }
+
+  /* Without the script there is no ring: every voice shows in turn. */
+  .vc:not(.is-ready) .vc-stage { display: none; }
+  .vc:not(.is-ready) .vc-panels { display: flex; flex-direction: column; gap: 40px; }
+
+  /* ---------- the ring ---------- */
+  .vc-stage { position: relative; width: min(100%, 640px); aspect-ratio: 1; margin-inline: auto; container-type: inline-size;
+    /* The turning ring would otherwise widen the page on phones. */
+    overflow: clip; overflow-clip-margin: 12px; }
+  /* A faint guide circle through the portraits, the mark in the middle. */
+  .vc-stage::before {
+    content: ''; position: absolute; inset: 13cqi; border-radius: 999px;
+    border: 1px dashed rgb(112 201 204 / 0.35);
+  }
+  .vc-stage::after {
+    content: ''; position: absolute; inset: 30cqi; opacity: 0.07;
+    background: url(/brand/mark-512.png) no-repeat center / contain;
+  }
+  /* A point at the centre of the stage: turning it never widens the page. */
+  .vc-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(calc(var(--turn) * var(--step) * -1)); transition: transform var(--dur) var(--ease); }
+  .vc-seat {
+    --a: calc(var(--i) * var(--step));
+    position: absolute; left: 0; top: 0; width: 13cqi; height: 13cqi; margin: -6.5cqi 0 0 -6.5cqi;
+    padding: 0; border: 0; background: none; cursor: pointer; border-radius: 999px;
+    transform: rotate(var(--a)) translateY(-37cqi) rotate(calc(var(--a) * -1));
+  }
+  .vc-seat:focus { outline: none; }
+  /* The face turns back as the ring turns, so it always stays upright. */
+  .vc-face {
+    position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 999px;
+    background: var(--color-ocean-700);
+    border: 2px solid rgb(205 235 248 / 0.5);
+    transform: rotate(calc(var(--turn) * var(--step))) scale(1);
+    transition: transform var(--dur) var(--ease), border-color 0.3s, box-shadow 0.3s;
+  }
+  .vc-face :global(picture) { display: contents; }
+  .vc-face :global(img) { object-position: var(--pos, 50% 25%); filter: saturate(0.75) brightness(0.85); transition: filter 0.3s; }
+  .vc-seat:hover .vc-face :global(img) { filter: none; }
+  .vc-seat:hover .vc-face { border-color: var(--color-cultivate); }
+  .vc-seat[aria-selected='true'] .vc-face {
+    transform: rotate(calc(var(--turn) * var(--step))) scale(1.65);
+    border: 3px solid var(--color-kindle);
+    box-shadow: 0 0 0 6px rgb(229 157 51 / 0.18);
+  }
+  .vc-seat[aria-selected='true'] .vc-face :global(img) { filter: none; }
+  .vc-seat:focus-visible .vc-face { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+  .vc-initial { display: grid; place-items: center; height: 100%; font-weight: 900; font-size: 5cqi; color: #fff; }
+
+  /* One line of their words in the middle of the ring. */
+  .vc-center { position: absolute; inset: 27cqi 22cqi 22cqi; display: grid; place-items: center; text-align: center; }
+  .vc-pull {
+    grid-area: 1 / 1; margin: 0; font-family: var(--font-serif); color: #fff;
+    font-size: clamp(0.9375rem, 4.3cqi, 1.75rem); line-height: 1.3; text-wrap: balance;
+    opacity: 0; transform: translateY(8px); transition: opacity 0.45s, transform 0.6s var(--ease);
+  }
+  .vc-pull.is-active { opacity: 1; transform: none; transition-delay: 0.2s; }
+  @media (prefers-reduced-motion: reduce) { .vc-pull { transition: none; transform: none; } }
+  :global(html:not([data-script='latin'], [data-script='cyrillic'])) .vc-pull { font-family: var(--font-sans); }
+
+  /* ---------- the chosen voice ---------- */
+  /* One at a time once the script runs. From lg every voice keeps its place
+     in one cell, so the section is as tall as the longest and nothing below
+     it jumps when the voice changes. */
+  .vc.is-ready .vc-panel:not(.is-active) { display: none; }
+  @media (min-width: 64rem) {
+    .vc.is-ready .vc-panels { display: grid; }
+    .vc.is-ready .vc-panel { grid-area: 1 / 1; }
+    .vc.is-ready .vc-panel:not(.is-active) { display: flex; visibility: hidden; }
+  }
+  .vc-panel { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .vc.is-ready .vc-panel.is-active { animation: vc-in 0.5s var(--ease); }
+  @keyframes vc-in { from { opacity: 0; transform: translateY(10px); } }
+  @media (prefers-reduced-motion: reduce) { .vc.is-ready .vc-panel.is-active { animation: none; } }
+
+  .vc-who { display: flex; flex-direction: column; gap: 2px; }
+  .vc-name { font-size: 1.625rem; line-height: 1.2; font-weight: 900; color: #fff; }
+  .vc-role { font-size: 1rem; font-weight: 600; color: var(--color-cultivate); }
+  .vc-headline { margin: 4px 0 0; font-size: 1.125rem; line-height: 1.3; font-weight: 800; color: #fff; }
+  .vc-body { font-size: 1.0625rem; line-height: 1.6; color: var(--color-inspire-100); }
+  .vc-quote { margin: 0; font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.55; color: #fff; }
+  .vc-body, .vc-quote { max-width: 62ch; }
+  .vc-body :global(p + p), .vc-quote :global(p + p) { margin-top: 0.6em; }
+  .vc-quote :global(.qm-open) { margin-inline-start: -0.42em; }
+  :global(html:not([data-script='latin'], [data-script='cyrillic'])) .vc-quote { font-family: var(--font-sans); }
+
+  /* ---------- controls ---------- */
+  .vc-controls { display: flex; align-items: center; gap: 12px; }
+  .vc-controls[hidden] { display: none; }
+  .vc-step {
+    width: 52px; height: 52px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
+    border: 1px solid var(--color-cultivate); background: transparent; color: #fff;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .vc-step:hover { background: rgb(255 255 255 / 0.08); }
+  .vc-step-next { border-color: var(--color-kindle); background: var(--color-kindle); color: var(--color-tech); }
+  .vc-step-next:hover { background: var(--color-kindle-600); }
+  .vc-count { margin-inline-start: 8px; font-size: 0.9375rem; font-weight: 600; color: var(--color-inspire-100); font-variant-numeric: tabular-nums; }
+  .vc :global(.uw-more) { color: var(--color-cultivate); }
+  .vc :global(.uw-more:hover) { color: #fff; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vc]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const pulls = [...root.querySelectorAll<HTMLElement>('.vc-pull')];
+    const count = root.querySelector<HTMLElement>('[data-vc-count]');
+    const live = root.querySelector<HTMLElement>('[data-vc-live]');
+    const controls = root.querySelector<HTMLElement>('[data-vc-controls]');
+    const pattern = root.dataset.countPattern ?? '{n} of {total}';
+    const n = tabs.length;
+    if (!n) return;
+    let sel = 0;
+    let turn = 0;
+
+    const select = (next: number, { focus = false, announce = false } = {}) => {
+      next = ((next % n) + n) % n;
+      // Turn the shorter way round the ring.
+      let delta = (next - sel + n) % n;
+      if (delta > n / 2) delta -= n;
+      turn += delta;
+      sel = next;
+      root.style.setProperty('--turn', String(turn));
+      tabs.forEach((tab, i) => {
+        const on = i === sel;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p, i) => p.classList.toggle('is-active', i === sel));
+      pulls.forEach((p, i) => p.classList.toggle('is-active', i === sel));
+      const label = pattern.replace('{n}', String(sel + 1)).replace('{total}', String(n));
+      if (count) count.textContent = label;
+      if (announce && live) live.textContent = `${panels[sel]?.dataset.name ?? ''}, ${label}`;
+      if (focus) tabs[sel].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const rtl = getComputedStyle(root).direction === 'rtl';
+        const keys: Record<string, number> = {
+          ArrowRight: rtl ? -1 : 1, ArrowDown: 1, ArrowLeft: rtl ? 1 : -1, ArrowUp: -1,
+        };
+        if (e.key in keys) select(sel + keys[e.key], { focus: true });
+        else if (e.key === 'Home') select(0, { focus: true });
+        else if (e.key === 'End') select(n - 1, { focus: true });
+        else return;
+        e.preventDefault();
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-vc-step]').forEach((b) => {
+      b.addEventListener('click', () => select(sel + Number(b.dataset.vcStep), { announce: true }));
+    });
+
+    root.classList.add('is-ready');
+    if (controls) controls.hidden = false;
+  });
+</script>

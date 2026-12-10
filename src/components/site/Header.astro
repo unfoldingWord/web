@@ -182,7 +182,8 @@ const CHEVRON = 'm6 9 6 6 6-6';
     margin-inline: auto;
     padding: 10px var(--spacing-gutter);
   }
-  .site-header .hdr-logo { display: flex; align-items: center; flex: 0 0 auto; border-radius: 6px; }
+  /* The logo gives way first on narrow phones, so the Give button and menu fit. */
+  .site-header .hdr-logo { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; border-radius: 6px; }
   .site-header .hdr-logo img { display: block; height: 36px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
   [dir='rtl'] .site-header .hdr-logo img { object-position: right center; }
   @media (max-width: 400px) { .site-header .hdr-logo img { height: 30px; } }

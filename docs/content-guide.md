@@ -371,6 +371,12 @@ never put our narration inside `quote`. Add `name` (the person and place, e.g. "
 Sudan") when `title` is a headline rather than a name: the headline then sits above the quote
 and the name signs it. Write quotes without quotation marks; the page adds them.
 
+`layout: circle` (the home page) sets the portraits in a ring around one voice at a time, with
+"Previous"/"Next" buttons; `visible` is not used. Each item may add `pull`: one sentence of the
+person's own words, copied exactly (use … where you cut), shown large in the middle of the ring
+(the first sentence otherwise). `imagePosition` (e.g. `'60% 20%'`) moves the crop when a face
+sits off-centre in the round portrait.
+
 The giving block takes `designation`: one line beside the form saying where the gift goes by
 default.
 

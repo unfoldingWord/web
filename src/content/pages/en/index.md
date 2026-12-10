@@ -100,60 +100,74 @@ sections:
 
   - type: testimonials
     title: Voices from the field
-    visible: 5
+    layout: circle
     more: { label: Read more stories from the field, href: /stories/ }
     items:
       - title: 'Charles from Benin'
+        pull: 'Our people are story-crazy people.'
+        imagePosition: '60% 20%'
         image: home/field-charles.jpg
         imageAlt: 'A man in glasses and a patterned shirt speaking and gesturing on a lawn'
         body: 'Charles and his team are working on five strategic languages in which Islam has recently made inroads.'
         quote: 'Our people are story-crazy people. unfoldingWord® Open Bible Stories overcomes their hostility to the message of Christ. Also, churches working with unfoldingWord materials in local languages have experienced significant spiritual and numerical growth.'
       - title: 'Faster translations in South Sudan'
+        pull: 'With this tool, we can check three chapters in a day.'
         name: 'Ibrahim, South Sudan'
         image: home/field-ibrahim.jpg
         imageAlt: 'A smiling young man in a colorful patterned shirt in front of green foliage'
         body: 'Ibrahim from South Sudan says,'
         quote: 'Checking translations by hand is very slow. translationCore is the fastest Bible translation checking software that we have ever seen. With this tool, we can check three chapters in a day. Plus, we can check the accuracy of our work because it aligns our translation with the original languages.'
       - title: 'Pastor Tommy Lengkong'
+        pull: '…we must shift to the new paradigm of Church-Centric Bible Translation.'
         image: home/tommy-lengkong.jpg
         imageAlt: 'Pastor Tommy Lengkong in a yellow patterned batik shirt stands in front of a screen announcing a Southeast Asia regional CCBT gathering'
         body: 'Pastor Tommy Lengkong chairs the Indonesia Evangelical Alliance. The Alliance comprises 102 church denominations and 70 mission organizations.'
         quote: 'My experience at the Southeast Asia CCBT Forum has convinced me that we must shift to the new paradigm of Church-Centric Bible Translation.'
       - title: 'Rev. Tut Kony, Greater Reach Alliance, South Sudan'
+        pull: 'We see people coming to the Lord because they learn that God can hear their language.'
         image: home/rev-tut-kony.jpg
         imageAlt: 'Rev. Tut Kony, wearing glasses and a dark sweater, speaks into a microphone'
         quote: 'We see people coming to the Lord because they learn that God can hear their language. We’ve seen the impact and want to do every language in our nation.'
       - title: 'Mart Green, Founder & CEO, Every Tribe Every Nation'
+        pull: 'We won’t do it without the help of unfoldingWord.'
         image: home/mart-green.jpg
         imageAlt: 'Mart Green, wearing round glasses and a dark blazer, smiles against a warm beige backdrop'
         quote: 'I’m excited to share unfoldingWord with you. Since 1998, I’ve partnered with different agencies to say, “How do we make sure everybody gets God’s Word?” unfoldingWord has been an incredible partner in helping Every Tribe Every Nation and coming together with other agencies. Now, we have everybody working together to eradicate Bible poverty by 2033. We won’t do it without the help of unfoldingWord.'
       - title: 'Roy Peterson, Former President, American Bible Society'
+        pull: 'It’s happening!'
         image: home/roy-peterson.jpg
         imageAlt: 'Roy Peterson, smiling, in a purple sweater over a light blue collared shirt'
         quote: 'As someone who has worked in Scripture translation for decades, I can say with confidence that unfoldingWord’s Church-centric model is leading the way! They’re focused on both the transforming power of the church and the Scripture in their heart language. It’s happening! I wholeheartedly invite you to partner with them and join the epic story that God is writing around the world.'
       - title: 'Bobby Gruenewald, Founder & CEO, YouVersion'
+        pull: 'We’re honored to partner with them in this important work for the Kingdom.'
         image: home/bobby-gruenewald.jpg
         imageAlt: 'Bobby Gruenewald, smiling, in a dark polo shirt against a white background'
         quote: 'unfoldingWord is accelerating Bible translation and empowering local believers to bring Scripture to communities that have waited generations to hear God’s Word in their heart language. We’re honored to partner with them in this important work for the Kingdom.'
       - title: 'translationCore is Amazing Software!'
+        pull: 'I really praise God for whoever is behind translationCore!'
         name: 'Boaz (pseudonym), South Asia'
         image: home/field-boaz.jpg
         imageAlt: 'A smiling young man in an orange shirt and white scarf standing with folded arms in a green rice field'
         body: 'Boaz (pseudonym), from South Asia, wrote:'
         quote: 'I just started using unfoldingWord’s translationCore for my work. It’s amazing software! It makes repetitive tasks faster and lets me focus more on the content. I really praise God for whoever is behind translationCore!'
       - title: 'Amos from South Asia'
+        pull: 'Quality cannot depend only on the next consultant visit.'
+        imagePosition: '30% 20%'
         image: home/field-amos.jpg
         imageAlt: 'A man in a red plaid shirt with a shoulder bag standing in a sunlit city square'
         body: 'In minority language Bible translation, consultant access is limited. Time and resources are stretched. Quality cannot depend only on the next consultant visit. When used in a disciplined way, translationCore helps bridge that gap. It highlights key terms, exposes inconsistencies, and strengthens internal checking before external review.'
       - title: 'Geof Morin, Biblica'
+        pull: '…equipping the indigenous church to serve as God desires…'
         image: home/geof-morin.jpg
         imageAlt: 'Geof Morin, smiling, wearing glasses and a blue blazer in front of a dark wooden wall'
         quote: 'I’m so grateful that unfoldingWord is helping us identify those least-reached areas of need and equipping the indigenous church to serve as God desires and to reach that next person in places that have been closed to historic translation models in the past!'
       - title: 'John Chesnut, Wycliffe Bible Translators'
+        pull: 'It’s really a once-in-eternity opportunity that unfoldingWord is part of.'
         image: home/john-chesnut.jpg
         imageAlt: 'John Chesnut, smiling, in a navy blazer and checked shirt outdoors'
         quote: 'The movement of God’s global Church engaging in Bible Translation is not just a once-in-a-lifetime opportunity. It’s really a once-in-eternity opportunity that unfoldingWord is part of. It is a joy for Wycliffe to learn and journey with you all in this process.'
       - title: 'Siroos Torabi, Transform Iran'
+        pull: 'You do it once and use it 30 times!'
         image: home/field-siroos-torabi.jpg
         imageAlt: 'A smiling older man in a blue checked shirt, outdoors under trees'
         quote: 'To make a clear, accurate, and natural translation, you need to know a lot of things. The unfoldingWord translation Book Packages act like a consultant. Wherever you have a question, you refer to it and find your answer. Each Book Package is more than 3,000 pages. We are translating the Book Packages into Farsi, so the other 30 languages that need a Bible in Iran can use it. You do it once and use it 30 times! Using the unfoldingWord Book Packages is almost six times faster than the old translation method.'

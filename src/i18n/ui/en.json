@@ -193,5 +193,8 @@
   "storiesCountOne": "1 story",
   "earlierRequests": "Earlier requests",
   "storyPartOf": "Part {n} of {count}: {label}",
-  "givingFormFallbackAction": "Give at give.unfoldingword.org"
+  "givingFormFallbackAction": "Give at give.unfoldingword.org",
+  "previousVoice": "Previous voice",
+  "nextVoice": "Next voice",
+  "voiceCount": "{n} of {total}"
 }
