@@ -3,6 +3,7 @@ title: Iran
 description: Ninety-two million people remain unreached in Iran. Our partner Transform Iran is translating Open Bible Stories and the New Testament into strategic languages.
 ogImage: wbwn/iran.jpg
 portfolio: transformation
+giveBand: false
 sections:
 - type: hero
   variant: project

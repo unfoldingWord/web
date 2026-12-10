@@ -68,7 +68,7 @@ const giveBand = {
     ? { label: fmt((t.giveToPortfolio as string) ?? 'Give to {name}', { name: pfName ?? pf }), href: portfolioOf(pf).giveHref, style: 'give' as const }
     : { label: (t.giveNow as string) ?? 'Give now', href: '/give/', style: 'give' as const },
   image: 'home/give-boy-classroom.jpg',
-  imageAlt: 'A young boy in a checked school uniform looks back over his shoulder while seated among other children',
+  imageAlt: t.giveBandImageAlt as string,
 };
 
 // "In this section" beside the text of pages that belong to a menu group

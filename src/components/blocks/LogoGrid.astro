@@ -7,7 +7,8 @@
 // `layout: marquee` (the home page, as on the old site) runs the logos past in
 // one row instead, left to right on a loop. It stops while the pointer is over
 // it or a logo has keyboard focus, and a pause button below stops it for good.
-// With reduced motion it stands still and scrolls sideways by hand.
+// With reduced motion, or without script (so without the pause button), it
+// stands still and scrolls sideways by hand.
 import type { Block } from '../../content.config';
 import { md, mdInline, localizeHref } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
@@ -112,9 +113,13 @@ const playLabel = t.playLogos ?? 'Play the moving logos';
   /* ---------- marquee ---------- */
   .lm { position: relative; display: flex; flex-direction: column; gap: 12px; }
   /* The row fades out at both edges. */
-  .lm-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .lm-viewport { overflow: hidden; direction: ltr; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
   /* Two copies of the list side by side; moving by one copy's width loops. */
-  .lm-track { display: flex; width: max-content; direction: ltr; animation: lm-scroll var(--dur) linear infinite; }
+  .lm-track { display: flex; width: max-content; direction: ltr; }
+  /* It moves only once the script has put the pause button in place. */
+  .lm.is-live .lm-track { animation: lm-scroll var(--dur) linear infinite; }
+  .lm:not(.is-live) .lm-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .lm:not(.is-live) .lm-list[aria-hidden] { display: none; }
   .lm-list { display: flex; gap: var(--g); padding-inline-end: var(--g); margin: 0; list-style: none; }
   .lm { --g: 1rem; --t: 7.5rem; }
   @media (min-width: 40rem) { .lm { --g: 1.25rem; --t: 10rem; } }
@@ -134,7 +139,7 @@ const playLabel = t.playLogos ?? 'Play the moving logos';
   .lm.is-paused .lm-toggle .i-play { display: block; }
   /* Reduced motion: one still row that scrolls sideways by hand. */
   @media (prefers-reduced-motion: reduce) {
-    .lm-track { animation: none; }
+    .lm.is-live .lm-track { animation: none; }
     .lm-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
     .lm-list[aria-hidden] { display: none; }
     .lm-toggle { display: none !important; }
@@ -146,6 +151,7 @@ const playLabel = t.playLogos ?? 'Play the moving logos';
     const btn = root.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
     if (!btn) return;
     btn.hidden = false;
+    root.classList.add('is-live');
     btn.addEventListener('click', () => {
       const paused = root.classList.toggle('is-paused');
       btn.setAttribute('aria-label', (paused ? btn.dataset.labelPlay : btn.dataset.labelPause) ?? '');

@@ -20,7 +20,7 @@ const sides = [
 
 <section class="before-after on-dark bg-ocean-900">
   <div class="container-page flex max-w-[68.75rem] flex-col items-center gap-7 py-[var(--spacing-section)] text-center">
-    <div class="ba-toggle hidden gap-1 rounded-full border border-ocean-700 p-1" role="group">
+    <div class="ba-toggle hidden gap-1 rounded-full border border-ocean-700 p-1" role="group" aria-label={`${block.before.label} / ${block.after.label}`}>
       {
         sides.map((s) => (
           <button type="button" data-side={s.key} aria-pressed={s.key === 'after' ? 'true' : 'false'} class="min-h-12 rounded-full px-7 py-2.5 text-base font-extrabold">

@@ -47,7 +47,7 @@ const splitWho = (s: string) => {
 // person's words (or of the narration when there are no quoted words).
 const pullOf = (item: Item) => {
   if (item.pull?.trim()) return stripQuoteMarks(item.pull.trim());
-  const text = stripQuoteMarks((item.quote ?? item.body ?? '').trim());
+  const text = stripQuoteMarks((item.quote?.trim() || item.body || '').trim());
   const m = text.match(/^.+?[.!?](?=\s|$)/);
   return m ? m[0] : text;
 };

@@ -572,7 +572,7 @@ const beforeAfter = z.object({
   type: z.literal('beforeAfter'),
   before: z.object({ label: z.string(), figure: z.string(), text: z.string() }),
   after: z.object({ label: z.string(), figure: z.string(), text: z.string() }),
-  person: z.object({ name: z.string(), role: z.string().optional(), image: imagePath.optional(), imageAlt: z.string().optional() }).optional(),
+  person: z.object({ name: z.string(), role: z.string().optional(), image: imagePath.optional(), imageAlt: z.string().optional() }).refine(hasImageAlt, missingAlt).optional(),
 });
 
 // The closing give section: Ocean grain panel and a photo.
@@ -595,7 +595,7 @@ const logoGrid = z.object({
   titleImage: imagePath.optional(),
   titleImageAlt: z.string().optional(),
   logos: z.array(z.object({ image: imagePath, alt: z.string().trim().min(2), href: href.optional() })).min(1),
-});
+}).refine((g) => !g.titleImage || Boolean(g.titleImageAlt?.trim()), { message: 'The title image needs titleImageAlt text', path: ['titleImageAlt'] });
 
 // The Sweet Publishing page's opening: a heading, then one original Sweet
 // Publishing illustration with an arrow to the Open Bible Stories 30 paper

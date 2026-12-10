@@ -21,7 +21,13 @@ const { block, locale } = Astro.props;
 const tone = { muted: 'text-ink-muted', ocean: 'text-ocean', inspire: 'text-inspire-ink' } as const;
 const t = ui(locale);
 const n = block.parts.length;
-const uid = block.id ?? `scroll-story-${Math.random().toString(36).slice(2, 8)}`;
+// The same id on every build (as in Testimonials and VoicesCircle).
+const uid = block.id ?? `scroll-story-${stableId(JSON.stringify(block))}`;
+function stableId(text: string) {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
 // Spoken before each part's heading, so screen readers know the story has parts.
 const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part {n} of {count}: {label}', { n: i + 1, count: n, label });
 ---
@@ -135,6 +141,11 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
     const n = panes.length;
     const headings = [...track.querySelectorAll<HTMLElement>('.scroll-story-heading')];
     let raf = 0;
+    // Whether every part fits the pinned pane at this window size (checked
+    // once per size): when one does not, the story stays stacked, so no
+    // words or buttons are cut off.
+    let fitKey = '';
+    let fits = true;
     // In pinned mode only the current part is visible, and parts without a
     // link would never take focus: each part's heading joins the tab order
     // so Tab visits part 1, 2, 3 in turn. Stacked (and no-JS) needs no stop.
@@ -162,7 +173,6 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
         focusable(false);
         return;
       }
-      focusable(true);
       // The sticky site header (Header.astro sets --header-h) sits over the
       // top of the window: the pane pins just below it and fills the rest.
       const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
@@ -170,6 +180,17 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
       track.style.setProperty('--pane-h', `${paneH}px`);
       track.style.setProperty('--n', String(n));
       track.dataset.mode = 'pin';
+      const key = `${window.innerWidth}x${window.innerHeight}x${headerH}`;
+      if (key !== fitKey) {
+        fitKey = key;
+        fits = panes.every((pane) => pane.scrollHeight <= pane.clientHeight + 1);
+      }
+      if (!fits) {
+        delete track.dataset.mode;
+        focusable(false);
+        return;
+      }
+      focusable(true);
       const rect = track.getBoundingClientRect();
       const dist = rect.height - paneH;
       const p = Math.max(0, Math.min(0.999, dist > 0 ? (headerH - rect.top) / dist : 0));
@@ -180,8 +201,11 @@ const partOf = (i: number, label: string) => fmt((t as any).storyPartOf ?? 'Part
     // Every part stays in the accessibility tree and the tab order (hidden
     // panes are only transparent). When focus moves into a part that is not
     // on screen, scroll the window to the point where that part is current.
+    // Keyboard focus only: a pointer press also focuses the link under it,
+    // and moving the page then would take the link out from under the click.
     track.addEventListener('focusin', (e) => {
       if (track.dataset.mode !== 'pin') return;
+      if (!(e.target as HTMLElement).matches(':focus-visible')) return;
       const pane = (e.target as HTMLElement).closest<HTMLElement>('.scroll-story-pane');
       if (!pane) return;
       const pin = track.querySelector<HTMLElement>('.scroll-story-pin');
