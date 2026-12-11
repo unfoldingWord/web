@@ -114,8 +114,8 @@ export const NAV: NavItem[] = [
   // The header follows the menu unfoldingword.org had before November 2026
   // (Internet Archive, 15 April to 11 October 2026): About, Get Involved,
   // Contact Us and Give Now, plus What We Do for the four portfolios. Its
-  // For Translators menu was dropped: the Innovation page presents the
-  // tools. Each dropdown opens with its landing page.
+  // For Translators menu and pages were dropped: the Innovation page
+  // replaces them. Each dropdown opens with its landing page.
   {
     key: 'whatWeDo',
     children: [

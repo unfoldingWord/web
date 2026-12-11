@@ -1,9 +1,8 @@
 ---
 // Page-opening block (docs/design-system/designs). Variants:
-//   home      — Ocean grain panel: the brand mark behind a person cut out
-//               from their photo (`cutout`), the Inspire headline beside it.
-//               On phones the photo half is short (300–340px) so the
-//               headline and both buttons fit the first screen.
+//   home      — the photograph at full size on a Deep Ocean ground, the
+//               words on its calm side (beside it on desktop, under it on
+//               phones). Nothing is drawn over the person.
 //   portfolio — the page's portfolio color as the panel, photo beside.
 //   photo, project, ocean, feature — Deep Ocean grain panel, text beside a
 //               full-bleed photo (`angles` adds the angled color layers).
@@ -78,19 +77,20 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
 
 {
   kind === 'home' ? (
-    <section class="uw-grain on-dark flex flex-wrap overflow-hidden">
-      <div class="relative h-[300px] min-w-0 flex-[1_1_520px] overflow-hidden min-[400px]:h-[340px] md:h-[680px]">
-        <div class="hero-light uw-grain-light absolute inset-0" aria-hidden="true" />
-        {/* The mark stands behind the person, never over a face. */}
-        <img src="/brand/mark-512.png" alt="" aria-hidden="true" width="512" height="512" class="absolute start-[-24px] bottom-[-50px] h-[320px] w-auto max-w-none min-[400px]:h-[360px] md:start-[-40px] md:bottom-[-110px] md:h-[700px]" />
-        {block.cutout && (
-          <Picture path={block.cutout} alt={block.cutoutAlt ?? ''} eager bare sizes="(min-width: 48rem) 400px, 260px" widths={[260, 400, 520, 800]} class="absolute start-[72px] bottom-0 h-[250px] w-auto max-w-none min-[400px]:h-[280px] md:start-[150px] md:h-[470px]" />
-        )}
-      </div>
-      <div class:list={[textHalf, 'gap-5 pt-8 md:gap-[26px] md:ps-[clamp(32px,3vw,48px)] md:pt-[72px]']}>
-        <h1 class="headline-inspire text-[clamp(38px,4.3vw,62px)] leading-[1.08]" set:html={mdInline(title, locale)} />
-        {leads.map((p) => <p class="lead max-w-[560px]" set:html={mdInline(p, locale)} />)}
-        <Actions actions={actions} locale={locale} class="gap-3" />
+    <section class="hero-home uw-grain-deep on-dark relative isolate flex flex-col overflow-hidden">
+      {image && (
+        <div class="hero-home-photo">
+          <div class="hero-home-frame absolute inset-0">
+            <Picture path={image} alt={imageAlt ?? ''} eager fill sizes="(min-width: 64rem) 66vw, 100vw" class="hero-home-img absolute inset-0" />
+          </div>
+        </div>
+      )}
+      <div class="hero-home-inner container-page relative w-full">
+        <div class="hero-home-text flex flex-col gap-5 lg:gap-7">
+          <h1 class="hero-home-title" set:html={mdInline(title, locale)} />
+          {leads.map((p) => <p class="lead max-w-[32rem]" set:html={mdInline(p, locale)} />)}
+          <Actions actions={actions} locale={locale} class="gap-3 pt-1" />
+        </div>
       </div>
     </section>
   ) : kind === 'portfolio' ? (
@@ -201,9 +201,43 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
 }
 
 <style>
-  /* Home: the light angled layer behind the mark. */
-  .hero-light { clip-path: polygon(0 0, 24% 0, 100% 100%, 0 100%); }
-  :global([dir='rtl']) .hero-light { transform: scaleX(-1); }
+  /* Home: the photograph at full size with the words on its calm side. The
+     person stays whole and clear (no colour or text ever crosses a face):
+     the photo's calm edge dissolves into the Deep Ocean ground, and the
+     words sit on that ground.
+     Phones and tablets: the photo first, fading down into the ground, then
+     the words. From 64rem: the photo fills the inline-end two thirds of a
+     first screen and fades toward the words at inline-start. */
+  .hero-home-photo {
+    position: relative; height: clamp(17.5rem, 64vw, 30rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent); mask-image: linear-gradient(to bottom, #000 58%, transparent);
+  }
+  /* The person stands in the photo's right half: keep her in the frame. */
+  :global(.hero-home-img) { object-position: 78% 22% !important; }
+  .hero-home-inner { padding-block: 0.75rem 3.5rem; }
+  .hero-home-text { max-width: 36rem; }
+  .hero-home-title { font-size: clamp(2.375rem, 1.15rem + 5.2vw, 4.75rem); line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+  /* The emphasised half of the headline: Kindle, upright (Ocean grounds only). */
+  .hero-home-title :global(em) { font-style: normal; color: var(--color-kindle); }
+  @media (min-width: 64rem) {
+    .hero-home { justify-content: center; min-height: clamp(35rem, calc(100svh - var(--header-h, 4.5rem)), 51.25rem); }
+    .hero-home-photo {
+      position: absolute; inset-block: 0; inset-inline-end: 0; width: 66%; height: auto; z-index: -1;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 38%); mask-image: linear-gradient(to right, transparent, #000 38%);
+    }
+    :global(.hero-home-img) { object-position: 72% 28% !important; }
+    .hero-home-inner { padding-block: 4.5rem; }
+    .hero-home-text { max-width: min(36rem, 43vw); }
+    /* Right-to-left: the words are on the right, so the photo is mirrored to
+       keep the person on the far side, and fades the other way. */
+    .hero-home-photo:dir(rtl) { -webkit-mask-image: linear-gradient(to left, transparent, #000 38%); mask-image: linear-gradient(to left, transparent, #000 38%); }
+    .hero-home-frame:dir(rtl) { transform: scaleX(-1); }
+  }
+  /* One quiet moment on load: the photo settles into place. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.hero-home-img) { animation: hero-home-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  }
+  @keyframes hero-home-settle { from { transform: scale(1.06); } }
 
   /* Project `donateFormId`: Virtuous draws its own "Donate Now" button (it
      opens the form in a modal). Until that button is there, and wherever the

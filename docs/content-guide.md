@@ -43,6 +43,12 @@ portfolios (see `src/lib/portfolios.ts`). Every standard page ends with the give
 `giveBand: false` to leave it out (giving pages and pages with a giving form or give band
 never get a second one).
 
+A page with a `portfolio` also gets that portfolio's **pop-up giving form**: a Give button in the
+page that links to the portfolio's giving page (the hero's button, the give band) opens the form
+over the page instead of leaving it. Which Virtuous form it shows is set per portfolio in
+`src/lib/portfolios.ts` (`formPage`, the giving page whose form it reuses). A portfolio without
+one shows a sample form until Virtuous has a form for it.
+
 ## Look and feel
 
 The site follows the design system in `docs/design-system/` (`README.md` is the spec). In short:
@@ -84,7 +90,7 @@ giving). Strategic Language Resources and Tools & Technology are part of Innovat
 ```yaml
 - type: hero
   variant: banner       # banner (title band on Mist, photo beside it when there is one; the usual opener)
-                        # | home (the brand mark behind a person cut out from a photo: `cutout`, `cutoutAlt`)
+                        # | home (the photo at full size, the words on its calm side: use a photo with the person on the right)
                         # | portfolio (the page's portfolio color, photo beside; set `portfolio` on the page)
                         # | photo | project | ocean (Deep Ocean panel with the photo beside)
                         # | split | light (Mist panel, rounded photo; `chips`, `quote` over the photo)

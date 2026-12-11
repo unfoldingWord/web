@@ -25,7 +25,6 @@ const { route, crumbs } = Astro.props;
 const entry = route.entry as CollectionEntry<'prayer'>;
 const d = entry.data;
 const t = ui(route.locale);
-const s = t as Record<string, unknown>;
 const { Content } = await render(entry);
 const url = new URL(route.path, SITE.url).href;
 const regions = t.regions as Record<string, string>;
@@ -55,8 +54,8 @@ const related = (d.related ?? englishRelated ?? [])
       region: regionName(p.data.region),
     };
   });
-const iPrayed = (s.iPrayed as string) ?? 'I prayed for this';
-const prayed = (s.prayed as string) ?? 'Prayed';
+const iPrayed = t.iPrayed;
+const prayed = t.prayed;
 
 const jsonLd = [
   webPageNode({ url, title: d.title, description: d.description, lang: route.locale, breadcrumbId: `${url}#breadcrumb` }),

@@ -12,7 +12,7 @@ interface Props {
   locale: string;
 }
 const { locale } = Astro.props;
-const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefined>;
+const t = ui(locale);
 ---
 
 <header class="ck-hdr">
@@ -23,10 +23,10 @@ const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefine
     <div class="ck-end">
       <span class="ck-secure">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-        {t.secureGiving ?? 'Secure giving'}
+        {t.secureGiving}
       </span>
       <span class="ck-phone">
-        <span class="ck-q">{t.questionsCall ?? 'Questions?'}</span>
+        <span class="ck-q">{t.questionsCall}</span>
         <a href={`tel:${SITE.telephone}`}><bdi dir="ltr">{SITE.telephoneDisplay}</bdi></a>
       </span>
     </div>
@@ -34,7 +34,7 @@ const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefine
 </header>
 
 <style>
-  .ck-hdr { background: #fff; border-bottom: 1px solid var(--color-line); }
+  .ck-hdr { background: var(--color-paper); border-bottom: 1px solid var(--color-line); }
   .ck-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
   .ck-logo { display: flex; flex: 0 1 auto; min-width: 0; border-radius: 4px; }
   .ck-logo :global(img) { height: 32px; width: auto; max-width: 100%; }

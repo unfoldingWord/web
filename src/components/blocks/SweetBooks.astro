@@ -4,7 +4,6 @@
 // of illustrations. The whole card links to the book.
 import { getCollection } from 'astro:content';
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { localizePath, ui, fmt } from '../../i18n';
 import { basePathFor, splitId } from '../../lib/routes';
 import { sweetImageUrl } from '../../lib/sweet';
@@ -15,7 +14,6 @@ type SweetBooks = Extract<Block, { type: 'sweetBooks' }>;
 interface Props {
   block: SweetBooks;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const t = ui(locale);

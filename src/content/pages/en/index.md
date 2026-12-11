@@ -14,8 +14,6 @@ sections:
       church leaders with scalable strategies to reach the least reached.
     image: home/hero-woman-desert.jpg
     imageAlt: A smiling young woman in a yellow head wrap and a black, yellow and orange patterned dress stands in front of a sandy desert hill
-    cutout: home/cutouts/cut-hero-woman-desert.png
-    cutoutAlt: A smiling young woman in a yellow head wrap and a black, yellow and orange patterned dress
     actions:
       - { label: Give now, href: '#give-form', style: give }
       - { label: See one story, href: '#one-story', style: secondary }

@@ -4,7 +4,7 @@ description: >-
   Tools and open-licensed resources the church uses to meet its own needs for Bible translation:
   translationCore, BT Servant, Book Packages, Foundations BT and Open Bible Stories.
 portfolio: innovation
-redirectFrom: [/tools-technology/, /strategic-language-resources/]
+redirectFrom: [/tools-technology/, /strategic-language-resources/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
 sections:
   - type: hero
     variant: portfolio

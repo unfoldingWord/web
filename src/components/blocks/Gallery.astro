@@ -2,7 +2,6 @@
 // Images with optional captions. One image runs the full column width at
 // its own proportions; several form a grid of 3:2 photos.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { mdInline } from '../../lib/md';
 import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -12,7 +11,6 @@ type Gallery = Extract<Block, { type: 'gallery' }>;
 interface Props {
   block: Gallery;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const single = block.images.length === 1;

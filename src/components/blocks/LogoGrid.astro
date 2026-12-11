@@ -27,9 +27,9 @@ const n = block.logos.length;
 const cols = Math.max(1, Math.ceil(n / Math.ceil(n / 5)));
 const logoSizes = '(min-width: 64rem) 200px, (min-width: 40rem) 160px, 33vw';
 const marquee = block.layout === 'marquee';
-const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefined>;
-const pauseLabel = t.pauseLogos ?? 'Pause the moving logos';
-const playLabel = t.playLogos ?? 'Play the moving logos';
+const t = ui(locale);
+const pauseLabel = t.pauseLogos;
+const playLabel = t.playLogos;
 ---
 
 <section class="logo-section bg-white">
@@ -130,7 +130,7 @@ const playLabel = t.playLogos ?? 'Play the moving logos';
   .lm-viewport:hover .lm-track, .lm-viewport:focus-within .lm-track, .lm.is-paused .lm-track { animation-play-state: paused; }
   .lm-toggle {
     align-self: flex-end; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
-    border: 1px solid var(--color-line); background: #fff; color: var(--color-ocean);
+    border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-ocean);
   }
   .lm-toggle[hidden] { display: none; }
   .lm-toggle:hover { background: var(--color-mist); }

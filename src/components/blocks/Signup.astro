@@ -14,7 +14,6 @@
 // enough for the form's two-up name row; the embed clips a narrower form).
 // `band` puts a photo beside the text and form instead.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
 import { SITE } from '../../lib/site';
@@ -25,7 +24,6 @@ type Signup = Extract<Block, { type: 'signup' }>;
 interface Props {
   block: Signup;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const src = `${SITE.mediaBase}/embeds/virtuous-signup.html?form=${encodeURIComponent(block.formId)}&org=${encodeURIComponent(block.orgId)}`;

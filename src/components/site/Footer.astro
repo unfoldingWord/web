@@ -95,7 +95,7 @@ const legal = [
           <span {...fa('footer.tagline')}>{tagline.map((p) => (p.cls ? <span class={p.cls}>{p.text}</span> : p.text))}</span>
         </p>
         <div>
-          <a href={giveHref} class="uw-btn uw-btn-give"><span {...fa('giveNow')}>{t.giveNow ?? 'Give now'}</span></a>
+          <a href={giveHref} class="uw-btn uw-btn-give"><span {...fa('giveNow')}>{t.giveNow}</span></a>
         </div>
         <ul class="ft-social" aria-label={footer.social}>
           {
@@ -173,19 +173,19 @@ const legal = [
   .ft-brand { flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
   .ft-logo { display: block; height: 40px; width: auto; }
   .ft-tagline { margin: 0; max-width: 420px; font-family: var(--font-heading); font-size: 1.625rem; line-height: 1.2; font-weight: 900; color: var(--color-inspire); }
-  .ft-tag-strong { color: #fff; }
+  .ft-tag-strong { color: var(--color-paper); }
   .ft-tag-em { color: var(--color-kindle); }
   .ft-col { flex: 1 1 160px; min-width: 0; }
   .ft-heading { margin: 0 0 6px; font-family: var(--font-heading); font-size: 1rem; line-height: 1.6; font-weight: 900; color: var(--color-cultivate); }
   .ft ul { list-style: none; margin: 0; padding: 0; }
-  .ft-link { color: #fff; font-weight: 400; text-decoration: none; }
+  .ft-link { color: var(--color-paper); font-weight: 400; text-decoration: none; }
   .ft-link:hover { color: var(--color-cultivate); text-decoration: underline; text-underline-offset: 3px; }
   .ft-col .ft-link { display: inline-block; padding-block: 6px; }
-  .ft :focus-visible { outline-color: #fff; }
+  .ft :focus-visible { outline-color: var(--color-paper); }
 
   .ft-social { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-start: -10px !important; }
-  .ft-social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; color: #fff; }
-  .ft-social a:hover { color: var(--color-cultivate); background: rgb(255 255 255 / 0.08); }
+  .ft-social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; color: var(--color-paper); }
+  .ft-social a:hover { color: var(--color-cultivate); background: color-mix(in srgb, var(--color-paper) 8%, transparent); }
   .ft-social svg { width: 20px; height: 20px; fill: currentColor; }
 
   .ft-bottom { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--color-ocean-700); font-size: 0.875rem; }
@@ -193,7 +193,7 @@ const legal = [
   .ft-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
   .ft-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .ft-badges a { display: block; border-radius: 999px; }
-  .ft-badges img { display: block; width: 56px; height: 56px; object-fit: contain; border-radius: 999px; background: #fff; }
+  .ft-badges img { display: block; width: 56px; height: 56px; object-fit: contain; border-radius: 999px; background: var(--color-paper); }
   .ft-legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .ft-legal .ft-link, .ft-contact .ft-link { display: inline-flex; align-items: center; min-height: 32px; }
   .ft-security { font-style: italic; }

@@ -10,6 +10,7 @@ import BlockRenderer from '../blocks/BlockRenderer.astro';
 import Hero from '../blocks/Hero.astro';
 import Icon from '../ui/Icon.astro';
 import GiveBand from '../blocks/GiveBand.astro';
+import GiveDialog from '../site/GiveDialog.astro';
 import { ui, fmt, localizePath } from '../../i18n';
 import { CCBT_SECTION } from '../../lib/site';
 import { portfolio as portfolioOf } from '../../lib/portfolios';
@@ -30,7 +31,6 @@ const hasBody = Boolean(entry.body?.trim());
 // they get no title band either.
 const firstIsHero =
   d.sections[0]?.type === 'hero' ||
-  d.sections[0]?.type === 'heroSlideshow' ||
   d.sections[0]?.type === 'popupHero' ||
   d.sections.some((s) => s.type === 'giving' && s.variant === 'landing');
 const url = new URL(route.path, SITE.url).href;
@@ -52,30 +52,30 @@ const jsonLd = [
   ...videos,
 ];
 const pageType = d.template === 'giving' ? 'giving' : isHome ? 'home' : 'page';
-const t = ui(route.locale) as Record<string, unknown> & { nav: Record<string, string> };
+const t = ui(route.locale);
 const pf = d.portfolio;
 
 // The closing give band (design system): on every page except giving pages,
 // pages that already carry a giving form or band, and pages that opt out.
 const ownsGiving = d.sections.some((s) => s.type === 'giving' || s.type === 'giveBand' || (s.type === 'cta' && (s.variant === 'ocean' || s.variant === 'split')));
 const showGiveBand = d.giveBand && d.template !== 'giving' && !ownsGiving && !d.noindex;
-const pfName = pf ? t.nav[portfolioOf(pf).navKey] : undefined;
+const pfName = pf ? (t.nav as Record<string, string>)[portfolioOf(pf).navKey] : undefined;
 const giveBand = {
   type: 'giveBand' as const,
-  title: (t.giveBandTitle as string) ?? 'Give the gospel. *Change lives forever.*',
-  body: t.giveBandBody as string | undefined,
+  title: t.giveBandTitle,
+  body: t.giveBandBody,
   action: pf && pf !== 'equipping'
-    ? { label: fmt((t.giveToPortfolio as string) ?? 'Give to {name}', { name: pfName ?? pf }), href: portfolioOf(pf).giveHref, style: 'give' as const }
-    : { label: (t.giveNow as string) ?? 'Give now', href: '/give/', style: 'give' as const },
+    ? { label: fmt(t.giveToPortfolio, { name: pfName ?? pf }), href: portfolioOf(pf).giveHref, style: 'give' as const }
+    : { label: t.giveNow, href: '/give/', style: 'give' as const },
   image: 'home/give-boy-classroom.jpg',
-  imageAlt: t.giveBandImageAlt as string,
+  imageAlt: t.giveBandImageAlt,
 };
 
 // "In this section" beside the text of pages that belong to a menu group
 // with a section index (CCBT).
 const group = CCBT_SECTION.some((c) => c.href === route.basePath) ? { children: CCBT_SECTION } : undefined;
 const sectionNav = group?.children?.filter((c) => c.href && !c.external);
-const inThisSection = (t.inThisSection as string) ?? 'In this section';
+const inThisSection = t.inThisSection;
 // Beside the text when the page has a Markdown body after its sections;
 // otherwise (content only in sections, e.g. /ccbt/faq/) a row of pills under
 // the hero.
@@ -121,7 +121,7 @@ const pillNav = Boolean(sectionNav?.length && !sideNav);
             <p class="label !text-ink-muted me-2 hidden lg:block">{inThisSection}</p>
             {sectionNav!.map((c) => (
               <a href={localizePath(c.href!, route.locale)} aria-current={c.href === route.basePath ? 'page' : undefined} class:list={['rounded-full border px-4 py-2 text-[0.9375rem] text-ocean no-underline hover:bg-mist', c.href === route.basePath ? 'border-inspire bg-inspire-50 font-extrabold' : 'border-line font-semibold']}>
-                {t.nav[c.key] ?? c.key}
+                {(t.nav as Record<string, string>)[c.key] ?? c.key}
               </a>
             ))}
           </nav>
@@ -158,7 +158,7 @@ const pillNav = Boolean(sectionNav?.length && !sideNav);
             <nav aria-label={inThisSection} class="flex flex-col gap-0.5 px-2 pb-2 lg:p-0">
               {sectionNav!.map((c) => (
                 <a href={localizePath(c.href!, route.locale)} aria-current={c.href === route.basePath ? 'page' : undefined} class:list={['rounded-[10px] px-3.5 py-2.5 text-ocean no-underline hover:bg-mist', c.href === route.basePath ? 'bg-inspire-50 font-extrabold' : 'font-semibold']}>
-                  {t.nav[c.key] ?? c.key}
+                  {(t.nav as Record<string, string>)[c.key] ?? c.key}
                 </a>
               ))}
             </nav>
@@ -182,6 +182,7 @@ const pillNav = Boolean(sectionNav?.length && !sideNav);
     )
   }
   {showGiveBand && <GiveBand block={giveBand} locale={route.locale} />}
+  {pf && d.template !== 'giving' && <GiveDialog portfolio={pf} locale={route.locale} />}
 </Base>
 
 <style>

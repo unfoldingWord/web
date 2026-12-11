@@ -14,11 +14,11 @@ import { ui } from '../../i18n';
 
 interface Props { locale: string }
 const { locale } = Astro.props;
-const t = ui(locale) as ReturnType<typeof ui> & Record<string, string | undefined>;
-const label = t.paperStoryLabel ?? 'Paper cut-out scenes from Open Bible Stories 30: Jesus and his disciples cross the lake by boat, a crowd is waiting on the shore, and Jesus steps out to be with the people.';
-const pause = t.paperStoryPause ?? 'Pause the animation';
-const play = t.paperStoryPlay ?? 'Play the animation';
-const replay = t.paperStoryReplay ?? 'Play the story again';
+const t = ui(locale);
+const label = t.paperStoryLabel;
+const pause = t.paperStoryPause;
+const play = t.paperStoryPlay;
+const replay = t.paperStoryReplay;
 ---
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="s30-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE9F1"/><stop offset=".6" stop-color="#EEF3EA"/><stop offset="1" stop-color="#F4EEDC"/></linearGradient>

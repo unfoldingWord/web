@@ -18,17 +18,14 @@ import SectionHeader from '../ui/SectionHeader.astro';
 import StoryCard from '../ui/StoryCard.astro';
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
-import type { PortfolioKey } from '../../lib/portfolios';
 
 type StoryList = Extract<Block, { type: 'storyList' }>;
 interface Props {
   block: StoryList;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const t = ui(locale);
-const s = t as Record<string, unknown>;
 const all = await getCollection('stories');
 const bySlug = new Map<string, (typeof all)[number]>();
 for (const st of all) {
@@ -55,8 +52,8 @@ const perPage = block.layout === 'rows' ? 9 : 0;
 const level = block.title ? 'h3' : 'h2';
 const H = level;
 const background = block.background === 'white' ? 'white' : 'mist';
-const countLabel = (s.storiesCount as string) ?? '{count} stories';
-const countOne = (s.storiesCountOne as string) ?? '1 story';
+const countLabel = t.storiesCount;
+const countOne = t.storiesCountOne;
 const countText = (n: number) => (n === 1 ? countOne : fmt(countLabel, { count: n }));
 const filterId = `story-filter-${stableId(JSON.stringify(block))}`;
 // Exactly three cards (the home page) sit in one row from tablets up, so the
@@ -94,7 +91,7 @@ function stableId(text: string) {
             <Picture path={featured.data.image} alt={featured.data.imageAlt} sizes="(min-width: 66rem) 640px, 100vw" widths={[480, 640, 960, 1280]} fill eager />
           </div>
           <div class="flex min-w-0 flex-[1_1_440px] flex-col justify-center gap-4 px-7 py-10 sm:px-[clamp(28px,4vw,64px)] sm:py-14">
-            <p class="label">{(s.featured as string) ?? 'Featured'} · {regionName(featured.data.region)}</p>
+            <p class="label">{t.featured} · {regionName(featured.data.region)}</p>
             <H class="font-serif text-[clamp(1.75rem,1.2rem+1.6vw,2.75rem)] leading-[1.15] font-normal text-white">
               <a href={featuredHref} class="text-white after:absolute after:inset-0 after:content-['']">{featured.data.title}</a>
             </H>
@@ -135,7 +132,7 @@ function stableId(text: string) {
 
     {perPage > 0 && stories.length > perPage && (
       <div data-more-wrap hidden>
-        <button type="button" class="uw-btn uw-btn-secondary" data-more>{(s.loadMoreStories as string) ?? 'Load more stories'}</button>
+        <button type="button" class="uw-btn uw-btn-secondary" data-more>{t.loadMoreStories}</button>
       </div>
     )}
   </div>

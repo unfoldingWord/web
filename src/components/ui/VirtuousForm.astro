@@ -1,0 +1,142 @@
+---
+// One Virtuous giving form, embedded exactly as Virtuous's own snippet does
+// it (<script src=".../embed.js" data-rd=… data-organizationId=…>), with a
+// calm placeholder while it loads and a fallback when it does not.
+// The giving block (Giving.astro) draws it at once. `lazy` (the pop-up give
+// dialog, GiveDialog.astro) waits: the embed is added the first time the
+// dialog opens, by window.uwLoadVirtuousForm(element), so a form nobody
+// opens costs nothing and Virtuous sizes it while it is on screen.
+import { SITE } from '../../lib/site';
+import { ui, fmt } from '../../i18n';
+import VirtuousListener from './VirtuousListener.astro';
+
+interface Props {
+  formId: string;
+  locale: string;
+  lazy?: boolean;
+}
+const { formId, locale, lazy = false } = Astro.props;
+const t = ui(locale);
+const fallbackLink = `<a href="${SITE.givingFallbackUrl}">give.unfoldingword.org</a>`;
+// Shown in the form's place when the embed has not drawn itself after 8s.
+const slowText = fmt(t.givingFormFallback, { link: '<bdi dir="ltr">give.unfoldingword.org</bdi>' });
+---
+
+<div
+  class="virtuous-form"
+  data-virtuous-embed
+  data-form-id={formId}
+  data-lazy={lazy ? '' : undefined}
+  data-embed-src={lazy ? SITE.virtuousEmbedSrc : undefined}
+  data-org-id={lazy ? SITE.virtuousOrgId : undefined}
+>
+  <div class="virtuous-loading">
+    <p class="virtuous-loading-text" role="status" data-slow-text={slowText}>{t.givingFormLoading}</p>
+    <div class="virtuous-skeleton" aria-hidden="true">
+      <span class="sk sk-line"></span>
+      <span class="sk-grid"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></span>
+      <span class="sk sk-field"></span>
+      <span class="sk sk-field"></span>
+      <span class="sk sk-button"></span>
+    </div>
+    <a class="virtuous-fallback uw-btn uw-btn-secondary uw-btn-md" href={SITE.givingFallbackUrl} hidden>{t.givingFormFallbackAction}</a>
+  </div>
+  {!lazy && <script is:inline src={SITE.virtuousEmbedSrc} data-rd={formId} data-organizationId={SITE.virtuousOrgId} data-type="form" defer></script>}
+  <noscript><style>.virtuous-loading { display: none !important; }</style><p set:html={fmt(t.givingFormFallback, { link: fallbackLink })} /></noscript>
+</div>
+
+<style>
+  /* The min-height holds the form's place while it loads. */
+  .virtuous-form {
+    min-height: 547px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+  .virtuous-form :global(button) { white-space: nowrap; }
+  /* Virtuous draws its form as a square-edged card with a shadow of its own.
+     It already sits in our card (the giving block, the give dialog), so it
+     lies flat there: one card, with the form's own square corners. */
+  .virtuous-form :global(.rd-form-wrapper) { box-shadow: none !important; }
+  /* On a domain Virtuous has not registered (previews, local builds) the
+     embed draws a 900px-tall "can't be displayed" card instead of the form.
+     Let it take the form's place instead, so previews keep the page's real
+     proportions. */
+  .virtuous-form :global(.invalid-domain-card-bg) {
+    min-height: 0 !important;
+    height: 100%;
+  }
+  /* While the embed loads: a calm placeholder of the form's shape. After 8s
+     with no form, the skeleton gives way to the fallback text and button. */
+  .virtuous-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 547px;
+  }
+  .virtuous-loading-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-ink-muted);
+  }
+  .virtuous-skeleton { display: flex; flex-direction: column; gap: 16px; }
+  .sk { display: block; border-radius: var(--radius-input); background: var(--color-mist); border: 1px solid var(--color-line); }
+  .sk-line { height: 24px; width: 55%; border: 0; }
+  .sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sk-grid .sk { height: 52px; }
+  .sk-field { height: 52px; }
+  .sk-button { height: 56px; margin-top: 8px; background: var(--color-line); border: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sk { animation: sk-breathe 1.8s ease-in-out infinite alternate; }
+  }
+  @keyframes sk-breathe { from { opacity: 1; } to { opacity: 0.55; } }
+  .virtuous-loading.is-slow { justify-content: center; align-items: center; text-align: center; }
+  .virtuous-loading.is-slow .virtuous-skeleton { display: none; }
+  .virtuous-loading.is-slow .virtuous-loading-text { font-size: 16px; line-height: 24px; color: var(--color-tech); }
+  .virtuous-fallback { white-space: normal; }
+  .virtuous-fallback[hidden] { display: none; }
+</style>
+
+<VirtuousListener />
+
+<script is:inline>
+  (function () {
+    if (window.__uwGivingLayout) return;
+    window.__uwGivingLayout = true;
+    // Hide the loading line once Virtuous has inserted its form.
+    var obs = new MutationObserver(function () {
+      document.querySelectorAll('.virtuous-form').forEach(function (el) {
+        if (el.querySelector('[data-rd-state], iframe, form, .raise-donors')) el.querySelector('.virtuous-loading')?.remove();
+      });
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    // If a form still has not drawn itself after 8 seconds, say so and
+    // offer the giving site as a button in the form's place.
+    var slow = function (el) {
+      var text = el.querySelector('.virtuous-loading-text');
+      var link = el.querySelector('.virtuous-fallback');
+      if (text && text.dataset.slowText) text.innerHTML = text.dataset.slowText;
+      if (link) link.hidden = false;
+      el.classList.add('is-slow');
+    };
+    setTimeout(function () {
+      document.querySelectorAll('.virtuous-form:not([data-lazy]) .virtuous-loading').forEach(slow);
+    }, 8000);
+    // A lazy form: add Virtuous's snippet the first time it is asked for.
+    window.uwLoadVirtuousForm = function (el) {
+      if (!el || !el.hasAttribute('data-lazy') || el.dataset.loaded) return;
+      el.dataset.loaded = 'true';
+      var s = document.createElement('script');
+      s.src = el.dataset.embedSrc;
+      s.setAttribute('data-rd', el.dataset.formId);
+      s.setAttribute('data-organizationId', el.dataset.orgId);
+      s.setAttribute('data-type', 'form');
+      el.appendChild(s);
+      setTimeout(function () {
+        var loading = el.querySelector('.virtuous-loading');
+        if (loading) slow(loading);
+      }, 8000);
+    };
+  })();
+</script>

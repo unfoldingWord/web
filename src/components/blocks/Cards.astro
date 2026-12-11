@@ -17,7 +17,6 @@
 // `impact` adds a takeaway box, `logo` a small logo beside the title,
 // `donateHref` a Give button. `video` shows a video under the grid.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { md, mdInline, localizeHref } from '../../lib/md';
 import { addQuoteMarks, stripQuoteMarks } from '../../lib/quoteMarks';
 import { ui } from '../../i18n';
@@ -31,12 +30,10 @@ type Cards = Extract<Block, { type: 'cards' }>;
 interface Props {
   block: Cards;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const t = ui(locale);
-const tx = t as unknown as Record<string, string | undefined>;
-const learnMore = tx.learnMore ?? 'Learn more';
+const learnMore = t.learnMore;
 const v = block.variant ?? 'card';
 const center = ['centered', 'plain-centered', 'outlined'].includes(v) || block.align === 'center';
 const headerAlign = center || block.align === 'heading' ? 'center' : 'start';
@@ -148,7 +145,7 @@ const voiceCols = [0, 1, 2].map((c) => block.items.filter((_, i) => i % 3 === c)
             <SectionHeader title={block.title} intro={block.intro} locale={locale} />
           </div>
           {showFilter && (
-            <div class="flex flex-wrap gap-2" role="group" aria-label={tx.filterBy ?? 'Filter'} data-filter-pills hidden>
+            <div class="flex flex-wrap gap-2" role="group" aria-label={t.filterBy} data-filter-pills hidden>
               <button type="button" class="uw-pill" aria-pressed="true" data-filter="">{allLabel}</button>
               {labels.map((l) => (
                 <button type="button" class="uw-pill" aria-pressed="false" data-filter={l}>{l}</button>
@@ -254,8 +251,8 @@ const voiceCols = [0, 1, 2].map((c) => block.items.filter((_, i) => i % 3 === c)
   .card-link:focus-visible { outline: none; }
 
   /* tiles */
-  .tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--radius-card); text-decoration: none; color: #fff; }
-  .tile-name { margin: 0; font-size: 1.75rem; line-height: 1.1; font-weight: 800; color: #fff; }
+  .tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--radius-card); text-decoration: none; color: var(--color-paper); }
+  .tile-name { margin: 0; font-size: 1.75rem; line-height: 1.1; font-weight: 800; color: var(--color-paper); }
   .tile-line { color: var(--color-inspire-100); }
     a.tile:hover .tile-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   [data-tile-filter] li[hidden] { display: none; }
@@ -272,7 +269,7 @@ const voiceCols = [0, 1, 2].map((c) => block.items.filter((_, i) => i % 3 === c)
   .leader-photo { display: block; flex-shrink: 0; width: 84px; height: 84px; border-radius: 999px; overflow: hidden; }
   .leader-photo :global(picture) { display: contents; }
   /* A person's words: PT Serif, as everywhere on the site. */
-  .leader-quote { margin: 0; font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.45; color: #fff; }
+  .leader-quote { margin: 0; font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.45; color: var(--color-paper); }
   .leader-quote :global(p + p) { margin-top: 0.6em; }
   /* Curly marks come from the component (quoteMarks); the opening one hangs. */
   .leader-quote :global(.qm-open) { margin-inline-start: -0.42em; }

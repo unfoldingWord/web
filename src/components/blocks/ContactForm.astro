@@ -8,7 +8,6 @@
 // CONTACT_TO and the Turnstile keys are configured (docs/forms.md). Until
 // then the block shows the postal address and phone number only.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import { SITE } from '../../lib/site';
 import { ui } from '../../i18n';
 import { mdInline } from '../../lib/md';
@@ -18,7 +17,6 @@ type ContactForm = Extract<Block, { type: 'contactForm' }>;
 interface Props {
   block: ContactForm;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block, locale } = Astro.props;
 const t = ui(locale);

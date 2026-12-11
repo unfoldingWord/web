@@ -4,14 +4,12 @@
 // load. A `src` ending in .mp4 or .webm is a video file and plays in the
 // browser's own player; an accordion that follows it joins its section.
 import type { Block } from '../../content.config';
-import type { PortfolioKey } from '../../lib/portfolios';
 import Section from '../ui/Section.astro';
 
 type Embed = Extract<Block, { type: 'embed' }>;
 interface Props {
   block: Embed;
   locale: string;
-  portfolio?: PortfolioKey;
 }
 const { block } = Astro.props;
 const isVideo = /\.(mp4|webm)(\?|#|$)/i.test(block.src);

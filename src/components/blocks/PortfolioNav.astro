@@ -11,7 +11,7 @@ interface Props {
 const { locale, portfolio } = Astro.props;
 const t = ui(locale);
 const nav = t.nav as Record<string, string>;
-const heading = ((t as Record<string, unknown>).portfolios as string | undefined) ?? 'Portfolios';
+const heading = t.portfolios;
 ---
 
 <nav class="border-b border-line bg-white" aria-label={heading}>
