@@ -5,8 +5,9 @@
 //            short Kindle rule between them, then an optional wide photo.
 //   points — on the Ocean grain band: the h2 beside a list of short
 //            statements in two columns. A leading "…" is set in Kindle.
-//   mission — on white: the h2 at inline-start, `body` beside it as one
-//            large readable statement. **bold** is the heaviest weight and
+//   mission — on white, centred at full measure (no title column, to break
+//            the page's heading-beside-content rhythm): a small h2 over a
+//            Kindle rule, then `body` as one large readable statement. **bold** is the heaviest weight and
 //            *emphasis* (a Scripture line) is set in PT Serif.
 // `id` is the section's anchor (#vision, #mission).
 import type { Block } from '../../content.config';
@@ -64,7 +65,8 @@ const point = (p: string) => {
   ) : (
     <section id={id} aria-labelledby={headId} class="section-y bg-white">
       <div class="container-page stmt-mission-grid">
-        <h2 id={headId} set:html={mdInline(title, locale)} />
+        <h2 id={headId} class="stmt-mission-title" set:html={mdInline(title, locale)} />
+        <span class="stmt-rule stmt-mission-rule" aria-hidden="true" />
         <div class="stmt-mission" set:html={md(block.body ?? '', locale)} />
       </div>
     </section>
@@ -73,9 +75,9 @@ const point = (p: string) => {
 
 <style>
   /* Shared editorial grid: the h2 at inline-start, the statement beside it. */
-  .stmt-split, .stmt-points-grid, .stmt-mission-grid { display: grid; gap: 1.5rem; }
+  .stmt-split, .stmt-points-grid { display: grid; gap: 1.5rem; }
   @media (min-width: 64rem) {
-    .stmt-split, .stmt-points-grid, .stmt-mission-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 5rem); }
+    .stmt-split, .stmt-points-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 5rem); }
   }
   /* Vision: the two lines are the section. */
   .stmt-vision-title { padding-top: 0.6rem; }
@@ -101,12 +103,17 @@ const point = (p: string) => {
   @media (min-width: 48rem) { .stmt-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 64rem) { .stmt-points-title { padding-top: 1.25rem; } }
 
-  /* Mission: one statement, large enough to read as one. */
+  /* Mission: one centred statement, large enough to read as one. */
+  .stmt-mission-grid { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .stmt-mission-title {
+    font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-inspire-ink);
+  }
+  .stmt-mission-rule { width: 2.5rem; height: 3px; margin-block: 1.25rem clamp(1.5rem, 3vw, 2.25rem); font-size: 1rem; }
   .stmt-mission {
-    max-width: 34em; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); line-height: 1.5;
+    max-width: 30em; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); line-height: 1.5;
     font-weight: 500; color: var(--color-ocean); text-wrap: pretty;
   }
   .stmt-mission :global(strong) { font-weight: 900; }
   .stmt-mission :global(em) { font-family: var(--font-serif); font-style: normal; color: var(--color-inspire-ink); }
-  @media (min-width: 64rem) { .stmt-mission-grid { align-items: baseline; } }
 </style>

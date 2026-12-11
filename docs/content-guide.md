@@ -424,7 +424,8 @@ photo shown behind the play button; Vimeo has no public still, so set one.
   wide `image` + `imageAlt` under them.
 - `points` — the Ocean band: `title` beside `points`, short statements in two columns; a
   leading "…" shows in Kindle.
-- `mission` (default) — `body` (Markdown) as one large statement beside the title. `**bold**`
+- `mission` (default) — `body` (Markdown) as one large centred statement under a small title
+  (no title column, so it breaks a run of side-by-side sections). `**bold**`
   is the heaviest weight; `*emphasis*` is set in PT Serif (use it for a Scripture line).
 
 ```yaml
@@ -442,7 +443,8 @@ photo shown behind the play button; Vimeo has no public still, so set one.
 `background` (`white` or `mist`), `items: [{title, body}]`. `marker: dots` (default) gives each
 item the four-dot marker with its own dot lit and sets the titles large (use for up to four
 values); `marker: none` gives plain question-and-answer rows. On wide screens the photo stays in
-view beside the list.
+view beside the list (shown 4:3, so a wide group photo still shows the group). With no `image`,
+the title sits above the list and each `marker: none` row sets its question beside its answer.
 
 ### linkIndex — a short index of related pages
 `title`, `intro`, `id`, `background` (`white` or `mist`), `items: [{title, description, href}]`.

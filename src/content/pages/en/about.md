@@ -5,9 +5,11 @@ schemaType: AboutPage
 redirectFrom: [/about-2/]
 sections:
   - type: hero
-    variant: photo
-    title: Jesus has invited us into an epic, global story of the church’s exponential growth and the spread of the Gospel.
+    variant: project
+    title: About Us
     lead: |-
+      Jesus has invited us into an epic, global story of the church’s exponential growth and the spread of the Gospel.
+
       We come alongside the leaders He is already calling and sending.
 
       This will always be the foundation of everything we do.
@@ -42,7 +44,7 @@ sections:
     background: mist
     marker: dots
     image: about/uganda-group.jpg
-    imageAlt: A row of men in a classroom in Uganda bow their heads in prayer, Bibles and phones resting on their desks
+    imageAlt: Men in a classroom in Uganda bow their heads in prayer, a Bible and a phone resting on the desk in front of them
     items:
       - title: Returning to Joy
         body: Because the joy of the Lord is our strength, we refuse to operate out of fear but will return to joy in all circumstances.
@@ -56,9 +58,6 @@ sections:
     id: strategy
     title: Our Strategy
     marker: none
-    imagePosition: end
-    image: banners/team-laptops.jpg
-    imageAlt: Three people work on laptops around a wooden table in a bright room
     items:
       - title: What drives us
         body: The family of God expands when leaders in the global church are equipped to overcome barriers and share the Gospel within their own communities.

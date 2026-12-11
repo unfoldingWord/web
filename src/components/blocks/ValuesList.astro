@@ -5,7 +5,9 @@
 //   marker: dots — each item carries the brand's four-dot marker with its
 //     own dot lit in Kindle (one dot per value: four values, one body), and
 //     the titles are set large.
-//   marker: none — plain question-and-answer rows with smaller titles.
+//   marker: none — plain question-and-answer rows with smaller titles. With
+//     no photo, the h2 sits above the list and, on wide screens, each row
+//     sets its question at inline-start and its answer beside it.
 // `imagePosition` puts the photo at inline-start (default) or inline-end.
 import type { Block } from '../../content.config';
 import { md, mdInline } from '../../lib/md';
@@ -29,7 +31,7 @@ const DOTS = [
 ---
 
 <section id={block.id} aria-labelledby={headId} class:list={['section-y', block.background === 'mist' ? 'bg-mist' : 'bg-white']}>
-  <div class:list={['container-page vl-grid', block.image && 'vl-has-media', block.imagePosition === 'end' && 'vl-media-end']}>
+  <div class:list={['container-page vl-grid', block.image ? 'vl-has-media' : 'vl-no-media', block.imagePosition === 'end' && 'vl-media-end']}>
     <div class="vl-head flex flex-col gap-3">
       {block.title && <h2 id={headId} set:html={mdInline(block.title, locale)} />}
       {block.intro && <p class="lead max-w-[36rem]" set:html={mdInline(block.intro, locale)} />}
@@ -55,7 +57,7 @@ const DOTS = [
                 ))}
               </svg>
             )}
-            <div class="flex min-w-0 flex-col gap-3">
+            <div class="vl-text flex min-w-0 flex-col gap-3">
               <h3 class="vl-title" set:html={mdInline(it.title, locale)} />
               <div class="vl-body prose" set:html={md(it.body, locale)} />
             </div>
@@ -97,8 +99,13 @@ const DOTS = [
     .vl-has-media .vl-head { grid-area: head; }
     .vl-has-media .vl-list { grid-area: list; }
     .vl-has-media .vl-media { grid-area: media; }
-    /* The photo stays in view while the list scrolls past. */
-    .vl-has-media .vl-media > .vl-photo { position: sticky; top: calc(var(--header-h, 5rem) + 2rem); aspect-ratio: 4 / 5; }
+    /* The photo stays in view while the list scrolls past. 4:3 so a wide
+       group photo still shows the group, not one face. */
+    .vl-has-media .vl-media > .vl-photo { position: sticky; top: calc(var(--header-h, 5rem) + 2rem); }
+    /* No photo, plain rows: question at inline-start, answer beside it. */
+    .vl-no-media .vl-head { max-width: 40rem; }
+    .vl-no-media .vl-plain .vl-text { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: baseline; }
+    .vl-no-media .vl-plain .vl-body { max-width: 38rem; margin-inline: 0; font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); }
     .vl-has-media:not(.vl-media-end) .vl-list > .vl-item:first-child { border-top: 0; padding-top: 0.5rem; }
     .vl-media-end .vl-media { grid-row: 1 / span 2; }
   }
