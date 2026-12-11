@@ -7,8 +7,21 @@ sections:
   variant: banner
   title: How a church begins translating the Bible
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/catalyzation-hero.jpg
+  imageAlt: Men work together around a table with laptops and printed pages, one of them reading aloud from a sheet
+insets:
+- type: keyPoints
+  section: How it works
+  after: 6
+  replaces: 1
+- type: relatedStories
+  section: Why it matters for the church
+  after: 0
+  slugs: [life-change-in-southeast-asia]
+- type: relatedStories
+  section: How it works
+  after: 11
+  slugs: [the-lost-sheep-of-islands-asia]
 ---
 
 In Church-Centric Bible Translation, church leaders who see the need in their language pray, agree on a goal, and form a committee of respected leaders who speak that language. Believers translate into their own language as part of their theological and spiritual formation. A good translation is Clear, Natural, Accurate, and Church-Approved. Many churches start with Open Bible Stories, then check as they go.

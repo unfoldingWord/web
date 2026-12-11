@@ -739,6 +739,20 @@ const reportArchive = z.object({
       form990: href.optional(),
     }).refine(hasImageAlt, missingAlt),
   ).min(1),
+// A guided path through a group of pages (the /ccbt/ hub): numbered stops,
+// each a photo, title and one line. Title, line and photo default to the
+// linked page's own (its hero title, description and hero photo).
+const topicPath = z.object({
+  type: z.literal('topicPath'),
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  items: z.array(z.object({
+    href,
+    title: z.string().optional(),
+    text: z.string().optional(),
+    image: imagePath.optional(),
+    imageAlt: z.string().optional(),
+  }).refine(hasImageAlt, missingAlt)).min(2),
 });
 
 export const block = z.discriminatedUnion('type', [
@@ -751,8 +765,94 @@ export const block = z.discriminatedUnion('type', [
   statement, valuesList, linkIndex,
   groupPhoto,
   accountability, reportArchive,
+  popupHero, downloads, topicPath,
 ]);
 export type Block = z.infer<typeof block>;
+
+// ---------- article insets ----------
+// Blocks placed inside the Markdown text of a reading page in a guide
+// section (the CCBT pages). `section` is the text (or id) of the `##`
+// heading they belong to ('' for the text before the first heading);
+// `after` puts them after that many paragraphs, lists or tables of the
+// section (0: right under the heading). Without `after` they close the
+// section. See docs/content-guide.md, "Article insets".
+const insetPlace = {
+  section: z.string().default(''),
+  after: z.number().int().min(0).optional(),
+};
+// A designed list of named points (principles, key results).
+const keyPoints = z.object({
+  type: z.literal('keyPoints'),
+  ...insetPlace,
+  title: z.string().optional(),
+  // Or leave items out and set `replaces`: the points are read from that
+  // many blocks of the Markdown text right after the inset (a list whose
+  // items start "Name: …", or paragraphs that start with a **bold name**),
+  // so the wording stays in the text.
+  items: z.array(z.object({ title: z.string(), body: z.string() })).min(2).optional(),
+  replaces: z.number().int().min(1).optional(),
+  // mist: on a Mist panel that also uses the margin beside the text
+  ground: z.enum(['white', 'mist']).default('white'),
+}).refine((k) => Boolean(k.items || k.replaces), { message: 'keyPoints needs items, or replaces (the number of Markdown blocks it is read from)' });
+// A line from the text, set large in PT Serif.
+const pullQuote = z.object({
+  type: z.literal('pullQuote'),
+  ...insetPlace,
+  quote: z.string(),
+  source: z.string().optional(),
+});
+// Orders of work side by side (Engage → Produce → Publish).
+const sequence = z.object({
+  type: z.literal('sequence'),
+  ...insetPlace,
+  title: z.string().optional(),
+  rows: z.array(z.object({
+    label: z.string(),
+    steps: z.array(z.string()).min(2),
+    note: z.string().optional(),
+    // the row the page argues for: filled steps
+    emphasis: z.boolean().default(false),
+  })).min(1).optional(),
+  // Or leave rows out and set `replaces: 1`: the rows are read from the
+  // Markdown table right after the inset (label | Step → Step → Step |
+  // note), so the wording stays in the text. `emphasize` names the row
+  // the page argues for.
+  replaces: z.literal(1).optional(),
+  emphasize: z.string().optional(),
+}).refine((q) => Boolean(q.rows || q.replaces), { message: 'sequence needs rows, or replaces: 1 (the Markdown table it is read from)' });
+// A simple map of categories: groups side by side, a group may split.
+const branches = z.object({
+  type: z.literal('branches'),
+  ...insetPlace,
+  title: z.string().optional(),
+  groups: z.array(z.object({
+    label: z.string(),
+    body: z.string().optional(),
+    emphasis: z.boolean().default(false),
+    children: z.array(z.object({ label: z.string(), body: z.string().optional(), emphasis: z.boolean().default(false) })).optional(),
+  })).min(2).max(3),
+  caption: z.string().optional(),
+});
+// Stories from the field that show the idea: one sits in the margin beside
+// the text on wide screens; two or three form a row.
+const relatedStories = z.object({
+  type: z.literal('relatedStories'),
+  ...insetPlace,
+  title: z.string().optional(),
+  slugs: z.array(z.string()).min(1).max(3),
+});
+// A photo or a video inside the text.
+const figure = z.object({
+  type: z.literal('figure'),
+  ...insetPlace,
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  video: z.object({ provider: z.enum(['youtube', 'vimeo']), id: z.string().regex(/^[\w-]+$/, 'Just the video id, e.g. 1232161297'), hash: z.string().optional(), title: z.string(), poster: imagePath.optional() }).optional(),
+  caption: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((f) => Boolean(f.image || f.video), { message: 'A figure needs an image or a video' });
+
+export const inset = z.discriminatedUnion('type', [keyPoints, pullQuote, sequence, branches, relatedStories, figure]);
+export type Inset = z.infer<typeof inset>;
 
 // ---------- collections ----------
 const seo = {
@@ -798,6 +898,9 @@ const pages = defineCollection({
     giveBand: z.boolean().default(true),
     experiment: z.string().optional(),
     variantOf: z.string().optional(),
+    // Pages in a guide section (CCBT): blocks placed inside the Markdown
+    // text (see "article insets" above).
+    insets: z.array(inset).default([]),
   }),
 });
 

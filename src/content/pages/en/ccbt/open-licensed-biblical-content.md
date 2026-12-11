@@ -7,8 +7,17 @@ sections:
   variant: banner
   title: Why the church needs open-licensed biblical content
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/couple-viewing-tablet.jpg
+  imageAlt: Two people in bright patterned shirts look at a tablet together, one pointing at the screen
+insets:
+- type: relatedStories
+  section: Why it matters for the church
+  after: 0
+  slugs: [translationcore-engine-of-a-bible-translation-revolution]
+- type: relatedStories
+  section: How it works
+  after: 0
+  slugs: [all-27-new-testament-book-packages-complete]
 ---
 
 The church needs open-licensed biblical content because all-rights-reserved, NonCommercial, and NoDerivatives terms still hinder churches that must translate and teach: all-rights-reserved withholds use until permission is granted, NoDerivatives blocks translation and adaptation, and NonCommercial blocks uses that a license treats as commercial. Copyright is a legal tool, and the question is whether those terms fit equipping every lingual church. Churches under an interdependent open model can use, translate, adapt, and share without waiting for a gatekeeper.

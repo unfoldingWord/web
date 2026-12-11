@@ -41,6 +41,7 @@ import LinkIndex from './LinkIndex.astro';
 import GroupPhoto from './GroupPhoto.astro';
 import Accountability from './Accountability.astro';
 import ReportArchive from './ReportArchive.astro';
+import TopicPath from './TopicPath.astro';
 import type { PortfolioKey } from '../../lib/portfolios';
 
 interface Props {
@@ -63,6 +64,7 @@ const C = {
   statement: Statement, valuesList: ValuesList, linkIndex: LinkIndex,
   groupPhoto: GroupPhoto,
   accountability: Accountability, reportArchive: ReportArchive,
+  topicPath: TopicPath,
 } as const;
 ---
 

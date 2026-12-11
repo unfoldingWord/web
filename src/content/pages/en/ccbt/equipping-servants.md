@@ -7,8 +7,13 @@ sections:
   variant: banner
   title: Equipping servants in the New Testament church
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/adults-study-at-table.jpg
+  imageAlt: Three adults write in notebooks at a shared table in a room lined with bookshelves
+insets:
+- type: relatedStories
+  section: How it works
+  after: 0
+  slugs: [the-exponential-journey]
 ---
 
 An equipping servant is a proposed term for the New Testament diakonos function: translocal servants who move between churches to strengthen, encourage, and equip believers for the work of ministry, interdependent with local elders. The later office of deacon as a local board is a different role. In Church-Centric Bible Translation, those servants equip the lingual church for translation and formation, and they leave local leadership in place.

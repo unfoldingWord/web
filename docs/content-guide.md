@@ -558,6 +558,87 @@ documents as rows. The rest form one table with a column per document type (a ca
 phones). Each year's row has the anchor `#financials-<year>` (or the year's own `id`). To add a
 new year, put it at the top of `years`; last year moves into the table by itself.
 
+### topicPath — a guided path through a group of pages (the /ccbt/ hub)
+`title`, `intro`, `items: [{href, title, text, image, imageAlt}]`. Numbered stops along a line
+on a Mist ground, one column on phones and two on wide screens. Each stop takes the linked
+page's own hero title, description and hero photo unless you set `title`, `text` or `image`.
+
+```yaml
+- type: topicPath
+  title: Explore the topics
+  items:
+  - href: /ccbt/church-centric-vs-bible-centric/
+  - href: /ccbt/establishing-the-church/
+```
+
+## Guide pages (Church-Centric Bible Translation)
+
+The pages listed in `CCBT_SECTION` (`src/lib/site.ts`, in reading order) use a reading layout
+(`src/components/templates/GuideArticle.astro`): a Deep Ocean masthead with the hero's title,
+the reading time and the hero photo (the page's `description` is not shown there: it is used for
+the meta tags, the "Explore the topics" cards and "Next in this guide", so each page opens with an
+answer-first paragraph instead); the section's pages in a rail beside the text
+(sticky from 64rem, a compact bar under the header on phones) with an "On this page" list built
+from the `##` headings; the Markdown body at a 40rem measure; and "Next in this guide" at the end.
+A `>` quote in the text shows as a Mist definition panel; tables are framed, and on phones each
+row shows as a card with its cells under their column headings; the lists under
+"Related pages" and "Further reading" show as rows of links. Other sections (a `topicPath`) render
+full width above the text; a page with no body (the FAQ) shows its blocks in the text column.
+
+### Article insets
+
+`insets:` in a guide page's front matter places blocks inside the Markdown text. Each takes
+`section` (the text of a `##` heading, or `''` for the text before the first heading) and an
+optional `after` (place it after that many paragraphs, lists, tables or `###` headings of the
+section; `0` is right under the heading). Without `after` it closes the section. A name that is
+not a heading of the page fails the build and lists the headings.
+
+- `keyPoints` — `replaces`, `title`, `ground: white | mist`. Named points (principles, key
+  results) between hairlines; on a `mist` panel it also takes the margin beside the text on wide
+  screens. Keep the points in the Markdown and set `replaces` to the number of blocks they take
+  right after `after`: a list whose items read `Name: text`, or paragraphs that open with a bold
+  name (`**Name.** text`). The inset shows them in their place, so the wording stays in the text
+  for search, AI and translation. (`items: [{title, body}]` in the front matter also works, for points that are
+  not in the text.) Leave `title` out when the sentence before already introduces the list.
+- `pullQuote` — `quote`, `source`. A line from the text set large in PT Serif. Real wording only;
+  screen readers skip it, since the line is already in the text.
+- `sequence` — `replaces: 1`, `emphasize`, `title`. Orders of work side by side. Keep the
+  Markdown table (`| Label | Step → Step → Step | note |`) and set `replaces: 1` to show it as
+  the sequence; `emphasize` names the row the page argues for (its steps are filled). (`rows:
+  [{label, steps, note, emphasis}]` also works for a sequence that is not in the text.) Each step
+  has one color on every page: Engage Kindle, Produce Cultivate, Publish Inspire.
+- `branches` — `title`, `groups: [{label, body, emphasis, children: [{label, body, emphasis}]}]`
+  (two or three groups), `caption`. A simple map of categories.
+- `relatedStories` — `slugs` (one to three story file names), `title`. One story sits in the
+  margin beside the text on wide screens, next to the text that follows it; pick stories whose
+  content shows the idea. Place it early in a section (`after: 0` or `1`), not right before a
+  `keyPoints` panel, and keep single stories a few paragraphs apart: notes that come too close
+  stack and drift away from their text. In a short closing section use two stories instead (they
+  show in the text column). A story placed right under a heading moves below the first
+  paragraph on phones and tablets, so the section still opens with its text; in the margin it
+  stays beside that first paragraph. The security phrase shows once,
+  under the first stories on the page. The margin is kept only on pages that have a single story.
+  Give each guide page its own hero photo: it also shows on the hub's topic path and on the
+  previous page's "Next in this guide" card.
+- `figure` — `image` + `imageAlt`, or `video: {provider, id, hash, title, poster}`, and `caption`.
+
+```yaml
+insets:
+- type: keyPoints        # the seven bold-name paragraphs after the first paragraph
+  section: The missiology
+  after: 1
+  replaces: 7
+- type: sequence          # the Markdown table after the first paragraph
+  section: Church-centric and Bible-centric sequences
+  after: 1
+  replaces: 1
+  emphasize: Church-centric
+- type: relatedStories
+  section: The paradigm
+  after: 1
+  slugs: [life-change-in-southeast-asia]
+```
+
 ## Stories
 
 ```yaml
