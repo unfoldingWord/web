@@ -1,0 +1,236 @@
+---
+// Year-by-year reports (financial information). The first year is featured
+// on white: its cover large, the annual report and magazine as buttons, its
+// other documents as rows. The earlier years follow on Mist as one table,
+// a row per year and a column per document type (annual report with its
+// cover, audited statement, Form 990), so any year's document is one click.
+// Phones turn each table row into a card with labelled links. Every link's
+// accessible name carries the year and the document ("2023 Audited
+// Financial Statement (PDF)").
+import type { Block } from '../../content.config';
+import { mdInline, localizeHref } from '../../lib/md';
+import Section from '../ui/Section.astro';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type ReportArchive = Extract<Block, { type: 'reportArchive' }>;
+interface Props {
+  block: ReportArchive;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const L = block.labels;
+const [latest, ...earlier] = block.years;
+const ext = (h: string) => (/^https?:\/\//.test(h) ? { rel: 'noopener' } : {});
+const yearId = (y: { year: string; id?: string }) => y.id ?? `financials-${y.year}`;
+const latestTitleId = `${yearId(latest)}-title`;
+const archiveTitleId = `${block.id ?? 'report-archive'}-title`;
+const docs = (y: (typeof block.years)[number]) =>
+  [
+    y.audit && { label: L.audit, href: y.audit },
+    y.form990 && { label: L.form990, href: y.form990 },
+  ].filter(Boolean) as { label: string; href: string }[];
+---
+
+<Section id={yearId(latest)} labelledby={latestTitleId}>
+  <div class="ra-feature">
+    {
+      latest.image && (
+        <div class="ra-cover-wrap">
+          <Picture path={latest.image} alt={latest.imageAlt ?? ''} sizes="(min-width: 64rem) 380px, 70vw" widths={[380, 560, 760]} class="ra-cover" />
+        </div>
+      )
+    }
+    <div class="ra-feature-text">
+      <div class="flex flex-col gap-3">
+        <h2 id={latestTitleId} class="m-0" set:html={mdInline(latest.title ?? latest.year, locale)} />
+        {latest.subtitle && <p class="ra-subtitle" set:html={mdInline(latest.subtitle, locale)} />}
+      </div>
+      {
+        (latest.report || latest.magazine) && (
+          <div class="flex flex-wrap items-center gap-3">
+            {latest.report && (
+              <a class="uw-btn uw-btn-primary ra-btn" href={localizeHref(latest.report, locale)} {...ext(latest.report)}>
+                <Icon name="download" class="size-5" />
+                <span>{L.download}<span class="sr-only"> ({L.pdf})</span></span>
+              </a>
+            )}
+            {latest.magazine && (
+              <a class="uw-btn uw-btn-secondary ra-btn" href={localizeHref(latest.magazine, locale)} {...ext(latest.magazine)}>
+                <Icon name="book" class="size-5" />
+                <span class="ra-label-long">{L.magazine}</span>
+                <span class="ra-label-short"><span aria-hidden="true">{L.magazineShort}</span><span class="sr-only">{L.magazine}</span></span>
+              </a>
+            )}
+          </div>
+        )
+      }
+      {
+        docs(latest).length > 0 && (
+          <ul class="ra-docs">
+            {docs(latest).map((d) => (
+              <li>
+                <a class="ra-doc" href={localizeHref(d.href, locale)} {...ext(d.href)}>
+                  <Icon name="pdf" class="ra-doc-icon size-6" />
+                  <span class="ra-doc-label">
+                    {d.label}
+                    <span class="sr-only"> ({L.pdf})</span>
+                  </span>
+                  <span class="ra-doc-kind" aria-hidden="true">{L.pdf}</span>
+                  <Icon name="download" class="size-5 text-inspire-ink" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</Section>
+
+{
+  earlier.length > 0 && (
+    <Section id={block.id} background="mist" labelledby={archiveTitleId}>
+      <div class="flex flex-col gap-9">
+        {block.archiveTitle && <h2 id={archiveTitleId} class="m-0" set:html={mdInline(block.archiveTitle, locale)} />}
+        <div class="ra-table-wrap">
+          <table class="ra-table" role="table" aria-labelledby={block.archiveTitle ? archiveTitleId : undefined}>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">{L.year}</th>
+                <th role="columnheader" scope="col">{L.report}</th>
+                <th role="columnheader" scope="col">{L.audit}</th>
+                <th role="columnheader" scope="col">{L.form990}</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {earlier.map((y) => (
+                <tr role="row" id={yearId(y)}>
+                  <th role="rowheader" scope="row" class="ra-year">{y.year}</th>
+                  <td role="cell" data-label={L.report}>
+                    {y.report || y.magazine ? (
+                      <div class="ra-report">
+                        {y.image && (
+                          <a class="ra-thumb" href={localizeHref(y.report ?? y.magazine!, locale)} tabindex="-1" aria-hidden="true" {...ext(y.report ?? y.magazine!)}>
+                            <Picture path={y.image} alt="" sizes="56px" widths={[56, 112]} class="ra-thumb-img" />
+                          </a>
+                        )}
+                        <span class="ra-links">
+                          {y.report && (
+                            <a class="ra-link" href={localizeHref(y.report, locale)} {...ext(y.report)}>
+                              <Icon name="download" class="size-[18px]" />
+                              <span>{L.pdf}<span class="sr-only"> {y.year} {L.report}</span></span>
+                            </a>
+                          )}
+                          {y.magazine && (
+                            <a class="ra-link" href={localizeHref(y.magazine, locale)} {...ext(y.magazine)}>
+                              <Icon name="book" class="size-[18px]" />
+                              <span>{L.magazineShort}<span class="sr-only"> {y.year} {L.report}</span></span>
+                            </a>
+                          )}
+                        </span>
+                      </div>
+                    ) : (
+                      <span class="ra-none"><span aria-hidden="true">—</span><span class="sr-only">{L.none}</span></span>
+                    )}
+                  </td>
+                  {[y.audit && { label: L.audit, href: y.audit }, y.form990 && { label: L.form990, href: y.form990 }].map((d, i) => (
+                    <td role="cell" data-label={i === 0 ? L.audit : L.form990}>
+                      {d ? (
+                        <a class="ra-link" href={localizeHref(d.href, locale)} {...ext(d.href)}>
+                          <Icon name="download" class="size-[18px]" />
+                          <span>{L.pdf}<span class="sr-only"> {y.year} {d.label}</span></span>
+                        </a>
+                      ) : (
+                        <span class="ra-none"><span aria-hidden="true">—</span><span class="sr-only">{L.none}</span></span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+<style>
+  /* Featured year */
+  .ra-feature { display: grid; gap: clamp(36px, 5vw, 80px); align-items: center; }
+  @media (min-width: 52rem) { .ra-feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  .ra-cover-wrap { justify-self: center; width: min(100%, 300px); }
+  @media (min-width: 52rem) { .ra-cover-wrap { width: min(100%, 380px); } }
+  .ra-cover-wrap :global(.ra-cover) { display: block; width: 100%; height: auto; border-radius: var(--radius-small); box-shadow: var(--shadow-raised); }
+  .ra-feature-text { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .ra-feature-text h2 { overflow-wrap: break-word; }
+  .ra-subtitle { margin: 0; font-family: var(--font-serif); font-size: var(--text-quote); line-height: 1.3; color: var(--color-ocean-muted); }
+  .ra-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  /* Phones: both buttons full width, icon and label kept together on one line */
+  @media (width < 30rem) {
+    .ra-btn { width: 100%; justify-content: flex-start; text-align: start; }
+    .ra-btn :global(svg) { flex: none; }
+    .ra-label-long { display: none; }
+  }
+  @media (width >= 30rem) { .ra-label-short { display: none; } }
+
+  .ra-docs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
+  .ra-docs > li { border-bottom: 1px solid var(--color-line); }
+  .ra-doc { display: flex; align-items: center; gap: 16px; padding: 18px 4px; min-height: 44px; color: var(--color-ocean); text-decoration: none; }
+  .ra-doc-icon { flex: none; color: var(--color-inspire-ink); }
+  .ra-doc-label { flex: 1 1 auto; min-width: 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 800; }
+  .ra-doc-kind { flex: none; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.06em; color: var(--color-ink-muted); }
+  .ra-doc:hover .ra-doc-label { text-decoration: underline; text-decoration-color: var(--color-inspire); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  /* Archive table */
+  .ra-table-wrap { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: var(--shadow-card); }
+  .ra-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .ra-table th, .ra-table td { padding: 18px 24px; text-align: start; vertical-align: middle; }
+  .ra-table thead th { padding-block: 16px; font-size: 0.9375rem; line-height: 1.3; font-weight: 800; color: var(--color-ink-muted); border-bottom: 1px solid var(--color-line); background: var(--color-mist); }
+  .ra-table tbody tr + tr > * { border-top: 1px solid var(--color-line); }
+  .ra-table tbody tr { transition: background-color 0.2s; }
+  .ra-table tbody tr:hover { background: color-mix(in srgb, var(--color-mist) 60%, transparent); }
+  .ra-table tbody tr { scroll-margin-top: 112px; }
+  .ra-table tbody tr:target { background: var(--color-inspire-50); }
+  .ra-table thead th:not(:first-child) { width: 33%; }
+  .ra-year { width: 1%; white-space: nowrap; padding-inline-end: 40px; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1; font-weight: 900; color: var(--color-ocean); letter-spacing: -0.01em; }
+
+  .ra-report { display: flex; align-items: center; gap: 16px; }
+  .ra-thumb { flex: none; display: block; width: 44px; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-card); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .ra-thumb :global(.ra-thumb-img) { display: block; width: 100%; height: auto; }
+  .ra-report:hover .ra-thumb { transform: translateY(-2px); }
+  .ra-links { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .ra-link {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--color-inspire-100); border-radius: var(--radius-button);
+    font-size: 0.9375rem; font-weight: 800; color: var(--color-ocean); text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .ra-link :global(svg) { color: var(--color-inspire-ink); }
+  .ra-link:hover { background: var(--color-inspire-50); border-color: var(--color-ocean); color: var(--color-ocean); }
+  .ra-none { display: inline-block; min-width: 44px; font-size: 1.125rem; color: var(--color-ink-muted); }
+
+  /* Phones: one card per year, each cell labelled */
+  @media (width < 48rem) {
+    .ra-table-wrap { overflow: visible; border: 0; background: none; box-shadow: none; }
+    .ra-table, .ra-table tbody, .ra-table tr, .ra-table th, .ra-table td { display: block; }
+    .ra-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .ra-table tbody { display: flex; flex-direction: column; gap: 16px; }
+    .ra-table tbody tr { border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: var(--shadow-card); padding: 6px 20px 10px; }
+    .ra-table tbody tr + tr > th { border-top: 0; }
+    .ra-table tbody tr:hover { background: var(--color-paper); }
+    .ra-table th, .ra-table td { padding: 12px 0; }
+    .ra-year { width: auto; padding-block: 16px 10px; }
+    .ra-table tbody tr > td, .ra-table tbody tr + tr > td { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; border-top: 1px solid var(--color-line); }
+    .ra-table td::before { content: attr(data-label); font-size: 0.9375rem; line-height: 1.3; font-weight: 700; color: var(--color-ink); }
+    .ra-report { justify-content: flex-end; }
+    .ra-thumb { display: none; }
+    .ra-links { justify-content: flex-end; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ra-thumb, .ra-table tbody tr, .ra-link { transition: none; }
+    .ra-report:hover .ra-thumb { transform: none; }
+  }
+</style>

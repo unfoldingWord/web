@@ -514,6 +514,41 @@ the title sits above the list and each `marker: none` row sets its question besi
 ### linkIndex — a short index of related pages
 `title`, `intro`, `id`, `background` (`white` or `mist`), `items: [{title, description, href}]`.
 One large row per page with an arrow; keep it to a handful of links.
+### accountability — the stewardship statement beside the trust seals
+`title` (set large on an Ocean band), `body` (Markdown, under it) and an optional `id`. The three
+seals (ECFA, Candid, MinistryWatch) come from `SITE.trust` in `src/lib/site.ts` and sit beside the
+text as linked rows. Used on Financial Information.
+
+### reportArchive — reports by year (Financial Information)
+```yaml
+- type: reportArchive
+  id: earlier-years          # anchor of the archive table
+  archiveTitle: Earlier Years
+  labels:                    # optional; English defaults (translate on translated pages)
+    year: Year
+    report: Annual Report
+    download: Download Annual Report
+    magazine: View Annual Report as a Magazine
+    magazineShort: Magazine
+    audit: Audited Financial Statement
+    form990: 990 Forms
+    pdf: PDF
+    none: Not published      # read to screen readers where a year has no document of that type (a dash is shown)
+  years:                     # newest first; the first year is featured
+    - year: 2025
+      title: 2025 Financials # featured year's heading (default: the year)
+      subtitle: Light in the Darkness   # optional, the report's name (PT Serif)
+      image: about/annual-report-2025.jpg
+      imageAlt: Cover of …   # required with an image
+      report: /wp-content/uploads/…pdf
+      magazine: https://heyzine.com/flip-book/…
+      audit: /wp-content/uploads/…pdf
+      form990: /wp-content/uploads/…pdf
+```
+The first year is shown large: its cover, the report and magazine as buttons and the other
+documents as rows. The rest form one table with a column per document type (a card per year on
+phones). Each year's row has the anchor `#financials-<year>` (or the year's own `id`). To add a
+new year, put it at the top of `years`; last year moves into the table by itself.
 
 ## Stories
 

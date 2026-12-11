@@ -690,6 +690,47 @@ const linkIndex = z.object({
   intro: z.string().optional(),
   background: z.enum(['white', 'mist']).default('white'),
   items: z.array(z.object({ title: z.string(), description: z.string().optional(), href })).min(1),
+// Accountability: a stewardship statement beside the trust seals
+// (ECFA, Candid, MinistryWatch from SITE.trust), on an Ocean band.
+const accountability = z.object({
+  type: z.literal('accountability'),
+  id: z.string().optional(),
+  title: z.string(),
+  body: z.string().optional(),
+});
+
+// Year-by-year reports: the first year is featured (cover, report and
+// magazine buttons, the other documents), the rest form a table with one
+// column per document type. A year without a document shows a quiet dash, with `labels.none` for screen readers.
+const reportArchive = z.object({
+  type: z.literal('reportArchive'),
+  id: z.string().optional(),
+  archiveTitle: z.string().optional(),
+  labels: z.object({
+    year: z.string().default('Year'),
+    report: z.string().default('Annual Report'),
+    download: z.string().default('Download Annual Report'),
+    magazine: z.string().default('View Annual Report as a Magazine'),
+    magazineShort: z.string().default('Magazine'),
+    audit: z.string().default('Audited Financial Statement'),
+    form990: z.string().default('990 Forms'),
+    pdf: z.string().default('PDF'),
+    none: z.string().default('Not published'),
+  }).prefault({}),
+  years: z.array(
+    z.object({
+      year: z.union([z.string(), z.number()]).transform(String),
+      id: z.string().optional(),
+      title: z.string().optional(),
+      subtitle: z.string().optional(),
+      image: imagePath.optional(),
+      imageAlt: z.string().optional(),
+      report: href.optional(),
+      magazine: href.optional(),
+      audit: href.optional(),
+      form990: href.optional(),
+    }).refine(hasImageAlt, missingAlt),
+  ).min(1),
 });
 
 export const block = z.discriminatedUnion('type', [
@@ -701,6 +742,7 @@ export const block = z.discriminatedUnion('type', [
   verses,
   statement, valuesList, linkIndex,
   groupPhoto,
+  accountability, reportArchive,
 ]);
 export type Block = z.infer<typeof block>;
 
