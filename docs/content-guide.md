@@ -90,7 +90,7 @@ giving). Strategic Language Resources and Tools & Technology are part of Innovat
 ```yaml
 - type: hero
   variant: banner       # banner (title band on Mist, photo beside it when there is one; the usual opener)
-                        # | home (the brand mark behind a person cut out from a photo: `cutout`, `cutoutAlt`)
+                        # | home (the photo at full size, the words on its calm side: use a photo with the person on the right)
                         # | portfolio (the page's portfolio color, photo beside; set `portfolio` on the page)
                         # | photo | project | ocean (Deep Ocean panel with the photo beside)
                         # | split | light (Mist panel, rounded photo; `chips`, `quote` over the photo)

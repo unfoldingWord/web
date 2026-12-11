@@ -248,12 +248,10 @@
   .on-dark :where(a:not([class])):hover { color: var(--color-paper); }
   .on-dark :where(h1, h2, h3) em { color: var(--color-kindle); font-style: normal; }
   .on-dark :where(h1, h2, h3) strong { color: var(--color-paper); font-weight: inherit; }
-  .headline-inspire { color: var(--color-inspire) !important; }
 
   /* Grainy gradients (brand book): grain over a brand-color gradient. */
   .uw-grain { background-color: var(--color-ocean); background-image: url(/brand/grain.png), linear-gradient(100deg, var(--color-ocean), var(--color-ocean-900)); }
   .uw-grain-deep { background-color: var(--color-ocean-900); background-image: url(/brand/grain.png), linear-gradient(100deg, var(--color-ocean-900), #011f30); }
-  .uw-grain-light { background-color: #7fcdea; background-image: url(/brand/grain.png), linear-gradient(180deg, #6cc6ea, #8ed7e6); }
   .uw-banner { background-color: var(--color-ocean-900); }
   .uw-hero-home { background-color: var(--color-ocean); }
 
