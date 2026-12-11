@@ -75,16 +75,13 @@ const hero = z.object({
   //   100px spacers
   variant: z.enum(['photo', 'ocean', 'light', 'split', 'banner', 'project', 'heading', 'feature', 'home', 'portfolio']).default('ocean'),
   // Design system (docs/design-system/):
-  //   home — Deep Ocean grain panel: the brand mark behind a person cut out
-  //     from their photo (`cutout`), headline beside it. In the title,
-  //     **bold** is white and *italic* is Kindle on the Inspire headline.
+  //   home — the photograph at full size on a Deep Ocean ground, the words
+  //     on its calm side (the person stands on the right of the photo). In
+  //     the title, *italic* is Kindle.
   //   portfolio — the page's portfolio color as the hero panel, photo beside.
   //   photo / project / ocean — Deep Ocean grain panel with the photo beside.
   //   split / light — Mist panel, text beside a rounded photo.
   //   banner — Mist title band (photo beside when there is one).
-  // A person cut out from their photo, set in front of the brand mark (home).
-  cutout: imagePath.optional(),
-  cutoutAlt: z.string().optional(),
   // Angled color layers over the photo (brand book). Only on photos where no
   // face sits under the color: check the photo first.
   angles: z.boolean().optional(),
