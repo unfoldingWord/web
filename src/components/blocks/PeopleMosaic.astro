@@ -5,7 +5,10 @@
 // left of the last row at every width, so the wall never ends on a ragged
 // row. Each portrait carries its name and role on the photo's lower edge,
 // below the face. A "find someone" field filters by name or role (script);
-// without the script it stays hidden and the wall is complete.
+// without the script it stays hidden and the wall is complete. `highlights`
+// add buttons that light up one kind of work in place (a role contains one
+// of `match`), dimming the rest, so a discipline is seen within the whole
+// body rather than pulled out of it.
 import type { CollectionEntry } from 'astro:content';
 import type { Block } from '../../content.config';
 import { mdInline } from '../../lib/md';
@@ -23,7 +26,10 @@ interface Props {
 }
 const { block, locale, people } = Astro.props;
 const t = ui(locale);
-const Name = block.title ? 'h3' : 'h2';
+// Names are h3s under the section's heading; with no visible title the
+// section still gets one, for screen-reader heading navigation.
+const Name = 'h3';
+const highlights = block.highlights ?? [];
 const notes = block.notes ?? [];
 const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).map((w) => w[0]).filter((c) => /\p{L}/u.test(c)).slice(0, 2).join('').toUpperCase();
@@ -48,7 +54,7 @@ const searchId = 'mz-find';
 
 <Section>
   <div class="mz">
-    <SectionHeader title={block.title} intro={block.intro} locale={locale} />
+    {block.title ? <SectionHeader title={block.title} intro={block.intro} locale={locale} /> : <h2 class="sr-only">{t.ourPeople}</h2>}
 
     <div class="mz-tools" data-mz-tools hidden>
       <label for={searchId} class="mz-find-label">{t.findPerson}</label>
@@ -56,7 +62,19 @@ const searchId = 'mz-find';
         <Icon name="search" class="mz-find-icon size-5" />
         <input id={searchId} type="search" class="mz-find-input" autocomplete="off" spellcheck="false" data-mz-find />
       </div>
-      <p class="mz-count" aria-live="polite" data-mz-count data-many={t.peopleMatching} data-one={t.peopleMatchingOne} data-none={t.peopleMatchingNone}></p>
+      {
+        highlights.length > 0 && (
+          <div class="mz-chips" role="group" aria-label={t.highlightRole}>
+            <button type="button" class="mz-chip" aria-pressed="true" data-mz-chip="">{t.everyone}</button>
+            {highlights.map((h) => (
+              <button type="button" class="mz-chip" aria-pressed="false" data-mz-chip={h.match.map((m) => m.toLowerCase()).join('|')} data-label={h.label}>
+                {h.label}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      <p class="mz-count" aria-live="polite" data-mz-count data-many={t.peopleMatching} data-one={t.peopleMatchingOne} data-none={t.peopleMatchingNone} data-lit={t.peopleLit}></p>
     </div>
 
     <ul class="mz-grid" role="list" data-mz-grid>
@@ -67,7 +85,7 @@ const searchId = 'mz-find';
               <p set:html={mdInline(tile.text, locale)} />
             </li>
           ) : (
-            <li class="mz-person" data-mz-person data-find={`${tile.p.data.name} ${tile.p.data.role ?? ''}`.toLowerCase()}>
+            <li class="mz-person" data-mz-person data-find={`${tile.p.data.name} ${tile.p.data.role ?? ''}`.toLowerCase()} data-role={(tile.p.data.role ?? '').toLowerCase()}>
               {tile.p.data.photo ? (
                 <Picture
                   path={tile.p.data.photo}
@@ -116,6 +134,18 @@ const searchId = 'mz-find';
   }
   .mz-find-input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
   .mz-count { margin: 0; color: var(--color-ink-muted); font-size: 0.9375rem; }
+  .mz-count:empty { display: none; }
+
+  /* Light up one kind of work */
+  .mz-chips { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .mz-chip {
+    min-height: 44px; padding-inline: 1.125rem; border: 1.5px solid var(--color-line); border-radius: 999px;
+    background: var(--color-paper); color: var(--color-ocean); font: inherit; font-weight: 700; font-size: 0.9375rem; cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .mz-chip:hover { border-color: var(--color-inspire); }
+  .mz-chip[aria-pressed='true'] { background: var(--color-ocean); border-color: var(--color-ocean); color: var(--color-paper); }
+  .mz-chip:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
   /* The wall */
   .mz-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.625rem; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
@@ -164,11 +194,18 @@ const searchId = 'mz-find';
     .mz-closing { grid-column: span var(--mz-end-6); }
   }
 
+  /* Lit: the chosen kind of work stays in full color; everyone else
+     recedes in place, still part of the wall. */
+  .mz-person { transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .mz-grid.is-lighting .mz-person.is-dim { opacity: 0.22; filter: grayscale(1); }
+  .mz-grid.is-lighting .mz-note { opacity: 0.35; }
+  .mz-grid.is-lighting .mz-person:not(.is-dim) { box-shadow: 0 0 0 3px var(--color-inspire); }
+
   /* While searching, only matching people show: statements step aside. */
   .mz-grid.is-finding .mz-note, .mz-grid .mz-person.is-hidden { display: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .mz-person :global(img) { transition: none; }
+    .mz-person :global(img), .mz-person, .mz-chip { transition: none; }
     .mz-person:hover :global(img) { transform: none; }
   }
 </style>
@@ -178,19 +215,42 @@ const searchId = 'mz-find';
     const grid = tools.parentElement!.querySelector<HTMLElement>('[data-mz-grid]')!;
     const input = tools.querySelector<HTMLInputElement>('[data-mz-find]')!;
     const count = tools.querySelector<HTMLElement>('[data-mz-count]')!;
+    const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-mz-chip]')];
     const people = [...grid.querySelectorAll<HTMLElement>('[data-mz-person]')];
     tools.hidden = false;
+    let lit: HTMLButtonElement | undefined;
     const run = () => {
       const q = input.value.trim().toLowerCase();
+      const match = lit?.dataset.mzChip ? lit.dataset.mzChip.split('|') : [];
       grid.classList.toggle('is-finding', q.length > 0);
-      let n = 0;
+      grid.classList.toggle('is-lighting', match.length > 0);
+      let found = 0;
+      let on = 0;
       for (const p of people) {
         const hit = !q || (p.dataset.find ?? '').includes(q);
+        const role = p.dataset.role ?? '';
+        const glow = match.length > 0 && match.some((m) => role.includes(m));
         p.classList.toggle('is-hidden', !hit);
-        if (hit) n++;
+        // Dimmed portraits are only decoration while a role is lit; they
+        // hold no links, so hiding them from assistive tech is safe.
+        const dim = match.length > 0 && !glow;
+        p.classList.toggle('is-dim', dim);
+        if (dim) p.setAttribute('aria-hidden', 'true');
+        else p.removeAttribute('aria-hidden');
+        if (hit) found++;
+        if (hit && glow) on++;
       }
-      count.textContent = !q ? '' : n === 0 ? count.dataset.none! : n === 1 ? count.dataset.one! : count.dataset.many!.replace('{count}', String(n));
+      count.textContent = match.length
+        ? count.dataset.lit!.replace('{count}', String(on)).replace('{label}', lit!.dataset.label ?? '')
+        : !q ? '' : found === 0 ? count.dataset.none! : found === 1 ? count.dataset.one! : count.dataset.many!.replace('{count}', String(found));
     };
     input.addEventListener('input', run);
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        lit = chip.dataset.mzChip ? chip : undefined;
+        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        run();
+      });
+    }
   }
 </script>

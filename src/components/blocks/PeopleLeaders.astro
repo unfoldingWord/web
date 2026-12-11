@@ -170,6 +170,17 @@ const initials = (name: string) =>
       if (!bio || btn.dataset.ready) continue;
       btn.dataset.ready = '1';
       const label = btn.querySelector('[data-label]')!;
+      // Links in the hidden lines of a clamped bio leave the tab order, so
+      // focus never lands on something the reader cannot see.
+      const guard = () => {
+        const clamped = bio.classList.contains('is-clamped');
+        const bottom = bio.getBoundingClientRect().bottom;
+        for (const a of bio.querySelectorAll<HTMLElement>('a, button, [tabindex]')) {
+          const hidden = clamped && a.getBoundingClientRect().bottom > bottom + 1;
+          if (hidden) { a.setAttribute('tabindex', '-1'); a.dataset.clampHidden = '1'; }
+          else if (a.dataset.clampHidden) { a.removeAttribute('tabindex'); delete a.dataset.clampHidden; }
+        }
+      };
       const measure = () => {
         if (btn.getAttribute('aria-expanded') === 'true') return;
         bio.classList.remove('is-clamped');
@@ -179,12 +190,14 @@ const initials = (name: string) =>
         const long = bio.scrollHeight > lh * (lines + 1.5);
         bio.classList.toggle('is-clamped', long);
         btn.hidden = !long;
+        guard();
       };
       btn.addEventListener('click', () => {
         const open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', String(open));
         bio.classList.toggle('is-clamped', !open);
         label.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+        guard();
       });
       measure();
       // Re-measure when the column's width changes (not its height, which

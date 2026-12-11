@@ -29,4 +29,15 @@ sections:
         We bring decades of pastoral ministry, field experience, biblical languages and technical
         skill to that calling.
     closing: And we hold it with open hands, knowing it is God who builds His church.
+    # Buttons that light up one kind of work on the wall. A person lights up
+    # when their role contains one of `match`.
+    highlights:
+      - label: Bible Translation
+        match: [translation, scripture, ULT, CCBT, field]
+      - label: Software
+        match: [software, tools]
+      - label: Giving & Communications
+        match: [donor, gifts, development officer, grants, marketing, digital content]
+      - label: Operations
+        match: [finance, financial, operating, office, human resource, program manager]
 ---

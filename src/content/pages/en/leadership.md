@@ -2,7 +2,7 @@
 title: Leadership
 description: >-
   Meet unfoldingWord's Board of Directors and Equipping Team, servant leaders guiding us toward the
-  church in every people group and the Bible in every language.
+  Church in every people group and the Bible in every language.
 schemaType: AboutPage
 sections:
   - type: hero
@@ -10,7 +10,7 @@ sections:
     title: Leadership
     lead: >-
       Meet unfoldingWord's Board of Directors and Equipping Team, servant leaders guiding us toward
-      the church in every people group and the Bible in every language.
+      the Church in every people group and the Bible in every language.
   - type: people
     title: Board of Directors
     intro: >-
@@ -31,12 +31,13 @@ sections:
     imageAlt: >-
       The seven members of unfoldingWord's Equipping Team, six men and one woman, standing
       together and smiling in front of a blue wall
+    # Names and titles come from each person's file in src/content/people.
     members:
-      - { name: Sean Cooper, role: Partnership Architect, person: sean-cooper }
-      - { name: Tim Jore, role: Innovation and Strategy Lead, person: tim-jore }
-      - { name: Jim Ungaro, role: Chief Financial Officer, person: jim-ungaro }
-      - { name: David Reeves, role: "President, Chief Executive Officer", person: david-reeves }
-      - { name: Mark Flood, role: Equipping Coordinator, person: mark-flood }
-      - { name: Jesse Griffin, role: Chief Operating Officer, person: jesse-griffin }
-      - { name: Dorothy Huisman, role: Chief Development Officer, person: dorothy-huisman }
+      - person: sean-cooper
+      - person: tim-jore
+      - person: jim-ungaro
+      - person: david-reeves
+      - person: mark-flood
+      - person: jesse-griffin
+      - person: dorothy-huisman
 ---

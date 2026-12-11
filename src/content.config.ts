@@ -331,18 +331,28 @@ const peopleBlock = z.object({
   // spread evenly through the wall, in order; `closing` fills the last row.
   notes: z.array(z.string()).optional(),
   closing: z.string().optional(),
+  // mosaic: buttons that light up everyone whose role contains one of
+  // `match` (case-ignored), in place, so the rest of the wall stays in view.
+  highlights: z.array(z.object({ label: z.string(), match: z.array(z.string()).min(1) })).optional(),
 });
 
 // A group photo with the people in it named in order, from left to right
 // (leadership "Equipping Team"). `person` (a file name in src/content/people)
-// adds that person's portrait beside the name.
+// adds that person's portrait beside the name, and their name and role from
+// that file when `name` or `role` is left out, so the title lives in one place.
 const groupPhoto = z.object({
   type: z.literal('groupPhoto'),
   title: z.string().optional(),
   intro: z.string().optional(),
   image: imagePath,
   imageAlt: z.string().trim().min(1),
-  members: z.array(z.object({ name: z.string(), role: z.string().optional(), person: z.string().optional() })).min(1),
+  members: z
+    .array(
+      z
+        .object({ name: z.string().optional(), role: z.string().optional(), person: z.string().optional() })
+        .refine((m) => m.name || m.person, { message: 'Give each member a `name` or a `person`.' }),
+    )
+    .min(1),
 });
 
 const storyList = z.object({

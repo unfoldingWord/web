@@ -265,6 +265,10 @@ Two more layouts:
 - `mosaic` (Our Team page): a wall of large portraits with name and role on each photo. `notes`
   are short statements set as color tiles spread evenly through the wall; `closing` fills what
   is left of the last row. A "Find someone by name or role" field filters the wall.
+  `highlights` (optional) adds buttons that light up one kind of work in place and dim everyone
+  else: a person lights up when their role contains one of the words in `match`. Without
+  JavaScript the search and buttons stay hidden and the whole wall shows. With no `title`, the
+  section gets a heading only screen readers hear ("Our people").
 
 ```yaml
 - type: people
@@ -278,11 +282,14 @@ Two more layouts:
   notes:
     - We live across North America, Europe and South America.
   closing: And we hold it with open hands, knowing it is God who builds His church.
+  highlights:
+    - { label: Software, match: [software, tools] }
 ```
 
 ### groupPhoto — a group photo with the people named
 Names the people in a group photo, left to right, as a list under the photo instead of a caption
-paragraph. `person` (a file name in `src/content/people/`) adds that person's portrait.
+paragraph. `person` (a file name in `src/content/people/`) adds that person's portrait, and their
+name and role from that file when `name` or `role` is left out, so a title is kept in one place.
 ```yaml
 - type: groupPhoto
   title: Equipping Team
@@ -290,7 +297,8 @@ paragraph. `person` (a file name in `src/content/people/`) adds that person's po
   image: people/equipping-team.jpg
   imageAlt: The seven members of the Equipping Team standing in front of a blue wall
   members:
-    - { name: Sean Cooper, role: Partnership Architect, person: sean-cooper }
+    - person: sean-cooper                          # name and role from the people file
+    - { name: A Guest, role: Volunteer }           # someone without a people file
 ```
 
 ### storyList / prayerList
