@@ -547,6 +547,8 @@ const giveBand = z.object({
   title: z.string(),
   body: z.string().optional(),
   action: action.optional(),
+  // A second, quieter button beside the first (e.g. Give monthly).
+  secondaryAction: action.optional(),
   image: imagePath.optional(),
   imageAlt: z.string().optional(),
 }).refine(hasImageAlt, missingAlt);
@@ -598,12 +600,35 @@ const downloads = z.object({
   aside: z.object({ title: z.string(), body: z.string() }).optional(),
 });
 
+// Bible verses, each beside a heading and a few sentences on what it means
+// for the reader (Equipping Partners). Quote Scripture exactly, from the
+// translation named in `reference` (the site uses the BSB).
+const verses = z.object({
+  type: z.literal('verses'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  // tint: the page's portfolio tint (Mist without a portfolio)
+  background: z.enum(['tint', 'mist', 'white']).default('tint'),
+  items: z.array(z.object({
+    verse: z.string(),
+    // e.g. "Philippians 1:3–5 (BSB)"
+    reference: z.string(),
+    title: z.string(),
+    body: z.string(),
+  })).min(1),
+  actions: z.array(action).default([]),
+}).refine(hasImageAlt, missingAlt);
+
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
   testimonials,
   scrollStory, portfolioGrid, portfolioNav, takeaway, pillars, beforeAfter, giveBand, logoGrid,
   popupHero, downloads,
+  verses,
 ]);
 export type Block = z.infer<typeof block>;
 

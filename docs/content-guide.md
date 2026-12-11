@@ -405,6 +405,7 @@ an optional `aside: {title, body}` beside them, such as terms of use. Takes an `
 
 ### giveBand — the closing give section
 `title`, `body`, `action`, `image`, `imageAlt`. Pages get one automatically (see above).
+`secondaryAction` adds a quieter outline button beside the first (e.g. Give monthly).
 
 ### logoGrid — partner logos (`title`, `body`, `titleImage`, `titleImageAlt`, `logos: [{image, alt, href}]`)
 
@@ -416,6 +417,27 @@ such as a region for filter buttons), `voices` (testimonial wall) and `leaders` 
 round photos). `cards`, `cta`, `split` and `scrollStory` accept an `id` for in-page links.
 Videos (the `video` block, and `video` inside `split` or `cards`) take an optional `poster`
 photo shown behind the play button; Vimeo has no public still, so set one.
+
+### verses — Bible verses beside what they mean for the reader
+```yaml
+- type: verses
+  id: in-you                # optional anchor
+  title: What changes in you
+  intro: One or two sentences under the title.
+  image: about/uganda-group.jpg   # optional photo beside the title
+  imageAlt: What the photo shows
+  background: tint          # tint (the page's portfolio tint; Mist without one) | mist | white
+  items:
+    - verse: I planted the seed and Apollos watered it, but God made it grow.
+      reference: 1 Corinthians 3:6 (BSB)
+      title: Joining what God is already doing
+      body: A few sentences in Markdown.
+  actions: []               # optional buttons under the list
+```
+The verse is set large in PT Serif with the reference under it, the heading and text beside it
+(stacked on phones). Copy Scripture exactly from the translation named in `reference` (the site
+quotes the BSB) and write it without quotation marks; the page adds them. Used on Equipping
+Partners.
 
 ## Stories
 
