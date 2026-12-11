@@ -7,8 +7,8 @@ sections:
   variant: banner
   title: What it means to establish the church
   uppercase: false
-  image: give/benin-pastor-charles.jpg
-  imageAlt: A smiling pastor in glasses and a black, white and red patterned shirt sits in front of tall windows and a potted plant
+  image: stories/overcoming-obstacles-to-the-gospel-in-benin.jpg
+  imageAlt: A man in glasses and a patterned blue shirt presses his hands together as he speaks, seated on a garden lawn
 insets:
 - type: relatedStories
   section: Why it matters for the church

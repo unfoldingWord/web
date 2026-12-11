@@ -3,8 +3,9 @@
 // Translation, src/lib/site.ts → CCBT_SECTION). PageTemplate uses it for
 // those pages only.
 //
-//   masthead  Deep Ocean: breadcrumbs, the title, the page's description
-//             as its lead, reading time, and the hero photo beside.
+//   masthead  Deep Ocean: breadcrumbs, the title, reading time, and the
+//             hero photo beside. The description is not repeated here: each
+//             page opens with an answer-first paragraph that says the same.
 //   rail      the section's pages, sticky beside the text from 64rem, with
 //             the current page's "On this page" list under it (the section
 //             being read is marked as you scroll). On phones and tablets a
@@ -40,7 +41,8 @@ interface Props {
   locale: string;
   crumbs?: { name: string; href?: string }[];
   title: string;
-  description: string;
+  /** Kept for the page's meta tags; the masthead does not show it. */
+  description?: string;
   image?: string;
   imageAlt?: string;
   /** Blocks after the hero. */
@@ -50,7 +52,7 @@ interface Props {
   hasBody: boolean;
   bodyPosition: 'before' | 'after';
 }
-const { route, locale, crumbs, title, description, image, imageAlt, sections, insets, nav, hasBody, bodyPosition } = Astro.props;
+const { route, locale, crumbs, title, image, imageAlt, sections, insets, nav, hasBody, bodyPosition } = Astro.props;
 const t = ui(locale);
 const navLabel = (k: string) => (t.nav as Record<string, string>)[k] ?? k;
 
@@ -58,15 +60,31 @@ const navLabel = (k: string) => (t.nav as Record<string, string>)[k] ?? k;
 const html = hasBody ? localizeLinks(await Astro.slots.render('default'), locale) : '';
 const parts = splitArticle(html);
 const placed = new Map<string, Inset[]>();
+const sources = new Map<Inset, string[]>();
+const hidden = new Set<string>();
 for (const ins of insets) {
   const i = findSection(parts, ins.section);
   if (i < 0) {
     const names = parts.slice(1).map((p) => `"${p.title}"`).join(', ');
     throw new Error(`${route.path}: inset "${ins.type}" names section "${ins.section}", which is not a ## heading of this page. Headings: ${names}`);
   }
-  const at = Math.min(ins.after ?? parts[i].blocks.length, parts[i].blocks.length);
+  let at = Math.min(ins.after ?? parts[i].blocks.length, parts[i].blocks.length);
+  // A related story never sits between a heading and its first paragraph:
+  // on phones it would break the start of the section. It follows that
+  // paragraph instead (in the margin on wide screens all the same).
+  const before = at === 0 ? '' : parts[i].blocks[at - 1];
+  if (ins.type === 'relatedStories' && (!before || /^<h[2-6]\b/i.test(before)) && /^<p\b/i.test(parts[i].blocks[at] ?? '')) at++;
   const key = `${i}:${at}`;
   placed.set(key, [...(placed.get(key) ?? []), ins]);
+  // An inset that `replaces` blocks is read from them: the wording stays
+  // in the Markdown, and the inset shows it in their place.
+  const n = 'replaces' in ins ? ins.replaces ?? 0 : 0;
+  if (n) {
+    const from = parts[i].blocks.slice(at, at + n);
+    if (from.length < n) throw new Error(`${route.path}: inset "${ins.type}" in "${ins.section}" replaces ${n} blocks after ${at}, but the section has ${parts[i].blocks.length - at} there.`);
+    sources.set(ins, from);
+    for (let k = at; k < at + n; k++) hidden.add(`${i}:${k}`);
+  }
 }
 const at = (i: number, j: number) => placed.get(`${i}:${j}`) ?? [];
 const INSET = { keyPoints: KeyPoints, pullQuote: PullQuote, sequence: Sequence, branches: Branches, relatedStories: RelatedStories, figure: Figure } as const;
@@ -101,11 +119,10 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
     <div class="gm-text">
       {crumbs && <Breadcrumbs items={crumbs} locale={locale} onDark />}
       <h1 class="gm-title" set:html={mdInline(title, locale)} />
-      {description && <p class="gm-lead" set:html={mdInline(description, locale)} />}
       {minutes > 0 && (
         <p class="gm-meta">
           <Icon name="book" class="size-[18px]" />
-          {fmt(t.minRead, { count: minutes })}
+          {fmt(t.minuteRead, { n: minutes })}
         </p>
       )}
     </div>
@@ -159,11 +176,11 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
         const inner = (
           <>
             {p.heading && <Fragment set:html={p.heading} />}
-            {at(i, 0).map((ins) => { const C = INSET[ins.type] as any; return <C block={ins} locale={locale} />; })}
+            {at(i, 0).map((ins) => { const C = INSET[ins.type] as any; return <C block={ins} source={sources.get(ins)} locale={locale} />; })}
             {p.blocks.map((b, j) => (
               <>
-                <Fragment set:html={b} />
-                {at(i, j + 1).map((ins) => { const C = INSET[ins.type] as any; return <C block={ins} locale={locale} />; })}
+                {!hidden.has(`${i}:${j}`) && <Fragment set:html={b} />}
+                {at(i, j + 1).map((ins) => { const C = INSET[ins.type] as any; return <C block={ins} source={sources.get(ins)} locale={locale} />; })}
               </>
             ))}
           </>
@@ -173,7 +190,7 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
     }
 
     {(prev || next) && (
-      <nav class="guide-next" aria-label={t.inThisSection}>
+      <nav class="guide-next" aria-label={t.continueGuide}>
         {next && (
           <a href={next.href} class="gx-card group" rel="next">
             {next.image && (
@@ -192,7 +209,7 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
         {prev && (
           <a href={prev.href} class="gx-prev" rel="prev">
             <Icon name="arrow-right" class="size-4 -scale-x-100 rtl:scale-x-100" />
-            <span><span class="gx-prev-label">{t.previousInGuide}:</span> {prev.label}</span>
+            <span><span class="gx-prev-label">{t.previous}:</span> {prev.label}</span>
           </a>
         )}
       </nav>
@@ -255,12 +272,6 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
     letter-spacing: -0.015em;
     max-width: 20ch;
     overflow-wrap: break-word;
-  }
-  .gm-lead {
-    max-width: 40rem;
-    font-size: var(--text-lead);
-    line-height: var(--text-lead--line-height);
-    color: var(--color-inspire-100);
   }
   .gm-meta {
     display: inline-flex;
@@ -456,7 +467,7 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
   .guide-body :global(:where(.gs) > :is(ul, ol)) { padding-inline-start: 1.4em; }
   .guide-body :global(:where(.gs) > ul) { list-style: disc; }
   .guide-body :global(:where(.gs) > ol) { list-style: decimal; }
-  .guide-body :global(:where(.gs) li + li) { margin-top: 0.45em; }
+  .guide-body :global(:where(.gs) > :is(ul, ol) > li + li) { margin-top: 0.45em; }
   .guide-body :global(:where(.gs) li::marker) { color: var(--color-inspire-ink); font-weight: 800; }
 
   .guide-body--compact .gs + .gs { margin-top: 1.75rem; }

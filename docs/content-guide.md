@@ -449,29 +449,40 @@ optional `after` (place it after that many paragraphs, lists, tables or `###` he
 section; `0` is right under the heading). Without `after` it closes the section. A name that is
 not a heading of the page fails the build and lists the headings.
 
-- `keyPoints` — `title`, `items: [{title, body}]`, `ground: white | mist`. Named points
-  (principles, key results) between hairlines; uses the margin beside the text on wide screens.
-- `pullQuote` — `quote`, `source`. A line from the text set large in PT Serif. Real wording only.
-- `sequence` — `title`, `rows: [{label, steps, note, emphasis}]`. Orders of work side by side; a
-  step keeps its color in every row, and the `emphasis` row is filled.
+- `keyPoints` — `replaces`, `title`, `ground: white | mist`. Named points (principles, key
+  results) between hairlines; on a `mist` panel it also takes the margin beside the text on wide
+  screens. Keep the points in the Markdown and set `replaces` to the number of blocks they take
+  right after `after`: a list whose items read `Name: text`, or paragraphs that open with a bold
+  name (`**Name.** text`). The inset shows them in their place, so the wording stays in the text
+  for search, AI and translation. (`items: [{title, body}]` in the front matter also works, for points that are
+  not in the text.) Leave `title` out when the sentence before already introduces the list.
+- `pullQuote` — `quote`, `source`. A line from the text set large in PT Serif. Real wording only;
+  screen readers skip it, since the line is already in the text.
+- `sequence` — `replaces: 1`, `emphasize`, `title`. Orders of work side by side. Keep the
+  Markdown table (`| Label | Step → Step → Step | note |`) and set `replaces: 1` to show it as
+  the sequence; `emphasize` names the row the page argues for (its steps are filled). (`rows:
+  [{label, steps, note, emphasis}]` also works for a sequence that is not in the text.) Each step
+  has one color on every page: Engage Kindle, Produce Cultivate, Publish Inspire.
 - `branches` — `title`, `groups: [{label, body, emphasis, children: [{label, body, emphasis}]}]`
   (two or three groups), `caption`. A simple map of categories.
 - `relatedStories` — `slugs` (one to three story file names), `title`. One story sits in the
   margin beside the text on wide screens; pick stories whose content shows the idea. Place it
-  early in a section (`after: 0` or `1`), not right before a `keyPoints` panel.
+  early in a section (`after: 0` or `1`), not right before a `keyPoints` panel. A story placed
+  right under a heading moves below the first paragraph, so on phones the section still opens
+  with its text.
 - `figure` — `image` + `imageAlt`, or `video: {provider, id, hash, title, poster}`, and `caption`.
 
 ```yaml
 insets:
-- type: sequence
-  section: The paradigm
-  after: 2
-  rows:
-  - label: Church-centric
-    steps: [Engage, Produce, Publish]
-    emphasis: true
-  - label: Bible-centric
-    steps: [Produce, Publish, Engage]
+- type: keyPoints        # the seven bold-name paragraphs after the first paragraph
+  section: The missiology
+  after: 1
+  replaces: 7
+- type: sequence          # the Markdown table after the first paragraph
+  section: Church-centric and Bible-centric sequences
+  after: 1
+  replaces: 1
+  emphasize: Church-centric
 - type: relatedStories
   section: The paradigm
   after: 1

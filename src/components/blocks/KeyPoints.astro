@@ -2,27 +2,54 @@
 // Article inset: a designed list of named points, such as the Grand
 // Strategy's foundational principles or key results. Each point is its name
 // beside (on phones, above) its text, between hairlines. `ground: mist`
-// sets the list on a Mist panel. The list takes the margin beside the text
-// on wide screens. Rendered by templates/GuideArticle.astro.
+// sets the list on a Mist panel that also takes the margin beside the text
+// on wide screens; a white list keeps to the reading measure. Rendered by
+// templates/GuideArticle.astro.
 import type { Inset } from '../../content.config';
 import { mdInline } from '../../lib/md';
 
 type KeyPoints = Extract<Inset, { type: 'keyPoints' }>;
 interface Props {
   block: KeyPoints;
+  /** The Markdown blocks the points are read from (`replaces`), as HTML. */
+  source?: string[];
   locale: string;
 }
-const { block, locale } = Astro.props;
+const { block, source = [], locale } = Astro.props;
+
+// Points read from the text: list items "Name: text", or paragraphs that
+// open with a bold name ("**Name.** text"). Name and text stay HTML.
+const upperFirst = (h: string) => h.replace(/^(\s*)(\p{Ll})/u, (_, sp, c) => sp + c.toLocaleUpperCase(locale));
+const fromHtml = (inner: string) => {
+  const bold = /^\s*<strong>([\s\S]*?)<\/strong>\s*([\s\S]*)$/.exec(inner);
+  if (bold) return { title: bold[1].replace(/[.:]\s*$/, ''), body: upperFirst(bold[2]) };
+  const colon = /^([^<:]+?):\s+([\s\S]*)$/.exec(inner.trim());
+  if (colon) return { title: colon[1], body: upperFirst(colon[2]) };
+  return { title: '', body: inner };
+};
+const read: { title: string; body: string }[] = [];
+for (const b of source) {
+  const list = /^<(ul|ol)\b[^>]*>([\s\S]*)<\/\1>$/.exec(b.trim());
+  if (list) {
+    for (const m of list[2].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)) read.push(fromHtml(m[1]));
+  } else {
+    const p = /^<p\b[^>]*>([\s\S]*)<\/p>$/.exec(b.trim());
+    read.push(fromHtml(p ? p[1] : b));
+  }
+}
+const items = block.items
+  ? block.items.map((it) => ({ title: mdInline(it.title, locale), body: mdInline(it.body, locale) }))
+  : read;
 ---
 
-<div class:list={['key-points guide-inset guide-inset--wide', block.ground === 'mist' && 'key-points--mist']}>
+<div class:list={['key-points guide-inset', block.ground === 'mist' && 'key-points--mist guide-inset--wide']}>
   {block.title && <h3 class="kp-title">{block.title}</h3>}
   <dl class="kp-list">
     {
-      block.items.map((it) => (
+      items.map((it) => (
         <div class="kp-item">
-          <dt set:html={mdInline(it.title, locale)} />
-          <dd set:html={mdInline(it.body, locale)} />
+          <dt set:html={it.title} />
+          <dd set:html={it.body} />
         </div>
       ))
     }
@@ -43,6 +70,9 @@ const { block, locale } = Astro.props;
   }
   .kp-list { margin: 0; border-top: 1px solid var(--color-line); }
   .key-points--mist .kp-list { border-top-color: rgb(1 66 99 / 0.14); }
+  /* Without a title the panel's edge already opens the list. */
+  .key-points--mist .kp-list:first-child { border-top: 0; }
+  .key-points--mist .kp-list:first-child > .kp-item:first-child { padding-top: 0.25rem; }
   .kp-item {
     display: grid;
     gap: 0.35rem 2rem;

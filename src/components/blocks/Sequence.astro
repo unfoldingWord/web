@@ -1,8 +1,8 @@
 ---
 // Article inset: two or more orders of work, one row each (Church-centric:
 // Engage → Produce → Publish; Bible-centric: Produce → Publish → Engage).
-// A step keeps its color in every row, so the reader sees the same three
-// words change places. The `emphasis` row has filled steps. Each row is an
+// A step keeps its color in every row and on every page, so the reader
+// sees the same three words change places. The `emphasis` row has filled steps. Each row is an
 // ordered list; the arrows are decoration. Rendered by
 // templates/GuideArticle.astro.
 import type { Inset } from '../../content.config';
@@ -12,15 +12,38 @@ import Icon from '../ui/Icon.astro';
 type Sequence = Extract<Inset, { type: 'sequence' }>;
 interface Props {
   block: Sequence;
+  /** The Markdown table the rows are read from (`replaces: 1`), as HTML. */
+  source?: string[];
   locale: string;
 }
-const { block, locale } = Astro.props;
-// One color per distinct step, in the order the steps first appear.
-const TONES = ['cultivate', 'inspire', 'kindle', 'ocean'];
-const tone = new Map<string, string>();
-for (const r of block.rows) for (const s of r.steps) {
+const { block, source = [], locale } = Astro.props;
+
+// Rows read from a table: label | Step → Step → Step | note (a header row
+// is skipped). Label and note stay HTML.
+const cells = (tr: string) => [...tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].trim());
+const plain = (h: string) => h.replace(/<[^>]+>/g, '').trim();
+const emphasize = block.emphasize?.trim().toLowerCase();
+const rows = block.rows
+  ? block.rows.map((r) => ({ label: mdInline(r.label, locale), steps: r.steps, note: r.note ? mdInline(r.note, locale) : '', emphasis: r.emphasis }))
+  : [...(source[0] ?? '').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)]
+      .map((m) => cells(m[1]))
+      .filter((c) => c.length >= 2)
+      .map(([label, steps, note]) => ({
+        label,
+        steps: plain(steps).split(/\s*(?:→|->)\s*/).filter(Boolean),
+        note: note ?? '',
+        emphasis: plain(label).toLowerCase() === emphasize,
+      }));
+
+// Each step has its own color on every page of the guide, so a reader
+// moving between pages sees the same word in the same color: Engage is
+// Kindle, Produce Cultivate, Publish Inspire. Other steps take the rest.
+const FIXED: Record<string, string> = { engage: 'kindle', produce: 'cultivate', publish: 'inspire' };
+const TONES = ['ocean', 'cultivate', 'inspire', 'kindle'];
+const tone = new Map<string, string>(Object.entries(FIXED));
+for (const r of rows) for (const s of r.steps) {
   const k = s.trim().toLowerCase();
-  if (!tone.has(k)) tone.set(k, TONES[tone.size % TONES.length]);
+  if (!tone.has(k)) tone.set(k, TONES[(tone.size - 3) % TONES.length]);
 }
 const toneOf = (s: string) => tone.get(s.trim().toLowerCase())!;
 ---
@@ -29,9 +52,9 @@ const toneOf = (s: string) => tone.get(s.trim().toLowerCase())!;
   {block.title && <figcaption class="seq-title" set:html={mdInline(block.title, locale)} />}
   <div class="seq-rows">
     {
-      block.rows.map((r) => (
+      rows.map((r) => (
         <div class:list={['seq-row', r.emphasis && 'seq-row--emphasis']}>
-          <p class="seq-label" set:html={mdInline(r.label, locale)} />
+          <p class="seq-label" set:html={r.label} />
           <ol class="seq-steps">
             {r.steps.map((s, i) => (
               <li class:list={['seq-step', `seq-tone-${toneOf(s)}`]}>
@@ -40,7 +63,7 @@ const toneOf = (s: string) => tone.get(s.trim().toLowerCase())!;
               </li>
             ))}
           </ol>
-          {r.note && <p class="seq-note" set:html={mdInline(r.note, locale)} />}
+          {r.note && <p class="seq-note" set:html={r.note} />}
         </div>
       ))
     }

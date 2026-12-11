@@ -2,6 +2,7 @@
 // Article inset: one line from the text (or a definition from a paper) set
 // large in PT Serif between two short Inspire rules, so a skimming reader
 // catches the idea of the section. `source` names where it comes from.
+// The line is already in the text, so screen readers skip the repeat.
 // Rendered by templates/GuideArticle.astro.
 import type { Inset } from '../../content.config';
 import { mdInline } from '../../lib/md';
@@ -14,7 +15,7 @@ interface Props {
 const { block, locale } = Astro.props;
 ---
 
-<figure class="pull-quote guide-inset">
+<figure class="pull-quote guide-inset" aria-hidden="true">
   <blockquote set:html={mdInline(block.quote, locale)} />
   {block.source && <figcaption set:html={mdInline(block.source, locale)} />}
 </figure>

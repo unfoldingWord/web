@@ -7,8 +7,8 @@ sections:
   variant: banner
   title: A translation must be trustworthy and trusted
   uppercase: false
-  image: stories/translationcore-engine-of-a-bible-translation-revolution.jpg
-  imageAlt: Over the shoulder of a man typing on a laptop with the translationCore software open on the screen
+  image: give/tech-hero.jpg
+  imageAlt: Hands point to a tablet held by women in bright blue and orange patterned dresses, one of them smiling
 insets:
 - type: relatedStories
   section: How it works

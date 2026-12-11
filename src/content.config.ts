@@ -639,10 +639,15 @@ const keyPoints = z.object({
   type: z.literal('keyPoints'),
   ...insetPlace,
   title: z.string().optional(),
-  items: z.array(z.object({ title: z.string(), body: z.string() })).min(2),
+  // Or leave items out and set `replaces`: the points are read from that
+  // many blocks of the Markdown text right after the inset (a list whose
+  // items start "Name: …", or paragraphs that start with a **bold name**),
+  // so the wording stays in the text.
+  items: z.array(z.object({ title: z.string(), body: z.string() })).min(2).optional(),
+  replaces: z.number().int().min(1).optional(),
   // mist: on a Mist panel that also uses the margin beside the text
   ground: z.enum(['white', 'mist']).default('white'),
-});
+}).refine((k) => Boolean(k.items || k.replaces), { message: 'keyPoints needs items, or replaces (the number of Markdown blocks it is read from)' });
 // A line from the text, set large in PT Serif.
 const pullQuote = z.object({
   type: z.literal('pullQuote'),
@@ -661,8 +666,14 @@ const sequence = z.object({
     note: z.string().optional(),
     // the row the page argues for: filled steps
     emphasis: z.boolean().default(false),
-  })).min(1),
-});
+  })).min(1).optional(),
+  // Or leave rows out and set `replaces: 1`: the rows are read from the
+  // Markdown table right after the inset (label | Step → Step → Step |
+  // note), so the wording stays in the text. `emphasize` names the row
+  // the page argues for.
+  replaces: z.literal(1).optional(),
+  emphasize: z.string().optional(),
+}).refine((q) => Boolean(q.rows || q.replaces), { message: 'sequence needs rows, or replaces: 1 (the Markdown table it is read from)' });
 // A simple map of categories: groups side by side, a group may split.
 const branches = z.object({
   type: z.literal('branches'),

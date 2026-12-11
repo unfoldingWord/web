@@ -39,14 +39,8 @@ insets:
 - type: sequence
   section: Church-centric and Bible-centric sequences
   after: 1
-  rows:
-  - label: Bible-centric
-    steps: [Produce, Publish, Engage]
-    note: A quality Bible, as fast as possible
-  - label: Church-centric
-    steps: [Engage, Produce, Publish]
-    note: Forming the lingual church in theological capacity and translation experience so the church can produce a [trustworthy and trusted](/ccbt/trustworthy-and-trusted/) translation
-    emphasis: true
+  replaces: 1
+  emphasize: Church-centric
 - type: relatedStories
   section: First the church, then translation
   after: 0
@@ -91,6 +85,11 @@ A Bible-centric paradigm has as its focus the production of a Bible translation,
 ## Church-centric and Bible-centric sequences
 
 The two paradigms follow different sequences, each with a different priority, and the sequence shapes what the church is left with when the work is done.
+
+|  | Sequence | Priority |
+| --- | --- | --- |
+| Bible-centric | Produce → Publish → Engage | A quality Bible, as fast as possible |
+| Church-centric | Engage → Produce → Publish | Forming the lingual church in theological capacity and translation experience so the church can produce a [trustworthy and trusted](/ccbt/trustworthy-and-trusted/) translation |
 
 In the church-centric sequence, leaders of the church engage first: they study, receive training, and take responsibility. The church produces Scripture, notes, training, and other biblical content as that capacity grows. Those leaders then publish, because the church that produced the text is the church that will use it, check it, and revise it. If translators produce a draft faster than the church can affirm it, the church is left with a text it cannot stand by. [Equipping servants](/ccbt/equipping-servants/), translocal workers who strengthen churches without replacing local elders, help with that first engagement and leave the translation with the church.
 

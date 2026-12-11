@@ -21,22 +21,8 @@ insets:
   quote: If we were to pick a face that represents the global church today, it would not be from a Western culture.
 - type: keyPoints
   section: The missiology
-  title: Seven foundational principles
-  items:
-  - title: The centrality of the church
-    body: God’s rescue plan works in and through the church (Eph. 3:10). Strategies and tactics ought to be measured by whether they build God’s kingdom in and through the church.
-  - title: Complex networking
-    body: The global church functions as an interconnected network led by leaders who lead by influence, not positional authority. Modern transportation and digital technologies have created a connected world much like Paul’s, only larger.
-  - title: Apostolic-type teams
-    body: Paul’s team included at least 69 named people. The biblical model sends multi-ethnic teams to evangelize, equip, and entrust the mission to newly formed churches. These teams pursue an integrated mission, not a singular function.
-  - title: Unity movements
-    body: God works most powerfully when his people come together in unity as they seek his glory and carry out his mission.
-  - title: Exponential scale
-    body: By training twelve who trained others, Jesus demonstrated exponential thinking. Strategies focused on equipping the few to reach the many outperform growth by addition.
-  - title: Strategic languages
-    body: The [Gateway Languages Strategy](/ccbt/gateway-languages/) identifies about 50 Languages of Wider Communication that cover 100% of the global church through patterns of multilingualism. Heavy investment in resourcing these languages pays dividends now and into the future.
-  - title: Open licenses
-    body: For thousands of years, the people of God shared his Word with no legal restrictions. Today, copyright law and “all rights reserved” licensing create friction that [open-licensed biblical content](/ccbt/open-licensed-biblical-content/) removes. Open licenses give the church freedom to reuse, revise, remix, and redistribute biblical resources.
+  after: 1
+  replaces: 7
 - type: branches
   section: The paradigm
   after: 1
@@ -69,19 +55,9 @@ insets:
   slugs: [life-change-in-southeast-asia]
 - type: keyPoints
   section: '2030: catalytic equipping'
+  after: 2
+  replaces: 5
   ground: mist
-  title: Five key results
-  items:
-  - title: Strategic language resourcing
-    body: The Bible Aquifer, an open platform for collating and sharing unrestricted biblical content, is stocked in all strategic languages and used by the global church in over 100 countries. Alongside illumiNations alliance partners and other organizations, unfoldingWord works to complete resource sets that give the church unrestricted access to Bible translation source and training materials.
-  - title: First principles training
-    body: A first-principles approach to training adapts to any cultural or linguistic context. Trainers build community, connecting networks grounded in the same foundational principles, then back off and coach as needed. Every training event is identical in the principles taught and different in their application.
-  - title: A church-based network
-    body: Expanding the network of capable training organizations ensures sufficient resources exist for every language community that needs help. Each group is fully trained in the first principles of Bible translation, technology, resourcing, sustainability, multiplication, and theological formation.
-  - title: Sustainable funding
-    body: 'The New Testament model of mission is built on interdependent fellowship, koinonia: giving and receiving to participate in joint work. By including the people we serve in the service itself, we honor their dignity as image-bearers and create direct feedback loops between financial partners and the global church.'
-  - title: '[Whole Bible for the Whole Nation](/ccbt/glossary/#whole-bible-for-the-whole-nation)'
-    body: A broad representation of the church in a nation is equipped to carry out its responsibility to steward theological formation, Scripture translation, and discipleship resource creation, both now and into the future. Outsiders may be called in to serve as peers when needed. The goal is the flourishing of the lingual churches in that nation.
 - type: relatedStories
   section: '2030: catalytic equipping'
   slugs: [the-power-of-strategic-language-resources]
@@ -118,6 +94,20 @@ The face of the global church has changed. If we were to pick a face that repres
 
 A church-centric mission evaluates everything from the viewpoint of [establishing and equipping the church](/ccbt/establishing-the-church/) (Acts 14:21-23; Eph. 4:11-16). The Grand Strategy rests on seven foundational principles.
 
+**The centrality of the church.** God’s rescue plan works in and through the church (Eph. 3:10). Strategies and tactics ought to be measured by whether they build God’s kingdom in and through the church.
+
+**Complex networking.** The global church functions as an interconnected network led by leaders who lead by influence, not positional authority. Modern transportation and digital technologies have created a connected world much like Paul’s, only larger.
+
+**Apostolic-type teams.** Paul’s team included at least 69 named people. The biblical model sends multi-ethnic teams to evangelize, equip, and entrust the mission to newly formed churches. These teams pursue an integrated mission, not a singular function.
+
+**Unity movements.** God works most powerfully when his people come together in unity as they seek his glory and carry out his mission.
+
+**Exponential scale.** By training twelve who trained others, Jesus demonstrated exponential thinking. Strategies focused on equipping the few to reach the many outperform growth by addition.
+
+**Strategic languages.** The [Gateway Languages Strategy](/ccbt/gateway-languages/) identifies about 50 Languages of Wider Communication that cover 100% of the global church through patterns of multilingualism. Heavy investment in resourcing these languages pays dividends now and into the future.
+
+**Open licenses.** For thousands of years, the people of God shared his Word with no legal restrictions. Today, copyright law and “all rights reserved” licensing create friction that [open-licensed biblical content](/ccbt/open-licensed-biblical-content/) removes. Open licenses give the church freedom to reuse, revise, remix, and redistribute biblical resources.
+
 ## The paradigm
 
 The Grand Strategy distinguishes at least four modes of Bible translation beneath the labels “Established” and “Emerging.” On the established side, an outside actor owns the process. On the emerging side, the church initiates, plans, executes, and uses the outcomes. That emerging side is [Church-Based Bible Translation (CBBT)](/ccbt/glossary/#church-based-bible-translation), and within it are projects focused primarily on producing Scripture (Church-Produced) and those focused primarily on maturing the church: [Church-Centric Bible Translation (CCBT)](/ccbt/).
@@ -131,6 +121,16 @@ CCBT addresses least-reached people groups with young churches that have theolog
 unfoldingWord operates as a catalyst, not seeking a large footprint. The 2030 strategy asks: what if we could catalyze and equip the church in every region for excellence in Church-Based Bible Translation?
 
 Five key results frame the answer:
+
+**Strategic language resourcing.** The Bible Aquifer, an open platform for collating and sharing unrestricted biblical content, is stocked in all strategic languages and used by the global church in over 100 countries. Alongside illumiNations alliance partners and other organizations, unfoldingWord works to complete resource sets that give the church unrestricted access to Bible translation source and training materials.
+
+**First principles training.** A first-principles approach to training adapts to any cultural or linguistic context. Trainers build community, connecting networks grounded in the same foundational principles, then back off and coach as needed. Every training event is identical in the principles taught and different in their application.
+
+**A church-based network.** Expanding the network of capable training organizations ensures sufficient resources exist for every language community that needs help. Each group is fully trained in the first principles of Bible translation, technology, resourcing, sustainability, multiplication, and theological formation.
+
+**Sustainable funding.** The New Testament model of mission is built on interdependent fellowship, koinonia: giving and receiving to participate in joint work. By including the people we serve in the service itself, we honor their dignity as image-bearers and create direct feedback loops between financial partners and the global church.
+
+**[Whole Bible for the Whole Nation](/ccbt/glossary/#whole-bible-for-the-whole-nation).** A broad representation of the church in a nation is equipped to carry out its responsibility to steward theological formation, Scripture translation, and discipleship resource creation, both now and into the future. Outsiders may be called in to serve as peers when needed. The goal is the flourishing of the lingual churches in that nation.
 
 ## Where the least reached begin
 
