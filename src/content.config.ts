@@ -73,7 +73,9 @@ const hero = z.object({
   // feature — the old post layout (forms): a black band with a 42px title and
   //   the photo in a 920px column, then `lead` as Markdown text between
   //   100px spacers
-  variant: z.enum(['photo', 'ocean', 'light', 'split', 'banner', 'project', 'heading', 'feature', 'home', 'portfolio']).default('ocean'),
+  variant: z.enum(['photo', 'ocean', 'light', 'split', 'banner', 'project', 'heading', 'feature', 'home', 'portfolio', 'still']).default('ocean'),
+  //   still — a quiet, wide photograph (no face) fading into Deep Ocean,
+  //     the words on its calm side (pray).
   // Design system (docs/design-system/):
   //   home — the photograph at full size on a Deep Ocean ground, the words
   //     on its calm side (the person stands on the right of the photo). In
@@ -350,6 +352,9 @@ const prayerList = z.object({
   title: z.string().optional(),
   intro: z.string().optional(),
   limit: z.number().int().positive().optional(),
+  // cards (default): featured panel, then a card grid. journal: the heading
+  // beside the list, each request a calm row with its date as a calendar leaf.
+  layout: z.enum(['cards', 'journal']).optional(),
 });
 
 const resources = z.object({
@@ -431,9 +436,12 @@ const signup = z.object({
   background: z.enum(['white', 'mist', 'ocean']).default('mist'),
   // band: production's home sign-up (Cultivate band, text and form in the
   // start half, `image` in the end half).
-  variant: z.enum(['card', 'band']).default('card'),
+  variant: z.enum(['card', 'band', 'calendar']).default('card'),
   image: imagePath.optional(),
   imageAlt: z.string().optional(),
+  // calendar: a link shown in the form panel when the form cannot load
+  // (blocked scripts, no network to Virtuous).
+  fallback: z.object({ label: z.string(), href }).optional(),
 }).refine(hasImageAlt, missingAlt);
 
 // Testimonial slider: photo beside a title and quote, one at a time.

@@ -95,6 +95,7 @@ giving). Strategic Language Resources and Tools & Technology are part of Innovat
                         # | photo | project | ocean (Deep Ocean panel with the photo beside)
                         # | split | light (Mist panel, rounded photo; `chips`, `quote` over the photo)
                         # | feature | heading
+                        # | still (a quiet, wide photo with no face, fading into Deep Ocean toward the words: pray)
   eyebrow: Ways to Give # small label above the title (optional; not used by banner)
   title: Give the Gospel. Change Lives Forever.
   lead: One or two sentences under the title. # feature: the page text, in Markdown
@@ -268,6 +269,9 @@ bio: |-
 - type: prayerList
   title: Pray with us
   limit: 4
+  layout: journal            # optional. cards (default): featured panel, then cards.
+                             # journal: heading beside the list, one calm row per request
+                             # with its date as a calendar leaf (the pray page)
 ```
 
 ### resources — downloads and links
@@ -310,6 +314,10 @@ without a cover share one row.
   body: Short explanation.
   formId: 48E8DDDB-DF9D-46F0-9715-9CDD48C535CA   # the data-vform value from Virtuous's embed code
   orgId: '7243'              # data-orgId (sign-up forms use 7243; giving forms use 41649)
+  variant: calendar          # optional. card (default) | band (photo beside: `image`, `imageAlt`)
+                             # | calendar (one Ocean panel, the form on a white card: the pray page)
+  fallback: { label: Contact us for the prayer calendar, href: /contact/ }
+                             # calendar: shown in the form card if the form cannot load
 ```
 
 ### trust — ECFA, Candid, MinistryWatch
