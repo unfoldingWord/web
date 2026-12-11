@@ -490,6 +490,7 @@ The verse is set large in PT Serif with the reference under it, the heading and 
 (stacked on phones). Copy Scripture exactly from the translation named in `reference` (the site
 quotes the BSB) and write it without quotation marks; the page adds them. Used on Equipping
 Partners.
+
 ### statement — a belief set as type (About: vision, mission)
 `title` (the h2), `id` (anchor, e.g. `vision`), and a `variant`:
 
@@ -522,6 +523,7 @@ the title sits above the list and each `marker: none` row sets its question besi
 ### linkIndex — a short index of related pages
 `title`, `intro`, `id`, `background` (`white` or `mist`), `items: [{title, description, href}]`.
 One large row per page with an arrow; keep it to a handful of links.
+
 ### accountability — the stewardship statement beside the trust seals
 `title` (set large on an Ocean band), `body` (Markdown, under it) and an optional `id`. The three
 seals (ECFA, Candid, MinistryWatch) come from `SITE.trust` in `src/lib/site.ts` and sit beside the

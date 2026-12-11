@@ -698,6 +698,8 @@ const linkIndex = z.object({
   intro: z.string().optional(),
   background: z.enum(['white', 'mist']).default('white'),
   items: z.array(z.object({ title: z.string(), description: z.string().optional(), href })).min(1),
+});
+
 // Accountability: a stewardship statement beside the trust seals
 // (ECFA, Candid, MinistryWatch from SITE.trust), on an Ocean band.
 const accountability = z.object({
@@ -739,6 +741,8 @@ const reportArchive = z.object({
       form990: href.optional(),
     }).refine(hasImageAlt, missingAlt),
   ).min(1),
+});
+
 // A guided path through a group of pages (the /ccbt/ hub): numbered stops,
 // each a photo, title and one line. Title, line and photo default to the
 // linked page's own (its hero title, description and hero photo).
@@ -765,7 +769,7 @@ export const block = z.discriminatedUnion('type', [
   statement, valuesList, linkIndex,
   groupPhoto,
   accountability, reportArchive,
-  popupHero, downloads, topicPath,
+  topicPath,
 ]);
 export type Block = z.infer<typeof block>;
 
