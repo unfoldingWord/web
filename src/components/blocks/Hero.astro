@@ -3,6 +3,9 @@
 //   home      — the photograph at full size on a Deep Ocean ground, the
 //               words on its calm side (beside it on desktop, under it on
 //               phones). Nothing is drawn over the person.
+//   still     — a quiet, wide photograph with no face (pray) across the
+//               inline-end of a Deep Ocean band, fading toward the words.
+//               Phones: the photo above, fading down into the words.
 //   portfolio — the page's portfolio color as the panel, photo beside.
 //   photo, project, ocean, feature — Deep Ocean grain panel, text beside a
 //               full-bleed photo (`angles` adds the angled color layers).
@@ -45,6 +48,7 @@ const t = ui(locale);
 
 const kind =
   variant === 'home' ? 'home'
+  : variant === 'still' ? 'still'
   : variant === 'portfolio' ? 'portfolio'
   : variant === 'split' || variant === 'light' ? 'split'
   : variant === 'banner' || variant === 'heading' ? 'banner'
@@ -90,6 +94,24 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
           <h1 class="hero-home-title" set:html={mdInline(title, locale)} />
           {leads.map((p) => <p class="lead max-w-[32rem]" set:html={mdInline(p, locale)} />)}
           <Actions actions={actions} locale={locale} class="gap-3 pt-1" />
+        </div>
+      </div>
+    </section>
+  ) : kind === 'still' ? (
+    <section class="hero-still uw-grain-deep on-dark relative isolate flex flex-col overflow-hidden">
+      {image && (
+        <div class="hero-still-photo">
+          <div class="hero-still-frame absolute inset-0">
+            <Picture path={image} alt={imageAlt ?? ''} eager fill sizes="(min-width: 64rem) 70vw, 100vw" class="hero-still-img absolute inset-0" />
+          </div>
+        </div>
+      )}
+      <div class="hero-still-inner container-page relative w-full">
+        <div class="hero-still-text flex flex-col gap-5 lg:gap-6">
+          {crumbs && <Breadcrumbs items={crumbs} locale={locale} onDark />}
+          <h1 class="hero-still-title" set:html={mdInline(title, locale)} />
+          {leads.map((p) => <p class="lead max-w-[34rem] text-inspire-100" set:html={mdInline(p, locale)} />)}
+          <Actions actions={actions} locale={locale} class="gap-3 pt-2" />
         </div>
       </div>
     </section>
@@ -238,6 +260,36 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
     :global(.hero-home-img) { animation: hero-home-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
   }
   @keyframes hero-home-settle { from { transform: scale(1.06); } }
+
+  /* Still: a wide, quiet photograph (no face) that the Deep Ocean ground
+     takes over toward the words. Phones: the photo first, fading down. From
+     64rem: the photo fills the inline-end of the band and fades toward the
+     inline-start, where the words sit on the plain ground. */
+  .hero-still-photo {
+    position: relative; height: clamp(14rem, 62vw, 24rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent); mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  }
+  :global(.hero-still-img) { object-position: 50% 62% !important; }
+  .hero-still-inner { padding-block: 0 3.5rem; margin-top: -2.5rem; }
+  .hero-still-text { max-width: 38rem; }
+  .hero-still-title { font-size: var(--text-display); line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: break-word; }
+  @media (min-width: 64rem) {
+    .hero-still { justify-content: center; min-height: clamp(32rem, calc(82svh - var(--header-h, 4.5rem)), 42rem); }
+    .hero-still-photo {
+      position: absolute; inset-block: 0; inset-inline-end: 0; width: 72%; height: auto; z-index: -1;
+      -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.55) 30%, #000 62%); mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.55) 30%, #000 62%);
+    }
+    :global(.hero-still-img) { object-position: 72% 62% !important; }
+    .hero-still-inner { padding-block: 5rem; margin-top: 0; }
+    .hero-still-text { max-width: min(38rem, 46vw); }
+    .hero-still-photo:dir(rtl) { -webkit-mask-image: linear-gradient(to left, transparent, rgb(0 0 0 / 0.55) 30%, #000 62%); mask-image: linear-gradient(to left, transparent, rgb(0 0 0 / 0.55) 30%, #000 62%); }
+    .hero-still-frame:dir(rtl) { transform: scaleX(-1); }
+  }
+  /* The page's one slow moment: the field drifts into focus. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.hero-still-img) { animation: hero-still-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  }
+  @keyframes hero-still-settle { from { transform: scale(1.05); opacity: 0.6; } }
 
   /* Project `donateFormId`: Virtuous draws its own "Donate Now" button (it
      opens the form in a modal). Until that button is there, and wherever the
