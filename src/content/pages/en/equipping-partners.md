@@ -25,9 +25,9 @@ sections:
   - type: split
     title: Where most needed
     body: |-
-      Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field.
+      When you give where most needed, you are not paying for one project. You stand with church leaders around the world as they bring God’s Word to their own people, and your gift goes where the need is greatest right now.
 
-      The effectiveness of Church-Centric Bible Translation (CCBT) requires the diligent nurturing of church network engagement around the globe. Your gift stands behind all of it: [Transformation](/transformation/), [Innovation](/innovation/) and [Catalyzation](/catalyzation/).
+      Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field. Your gift stands behind all of it: [Transformation](/transformation/), [Innovation](/innovation/) and [Catalyzation](/catalyzation/).
     impact: 'Impact: Interdependent partnerships of families, churches, businesses and foundations working together to reach the least reached.'
     image: home/hero-ccbt-kenya-reading.jpg
     imageAlt: A man in a navy blazer and patterned shirt reads a book outdoors beside a garden lawn, pink flowers in the foreground
@@ -44,7 +44,7 @@ sections:
         unit: years
         figureTone: muted
         title: to finish one New Testament the traditional way. Pastor Charles asked how Benin’s 63 languages could ever be reached.
-        body: The next week he heard a presentation by unfoldingWord and realized he had found the answer. Today the church partners in Benin are nearing completion of Open Bible Stories translations into five languages, and they use the stories in evangelism right away.
+        body: The next week he heard a presentation by unfoldingWord and realized he had found the answer. Today the church partners in Benin are nearing completion of Open Bible Stories translations into five languages, and Open Bible Stories are opening doors among people groups that had always blocked gospel messengers.
         quote: '“Today, our perspective has completely changed. Now we know we can translate God’s Word more inclusively, effectively, and efficiently than before.”'
         quotePosition: after
         image: stories/the-gospel-in-five-more-languages.jpg
@@ -52,7 +52,7 @@ sections:
         imagePosition: 55% 30%
         actions:
           - { label: Read Pastor Charles’ story, href: /stories/the-gospel-in-five-more-languages/, style: secondary }
-      - label: Leaders
+      - label: Multiplying
         figure: '50,000+'
         figureTone: ocean
         title: believers in house churches, shepherded by a ministry in South Asia that uses every chapter it translates right away
@@ -108,8 +108,8 @@ sections:
 
   - type: storyList
     title: More from the field
-    intro: Church leaders tell what changes when God’s Word reaches their people.
-    slugs: [overcoming-obstacles-to-the-gospel-in-benin, the-power-of-strategic-language-resources, opening-minds-to-the-scriptures]
+    intro: Church leaders in Eurasia and Africa tell what changes when God’s Word reaches their people.
+    slugs: [making-gods-word-accessible-to-ordinary-people, the-power-of-strategic-language-resources, opening-minds-to-the-scriptures]
     background: white
 
   - type: giveBand

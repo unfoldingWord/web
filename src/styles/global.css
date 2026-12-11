@@ -373,6 +373,8 @@
   .pf-bg .uw-btn-secondary { color: var(--pf-fg); border-color: currentColor; background: transparent; }
   .pf-catalyzation.pf-bg .uw-btn-give { background-color: var(--color-kindle); color: var(--color-tech); }
   .pf-catalyzation.pf-bg .uw-btn-primary { background-color: var(--color-paper); color: var(--color-ocean); }
+  /* The focus ring is Kindle; on the Kindle (Equipping) panel it would vanish, so use Ocean there. */
+  .pf-equipping.pf-bg { --color-focus: var(--color-ocean); }
   .uw-btn-md { font-size: 1.0625rem; padding: 0.95rem 2rem; }
   .uw-btn-lg { font-size: 1.1875rem; padding: 1rem 2.5rem; }
   .uw-btn:focus-visible { outline-color: var(--color-ocean); }
