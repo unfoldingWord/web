@@ -24,7 +24,7 @@ sections:
     audit: Audited Financial Statement
     form990: 990 Forms
     pdf: PDF
-    none: None listed
+    none: Not published
   years:
   - year: 2025
     title: 2025 Financials

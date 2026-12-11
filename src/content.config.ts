@@ -609,7 +609,7 @@ const accountability = z.object({
 
 // Year-by-year reports: the first year is featured (cover, report and
 // magazine buttons, the other documents), the rest form a table with one
-// column per document type. A year without a document shows `labels.none`.
+// column per document type. A year without a document shows a quiet dash, with `labels.none` for screen readers.
 const reportArchive = z.object({
   type: z.literal('reportArchive'),
   id: z.string().optional(),
@@ -623,7 +623,7 @@ const reportArchive = z.object({
     audit: z.string().default('Audited Financial Statement'),
     form990: z.string().default('990 Forms'),
     pdf: z.string().default('PDF'),
-    none: z.string().default('None listed'),
+    none: z.string().default('Not published'),
   }).prefault({}),
   years: z.array(
     z.object({

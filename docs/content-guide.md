@@ -436,7 +436,7 @@ text as linked rows. Used on Financial Information.
     audit: Audited Financial Statement
     form990: 990 Forms
     pdf: PDF
-    none: None listed        # shown where a year has no document of that type
+    none: Not published      # read to screen readers where a year has no document of that type (a dash is shown)
   years:                     # newest first; the first year is featured
     - year: 2025
       title: 2025 Financials # featured year's heading (default: the year)
