@@ -426,4 +426,7 @@
 /about/statement-of-faith                   /statement-of-faith/
 /about/leadership                           /leadership/
 /about/financial-information                /financial-information/
-/about/staff                                /give/staff/
+/about/staff                                /give/
+# The Support Staff giving page was retired in December 2026.
+/give/staff                                 /give/
+/staff                                      /give/

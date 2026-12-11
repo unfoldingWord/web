@@ -131,21 +131,18 @@ export const NAV: NavItem[] = [
     children: [
       { key: 'about', href: '/about/' },
       { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
-      { key: 'visionMission', href: '/vision-mission/' },
-      { key: 'coreValues', href: '/our-core-values/' },
       { key: 'statementOfFaith', href: '/statement-of-faith/' },
       { key: 'leadership', href: '/leadership/' },
+      { key: 'team', href: '/our-team/' },
       { key: 'financial', href: '/financial-information/' },
     ],
   },
   {
     key: 'getInvolved',
     children: [
-      { key: 'wbwn', href: '/transformation/' },
       { key: 'pray', href: '/pray/' },
       { key: 'giveToday', href: '/give/' },
       { key: 'monthlyGiving', href: '/give/monthly/' },
-      { key: 'staff', href: '/give/staff/' },
     ],
   },
   { key: 'contact', href: '/contact/' },
@@ -182,7 +179,6 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { key: 'waysToGive', href: '/give/' },
       { key: 'giveMonthly', href: '/give/monthly/' },
       { key: 'plannedGiving', href: '/give/planned-giving/' },
-      { key: 'supportStaff', href: '/give/staff/' },
       { key: 'pray', href: '/pray/' },
       { key: 'stories', href: '/stories/' },
     ],
@@ -191,6 +187,7 @@ export const FOOTER_LINKS: FooterColumn[] = [
     key: 'about',
     links: [
       { key: 'leadership', href: '/leadership/' },
+      { key: 'team', href: '/our-team/' },
       { key: 'ccbt', href: '/ccbt/' },
       { key: 'financial', href: '/financial-information/' },
       { key: 'careers', href: '/careers/' },
