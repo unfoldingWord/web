@@ -34,6 +34,9 @@ import Pillars from './Pillars.astro';
 import BeforeAfter from './BeforeAfter.astro';
 import GiveBand from './GiveBand.astro';
 import LogoGrid from './LogoGrid.astro';
+import Statement from './Statement.astro';
+import ValuesList from './ValuesList.astro';
+import LinkIndex from './LinkIndex.astro';
 import type { PortfolioKey } from '../../lib/portfolios';
 
 interface Props {
@@ -52,6 +55,7 @@ const C = {
   scrollStory: ScrollStory, portfolioGrid: PortfolioGrid, portfolioNav: PortfolioNav, takeaway: Takeaway, pillars: Pillars,
   beforeAfter: BeforeAfter, giveBand: GiveBand, logoGrid: LogoGrid,
   popupHero: PopupHero, downloads: Downloads,
+  statement: Statement, valuesList: ValuesList, linkIndex: LinkIndex,
 } as const;
 ---
 

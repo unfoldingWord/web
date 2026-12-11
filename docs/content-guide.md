@@ -417,6 +417,37 @@ round photos). `cards`, `cta`, `split` and `scrollStory` accept an `id` for in-p
 Videos (the `video` block, and `video` inside `split` or `cards`) take an optional `poster`
 photo shown behind the play button; Vimeo has no public still, so set one.
 
+### statement — a belief set as type (About: vision, mission)
+`title` (the h2), `id` (anchor, e.g. `vision`), and a `variant`:
+
+- `vision` — `lines` set very large with a short Kindle rule between them, then an optional
+  wide `image` + `imageAlt` under them.
+- `points` — the Ocean band: `title` beside `points`, short statements in two columns; a
+  leading "…" shows in Kindle.
+- `mission` (default) — `body` (Markdown) as one large statement beside the title. `**bold**`
+  is the heaviest weight; `*emphasis*` is set in PT Serif (use it for a Scripture line).
+
+```yaml
+- type: statement
+  variant: vision
+  id: vision
+  title: Our Vision
+  lines: [The Church in Every People Group, The Bible in Every Language]
+  image: about/students-with-books.jpg
+  imageAlt: …
+```
+
+### valuesList — named statements beside one photo (core values, strategy)
+`title`, `intro`, `id`, `image`, `imageAlt`, `imagePosition` (`start` default, or `end`),
+`background` (`white` or `mist`), `items: [{title, body}]`. `marker: dots` (default) gives each
+item the four-dot marker with its own dot lit and sets the titles large (use for up to four
+values); `marker: none` gives plain question-and-answer rows. On wide screens the photo stays in
+view beside the list.
+
+### linkIndex — a short index of related pages
+`title`, `intro`, `id`, `background` (`white` or `mist`), `items: [{title, description, href}]`.
+One large row per page with an arrow; keep it to a handful of links.
+
 ## Stories
 
 ```yaml

@@ -598,12 +598,54 @@ const downloads = z.object({
   aside: z.object({ title: z.string(), body: z.string() }).optional(),
 });
 
+// About: a belief set as type (docs/content-guide.md "statement").
+//   vision — `lines` very large, then an optional wide photo
+//   points — the Ocean band: `points` as short statements in two columns
+//   mission — `body` as one large statement (*emphasis* in PT Serif)
+const statement = z.object({
+  type: z.literal('statement'),
+  id: z.string().optional(),
+  title: z.string(),
+  variant: z.enum(['vision', 'points', 'mission']).default('mission'),
+  lines: z.array(z.string()).optional(),
+  points: z.array(z.string()).optional(),
+  body: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt);
+
+// Named statements beside one photo (core values, strategy).
+const valuesList = z.object({
+  type: z.literal('valuesList'),
+  id: z.string().optional(),
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  imagePosition: z.enum(['start', 'end']).default('start'),
+  background: z.enum(['white', 'mist']).default('white'),
+  // dots — the four-dot marker, one dot lit per item, large titles
+  marker: z.enum(['dots', 'none']).default('dots'),
+  items: z.array(z.object({ title: z.string(), body: z.string() })).min(2),
+}).refine(hasImageAlt, missingAlt);
+
+// A short index of related pages, one large row per link.
+const linkIndex = z.object({
+  type: z.literal('linkIndex'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('white'),
+  items: z.array(z.object({ title: z.string(), description: z.string().optional(), href })).min(1),
+});
+
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
   testimonials,
   scrollStory, portfolioGrid, portfolioNav, takeaway, pillars, beforeAfter, giveBand, logoGrid,
   popupHero, downloads,
+  statement, valuesList, linkIndex,
 ]);
 export type Block = z.infer<typeof block>;
 

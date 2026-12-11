@@ -15,7 +15,11 @@ export function wordpressRedirect(url: URL): Response | undefined {
   if (!path) return;
 
   const target = new URL(url);
-  target.pathname = path;
+  // A target may name a section (/about/#values): the fragment goes on the
+  // URL's hash, not into its path.
+  const [pathname, hash] = path.split('#');
+  target.pathname = pathname;
+  if (hash) target.hash = hash;
   for (const key of ['p', 'page_id', 'post_type']) target.searchParams.delete(key);
   return Response.redirect(target.href, 301);
 }

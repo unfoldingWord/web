@@ -1,0 +1,112 @@
+---
+// A belief stated plainly, set as type rather than as a paragraph of prose
+// (About: vision, "Imagine a world where…", mission). Variants:
+//   vision — on white: the h2 beside `lines`, each set very large with a
+//            short Kindle rule between them, then an optional wide photo.
+//   points — on the Ocean grain band: the h2 beside a list of short
+//            statements in two columns. A leading "…" is set in Kindle.
+//   mission — on white: the h2 at inline-start, `body` beside it as one
+//            large readable statement. **bold** is the heaviest weight and
+//            *emphasis* (a Scripture line) is set in PT Serif.
+// `id` is the section's anchor (#vision, #mission).
+import type { Block } from '../../content.config';
+import { md, mdInline } from '../../lib/md';
+import Picture from '../ui/Picture.astro';
+
+type Statement = Extract<Block, { type: 'statement' }>;
+interface Props {
+  block: Statement;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const { variant, id, title } = block;
+const headId = id ? `${id}-title` : undefined;
+// "… the global church" → a Kindle ellipsis, then the words.
+const point = (p: string) => {
+  const m = p.match(/^\s*(…|\.\.\.)\s*([\s\S]*)$/);
+  return m ? `<span class="stmt-ellipsis" aria-hidden="true">…</span> ${mdInline(m[2], locale)}` : mdInline(p, locale);
+};
+---
+
+{
+  variant === 'vision' ? (
+    <section id={id} aria-labelledby={headId} class="section-y bg-white">
+      <div class="container-page flex flex-col gap-[clamp(2.5rem,5vw,4.5rem)]">
+        <div class="stmt-split">
+          <h2 id={headId} class="stmt-vision-title" set:html={mdInline(title, locale)} />
+          <p class="stmt-lines">
+            {(block.lines ?? []).map((l, i) => (
+              <>
+                {i > 0 && <span class="stmt-rule" aria-hidden="true" />}
+                <span class="stmt-line" set:html={mdInline(l, locale)} />
+              </>
+            ))}
+          </p>
+        </div>
+        {block.image && (
+          <div class="stmt-photo relative overflow-hidden rounded-media">
+            <Picture path={block.image} alt={block.imageAlt ?? ''} fill sizes="(min-width: 80rem) 1280px, 100vw" class="absolute inset-0" />
+          </div>
+        )}
+      </div>
+    </section>
+  ) : variant === 'points' ? (
+    <section id={id} aria-labelledby={headId} class="section-y uw-grain on-dark">
+      <div class="container-page stmt-points-grid">
+        <h2 id={headId} class="stmt-points-title" set:html={mdInline(title, locale)} />
+        <ul class="stmt-points">
+          {(block.points ?? []).map((p) => (
+            <li set:html={point(p)} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  ) : (
+    <section id={id} aria-labelledby={headId} class="section-y bg-white">
+      <div class="container-page stmt-mission-grid">
+        <h2 id={headId} set:html={mdInline(title, locale)} />
+        <div class="stmt-mission" set:html={md(block.body ?? '', locale)} />
+      </div>
+    </section>
+  )
+}
+
+<style>
+  /* Shared editorial grid: the h2 at inline-start, the statement beside it. */
+  .stmt-split, .stmt-points-grid, .stmt-mission-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 64rem) {
+    .stmt-split, .stmt-points-grid, .stmt-mission-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 5rem); }
+  }
+  /* Vision: the two lines are the section. */
+  .stmt-vision-title { padding-top: 0.6rem; }
+  .stmt-lines {
+    display: flex; flex-direction: column; align-items: flex-start;
+    font-family: var(--font-heading); font-weight: 900; color: var(--color-ocean);
+    font-size: clamp(2.5rem, 1rem + 5.2vw, 5.5rem); line-height: 1; letter-spacing: -0.025em;
+    text-wrap: balance; overflow-wrap: break-word;
+  }
+  .stmt-line { display: block; max-width: 100%; }
+  .stmt-rule { display: block; width: 1.1em; height: 0.08em; margin-block: 0.32em 0.3em; border-radius: 999px; background: var(--color-kindle); }
+  .stmt-photo { aspect-ratio: 4 / 3; }
+  @media (min-width: 48rem) { .stmt-photo { aspect-ratio: 21 / 9; } }
+
+  /* Points: heading beside the list on wide screens. */
+  .stmt-points-title { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.05; text-wrap: balance; }
+  .stmt-points { display: grid; gap: 0 clamp(2rem, 4vw, 3.5rem); }
+  .stmt-points > li {
+    padding-block: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--color-cultivate) 40%, transparent);
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); line-height: 1.5; color: var(--color-inspire-100);
+  }
+  .stmt-points :global(.stmt-ellipsis) { color: var(--color-kindle); font-weight: 900; }
+  @media (min-width: 48rem) { .stmt-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .stmt-points-title { padding-top: 1.25rem; } }
+
+  /* Mission: one statement, large enough to read as one. */
+  .stmt-mission {
+    max-width: 34em; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); line-height: 1.5;
+    font-weight: 500; color: var(--color-ocean); text-wrap: pretty;
+  }
+  .stmt-mission :global(strong) { font-weight: 900; }
+  .stmt-mission :global(em) { font-family: var(--font-serif); font-style: normal; color: var(--color-inspire-ink); }
+  @media (min-width: 64rem) { .stmt-mission-grid { align-items: baseline; } }
+</style>

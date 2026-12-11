@@ -9,6 +9,8 @@
 //               `project`: the title is the big place name (the h1) and the
 //               first lead paragraph a PT Serif line under it (an older
 //               `eyebrow`, if set, is still taken as the place name).
+//               `photo`: the photo grows with a long headline so no bare
+//               band shows under it (about).
 //               `feature` is not the page's first block: its title is an h2
 //               and its `lead` is Markdown.
 //   split, light — Mist panel, text beside a rounded photo, with an
@@ -191,7 +193,7 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
         )}
       </div>
       {image && (
-        <div class:list={['relative h-[340px] min-w-0 flex-[1_1_520px] overflow-hidden', variant === 'ocean' ? 'md:h-[520px]' : 'md:h-[600px]', photoFirst && 'min-[65rem]:order-first']}>
+        <div class:list={['relative h-[340px] min-w-0 flex-[1_1_520px] overflow-hidden', variant === 'ocean' ? 'md:h-[520px]' : variant === 'photo' ? 'md:h-auto md:min-h-[600px]' : 'md:h-[600px]', photoFirst && 'min-[65rem]:order-first']}>
           <Picture path={image} alt={imageAlt ?? ''} eager={variant !== 'feature'} fill sizes="(min-width: 65rem) 50vw, 100vw" class:list={['absolute inset-0', objectPos]} />
           {block.angles && <div class="uw-angles" style="--angle-color: var(--pf, var(--color-cultivate))" aria-hidden="true" />}
         </div>
