@@ -1,0 +1,54 @@
+---
+// Article inset: one line from the text (or a definition from a paper) set
+// large in PT Serif between two short Inspire rules, so a skimming reader
+// catches the idea of the section. `source` names where it comes from.
+// Rendered by templates/GuideArticle.astro.
+import type { Inset } from '../../content.config';
+import { mdInline } from '../../lib/md';
+
+type PullQuote = Extract<Inset, { type: 'pullQuote' }>;
+interface Props {
+  block: PullQuote;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+---
+
+<figure class="pull-quote guide-inset">
+  <blockquote set:html={mdInline(block.quote, locale)} />
+  {block.source && <figcaption set:html={mdInline(block.source, locale)} />}
+</figure>
+
+<style>
+  .pull-quote {
+    margin-block: 2.75rem;
+    padding-block: 1.75rem;
+    position: relative;
+  }
+  .pull-quote::before,
+  .pull-quote::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    width: 3.5rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-inspire);
+  }
+  .pull-quote::before { top: 0; }
+  .pull-quote::after { bottom: 0; background: var(--color-cultivate); }
+  blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-quote);
+    line-height: var(--text-quote--line-height);
+    color: var(--color-ocean);
+    text-wrap: balance;
+  }
+  figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+</style>

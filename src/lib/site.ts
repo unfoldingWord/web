@@ -149,16 +149,17 @@ export const NAV: NavItem[] = [
 ];
 
 // The Church-Centric Bible Translation pages, in reading order: the
-// "In this section" list beside each of them (PageTemplate.astro).
+// "In this section" list beside each of them and the "Next in this guide"
+// link that ends each one (templates/GuideArticle.astro).
 export const CCBT_SECTION: NavItem[] = [
   { key: 'ccbt', href: '/ccbt/' },
   { key: 'ccbtVs', href: '/ccbt/church-centric-vs-bible-centric/' },
-  { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
-  { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
   { key: 'establishing', href: '/ccbt/establishing-the-church/' },
   { key: 'equipping', href: '/ccbt/equipping-servants/' },
-  { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
   { key: 'trustworthy', href: '/ccbt/trustworthy-and-trusted/' },
+  { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
+  { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
+  { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
   { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
   { key: 'glossary', href: '/ccbt/glossary/' },
   { key: 'faq', href: '/ccbt/faq/' },

@@ -7,8 +7,17 @@ sections:
   variant: banner
   title: The Gateway Languages Strategy
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: obs/farmer-phone.jpg
+  imageAlt: A farming couple sit together on cut stalks in a field, looking at a smartphone
+insets:
+- type: relatedStories
+  section: Why it matters for the church
+  after: 0
+  slugs: [the-crisis-in-islands-asia-bible-translation]
+- type: relatedStories
+  section: How it works
+  after: 0
+  slugs: [the-power-of-strategic-language-resources]
 ---
 
 The Gateway Languages Strategy equips the global church with open-licensed content, tools, and training in about 50 Languages of Wider Communication that cover the church through multilingualism. A majority language is a Gateway Language only when the church needs it as a Language of Wider Communication. Churches bilingual in a gateway language then translate into their own languages. The strategy answers two obstacles: resources available only in English, and licenses that restrict who may use, translate, adapt, or redistribute them.

@@ -7,8 +7,13 @@ sections:
   variant: banner
   title: What it means to establish the church
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: give/benin-pastor-charles.jpg
+  imageAlt: A smiling pastor in glasses and a black, white and red patterned shirt sits in front of tall windows and a potted plant
+insets:
+- type: relatedStories
+  section: Why it matters for the church
+  after: 0
+  slugs: [gods-initiative-in-sudan]
 ---
 
 An established church is firmly rooted and grounded in sound doctrine and characterized by faithful living, with mature leaders who can understand and defend the Word of God. That is the objective of missions in each people group. Established names sound doctrine and faithful living, planted names a new congregation, and three-self names independence from outsiders. Church-Centric Bible Translation (CCBT) treats translation as a means of establishing that church.

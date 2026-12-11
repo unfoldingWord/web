@@ -16,6 +16,7 @@ import { CCBT_SECTION } from '../../lib/site';
 import { portfolio as portfolioOf } from '../../lib/portfolios';
 import { getImage } from 'astro:assets';
 import { img } from '../../lib/images';
+import GuideArticle from './GuideArticle.astro';
 
 interface Props {
   route: Route;
@@ -81,6 +82,10 @@ const inThisSection = t.inThisSection;
 // the hero.
 const sideNav = Boolean(sectionNav?.length && hasBody && d.bodyPosition === 'after');
 const pillNav = Boolean(sectionNav?.length && !sideNav);
+// Pages in a guide section (CCBT) use the reading layout instead
+// (GuideArticle.astro): masthead, sticky section rail, insets in the text.
+const guide = Boolean(sectionNav?.length);
+const guideHero = guide ? (d.sections[0]?.type === 'hero' ? d.sections[0] : undefined) : undefined;
 ---
 
 <Base
@@ -98,7 +103,27 @@ const pillNav = Boolean(sectionNav?.length && !sideNav);
   checkout={d.template === 'giving'}
 >
   {
-    !firstIsHero && (
+    guide && (
+      <GuideArticle
+        route={route}
+        locale={route.locale}
+        crumbs={d.breadcrumbs ? crumbs : undefined}
+        title={guideHero?.title ?? d.heading ?? d.title}
+        description={d.description}
+        image={guideHero?.image ?? d.bannerImage}
+        imageAlt={guideHero?.imageAlt ?? d.bannerImageAlt}
+        sections={guideHero ? d.sections.slice(1) : d.sections}
+        insets={d.insets}
+        nav={sectionNav!}
+        hasBody={hasBody}
+        bodyPosition={d.bodyPosition}
+      >
+        <Content />
+      </GuideArticle>
+    )
+  }
+  {
+    !guide && !firstIsHero && (
       <Hero
         block={{ type: 'hero', variant: 'banner', title: d.heading ?? d.title, image: d.bannerImage, imageAlt: d.bannerImageAlt, actions: [] }}
         locale={route.locale}
@@ -107,9 +132,9 @@ const pillNav = Boolean(sectionNav?.length && !sideNav);
       />
     )
   }
-  {firstIsHero && <BlockRenderer blocks={d.sections.slice(0, 1)} locale={route.locale} portfolio={pf} crumbs={!isHome && d.breadcrumbs ? crumbs : undefined} />}
+  {!guide && firstIsHero && <BlockRenderer blocks={d.sections.slice(0, 1)} locale={route.locale} portfolio={pf} crumbs={!isHome && d.breadcrumbs ? crumbs : undefined} />}
   {
-    pillNav && (
+    !guide && pillNav && (
       <div class="container-page pt-8">
         {/* A disclosure on phones (closed), an open row of pills from 64rem. */}
         <details open class="section-nav rounded-small border border-line lg:rounded-none lg:border-0">
@@ -138,15 +163,15 @@ const pillNav = Boolean(sectionNav?.length && !sideNav);
     )
   }
   {
-    hasBody && d.bodyPosition === 'before' && (
+    !guide && hasBody && d.bodyPosition === 'before' && (
       <div class="container-prose py-[var(--spacing-section)]">
         <div class="prose"><LocalizedBody locale={route.locale}><Content /></LocalizedBody></div>
       </div>
     )
   }
-  <BlockRenderer blocks={firstIsHero ? d.sections.slice(1) : d.sections} locale={route.locale} portfolio={pf} />
+  {!guide && <BlockRenderer blocks={firstIsHero ? d.sections.slice(1) : d.sections} locale={route.locale} portfolio={pf} />}
   {
-    hasBody && d.bodyPosition === 'after' && (
+    !guide && hasBody && d.bodyPosition === 'after' && (
       sideNav ? (
         <div class="container-page flex flex-wrap items-start gap-x-18 gap-y-10 py-[var(--spacing-section)]">
           {/* A disclosure on phones (closed), the open side list from 64rem. */}

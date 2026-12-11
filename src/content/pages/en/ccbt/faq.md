@@ -9,8 +9,8 @@ sections:
     variant: banner
     title: 'Church-Centric Bible Translation: questions'
     uppercase: false
-    image: what-we-do/bt-servant-banner.jpg
-    imageAlt: Close-up of a laptop keyboard lit in soft blue light
+    image: what-we-do/man-reading-book.jpg
+    imageAlt: A man’s hands rest on an open book on a wooden table
 
   - type: faq
     intro: >-

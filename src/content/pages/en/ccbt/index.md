@@ -8,8 +8,49 @@ sections:
   variant: banner
   title: What is Church-Centric Bible Translation?
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: about/ccbt-kenya.jpg
+  imageAlt: A smiling man in a red, green and black patterned shirt leans forward to listen during a gathering
+- type: topicPath
+  title: Explore the topics
+  items:
+  - href: /ccbt/church-centric-vs-bible-centric/
+  - href: /ccbt/establishing-the-church/
+  - href: /ccbt/equipping-servants/
+  - href: /ccbt/trustworthy-and-trusted/
+  - href: /ccbt/gateway-languages/
+  - href: /ccbt/open-licensed-biblical-content/
+  - href: /ccbt/how-churches-translate/
+  - href: /ccbt/strategic-overview/
+  - href: /ccbt/glossary/
+  - href: /ccbt/faq/
+insets:
+- type: figure
+  after: 1
+  video: { provider: vimeo, id: '1233404640', hash: 92b6193486, title: 3 Things Church-Centric Bible Translation Gets Right, poster: home/hero-ccbt-kenya-reading.jpg }
+  caption: 3 Things Church-Centric Bible Translation Gets Right
+- type: relatedStories
+  section: Establishing the church is the aim
+  after: 0
+  slugs: [like-the-man-from-macedonia]
+- type: relatedStories
+  section: Church-centric and Bible-centric sequences
+  after: 0
+  slugs: [the-gospel-in-five-more-languages]
+- type: sequence
+  section: Church-centric and Bible-centric sequences
+  after: 1
+  rows:
+  - label: Bible-centric
+    steps: [Produce, Publish, Engage]
+    note: A quality Bible, as fast as possible
+  - label: Church-centric
+    steps: [Engage, Produce, Publish]
+    note: Forming the lingual church in theological capacity and translation experience so the church can produce a [trustworthy and trusted](/ccbt/trustworthy-and-trusted/) translation
+    emphasis: true
+- type: relatedStories
+  section: First the church, then translation
+  after: 0
+  slugs: [breaching-a-500-year-old-barrier]
 ---
 
 Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
@@ -50,11 +91,6 @@ A Bible-centric paradigm has as its focus the production of a Bible translation,
 ## Church-centric and Bible-centric sequences
 
 The two paradigms follow different sequences, each with a different priority, and the sequence shapes what the church is left with when the work is done.
-
-|  | Sequence | Priority |
-| --- | --- | --- |
-| Bible-centric | Produce → Publish → Engage | A quality Bible, as fast as possible |
-| Church-centric | Engage → Produce → Publish | Forming the lingual church in theological capacity and translation experience so the church can produce a [trustworthy and trusted](/ccbt/trustworthy-and-trusted/) translation |
 
 In the church-centric sequence, leaders of the church engage first: they study, receive training, and take responsibility. The church produces Scripture, notes, training, and other biblical content as that capacity grows. Those leaders then publish, because the church that produced the text is the church that will use it, check it, and revise it. If translators produce a draft faster than the church can affirm it, the church is left with a text it cannot stand by. [Equipping servants](/ccbt/equipping-servants/), translocal workers who strengthen churches without replacing local elders, help with that first engagement and leave the translation with the church.
 

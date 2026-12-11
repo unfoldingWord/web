@@ -417,6 +417,67 @@ round photos). `cards`, `cta`, `split` and `scrollStory` accept an `id` for in-p
 Videos (the `video` block, and `video` inside `split` or `cards`) take an optional `poster`
 photo shown behind the play button; Vimeo has no public still, so set one.
 
+### topicPath — a guided path through a group of pages (the /ccbt/ hub)
+`title`, `intro`, `items: [{href, title, text, image, imageAlt}]`. Numbered stops along a line
+on a Mist ground, one column on phones and two on wide screens. Each stop takes the linked
+page's own hero title, description and hero photo unless you set `title`, `text` or `image`.
+
+```yaml
+- type: topicPath
+  title: Explore the topics
+  items:
+  - href: /ccbt/church-centric-vs-bible-centric/
+  - href: /ccbt/establishing-the-church/
+```
+
+## Guide pages (Church-Centric Bible Translation)
+
+The pages listed in `CCBT_SECTION` (`src/lib/site.ts`, in reading order) use a reading layout
+(`src/components/templates/GuideArticle.astro`): a Deep Ocean masthead with the hero's title and
+photo and the page's `description` as its lead; the section's pages in a rail beside the text
+(sticky from 64rem, a compact bar under the header on phones) with an "On this page" list built
+from the `##` headings; the Markdown body at a 40rem measure; and "Next in this guide" at the end.
+A `>` quote in the text shows as a Mist definition panel; tables are framed; the lists under
+"Related pages" and "Further reading" show as rows of links. Other sections (a `topicPath`) render
+full width above the text; a page with no body (the FAQ) shows its blocks in the text column.
+
+### Article insets
+
+`insets:` in a guide page's front matter places blocks inside the Markdown text. Each takes
+`section` (the text of a `##` heading, or `''` for the text before the first heading) and an
+optional `after` (place it after that many paragraphs, lists, tables or `###` headings of the
+section; `0` is right under the heading). Without `after` it closes the section. A name that is
+not a heading of the page fails the build and lists the headings.
+
+- `keyPoints` — `title`, `items: [{title, body}]`, `ground: white | mist`. Named points
+  (principles, key results) between hairlines; uses the margin beside the text on wide screens.
+- `pullQuote` — `quote`, `source`. A line from the text set large in PT Serif. Real wording only.
+- `sequence` — `title`, `rows: [{label, steps, note, emphasis}]`. Orders of work side by side; a
+  step keeps its color in every row, and the `emphasis` row is filled.
+- `branches` — `title`, `groups: [{label, body, emphasis, children: [{label, body, emphasis}]}]`
+  (two or three groups), `caption`. A simple map of categories.
+- `relatedStories` — `slugs` (one to three story file names), `title`. One story sits in the
+  margin beside the text on wide screens; pick stories whose content shows the idea. Place it
+  early in a section (`after: 0` or `1`), not right before a `keyPoints` panel.
+- `figure` — `image` + `imageAlt`, or `video: {provider, id, hash, title, poster}`, and `caption`.
+
+```yaml
+insets:
+- type: sequence
+  section: The paradigm
+  after: 2
+  rows:
+  - label: Church-centric
+    steps: [Engage, Produce, Publish]
+    emphasis: true
+  - label: Bible-centric
+    steps: [Produce, Publish, Engage]
+- type: relatedStories
+  section: The paradigm
+  after: 1
+  slugs: [life-change-in-southeast-asia]
+```
+
 ## Stories
 
 ```yaml

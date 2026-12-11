@@ -64,6 +64,13 @@
   "giveBandBody": "1.45 billion people still do not have access to God’s Word in their heart language. Your gifts equip church planters to meet those needs forever.",
   "giveToPortfolio": "Give to {name}",
   "inThisSection": "In this section",
+  "onThisPage": "On this page",
+  "minRead": "{count} min read",
+  "guidePosition": "{n} of {total} in this guide",
+  "nextInGuide": "Next in this guide",
+  "previousInGuide": "Previous",
+  "fromTheField": "From the field",
+  "storiesFromTheField": "Stories from the field",
   "footer": {
     "missionHeading": "To fulfill the Great Commission,",
     "mission": "unfoldingWord provides scalable strategies—including tools, training, and technologies—to equip global leaders who face significant barriers to planting thriving churches among the least reached.",

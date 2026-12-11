@@ -7,8 +7,13 @@ sections:
   variant: banner
   title: Church-centric and Bible-centric translation
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/men-studying-together.jpg
+  imageAlt: Men sit side by side on a bench, reading open Bibles together
+insets:
+- type: relatedStories
+  section: Why it matters for the church
+  after: 0
+  slugs: [like-the-man-from-macedonia]
 ---
 
 Bible-Centric Bible Translation (BCBT) produces a quality translation first (Produce → Publish → Engage), led by a translation agency, with life transformation as the intended outcome. Church-Centric Bible Translation (CCBT) begins by forming the lingual church (Engage → Produce → Publish); translation is a means, led by church leaders and done by believers into their own language as part of their formation. A church-based project can still be Bible-centric.

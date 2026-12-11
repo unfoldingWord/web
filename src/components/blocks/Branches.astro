@@ -1,0 +1,121 @@
+---
+// Article inset: a simple map of categories. Two or three groups side by
+// side; a group may split into sub-groups, drawn under it with a joining
+// line. The `emphasis` group or sub-group is filled Ocean (the one the page
+// is about). Nested lists underneath, so it reads in order without the
+// drawing. Rendered by templates/GuideArticle.astro.
+import type { Inset } from '../../content.config';
+import { mdInline } from '../../lib/md';
+
+type Branches = Extract<Inset, { type: 'branches' }>;
+interface Props {
+  block: Branches;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+// A group that splits takes one column per sub-group.
+const span = (g: Branches['groups'][number]) => Math.max(1, g.children?.length ?? 0);
+const cols = block.groups.reduce((n, g) => n + span(g), 0);
+---
+
+<figure class="branches guide-inset">
+  {block.title && <p class="br-title" set:html={mdInline(block.title, locale)} />}
+  <ul class="br-groups" style={`--cols: ${cols}`}>
+    {
+      block.groups.map((g) => (
+        <li class:list={['br-group', g.children?.length && 'br-group--split']} style={`--span: ${span(g)}`}>
+          <div class:list={['br-node', g.emphasis && 'br-node--emphasis']}>
+            <p class="br-label" set:html={mdInline(g.label, locale)} />
+            {g.body && <p class="br-body" set:html={mdInline(g.body, locale)} />}
+          </div>
+          {g.children?.length ? (
+            <ul class="br-children">
+              {g.children.map((c) => (
+                <li class:list={['br-node br-child', c.emphasis && 'br-node--emphasis']}>
+                  <p class="br-label" set:html={mdInline(c.label, locale)} />
+                  {c.body && <p class="br-body" set:html={mdInline(c.body, locale)} />}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </li>
+      ))
+    }
+  </ul>
+  {block.caption && <figcaption class="br-caption" set:html={mdInline(block.caption, locale)} />}
+</figure>
+
+<style>
+  .branches { margin-block: 2.5rem; container-type: inline-size; }
+  .br-title {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: var(--text-h5);
+    color: var(--color-ocean);
+    margin: 0 0 1rem;
+  }
+  .br-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .br-group { display: grid; gap: 0; align-content: start; }
+  .br-node {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+    padding: 1rem 1.1rem 1.1rem;
+  }
+  .br-group > .br-node { background: var(--color-mist); border-color: transparent; }
+  .br-node--emphasis, .br-group > .br-node--emphasis { background: var(--color-ocean); border-color: var(--color-ocean); }
+  .br-label {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    color: var(--color-ocean);
+  }
+  .br-body { margin: 0.35rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-muted); }
+  .br-node--emphasis .br-label { color: var(--color-paper); }
+  .br-node--emphasis .br-body { color: var(--color-inspire-100); }
+  .br-node :global(a) { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .br-children {
+    list-style: none;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+    position: relative;
+  }
+  /* The joining line: down from the group, across, and down to each child. */
+  .br-children::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline-start: 50%;
+    width: 2px;
+    height: 0.75rem;
+    background: var(--color-inspire);
+  }
+  .br-caption { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--color-ink-muted); }
+  @container (min-width: 34rem) {
+    .br-groups { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+    .br-group { grid-column: span var(--span); }
+    .br-children { grid-template-columns: repeat(var(--span), minmax(0, 1fr)); }
+    .br-children::after {
+      content: '';
+      position: absolute;
+      top: 0.75rem;
+      inset-inline: calc(50% / var(--span));
+      height: 2px;
+      background: var(--color-inspire);
+    }
+    .br-child { position: relative; }
+    .br-child::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      inset-inline-start: 50%;
+      width: 2px;
+      height: 0.75rem;
+      background: var(--color-inspire);
+    }
+  }
+</style>

@@ -7,8 +7,29 @@ sections:
   variant: banner
   title: How a church begins translating the Bible
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/catalyzation-hero.jpg
+  imageAlt: Men work together around a table with laptops and printed pages, one of them reading aloud from a sheet
+insets:
+- type: relatedStories
+  section: How it works
+  after: 10
+  slugs: [the-lost-sheep-of-islands-asia]
+- type: relatedStories
+  section: How it works
+  after: 14
+  slugs: [life-change-in-southeast-asia]
+- type: keyPoints
+  section: How it works
+  after: 5
+  items:
+  - title: Clear
+    body: It uses precise wording so the meaning is not ambiguous.
+  - title: Natural
+    body: It sounds like the way people talk in that language.
+  - title: Accurate
+    body: It faithfully portrays the original author’s intended meaning.
+  - title: Church-Approved
+    body: The church that speaks the language affirms it.
 ---
 
 In Church-Centric Bible Translation, church leaders who see the need in their language pray, agree on a goal, and form a committee of respected leaders who speak that language. Believers translate into their own language as part of their theological and spiritual formation. A good translation is Clear, Natural, Accurate, and Church-Approved. Many churches start with Open Bible Stories, then check as they go.
@@ -42,11 +63,6 @@ The church then selects a translation committee: respected leaders who speak the
 ### Four qualities of a good translation
 
 A translation will serve that goal if it is:
-
-- Clear: it uses precise wording so the meaning is not ambiguous.
-- Natural: it sounds like the way people talk in that language.
-- Accurate: it faithfully portrays the original author’s intended meaning.
-- Church-Approved: the church that speaks the language affirms it.
 
 The first three without the fourth still fail the church. Church-Centric Bible Translation: Getting Started and translationAcademy use these four qualities together.
 
