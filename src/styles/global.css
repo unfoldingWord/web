@@ -113,6 +113,7 @@
   --radius-card: 20px;
   --radius-small: 16px;
   --radius-input: 12px;
+  --radius-form: 4px;      /* around a Virtuous giving form: its own controls are square-edged */
   --radius-button: 999px;
   --radius-media-split: 24px;
   --shadow-card: 0 1px 2px rgb(1 66 99 / 0.06), 0 8px 24px -12px rgb(1 66 99 / 0.18);

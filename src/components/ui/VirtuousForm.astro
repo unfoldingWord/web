@@ -54,6 +54,10 @@ const slowText = fmt(t.givingFormFallback, { link: '<bdi dir="ltr">give.unfoldin
     font-weight: 400;
   }
   .virtuous-form :global(button) { white-space: nowrap; }
+  /* Virtuous draws its form as a square-edged card with a shadow of its own.
+     It already sits in our card (the giving block, the give dialog), so it
+     lies flat there: one card, with the form's own square corners. */
+  .virtuous-form :global(.rd-form-wrapper) { box-shadow: none !important; }
   /* On a domain Virtuous has not registered (previews, local builds) the
      embed draws a 900px-tall "can't be displayed" card instead of the form.
      Let it take the form's place instead, so previews keep the page's real
