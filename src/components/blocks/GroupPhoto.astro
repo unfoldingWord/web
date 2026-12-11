@@ -1,0 +1,86 @@
+---
+// A group photo with the people in it named in order, from left to right,
+// as a list under the photo rather than a caption paragraph. A member with
+// `person` (a file in src/content/people) shows that person's portrait too.
+// The list keeps the photo's left-to-right order in every locale, since it
+// describes the photo.
+import { getCollection } from 'astro:content';
+import type { Block } from '../../content.config';
+import { mdInline } from '../../lib/md';
+import { splitId } from '../../lib/routes';
+import { ui } from '../../i18n';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Picture from '../ui/Picture.astro';
+
+type GroupPhoto = Extract<Block, { type: 'groupPhoto' }>;
+interface Props {
+  block: GroupPhoto;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const t = ui(locale);
+const all = await getCollection('people');
+const photoOf = (slug?: string) => {
+  if (!slug) return undefined;
+  const p = all.find((x) => splitId(x.id).rest === slug && splitId(x.id).locale === locale) ?? all.find((x) => splitId(x.id).rest === slug);
+  return p?.data.photo ? { path: p.data.photo, alt: p.data.photoAlt ?? p.data.name } : undefined;
+};
+const Name = block.title ? 'h3' : 'h2';
+const legendId = `gp-${block.image.replace(/[^a-z0-9]+/gi, '-')}`;
+---
+
+<Section background="mist">
+  <div class="gp">
+    <SectionHeader title={block.title} intro={block.intro} locale={locale} />
+    <figure class="gp-figure">
+      <div class="gp-photo">
+        <Picture path={block.image} alt={block.imageAlt} sizes="(min-width: 84rem) 1280px, 100vw" widths={[640, 960, 1280, 1920, 2400]} class="block" />
+      </div>
+      <figcaption>
+        <p id={legendId} class="gp-legend-label">{t.fromLeftToRight}</p>
+        <ol class="gp-legend" aria-labelledby={legendId} style={`--gp-n:${block.members.length}`}>
+          {
+            block.members.map((m) => {
+              const ph = photoOf(m.person);
+              return (
+                <li class="gp-member">
+                  {ph && <Picture path={ph.path} alt="" sizes="56px" widths={[56, 112]} aspect="1 / 1" class="gp-avatar !object-[50%_18%]" />}
+                  <div class="gp-who">
+                    <Name class="gp-name" set:html={mdInline(m.name, locale)} />
+                    {m.role && <p class="gp-role" set:html={mdInline(m.role, locale)} />}
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .gp { display: flex; flex-direction: column; }
+  .gp-figure { margin: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+  .gp-photo { overflow: hidden; border-radius: var(--radius-media); background: var(--color-line); }
+  .gp-photo :global(img) { width: 100%; height: auto; }
+  .gp-legend-label { margin: 0 0 0.75rem; font-size: 0.9375rem; color: var(--color-ink-muted); }
+  .gp-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .gp-member { display: flex; align-items: center; gap: 0.75rem; min-width: 0; padding: 0.75rem; border-radius: var(--radius-small); background: var(--color-paper); }
+  .gp-member :global(.gp-avatar) { width: 3.5rem !important; height: 3.5rem !important; flex: none; border-radius: 999px; }
+  .gp-who { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+  .gp-name { margin: 0; font-size: 1.0625rem; line-height: 1.25; font-weight: 900; color: var(--color-ocean); overflow-wrap: break-word; }
+  .gp-role { margin: 0; font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-muted); }
+
+  /* Wide screens: one column per person, in the photo's order, so each name
+     sits roughly under its face. Always left to right, as the photo is. */
+  @media (min-width: 66.0625rem) {
+    .gp-legend { direction: ltr; grid-template-columns: repeat(var(--gp-n), minmax(0, 1fr)); gap: 0.625rem; }
+    .gp-member { flex-direction: column; align-items: flex-start; gap: 0.625rem; padding: 0.875rem; }
+    .gp-member:dir(rtl), .gp-legend:dir(rtl) .gp-member { direction: rtl; }
+    .gp-member :global(.gp-avatar) { width: 3rem !important; height: 3rem !important; }
+    .gp-name { font-size: 1rem; }
+    .gp-role { font-size: 0.875rem; }
+  }
+</style>

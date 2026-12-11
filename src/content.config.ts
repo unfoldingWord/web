@@ -323,7 +323,26 @@ const peopleBlock = z.object({
   group: z.string(),
   // board: two columns of photo-beside-text cards with a "Read More" bio
   // dialog (leadership); team: four columns of photo, name and role (our-team).
-  layout: z.enum(['grid', 'list', 'board', 'team']).default('grid'),
+  layout: z.enum(['grid', 'list', 'board', 'team', 'leaders', 'mosaic']).default('grid'),
+  // leaders: the person with this file name (e.g. david-reeves) opens the
+  // section in a larger Deep Ocean panel; everyone else follows as rows.
+  featured: z.string().optional(),
+  // mosaic: short statements (Markdown) set as tiles among the portraits,
+  // spread evenly through the wall, in order; `closing` fills the last row.
+  notes: z.array(z.string()).optional(),
+  closing: z.string().optional(),
+});
+
+// A group photo with the people in it named in order, from left to right
+// (leadership "Equipping Team"). `person` (a file name in src/content/people)
+// adds that person's portrait beside the name.
+const groupPhoto = z.object({
+  type: z.literal('groupPhoto'),
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  image: imagePath,
+  imageAlt: z.string().trim().min(1),
+  members: z.array(z.object({ name: z.string(), role: z.string().optional(), person: z.string().optional() })).min(1),
 });
 
 const storyList = z.object({
@@ -604,6 +623,7 @@ export const block = z.discriminatedUnion('type', [
   testimonials,
   scrollStory, portfolioGrid, portfolioNav, takeaway, pillars, beforeAfter, giveBand, logoGrid,
   popupHero, downloads,
+  groupPhoto,
 ]);
 export type Block = z.infer<typeof block>;
 

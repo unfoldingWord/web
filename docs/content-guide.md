@@ -257,6 +257,42 @@ bio: |-
 ---
 ```
 
+Two more layouts:
+
+- `leaders` (Leadership page): the person named in `featured` (their file name) opens the section
+  in a large Deep Ocean panel with the whole bio; everyone else follows as rows of portrait,
+  name, role and bio. A long bio shows its first lines and a "Read More" toggle.
+- `mosaic` (Our Team page): a wall of large portraits with name and role on each photo. `notes`
+  are short statements set as color tiles spread evenly through the wall; `closing` fills what
+  is left of the last row. A "Find someone by name or role" field filters the wall.
+
+```yaml
+- type: people
+  title: Board of Directors
+  group: board
+  layout: leaders
+  featured: david-reeves
+- type: people
+  group: staff
+  layout: mosaic
+  notes:
+    - We live across North America, Europe and South America.
+  closing: And we hold it with open hands, knowing it is God who builds His church.
+```
+
+### groupPhoto — a group photo with the people named
+Names the people in a group photo, left to right, as a list under the photo instead of a caption
+paragraph. `person` (a file name in `src/content/people/`) adds that person's portrait.
+```yaml
+- type: groupPhoto
+  title: Equipping Team
+  intro: optional
+  image: people/equipping-team.jpg
+  imageAlt: The seven members of the Equipping Team standing in front of a blue wall
+  members:
+    - { name: Sean Cooper, role: Partnership Architect, person: sean-cooper }
+```
+
 ### storyList / prayerList
 ```yaml
 - type: storyList
