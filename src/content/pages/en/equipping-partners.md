@@ -11,8 +11,8 @@ sections:
     title: Equipping Partners
     lead: >-
       Give where most needed and you stand beside church leaders as they bring God’s Word to their
-      own people, in their own language. The church is changed, and so are the partners who stand
-      with it.
+      own people, in their own language. The church is changed, and so are the partners who
+      give.
     image: give/thank-you-child.jpg
     imageAlt: A smiling woman in a patterned headscarf and tan jacket holds a laughing little girl in a green dress, trees softly blurred behind them
     imagePosition: center
@@ -25,9 +25,9 @@ sections:
   - type: split
     title: Where most needed
     body: |-
-      When you give where most needed, you are not paying for one project. You stand with church leaders around the world as they bring God’s Word to their own people, and your gift goes where the need is greatest right now.
+      Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field.
 
-      Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field. Your gift stands behind all of it: [Transformation](/transformation/), [Innovation](/innovation/) and [Catalyzation](/catalyzation/).
+      The effectiveness of Church-Centric Bible Translation (CCBT) requires the diligent nurturing of church network engagement around the globe. A gift where most needed is not tied to one project, so it can reach every part of that work: [Transformation](/transformation/), [Innovation](/innovation/) and [Catalyzation](/catalyzation/).
     impact: 'Impact: Interdependent partnerships of families, churches, businesses and foundations working together to reach the least reached.'
     image: home/hero-ccbt-kenya-reading.jpg
     imageAlt: A man in a navy blazer and patterned shirt reads a book outdoors beside a garden lawn, pink flowers in the foreground
@@ -59,8 +59,8 @@ sections:
         body: A scholar told them a translation would take 40 years. Since 2022 they have made significant progress on six New Testament translations. After training with unfoldingWord, Barnabas, a partner in that ministry, said,
         quote: '“We learned that it’s not impossible! It’s possible!”'
         quotePosition: after
-        image: stories/progress-against-the-odds.jpg
-        imageAlt: A crowd of people raising their hands in worship
+        image: stories/the-impossible-dream.jpg
+        imageAlt: A smiling young man in an orange kurta and white scarf stands with arms crossed in a green rice field
         actions:
           - { label: Read The Impossible Dream, href: /stories/the-impossible-dream/, style: secondary }
       - label: It endures
@@ -68,8 +68,8 @@ sections:
         body: In Southeast Asia, leaders in a nearby village started a new house church and will help check the translated passages. Mr. H (pseudonym), one of the translators, says,
         quote: '“I know that my children and their children will hear the Word of God in our own tongue long after I am gone.”'
         quotePosition: after
-        image: wbwn/se-asia.jpg
-        imageAlt: Two laughing boys splash in a forest stream, one holding a large leaf overhead
+        image: what-we-do/men-studying-together.jpg
+        imageAlt: Men sitting side by side on a bench, reading open Bibles together
         actions:
           - { label: Read Mr. H’s story, href: /stories/life-change-in-southeast-asia/, style: secondary }
 
@@ -92,11 +92,11 @@ sections:
       - verse: I thank my God every time I remember you. In every prayer for all of you, I always pray with joy, because of your partnership in the gospel from the first day until now
         reference: Philippians 1:3–5 (BSB)
         title: Partners in the gospel
-        body: Paul wrote these words to a church that gave and prayed alongside him. Equipping Partners stand with church leaders in the same way, over years and through every stage of the work, in prayer as well as in giving. The [monthly prayer calendar](/pray/) brings requests from the field, so you can pray for what your gifts make possible.
+        body: Paul wrote these words to a church that gave and prayed alongside him. Equipping Partners walk alongside church leaders in the same way, over years and through every stage of the work, in prayer as well as in giving. The [monthly prayer calendar](/pray/) brings requests from the field, so you can pray for what your gifts make possible.
       - verse: I planted the seed and Apollos watered it, but God made it grow.
         reference: 1 Corinthians 3:6 (BSB)
         title: Joining what God is already doing
-        body: Church networks are already planting and watering among their own people. God gives the growth. Your gifts put open-licensed content, tools and training in their hands, so the work stays theirs and keeps going after unfoldingWord steps back.
+        body: Church networks are already planting and watering among their own people. God gives the growth. Your gifts put open-licensed content, tools and training in their hands, so the church owns the work.
       - verse: Not that I am seeking a gift, but I am looking for the fruit that may be credited to your account.
         reference: Philippians 4:17 (BSB)
         title: Fruit that is credited to you
@@ -104,7 +104,7 @@ sections:
       - verse: For this ministry of service is not only supplying the needs of the saints but is also overflowing in many expressions of thanksgiving to God.
         reference: 2 Corinthians 9:12 (BSB)
         title: Thanksgiving that overflows
-        body: Generosity ends in worship. Pastors and translators who read God’s Word clearly in their own language for the first time often respond with tears of gratitude. We praise God for them, and for the prayers, vision and faith of the partners who share their goal of the church in every people group and the Bible in every language.
+        body: Generosity ends in worship. Pastor Charles says of the church partners in Benin, “We are proud to be involved and willing to make great sacrifices to make this project a reality.” We praise God for them, and for the prayers, vision and faith of the partners who share their goal of the church in every people group and the Bible in every language.
 
   - type: storyList
     title: More from the field
