@@ -7,8 +7,8 @@ sections:
   variant: banner
   title: A translation must be trustworthy and trusted
   uppercase: false
-  image: give/tech-hero.jpg
-  imageAlt: Hands point to a tablet held by women in bright blue and orange patterned dresses, one of them smiling
+  image: about/pastor-indonesia.jpg
+  imageAlt: A man in glasses and a pink floral shirt sits at a table by a window, reading a printed booklet with pictures
 insets:
 - type: relatedStories
   section: How it works

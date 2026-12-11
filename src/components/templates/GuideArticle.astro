@@ -22,7 +22,7 @@ import type { Block, Inset } from '../../content.config';
 import type { Route } from '../../lib/routes';
 import { routeFor } from '../../lib/routes';
 import { localizeLinks, mdInline } from '../../lib/md';
-import { splitArticle, findSection, readingMinutes } from '../../lib/article';
+import { splitArticle, findSection, readingMinutes, labelTableCells } from '../../lib/article';
 import { ui, fmt, localizePath } from '../../i18n';
 import BlockRenderer from '../blocks/BlockRenderer.astro';
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
@@ -59,7 +59,11 @@ const navLabel = (k: string) => (t.nav as Record<string, string>)[k] ?? k;
 // The body, split at its `##` headings, with the insets placed.
 const html = hasBody ? localizeLinks(await Astro.slots.render('default'), locale) : '';
 const parts = splitArticle(html);
-const placed = new Map<string, Inset[]>();
+type Placed = { ins: Inset; only?: 'wide' | 'narrow' };
+const placed = new Map<string, Placed[]>();
+// The first related stories inset in reading order carries the security
+// phrase; the footer repeats it for the rest of the page.
+let firstStories: { ins: Inset; i: number; at: number } | undefined;
 const sources = new Map<Inset, string[]>();
 const hidden = new Set<string>();
 for (const ins of insets) {
@@ -71,11 +75,25 @@ for (const ins of insets) {
   let at = Math.min(ins.after ?? parts[i].blocks.length, parts[i].blocks.length);
   // A related story never sits between a heading and its first paragraph:
   // on phones it would break the start of the section. It follows that
-  // paragraph instead (in the margin on wide screens all the same).
+  // paragraph instead. A single story in the margin (from 80rem) stays at
+  // the heading, so it sits beside the paragraph it belongs to rather than
+  // drifting into the next section: it is rendered in both places, each
+  // shown only at its own widths.
   const before = at === 0 ? '' : parts[i].blocks[at - 1];
-  if (ins.type === 'relatedStories' && (!before || /^<h[2-6]\b/i.test(before)) && /^<p\b/i.test(parts[i].blocks[at] ?? '')) at++;
-  const key = `${i}:${at}`;
-  placed.set(key, [...(placed.get(key) ?? []), ins]);
+  const put = (k: string, p: Placed) => placed.set(k, [...(placed.get(k) ?? []), p]);
+  if (ins.type === 'relatedStories' && (!before || /^<h[2-6]\b/i.test(before)) && /^<p\b/i.test(parts[i].blocks[at] ?? '')) {
+    if (ins.slugs.length === 1) {
+      put(`${i}:${at}`, { ins, only: 'wide' });
+      at++;
+      put(`${i}:${at}`, { ins, only: 'narrow' });
+    } else {
+      at++;
+      put(`${i}:${at}`, { ins });
+    }
+  } else {
+    put(`${i}:${at}`, { ins });
+  }
+  if (ins.type === 'relatedStories' && (!firstStories || i < firstStories.i || (i === firstStories.i && at < firstStories.at))) firstStories = { ins, i, at };
   // An inset that `replaces` blocks is read from them: the wording stays
   // in the Markdown, and the inset shows it in their place.
   const n = 'replaces' in ins ? ins.replaces ?? 0 : 0;
@@ -87,6 +105,9 @@ for (const ins of insets) {
   }
 }
 const at = (i: number, j: number) => placed.get(`${i}:${j}`) ?? [];
+// A page with a single related story keeps a margin beside the text for it
+// from 80rem; other pages (the glossary, the FAQ) centre on the measure.
+const hasNotes = insets.some((ins) => ins.type === 'relatedStories' && ins.slugs.length === 1);
 const INSET = { keyPoints: KeyPoints, pullQuote: PullQuote, sequence: Sequence, branches: Branches, relatedStories: RelatedStories, figure: Figure } as const;
 // "Related pages" and "Further reading" close every page; the list leaves
 // them out.
@@ -169,18 +190,18 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
     </nav>
   </details>
 
-  <article class:list={['guide-body', compact && 'guide-body--compact']}>
+  <article class:list={['guide-body', compact && 'guide-body--compact', hasNotes && 'guide-body--notes']}>
     {blocksInColumn && <div class="guide-blocks"><BlockRenderer blocks={sections} locale={locale} /></div>}
     {
       hasBody && parts.map((p, i) => {
         const inner = (
           <>
             {p.heading && <Fragment set:html={p.heading} />}
-            {at(i, 0).map((ins) => { const C = INSET[ins.type] as any; return <C block={ins} source={sources.get(ins)} locale={locale} />; })}
+            {at(i, 0).map(({ ins, only }) => { const C = INSET[ins.type] as any; return <C block={ins} source={sources.get(ins)} locale={locale} security={ins === firstStories?.ins} only={only} />; })}
             {p.blocks.map((b, j) => (
               <>
-                {!hidden.has(`${i}:${j}`) && <Fragment set:html={b} />}
-                {at(i, j + 1).map((ins) => { const C = INSET[ins.type] as any; return <C block={ins} source={sources.get(ins)} locale={locale} />; })}
+                {!hidden.has(`${i}:${j}`) && <Fragment set:html={labelTableCells(b)} />}
+                {at(i, j + 1).map(({ ins, only }) => { const C = INSET[ins.type] as any; return <C block={ins} source={sources.get(ins)} locale={locale} security={ins === firstStories?.ins} only={only} />; })}
               </>
             ))}
           </>
@@ -318,7 +339,11 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
   }
   @media (min-width: 80rem) {
     .guide { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 4rem; }
-    .guide-body { max-width: calc(var(--measure) + var(--note-w) + var(--note-gap)); padding-inline-end: calc(var(--note-w) + var(--note-gap)); }
+    /* Without margin notes (the glossary, the FAQ) the text centres in the
+       space beside the rail instead of leaving an empty band on one side. */
+    .guide-body:not(.guide-body--notes) { justify-self: center; width: 100%; }
+    .guide-body--notes { max-width: calc(var(--measure) + var(--note-w) + var(--note-gap)); padding-inline-end: calc(var(--note-w) + var(--note-gap)); }
+    .guide-body :global(.guide-only-narrow) { display: none; }
     /* A single related story: a side note in the margin. */
     .guide-body :global(.guide-note) {
       float: inline-end;
@@ -327,7 +352,7 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
       margin-inline-end: calc(-1 * (var(--note-w) + var(--note-gap)));
     }
     /* Wide insets (a Mist key-points panel) take the margin too. */
-    .guide-body :global(.guide-inset--wide) {
+    .guide-body--notes :global(.guide-inset--wide) {
       clear: inline-end;
       margin-inline-end: calc(-1 * (var(--note-w) + var(--note-gap)));
     }
@@ -431,6 +456,10 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
     overflow-wrap: break-word;
   }
   .guide-body::after { content: ''; display: block; clear: both; }
+  @media (max-width: 79.99rem) {
+    .guide-body :global(.guide-only-wide) { display: none; }
+  }
+  .guide-body :global(:where(.gs) > h2 + .guide-only-wide + *) { margin-top: 0; }
   .gs { scroll-margin-top: calc(var(--header-h, 5rem) + 1rem); }
   .gs + .gs { margin-top: 3.5rem; }
   .gs-intro :global(> p:first-child) {
@@ -518,9 +547,24 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
   .guide-body :global(:where(.gs) > table tbody tr:last-child > *) { border-bottom: 0; }
   .guide-body :global(:where(.gs) > table thead th) { background: var(--color-mist); color: var(--color-ocean); font-family: var(--font-heading); font-weight: 900; font-size: 0.96875rem; }
   .guide-body :global(:where(.gs) > table tbody td:first-child) { font-weight: 800; color: var(--color-ocean); }
+  /* On phones each row is a card: the row name as its title, every other
+     cell under its column heading (data-label, lib/article.ts). */
   @media (max-width: 47.99rem) {
-    .guide-body :global(:where(.gs) > table) { display: block; overflow-x: auto; }
-    .guide-body :global(:where(.gs) > table :is(th, td)) { min-width: 9rem; }
+    .guide-body :global(:where(.gs) > table) { display: block; border: 0; border-radius: 0; overflow: visible; }
+    .guide-body :global(:where(.gs) > table > thead) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .guide-body :global(:where(.gs) > table > tbody) { display: grid; gap: 0.75rem; }
+    .guide-body :global(:where(.gs) > table tbody tr) { display: block; border: 1px solid var(--color-line); border-radius: var(--radius-small); overflow: hidden; }
+    .guide-body :global(:where(.gs) > table tbody td) { display: block; padding: 0.65rem 1rem; border-bottom: 1px solid var(--color-line); }
+    .guide-body :global(:where(.gs) > table tbody tr > td:last-child) { border-bottom: 0; }
+    .guide-body :global(:where(.gs) > table tbody td:first-child) { background: var(--color-mist); font-family: var(--font-heading); font-weight: 900; font-size: 1rem; }
+    .guide-body :global(:where(.gs) > table tbody td[data-label]:not(:first-child)::before) {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.8125rem;
+      font-weight: 800;
+      color: var(--color-inspire-ink);
+    }
   }
 
   /* "Related pages" and "Further reading": rows of links, not a bullet list. */
@@ -571,6 +615,7 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
   .gx-line { font-size: 0.9375rem; line-height: 1.45; color: var(--color-ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .gx-card :global(.gx-arrow) { color: var(--color-inspire-ink); transition: transform 0.2s ease-out; }
   .gx-card:hover :global(.gx-arrow) { transform: translateX(4px); }
+  :global([dir='rtl']) .gx-card:hover :global(.gx-arrow) { transform: translateX(-4px); }
   .gx-prev { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; min-height: 2.75rem; font-weight: 700; color: var(--color-inspire-ink); text-decoration: none; }
   .gx-prev:hover { color: var(--color-ocean); text-decoration: underline; text-underline-offset: 3px; }
   .gx-prev-label { color: var(--color-ink-muted); font-weight: 600; }
@@ -579,6 +624,6 @@ const next = pos >= 0 && pos < nav.length - 1 ? await neighbour(nav[pos + 1]) : 
     .gx-photo { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gx-card, .gx-card:hover, .gx-photo :global(.gx-img), .gx-card:hover .gx-photo :global(.gx-img), .gx-card:hover :global(.gx-arrow) { transform: none; transition: none; }
+    .gx-card, .gx-card:hover, .gx-photo :global(.gx-img), .gx-card:hover .gx-photo :global(.gx-img), .gx-card:hover :global(.gx-arrow), :global([dir='rtl']) .gx-card:hover :global(.gx-arrow) { transform: none; transition: none; }
   }
 </style>

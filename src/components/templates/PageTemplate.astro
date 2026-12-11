@@ -8,10 +8,9 @@ import LocalizedBody from '../ui/LocalizedBody.astro';
 import Base from '../../layouts/Base.astro';
 import BlockRenderer from '../blocks/BlockRenderer.astro';
 import Hero from '../blocks/Hero.astro';
-import Icon from '../ui/Icon.astro';
 import GiveBand from '../blocks/GiveBand.astro';
 import GiveDialog from '../site/GiveDialog.astro';
-import { ui, fmt, localizePath } from '../../i18n';
+import { ui, fmt } from '../../i18n';
 import { CCBT_SECTION } from '../../lib/site';
 import { portfolio as portfolioOf } from '../../lib/portfolios';
 import { getImage } from 'astro:assets';
@@ -72,18 +71,11 @@ const giveBand = {
   imageAlt: t.giveBandImageAlt,
 };
 
-// "In this section" beside the text of pages that belong to a menu group
-// with a section index (CCBT).
+// Pages in the CCBT guide section get its section navigation.
 const group = CCBT_SECTION.some((c) => c.href === route.basePath) ? { children: CCBT_SECTION } : undefined;
 const sectionNav = group?.children?.filter((c) => c.href && !c.external);
-const inThisSection = t.inThisSection;
-// Beside the text when the page has a Markdown body after its sections;
-// otherwise (content only in sections, e.g. /ccbt/faq/) a row of pills under
-// the hero.
-const sideNav = Boolean(sectionNav?.length && hasBody && d.bodyPosition === 'after');
-const pillNav = Boolean(sectionNav?.length && !sideNav);
-// Pages in a guide section (CCBT) use the reading layout instead
-// (GuideArticle.astro): masthead, sticky section rail, insets in the text.
+// They use the reading layout (GuideArticle.astro): masthead, sticky
+// section rail, insets in the text. Every other page renders below.
 const guide = Boolean(sectionNav?.length);
 const guideHero = guide ? (d.sections[0]?.type === 'hero' ? d.sections[0] : undefined) : undefined;
 ---
@@ -134,35 +126,6 @@ const guideHero = guide ? (d.sections[0]?.type === 'hero' ? d.sections[0] : unde
   }
   {!guide && firstIsHero && <BlockRenderer blocks={d.sections.slice(0, 1)} locale={route.locale} portfolio={pf} crumbs={!isHome && d.breadcrumbs ? crumbs : undefined} />}
   {
-    !guide && pillNav && (
-      <div class="container-page pt-8">
-        {/* A disclosure on phones (closed), an open row of pills from 64rem. */}
-        <details open class="section-nav rounded-small border border-line lg:rounded-none lg:border-0">
-          <summary class="label flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3.5 !text-ink-muted lg:hidden">
-            {inThisSection}
-            <Icon name="chevron-down" class="section-nav-chevron size-5 transition" />
-          </summary>
-          <nav aria-label={inThisSection} class="flex flex-wrap items-center gap-2 px-3 pb-3 lg:p-0">
-            <p class="label !text-ink-muted me-2 hidden lg:block">{inThisSection}</p>
-            {sectionNav!.map((c) => (
-              <a href={localizePath(c.href!, route.locale)} aria-current={c.href === route.basePath ? 'page' : undefined} class:list={['rounded-full border px-4 py-2 text-[0.9375rem] text-ocean no-underline hover:bg-mist', c.href === route.basePath ? 'border-inspire bg-inspire-50 font-extrabold' : 'border-line font-semibold']}>
-                {(t.nav as Record<string, string>)[c.key] ?? c.key}
-              </a>
-            ))}
-          </nav>
-        </details>
-        <script is:inline>
-          (function (d) {
-            var wide = window.matchMedia('(min-width: 64rem)');
-            var set = function () { d.open = wide.matches; };
-            set();
-            wide.addEventListener('change', set);
-          })(document.currentScript.previousElementSibling);
-        </script>
-      </div>
-    )
-  }
-  {
     !guide && hasBody && d.bodyPosition === 'before' && (
       <div class="container-prose py-[var(--spacing-section)]">
         <div class="prose"><LocalizedBody locale={route.locale}><Content /></LocalizedBody></div>
@@ -172,45 +135,11 @@ const guideHero = guide ? (d.sections[0]?.type === 'hero' ? d.sections[0] : unde
   {!guide && <BlockRenderer blocks={firstIsHero ? d.sections.slice(1) : d.sections} locale={route.locale} portfolio={pf} />}
   {
     !guide && hasBody && d.bodyPosition === 'after' && (
-      sideNav ? (
-        <div class="container-page flex flex-wrap items-start gap-x-18 gap-y-10 py-[var(--spacing-section)]">
-          {/* A disclosure on phones (closed), the open side list from 64rem. */}
-          <details open class="section-nav w-full min-w-0 flex-[1_1_15rem] rounded-small border border-line lg:sticky lg:top-[calc(var(--header-h,5rem)+1.5rem)] lg:rounded-none lg:border-0">
-            <summary class="label flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3.5 !text-ink-muted lg:min-h-0 lg:cursor-default lg:px-0 lg:pb-2.5">
-              {inThisSection}
-              <Icon name="chevron-down" class="section-nav-chevron size-5 transition lg:hidden" />
-            </summary>
-            <nav aria-label={inThisSection} class="flex flex-col gap-0.5 px-2 pb-2 lg:p-0">
-              {sectionNav!.map((c) => (
-                <a href={localizePath(c.href!, route.locale)} aria-current={c.href === route.basePath ? 'page' : undefined} class:list={['rounded-[10px] px-3.5 py-2.5 text-ocean no-underline hover:bg-mist', c.href === route.basePath ? 'bg-inspire-50 font-extrabold' : 'font-semibold']}>
-                  {(t.nav as Record<string, string>)[c.key] ?? c.key}
-                </a>
-              ))}
-            </nav>
-          </details>
-          <script is:inline>
-            (function (d) {
-              var wide = window.matchMedia('(min-width: 64rem)');
-              var set = function () { d.open = wide.matches; };
-              set();
-              wide.addEventListener('change', set);
-              d.querySelector('summary').addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
-            })(document.currentScript.previousElementSibling);
-          </script>
-          <div class="prose min-w-0 flex-[999_1_37.5rem] max-w-[50rem] text-[1.1875rem] leading-[1.7]"><LocalizedBody locale={route.locale}><Content /></LocalizedBody></div>
-        </div>
-      ) : (
-        <div class="container-prose py-[var(--spacing-section)]">
-          <div class="prose"><LocalizedBody locale={route.locale}><Content /></LocalizedBody></div>
-        </div>
-      )
+      <div class="container-prose py-[var(--spacing-section)]">
+        <div class="prose"><LocalizedBody locale={route.locale}><Content /></LocalizedBody></div>
+      </div>
     )
   }
   {showGiveBand && <GiveBand block={giveBand} locale={route.locale} />}
   {pf && d.template !== 'giving' && <GiveDialog portfolio={pf} locale={route.locale} />}
 </Base>
-
-<style>
-  .section-nav summary::-webkit-details-marker { display: none; }
-  .section-nav[open] :global(.section-nav-chevron) { transform: rotate(180deg); }
-</style>

@@ -15,13 +15,13 @@ insets:
   after: 6
   replaces: 1
 - type: relatedStories
-  section: How it works
-  after: 13
-  slugs: [the-lost-sheep-of-islands-asia]
+  section: Why it matters for the church
+  after: 0
+  slugs: [life-change-in-southeast-asia]
 - type: relatedStories
   section: How it works
-  after: 16
-  slugs: [life-change-in-southeast-asia]
+  after: 11
+  slugs: [the-lost-sheep-of-islands-asia]
 ---
 
 In Church-Centric Bible Translation, church leaders who see the need in their language pray, agree on a goal, and form a committee of respected leaders who speak that language. Believers translate into their own language as part of their theological and spiritual formation. A good translation is Clear, Natural, Accurate, and Church-Approved. Many churches start with Open Bible Stories, then check as they go.

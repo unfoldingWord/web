@@ -37,14 +37,12 @@ insets:
     - label: Church-Centric (CCBT)
       body: Focused primarily on maturing the church
       emphasis: true
-  caption: The Grand Strategy distinguishes at least four modes of Bible translation beneath the labels “Established” and “Emerging.”
 - type: sequence
   section: The paradigm
   after: 2
   rows:
   - label: Church-centric
     steps: [Engage, Produce, Publish]
-    note: 'Leaders of the church engage first: they study, receive training, and take responsibility.'
     emphasis: true
   - label: Bible-centric
     steps: [Produce, Publish, Engage]
@@ -77,7 +75,7 @@ insets:
 - type: relatedStories
   section: How churches translate
   after: 0
-  slugs: [translationcore-engine-of-a-bible-translation-revolution]
+  slugs: [translationcore-engine-of-a-bible-translation-revolution, translationcore-a-massive-hit-in-myanmar]
 ---
 
 unfoldingWord exists to see the church in every people group and the Bible in every language. The Grand Strategy reintegrates church expansion, theological formation, and Bible translation into a single mission. unfoldingWord catalyzes and equips church networks so they can reach the least reached in their nations, translating the Bible into their own languages as part of [establishing the church](/ccbt/establishing-the-church/).

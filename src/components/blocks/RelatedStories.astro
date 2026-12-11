@@ -3,7 +3,8 @@
 // beside them. One story sits in the margin beside the text on wide screens
 // (a side note) and in the text column as a compact card elsewhere; two or
 // three are a short list of compact cards. Each card is one link. The
-// security phrase follows, as everywhere stories appear. Rendered by
+// security phrase follows the first of them on a page (`security`); the
+// footer carries it for the rest. Rendered by
 // templates/GuideArticle.astro.
 import { getCollection } from 'astro:content';
 import type { Inset } from '../../content.config';
@@ -16,8 +17,13 @@ type RelatedStories = Extract<Inset, { type: 'relatedStories' }>;
 interface Props {
   block: RelatedStories;
   locale: string;
+  /** Show the security phrase under the stories (default true). */
+  security?: boolean;
+  /** Set by the guide layout when a margin note is rendered twice: shown
+   *  only from 80rem ('wide') or only below it ('narrow'). */
+  only?: 'wide' | 'narrow';
 }
-const { block, locale } = Astro.props;
+const { block, locale, security = true, only } = Astro.props;
 const t = ui(locale);
 const all = await getCollection('stories');
 const bySlug = new Map<string, (typeof all)[number]>();
@@ -34,7 +40,7 @@ const title = block.title ?? (single ? t.fromTheField : t.storiesFromTheField);
 const regionName = (r: string) => (t.regions as Record<string, string>)[r] ?? r;
 ---
 
-<aside class:list={['related-stories guide-inset', single && 'guide-note']} aria-label={title}>
+<aside class:list={['related-stories guide-inset', single && 'guide-note', only && `guide-only-${only}`]} aria-label={title}>
   <p class="rs-title">{title}</p>
   <ul class="rs-list">
     {
@@ -58,7 +64,7 @@ const regionName = (r: string) => (t.regions as Record<string, string>)[r] ?? r;
       })
     }
   </ul>
-  <p class="rs-security">{t.footer.security}</p>
+  {security && <p class="rs-security">{t.footer.security}</p>}
 </aside>
 
 <style>

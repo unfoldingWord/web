@@ -433,11 +433,14 @@ page's own hero title, description and hero photo unless you set `title`, `text`
 ## Guide pages (Church-Centric Bible Translation)
 
 The pages listed in `CCBT_SECTION` (`src/lib/site.ts`, in reading order) use a reading layout
-(`src/components/templates/GuideArticle.astro`): a Deep Ocean masthead with the hero's title and
-photo and the page's `description` as its lead; the section's pages in a rail beside the text
+(`src/components/templates/GuideArticle.astro`): a Deep Ocean masthead with the hero's title,
+the reading time and the hero photo (the page's `description` is not shown there: it is used for
+the meta tags, the "Explore the topics" cards and "Next in this guide", so each page opens with an
+answer-first paragraph instead); the section's pages in a rail beside the text
 (sticky from 64rem, a compact bar under the header on phones) with an "On this page" list built
 from the `##` headings; the Markdown body at a 40rem measure; and "Next in this guide" at the end.
-A `>` quote in the text shows as a Mist definition panel; tables are framed; the lists under
+A `>` quote in the text shows as a Mist definition panel; tables are framed, and on phones each
+row shows as a card with its cells under their column headings; the lists under
 "Related pages" and "Further reading" show as rows of links. Other sections (a `topicPath`) render
 full width above the text; a page with no body (the FAQ) shows its blocks in the text column.
 
@@ -466,10 +469,16 @@ not a heading of the page fails the build and lists the headings.
 - `branches` — `title`, `groups: [{label, body, emphasis, children: [{label, body, emphasis}]}]`
   (two or three groups), `caption`. A simple map of categories.
 - `relatedStories` — `slugs` (one to three story file names), `title`. One story sits in the
-  margin beside the text on wide screens; pick stories whose content shows the idea. Place it
-  early in a section (`after: 0` or `1`), not right before a `keyPoints` panel. A story placed
-  right under a heading moves below the first paragraph, so on phones the section still opens
-  with its text.
+  margin beside the text on wide screens, next to the text that follows it; pick stories whose
+  content shows the idea. Place it early in a section (`after: 0` or `1`), not right before a
+  `keyPoints` panel, and keep single stories a few paragraphs apart: notes that come too close
+  stack and drift away from their text. In a short closing section use two stories instead (they
+  show in the text column). A story placed right under a heading moves below the first
+  paragraph on phones and tablets, so the section still opens with its text; in the margin it
+  stays beside that first paragraph. The security phrase shows once,
+  under the first stories on the page. The margin is kept only on pages that have a single story.
+  Give each guide page its own hero photo: it also shows on the hub's topic path and on the
+  previous page's "Next in this guide" card.
 - `figure` — `image` + `imageAlt`, or `video: {provider, id, hash, title, poster}`, and `caption`.
 
 ```yaml

@@ -79,3 +79,21 @@ export function readingMinutes(html: string): number {
   const words = stripTags(html).split(' ').filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
 }
+
+/** A comparison table with each body cell labelled by its column heading
+ *  (`data-label`), so on phones each row can be shown as a card that names
+ *  its columns. Other blocks are returned unchanged. */
+export function labelTableCells(block: string): string {
+  if (!/^<table\b/i.test(block)) return block;
+  const head = /<thead\b[^>]*>([\s\S]*?)<\/thead>/i.exec(block)?.[1] ?? '';
+  const labels = [...head.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => stripTags(m[1]).replace(/"/g, '&quot;'));
+  if (!labels.length) return block;
+  return block.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (row) => {
+    if (/<th\b/i.test(row)) return row;
+    let n = 0;
+    return row.replace(/<td\b/gi, () => {
+      const label = labels[n++] ?? '';
+      return label ? `<td data-label="${label}"` : '<td';
+    });
+  });
+}
