@@ -40,6 +40,10 @@ const regions = t.regions as Record<string, string>;
 const journal = block.layout === 'journal';
 const monthFmt = new Intl.DateTimeFormat(byCode(locale).tag, { month: 'short', timeZone: 'UTC' });
 const dayFmt = new Intl.DateTimeFormat(byCode(locale).tag, { day: 'numeric', timeZone: 'UTC' });
+const yearFmt = new Intl.DateTimeFormat(byCode(locale).tag, { year: 'numeric', timeZone: 'UTC' });
+// The leaf names the year only for requests from an earlier year than the
+// newest one, so "Dec 20" is never ambiguous once the list spans a new year.
+const newestYear = entries.length ? Math.max(...entries.map(([, p]) => p.data.date.getUTCFullYear())) : 0;
 const items = entries.map(([slug, p]) => ({
   slug,
   title: p.data.title,
@@ -50,6 +54,7 @@ const items = entries.map(([slug, p]) => ({
   region: p.data.region ? (regions[p.data.region] ?? p.data.region) : undefined,
   month: monthFmt.format(p.data.date),
   day: dayFmt.format(p.data.date),
+  year: p.data.date.getUTCFullYear() < newestYear ? yearFmt.format(p.data.date) : undefined,
 }));
 // `i` indexes `rest`; the featured request is position 0 of the full list.
 const isEarlier = (i: number) => keepEarlier && i + 1 >= limit;
@@ -107,6 +112,7 @@ function stableId(text: string) {
                 <div class="pj-leaf" aria-hidden="true">
                   <span class="pj-month">{r.month}</span>
                   <span class="pj-day">{r.day}</span>
+                  {r.year && <span class="pj-year">{r.year}</span>}
                 </div>
                 <div class="flex min-w-0 flex-col gap-2">
                   <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -264,13 +270,16 @@ function stableId(text: string) {
   }
   .pj-month { font-size: 0.8125rem; font-weight: 800; }
   .pj-day { font-size: 1.75rem; font-weight: 900; margin-block-start: 4px; font-variant-numeric: tabular-nums; }
+  .pj-year { font-size: 0.75rem; font-weight: 700; margin-block-start: 4px; font-variant-numeric: tabular-nums; }
+  .pj-leaf:has(.pj-year) { block-size: 5.25rem; }
   /* Phones: the leaf lies down as a small date tab above the request, so the
      words keep the full width. */
   @media (max-width: 47.99rem) {
     .pj-row { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
     .pj-action { grid-column: 1; }
     .pj-leaf { flex-direction: row; align-items: baseline; gap: 5px; inline-size: auto; block-size: auto; justify-self: start; padding: 0; background: none; color: var(--color-ink-muted); margin-block-end: -4px; }
-    .pj-month, .pj-day { font-size: 0.9375rem; font-weight: 700; margin: 0; }
+    .pj-month, .pj-day, .pj-year { font-size: 0.9375rem; font-weight: 700; margin: 0; }
+    .pj-leaf:has(.pj-year) { block-size: auto; }
     .pj-row[data-prayed] .pj-leaf { background: none; color: var(--color-ocean); }
   }
   /* Marked as prayed: the leaf takes the deep blue, quietly. */

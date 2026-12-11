@@ -50,10 +50,21 @@
   button:focus-visible, input[type='submit']:focus-visible { outline: 3px solid #e59d33; outline-offset: 3px; }
   /* theme=dark: production's home sign-up on Cultivate (white labels). */
   .theme-dark label { color: #fff !important; }
+  /* reCAPTCHA's corner badge is a fixed tab tucked 186px past the frame's
+     edge; inside a card it reads as cut off. Google allows hiding it when
+     the form carries its notice instead (visibility, not display, so
+     reCAPTCHA keeps working). The notice shows only once the badge exists. */
+  .grecaptcha-badge { visibility: hidden !important; }
+  .rc-note { display: none; margin: 14px 0 0; font-size: 13px; line-height: 18px; color: #5b5557; }
+  body:has(.grecaptcha-badge) .rc-note { display: block; }
+  .rc-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .rc-note a:focus-visible { outline: 3px solid #e59d33; outline-offset: 2px; }
+  .theme-dark .rc-note { color: #fff; }
 </style>
 </head>
 <body>
 <div id="host"></div>
+<p class="rc-note" id="rc-note">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
 <script>
   (function () {
     var q = new URLSearchParams(location.search);
@@ -68,12 +79,19 @@
     s.setAttribute('data-isGiving', 'false');
     s.setAttribute('data-dependencies', '[]');
     document.getElementById('host').appendChild(s);
+    var note = document.getElementById('rc-note');
     function post() {
-      parent.postMessage({ type: 'uw-embed-height', form: form, height: Math.ceil(document.getElementById('host').getBoundingClientRect().height) }, '*'); // height only; nothing private
+      // The form's height, plus the reCAPTCHA notice once it shows.
+      var h = document.getElementById('host').getBoundingClientRect().height;
+      var nb = note.getBoundingClientRect();
+      if (nb.height) h = nb.bottom;
+      parent.postMessage({ type: 'uw-embed-height', form: form, height: Math.ceil(h) }, '*'); // height only; nothing private
     }
     // The form's own height (not the document's, which never shrinks below
     // the frame), so the frame fits it exactly.
-    new ResizeObserver(post).observe(document.getElementById('host'));
+    var ro = new ResizeObserver(post);
+    ro.observe(document.getElementById('host'));
+    ro.observe(note);
     window.addEventListener('load', post);
   })();
 </script>
