@@ -26,7 +26,7 @@ export interface Portfolio {
 export const PORTFOLIOS: Portfolio[] = [
   { key: 'transformation', navKey: 'transformation', href: '/transformation/', giveHref: '/give/wbwn/', formPage: 'give/wbwn' },
   { key: 'innovation', navKey: 'innovation', href: '/innovation/', giveHref: '/innovation/#give' },
-  { key: 'catalyzation', navKey: 'catalyzation', href: '/catalyzation/', giveHref: '/give/' },
+  { key: 'catalyzation', navKey: 'catalyzation', href: '/catalyzation/', giveHref: '/give/cc/', formPage: 'give/cc' },
   { key: 'equipping', navKey: 'equippingPartners', href: '/give/', giveHref: '/give/', formPage: 'give' },
 ];
 

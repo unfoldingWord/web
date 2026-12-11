@@ -15,7 +15,7 @@ sections:
     image: what-we-do/catalyzation-hero.jpg
     imageAlt: Men working together around a table with laptops and printed pages, one reading aloud from a sheet of paper
     actions:
-      - { label: Give now, href: /give/, style: give }
+      - { label: Give to Catalyzation, href: /give/cc/, style: give }
       - { label: About the forums, href: /global-regional-forums/, style: secondary }
   - type: portfolioNav
   - type: takeaway
