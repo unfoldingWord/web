@@ -35,6 +35,9 @@ import BeforeAfter from './BeforeAfter.astro';
 import GiveBand from './GiveBand.astro';
 import LogoGrid from './LogoGrid.astro';
 import Verses from './Verses.astro';
+import Statement from './Statement.astro';
+import ValuesList from './ValuesList.astro';
+import LinkIndex from './LinkIndex.astro';
 import type { PortfolioKey } from '../../lib/portfolios';
 
 interface Props {
@@ -54,6 +57,7 @@ const C = {
   beforeAfter: BeforeAfter, giveBand: GiveBand, logoGrid: LogoGrid,
   popupHero: PopupHero, downloads: Downloads,
   verses: Verses,
+  statement: Statement, valuesList: ValuesList, linkIndex: LinkIndex,
 } as const;
 ---
 

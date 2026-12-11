@@ -438,6 +438,38 @@ The verse is set large in PT Serif with the reference under it, the heading and 
 (stacked on phones). Copy Scripture exactly from the translation named in `reference` (the site
 quotes the BSB) and write it without quotation marks; the page adds them. Used on Equipping
 Partners.
+### statement — a belief set as type (About: vision, mission)
+`title` (the h2), `id` (anchor, e.g. `vision`), and a `variant`:
+
+- `vision` — `lines` set very large with a short Kindle rule between them, then an optional
+  wide `image` + `imageAlt` under them.
+- `points` — the Ocean band: `title` beside `points`, short statements in two columns; a
+  leading "…" shows in Kindle.
+- `mission` (default) — `body` (Markdown) as one large centred statement under a small title
+  (no title column, so it breaks a run of side-by-side sections). `**bold**`
+  is the heaviest weight; `*emphasis*` is set in PT Serif (use it for a Scripture line).
+
+```yaml
+- type: statement
+  variant: vision
+  id: vision
+  title: Our Vision
+  lines: [The Church in Every People Group, The Bible in Every Language]
+  image: about/students-with-books.jpg
+  imageAlt: …
+```
+
+### valuesList — named statements beside one photo (core values, strategy)
+`title`, `intro`, `id`, `image`, `imageAlt`, `imagePosition` (`start` default, or `end`),
+`background` (`white` or `mist`), `items: [{title, body}]`. `marker: dots` (default) gives each
+item the four-dot marker with its own dot lit and sets the titles large (use for up to four
+values); `marker: none` gives plain question-and-answer rows. On wide screens the photo stays in
+view beside the list (shown 4:3, so a wide group photo still shows the group). With no `image`,
+the title sits above the list and each `marker: none` row sets its question beside its answer.
+
+### linkIndex — a short index of related pages
+`title`, `intro`, `id`, `background` (`white` or `mist`), `items: [{title, description, href}]`.
+One large row per page with an arrow; keep it to a handful of links.
 
 ## Stories
 

@@ -84,6 +84,9 @@
 /about-unfoldingword                        /about/
 /who-we-are                                 /about/
 /about/what                                 /about/
+# Vision & Mission and Core Values are sections of About now (2026-12).
+/vision-mission                              /about/#vision
+/our-core-values                             /about/#values
 /dashboard                                  /innovation/
 /content-overview                           /innovation/
 /content                                    /innovation/
