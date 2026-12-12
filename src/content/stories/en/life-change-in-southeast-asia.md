@@ -9,7 +9,7 @@ redirectFrom: [/southasia/life-change-in-southeast-asia/]
 category: South Asia
 related: [translationcore-a-massive-hit-in-myanmar, the-crisis-in-islands-asia-bible-translation, the-lost-sheep-of-islands-asia]
 ---
-Mr. H (pseudonym) lives in Southeast Asia and works with unfoldingWord’s Whole Bible, Whole Nation partner in a country village. Like many church-centric Bible translators around the world, Mr. H discovered that Church-Centric Bible Translation (CCBT) is about more than just producing a Bible in his heart language. It’s about life change. This is his story.
+Mr. H (pseudonym) lives in [Southeast Asia](/wbwn/se-asia/) and works with unfoldingWord’s [Whole Bible, Whole Nation](/transformation/) partner in a country village. Like many church-centric Bible translators around the world, Mr. H discovered that [Church-Centric Bible Translation](/ccbt/) (CCBT) is about more than just producing a Bible in his heart language. It’s about life change. This is his story.
 
 “I am part of a translation team for my people group. At first, I thought translation was simply language work—choosing the right words and checking grammar. But over time, I realized it was shaping my own faith.
 

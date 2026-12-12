@@ -14,7 +14,7 @@ Imagine you are ordering a new internet connection or cable TV or maybe somethin
 
 For the last 50 years, that's what millions of people who need a Bible in their language have been hearing. They want the Bible badly, but the historic model of Bible translation has suffered from limited capacity. The translation model was dependent on sending highly trained experts to the language area; they spent their resources on a limited number of translation projects.
 
-unfoldingWord's tools are helping isolated and marginalized people groups get the Bible faster by equipping and training them to translate it for themselves. How much faster? Amos, a quality assurance checker from a people group in South Asia, explains how. He uses unfoldingWord's Bible translation alignment software, translationCore, every day.
+unfoldingWord's tools are helping isolated and marginalized people groups get the Bible faster by equipping and training them to translate it for themselves. How much faster? Amos, a quality assurance checker from a people group in South Asia, explains how. He uses unfoldingWord's Bible translation alignment software, [translationCore](/translationcore/), every day.
 
 "translationCore was a dream come true for me. I never thought we would have software enabling us to focus on a single word and do a word-for-word match with the Greek and Hebrew. I had dreamed about it, that there should be software like that. Then I learned it exists! I feel very privileged to work with it."
 
