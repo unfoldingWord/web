@@ -744,6 +744,18 @@ const valuesList = z.object({
   items: z.array(z.object({ title: z.string(), body: z.string() })).min(2),
 }).refine(hasImageAlt, missingAlt);
 
+// A few ways to do one thing, side by side for comparison (Planned
+// Giving). `labels` names the "what" and "how" rows.
+const options = z.object({
+  type: z.literal('options'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('mist'),
+  labels: z.object({ what: z.string().optional(), how: z.string().optional() }).optional(),
+  items: z.array(z.object({ title: z.string(), what: z.string(), how: z.string().optional() })).min(2).max(4),
+});
+
 // A short index of related pages, one large row per link.
 const linkIndex = z.object({
   type: z.literal('linkIndex'),
@@ -928,7 +940,7 @@ export const block = z.discriminatedUnion('type', [
   scrollStory, portfolioGrid, portfolioNav, takeaway, pillars, beforeAfter, giveBand, logoGrid,
   popupHero, downloads,
   verses,
-  statement, valuesList, linkIndex,
+  statement, valuesList, linkIndex, options,
   groupPhoto,
   accountability, reportArchive,
   topicPath,

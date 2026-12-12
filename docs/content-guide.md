@@ -582,6 +582,25 @@ values); `marker: none` gives plain question-and-answer rows. On wide screens th
 view beside the list (shown 4:3, so a wide group photo still shows the group). With no `image`,
 the title sits above the list and each `marker: none` row sets its question beside its answer.
 
+### options — a few ways to do one thing, side by side (Planned Giving)
+Two to four ways compared in one white panel, divided by hairlines: each with the four-dot
+marker (its own dot lit), its name, what it is (`what`) and, optionally, how it works (`how`).
+On wide screens the ways sit in columns with their rows lined up; on phones they stack. `labels`
+names the two rows (leave it out for unlabelled rows). Not for steps in order (use `steps`).
+`background`: `mist` (default) or `white`. Takes an `id`.
+
+```yaml
+- type: options
+  id: ways
+  title: Ways to Give a Legacy Gift
+  intro: These options let you include … in your estate or long-term giving.
+  labels: { what: What it is, how: How it works }
+  items:
+    - title: Bequest in a will or trust
+      what: Name unfoldingWord to receive a set amount, …
+      how: A bequest can be changed during your lifetime and costs nothing to put in place.
+```
+
 ### linkIndex — a short index of related pages
 `title`, `intro`, `id`, `background` (`white` or `mist`), `items: [{title, description, href}]`.
 One large row per page with an arrow; keep it to a handful of links.
