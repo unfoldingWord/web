@@ -1,0 +1,113 @@
+---
+// A few ways to do one thing, set side by side so the reader can compare
+// them (Planned Giving: a bequest, a beneficiary designation, a
+// donor-advised fund). Not a sequence and not cards: one surface split
+// into columns by hairlines, each way with the four-dot marker (its own
+// dot lit, as in valuesList), its name, what it is and, optionally, how it
+// is set up. On wide screens the rows line up across the columns
+// (subgrid), so "what it is" and "how it works" read as a comparison;
+// on phones the ways stack between hairlines.
+// `labels` names the two rows (written on the page, so a translated page
+// translates them); without labels the rows run unlabelled.
+import type { Block } from '../../content.config';
+import { md, mdInline } from '../../lib/md';
+
+type Options = Extract<Block, { type: 'options' }>;
+interface Props {
+  block: Options;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const headId = `${block.id ?? 'options'}-title`;
+const labels = block.labels;
+// Dot positions, clockwise from the top (the FourDots marker).
+const DOTS = [
+  [12, 4],
+  [20, 12],
+  [12, 20],
+  [4, 12],
+] as const;
+const cols = Math.min(block.items.length, 4);
+---
+
+<section id={block.id} aria-labelledby={headId} class:list={['section-y', block.background === 'white' ? 'bg-white' : 'bg-mist']}>
+  <div class="container-page">
+    <div class="op-head">
+      <h2 id={headId} set:html={mdInline(block.title, locale)} />
+      {block.intro && <p class="lead op-intro" set:html={mdInline(block.intro, locale)} />}
+    </div>
+    <ul class="op-list" role="list" style={`--op-cols: ${cols}`}>
+      {
+        block.items.map((it, i) => (
+          <li class="op-item">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="op-marker">
+              <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.4" />
+              {DOTS.map(([cx, cy], d) => (
+                <circle cx={cx} cy={cy} r="2.6" class={d === i % 4 ? 'op-dot-on' : 'op-dot'} />
+              ))}
+            </svg>
+            <h3 class="op-title" set:html={mdInline(it.title, locale)} />
+            <div class="op-row">
+              {labels?.what && <p class="op-label" set:html={mdInline(labels.what, locale)} />}
+              <div class="op-text" set:html={md(it.what, locale)} />
+            </div>
+            {it.how ? (
+              <div class="op-row op-row-how">
+                {labels?.how && <p class="op-label" set:html={mdInline(labels.how, locale)} />}
+                <div class="op-text" set:html={md(it.how, locale)} />
+              </div>
+            ) : (
+              <div aria-hidden="true" />
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .op-head { display: flex; flex-direction: column; gap: 1rem; max-width: 46rem; }
+  .op-head h2 { overflow-wrap: break-word; text-wrap: balance; }
+  .op-intro { margin: 0; max-width: 40rem; text-wrap: pretty; }
+
+  /* One surface, the ways divided by hairlines (not a card per way). */
+  .op-list {
+    list-style: none; margin: clamp(2.25rem, 1.5rem + 2vw, 3.5rem) 0 0; padding: 0 clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    background: var(--color-paper); border-radius: var(--radius-media); box-shadow: var(--shadow-card);
+  }
+  :global(.bg-white) > .container-page > .op-list { box-shadow: none; border: 1px solid var(--color-line); }
+  .op-item { display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding-block: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
+  .op-item + .op-item { border-top: 1px solid var(--color-line); }
+
+  .op-marker { width: 2.25rem; height: 2.25rem; color: var(--color-ocean); }
+  .op-marker path { opacity: 0.3; }
+  .op-marker .op-dot { fill: var(--color-paper); stroke: var(--color-ocean); stroke-width: 1.2; opacity: 0.35; }
+  .op-marker .op-dot-on { fill: var(--color-kindle); stroke: var(--color-kindle); stroke-width: 1.4; }
+
+  .op-title {
+    margin: 0; color: var(--color-ocean); overflow-wrap: break-word; text-wrap: balance;
+    font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.125rem); line-height: 1.1; letter-spacing: -0.01em;
+  }
+  .op-row { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+  .op-row-how { padding-top: 1rem; border-top: 1px dashed var(--color-line); }
+  .op-label { margin: 0; font-size: 0.9375rem; font-weight: 800; color: var(--color-inspire-ink, var(--color-ocean)); }
+  .op-text { color: var(--color-ink); max-width: 38rem; text-wrap: pretty; }
+  .op-text :global(p) { margin: 0; }
+  .op-text :global(p + p) { margin-top: 0.75em; }
+  .op-text :global(strong) { color: var(--color-ocean); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  /* Wide screens: the ways side by side, their rows lined up across. */
+  @media (min-width: 64rem) {
+    .op-list {
+      display: grid; grid-template-columns: repeat(var(--op-cols), minmax(0, 1fr)); grid-template-rows: repeat(4, auto);
+      padding: 0;
+    }
+    .op-item {
+      display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 1.25rem; align-content: start;
+      padding: clamp(2rem, 1rem + 2vw, 3rem) clamp(1.75rem, 1rem + 1.5vw, 2.5rem);
+    }
+    .op-item + .op-item { border-top: 0; border-inline-start: 1px solid var(--color-line); }
+    .op-title { align-self: start; }
+  }
+</style>
