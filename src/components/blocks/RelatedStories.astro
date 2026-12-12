@@ -1,0 +1,127 @@
+---
+// Article inset: stories from the field that show the idea in the text
+// beside them. One story sits in the margin beside the text on wide screens
+// (a side note) and in the text column as a compact card elsewhere; two or
+// three are a short list of compact cards. Each card is one link. The
+// security phrase follows the first of them on a page (`security`); the
+// footer carries it for the rest. Rendered by
+// templates/GuideArticle.astro.
+import { getCollection } from 'astro:content';
+import type { Inset } from '../../content.config';
+import { ui, localizePath } from '../../i18n';
+import { basePathFor, splitId } from '../../lib/routes';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type RelatedStories = Extract<Inset, { type: 'relatedStories' }>;
+interface Props {
+  block: RelatedStories;
+  locale: string;
+  /** Show the security phrase under the stories (default true). */
+  security?: boolean;
+  /** Set by the guide layout when a margin note is rendered twice: shown
+   *  only from 80rem ('wide') or only below it ('narrow'). */
+  only?: 'wide' | 'narrow';
+}
+const { block, locale, security = true, only } = Astro.props;
+const t = ui(locale);
+const all = await getCollection('stories');
+const bySlug = new Map<string, (typeof all)[number]>();
+for (const st of all) {
+  const { locale: l, rest } = splitId(st.id);
+  if (l === 'en' && !bySlug.has(rest)) bySlug.set(rest, st);
+  if (l === locale) bySlug.set(rest, st);
+}
+const missing = block.slugs.filter((s) => !bySlug.has(s));
+if (missing.length) throw new Error(`relatedStories: no story file for ${missing.join(', ')} (src/content/stories/en/<slug>.md)`);
+const stories = block.slugs.map((s) => bySlug.get(s)!);
+const single = stories.length === 1;
+const title = block.title ?? (single ? t.fromTheField : t.storiesFromTheField);
+const regionName = (r: string) => (t.regions as Record<string, string>)[r] ?? r;
+---
+
+<aside class:list={['related-stories guide-inset', single && 'guide-note', only && `guide-only-${only}`]} aria-label={title}>
+  <p class="rs-title">{title}</p>
+  <ul class="rs-list">
+    {
+      stories.map((st) => {
+        const href = localizePath(basePathFor('stories', splitId(st.id).rest), locale);
+        return (
+          <li class="rs-card group">
+            <div class="rs-photo">
+              <Picture path={st.data.image} alt={st.data.imageAlt} fill sizes="(min-width: 80rem) 272px, 140px" widths={[280, 560]} class="rs-img" />
+            </div>
+            <div class="rs-text">
+              <p class="rs-region">{regionName(st.data.region)}</p>
+              <a href={href} class="rs-link">{st.data.title}</a>
+              <span class="rs-more" aria-hidden="true">
+                {t.readStory}
+                <Icon name="arrow-right" class="size-4 rtl:-scale-x-100" />
+              </span>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+  {security && <p class="rs-security">{t.footer.security}</p>}
+</aside>
+
+<style>
+  .related-stories { margin-block: 2.25rem; }
+  .rs-title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--color-ocean);
+  }
+  .rs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .rs-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.625rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+  }
+  .rs-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); border-color: var(--color-inspire-100); }
+  .rs-card:focus-within { border-color: var(--color-ocean); }
+  .rs-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-input); background: var(--color-mist); }
+  .rs-photo :global(.rs-img) { transition: transform 0.3s ease-out; }
+  .rs-card:hover .rs-photo :global(.rs-img) { transform: scale(1.03); }
+  .rs-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; padding-inline-end: 0.5rem; }
+  .rs-region { margin: 0; font-size: 0.8125rem; font-weight: 800; color: var(--color-inspire-ink); }
+  .rs-link {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    color: var(--color-ocean);
+    text-decoration: none;
+    text-wrap: balance;
+  }
+  .rs-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .rs-link:focus-visible { outline: none; }
+  .rs-card:has(.rs-link:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .rs-more { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.875rem; font-weight: 800; color: var(--color-inspire-ink); }
+  .rs-card:hover .rs-link { color: var(--color-inspire-ink); }
+  .rs-security { margin: 0.6rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--color-ink-muted); font-style: italic; }
+
+  /* Side note: a single story in the margin beside the text (the guide
+     layout widens the column's end margin from 80rem; see GuideArticle). */
+  @media (min-width: 80rem) {
+    .guide-note { margin-block: 0.35rem 1.5rem; }
+    .guide-note .rs-card { grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; background: none; gap: 0.75rem; }
+    .guide-note .rs-card:hover { box-shadow: none; }
+    .guide-note .rs-photo { aspect-ratio: 3 / 2; border-radius: var(--radius-small); }
+    .guide-note .rs-text { padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rs-card, .rs-card:hover, .rs-photo :global(.rs-img), .rs-card:hover .rs-photo :global(.rs-img) { transform: none; transition: none; }
+  }
+</style>

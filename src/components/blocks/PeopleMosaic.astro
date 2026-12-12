@@ -1,0 +1,256 @@
+---
+// People block, layout `mosaic` (our-team page): one wall of large portraits,
+// many members of one body. The block's `notes` (short statements) are set as
+// color tiles woven evenly through the wall, and `closing` fills whatever is
+// left of the last row at every width, so the wall never ends on a ragged
+// row. Each portrait carries its name and role on the photo's lower edge,
+// below the face. A "find someone" field filters by name or role (script);
+// without the script it stays hidden and the wall is complete. `highlights`
+// add buttons that light up one kind of work in place (a role contains one
+// of `match`), dimming the rest, so a discipline is seen within the whole
+// body rather than pulled out of it.
+import type { CollectionEntry } from 'astro:content';
+import type { Block } from '../../content.config';
+import { mdInline } from '../../lib/md';
+import { ui } from '../../i18n';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type People = Extract<Block, { type: 'people' }>;
+interface Props {
+  block: People;
+  locale: string;
+  people: CollectionEntry<'people'>[];
+}
+const { block, locale, people } = Astro.props;
+const t = ui(locale);
+// Names are h3s under the section's heading; with no visible title the
+// section still gets one, for screen-reader heading navigation.
+const Name = 'h3';
+const highlights = block.highlights ?? [];
+const notes = block.notes ?? [];
+const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).map((w) => w[0]).filter((c) => /\p{L}/u.test(c)).slice(0, 2).join('').toUpperCase();
+
+// Weave the notes through the people, evenly: note k after person
+// round((k + 1) * P / (N + 1)).
+type Tile = { kind: 'person'; p: CollectionEntry<'people'> } | { kind: 'note'; text: string; tone: number };
+const tiles: Tile[] = [];
+const at = notes.map((_, k) => Math.round(((k + 1) * people.length) / (notes.length + 1)));
+people.forEach((p, i) => {
+  tiles.push({ kind: 'person', p });
+  at.forEach((pos, k) => { if (pos === i + 1) tiles.push({ kind: 'note', text: notes[k], tone: k % 3 }); });
+});
+
+// The closing tile spans what the last row has left, at each column count
+// (2, 3, 4 and 6 columns). Notes span two columns.
+const cells = people.length + notes.length * 2;
+const fill = (c: number) => { const r = cells % c; return r === 0 ? c : c - r; };
+const closingStyle = `--mz-end-2:${fill(2)};--mz-end-3:${fill(3)};--mz-end-4:${fill(4)};--mz-end-6:${fill(6)}`;
+const searchId = 'mz-find';
+---
+
+<Section>
+  <div class="mz">
+    {block.title ? <SectionHeader title={block.title} intro={block.intro} locale={locale} /> : <h2 class="sr-only">{t.ourPeople}</h2>}
+
+    <div class="mz-tools" data-mz-tools hidden>
+      <label for={searchId} class="mz-find-label">{t.findPerson}</label>
+      <div class="mz-find">
+        <Icon name="search" class="mz-find-icon size-5" />
+        <input id={searchId} type="search" class="mz-find-input" autocomplete="off" spellcheck="false" data-mz-find />
+      </div>
+      {
+        highlights.length > 0 && (
+          <div class="mz-chips" role="group" aria-label={t.highlightRole}>
+            <button type="button" class="mz-chip" aria-pressed="true" data-mz-chip="">{t.everyone}</button>
+            {highlights.map((h) => (
+              <button type="button" class="mz-chip" aria-pressed="false" data-mz-chip={h.match.map((m) => m.toLowerCase()).join('|')} data-label={h.label}>
+                {h.label}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      <p class="mz-count" aria-live="polite" data-mz-count data-many={t.peopleMatching} data-one={t.peopleMatchingOne} data-none={t.peopleMatchingNone} data-lit={t.peopleLit}></p>
+    </div>
+
+    <ul class="mz-grid" role="list" data-mz-grid>
+      {
+        tiles.map((tile) =>
+          tile.kind === 'note' ? (
+            <li class:list={['mz-note', `mz-tone-${tile.tone}`]} data-mz-note>
+              <p set:html={mdInline(tile.text, locale)} />
+            </li>
+          ) : (
+            <li class="mz-person" data-mz-person data-find={`${tile.p.data.name} ${tile.p.data.role ?? ''}`.toLowerCase()} data-role={(tile.p.data.role ?? '').toLowerCase()}>
+              {tile.p.data.photo ? (
+                <Picture
+                  path={tile.p.data.photo}
+                  alt={tile.p.data.photoAlt ?? tile.p.data.name}
+                  sizes="(min-width: 76rem) 200px, (min-width: 56rem) 25vw, (min-width: 36rem) 33vw, 50vw"
+                  widths={[200, 320, 400, 600]}
+                  aspect="4 / 5"
+                  class="mz-photo block !object-[50%_18%]"
+                />
+              ) : (
+                <div class="mz-photo mz-initials" aria-hidden="true">
+                  <span>{initials(tile.p.data.name)}</span>
+                </div>
+              )}
+              <div class="mz-cap">
+                <Name class="mz-name">{tile.p.data.name}</Name>
+                {tile.p.data.role && <p class="mz-role">{tile.p.data.role}</p>}
+              </div>
+            </li>
+          ),
+        )
+      }
+      {
+        block.closing && (
+          <li class="mz-note mz-closing uw-grain-deep on-dark" style={closingStyle} data-mz-note>
+            <p set:html={mdInline(block.closing, locale)} />
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .mz { display: flex; flex-direction: column; }
+
+  /* Find someone */
+  .mz-tools { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; row-gap: 0.5rem; margin-bottom: 1.5rem; }
+  .mz-tools[hidden] { display: none; }
+  .mz-find-label { flex-basis: 100%; font-weight: 800; color: var(--color-ocean); }
+  .mz-find { position: relative; flex: 1 1 18rem; max-width: 26rem; }
+  .mz-find :global(.mz-find-icon) { position: absolute; inset-inline-start: 1rem; top: 50%; translate: 0 -50%; color: var(--color-ink-muted); pointer-events: none; }
+  .mz-find-input {
+    width: 100%; min-height: 48px; padding-inline: 2.875rem 1rem; border: 1.5px solid var(--color-input-border); border-radius: var(--radius-button);
+    background: var(--color-paper); color: var(--color-ink); font: inherit;
+  }
+  .mz-find-input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .mz-count { margin: 0; color: var(--color-ink-muted); font-size: 0.9375rem; }
+  .mz-count:empty { display: none; }
+
+  /* Light up one kind of work */
+  .mz-chips { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .mz-chip {
+    min-height: 44px; padding-inline: 1.125rem; border: 1.5px solid var(--color-line); border-radius: 999px;
+    background: var(--color-paper); color: var(--color-ocean); font: inherit; font-weight: 700; font-size: 0.9375rem; cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .mz-chip:hover { border-color: var(--color-inspire); }
+  .mz-chip[aria-pressed='true'] { background: var(--color-ocean); border-color: var(--color-ocean); color: var(--color-paper); }
+  .mz-chip:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+  /* The wall */
+  .mz-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.625rem; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
+  .mz-person { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-small); background: var(--color-mist); align-self: start; }
+  .mz-person :global(.mz-photo) { width: 100%; }
+  .mz-person :global(img) { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .mz-person:hover :global(img) { transform: scale(1.03); }
+  /* Name and role on the lower edge, over shoulders, never a face. */
+  .mz-cap {
+    position: absolute; inset-inline: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; gap: 0.125rem;
+    padding: 3.5rem 0.75rem 0.75rem;
+    background: linear-gradient(to top, color-mix(in srgb, var(--color-ocean-900) 92%, transparent) 0%, color-mix(in srgb, var(--color-ocean-900) 70%, transparent) 45%, transparent);
+    color: var(--color-paper);
+  }
+  .mz-name { margin: 0; font-size: 1rem; line-height: 1.2; font-weight: 900; color: var(--color-paper); overflow-wrap: break-word; }
+  .mz-role { margin: 0; font-size: 0.8125rem; line-height: 1.3; color: var(--color-inspire-50); }
+
+  /* No photo: the initials, set large, deliberately. */
+  .mz-initials { display: flex; aspect-ratio: 4 / 5; align-items: flex-start; justify-content: center; padding-top: 18%; background: var(--color-ocean); }
+  .mz-initials span { font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; color: var(--color-cultivate); }
+
+  /* Statements: two columns wide, color grounds from the palette. */
+  .mz-note { grid-column: span 2; display: flex; align-items: flex-end; min-height: 100%; padding: clamp(1.125rem, 0.75rem + 1.5vw, 2rem); border-radius: var(--radius-small); }
+  .mz-note p { margin: 0; max-width: 24ch; font-family: var(--font-heading); font-weight: 900; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+  .mz-tone-0 { background: var(--color-ocean); color: var(--color-paper); }
+  .mz-tone-1 { background: var(--color-cultivate); color: var(--color-ocean-900); }
+  .mz-tone-2 { background: var(--color-inspire-100); color: var(--color-ocean); }
+  .mz-closing { grid-column: span var(--mz-end-2); }
+  .mz-closing { align-items: center; }
+  .mz-closing p { max-width: 44ch; text-wrap: pretty; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); line-height: 1.3; letter-spacing: 0; }
+
+  @media (min-width: 36rem) {
+    .mz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .mz-closing { grid-column: span var(--mz-end-3); }
+    .mz-name { font-size: 1.0625rem; }
+  }
+  @media (min-width: 56rem) {
+    .mz-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mz-closing { grid-column: span var(--mz-end-4); }
+    .mz-cap { padding: 4rem 1rem 0.875rem; }
+    .mz-name { font-size: 1.125rem; }
+    .mz-role { font-size: 0.875rem; }
+  }
+  @media (min-width: 76rem) {
+    .mz-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.875rem; }
+    .mz-closing { grid-column: span var(--mz-end-6); }
+  }
+
+  /* Lit: the chosen kind of work stays in full color; everyone else
+     recedes in place, still part of the wall. */
+  .mz-person { transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .mz-grid.is-lighting .mz-person.is-dim { opacity: 0.22; filter: grayscale(1); }
+  .mz-grid.is-lighting .mz-note { opacity: 0.35; }
+  .mz-grid.is-lighting .mz-person:not(.is-dim) { box-shadow: 0 0 0 3px var(--color-inspire); }
+
+  /* While searching, only matching people show: statements step aside. */
+  .mz-grid.is-finding .mz-note, .mz-grid .mz-person.is-hidden { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mz-person :global(img), .mz-person, .mz-chip { transition: none; }
+    .mz-person:hover :global(img) { transform: none; }
+  }
+</style>
+
+<script>
+  for (const tools of document.querySelectorAll<HTMLElement>('[data-mz-tools]')) {
+    const grid = tools.parentElement!.querySelector<HTMLElement>('[data-mz-grid]')!;
+    const input = tools.querySelector<HTMLInputElement>('[data-mz-find]')!;
+    const count = tools.querySelector<HTMLElement>('[data-mz-count]')!;
+    const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-mz-chip]')];
+    const people = [...grid.querySelectorAll<HTMLElement>('[data-mz-person]')];
+    tools.hidden = false;
+    let lit: HTMLButtonElement | undefined;
+    const run = () => {
+      const q = input.value.trim().toLowerCase();
+      const match = lit?.dataset.mzChip ? lit.dataset.mzChip.split('|') : [];
+      grid.classList.toggle('is-finding', q.length > 0);
+      grid.classList.toggle('is-lighting', match.length > 0);
+      let found = 0;
+      let on = 0;
+      for (const p of people) {
+        const hit = !q || (p.dataset.find ?? '').includes(q);
+        const role = p.dataset.role ?? '';
+        const glow = match.length > 0 && match.some((m) => role.includes(m));
+        p.classList.toggle('is-hidden', !hit);
+        // Dimmed portraits are only decoration while a role is lit; they
+        // hold no links, so hiding them from assistive tech is safe.
+        const dim = match.length > 0 && !glow;
+        p.classList.toggle('is-dim', dim);
+        if (dim) p.setAttribute('aria-hidden', 'true');
+        else p.removeAttribute('aria-hidden');
+        if (hit) found++;
+        if (hit && glow) on++;
+      }
+      count.textContent = match.length
+        ? count.dataset.lit!.replace('{count}', String(on)).replace('{label}', lit!.dataset.label ?? '')
+        : !q ? '' : found === 0 ? count.dataset.none! : found === 1 ? count.dataset.one! : count.dataset.many!.replace('{count}', String(found));
+    };
+    input.addEventListener('input', run);
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        lit = chip.dataset.mzChip ? chip : undefined;
+        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        run();
+      });
+    }
+  }
+</script>

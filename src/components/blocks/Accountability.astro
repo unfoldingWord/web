@@ -1,0 +1,97 @@
+---
+// Accountability: a stewardship statement set large on the Ocean band, the
+// supporting text under it, and the three trust seals (SITE.trust: ECFA,
+// Candid, MinistryWatch) as a list of linked rows beside it. Each row is the
+// seal, its name and what it means; the whole row links to the rating.
+// Phones stack the seals under the text.
+import { Image } from 'astro:assets';
+import type { Block } from '../../content.config';
+import { SITE } from '../../lib/site';
+import { md, mdInline } from '../../lib/md';
+import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
+import ecfa from '../../assets/images/brand/ecfa-seal.png';
+import ministrywatch from '../../assets/images/brand/ministrywatch-2026.jpg';
+
+type Accountability = Extract<Block, { type: 'accountability' }>;
+interface Props {
+  block: Accountability;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const badgeImages = { ecfa, ministrywatch } as const;
+const headingId = `${block.id ?? 'accountability'}-title`;
+---
+
+<Section id={block.id} background="ocean" labelledby={headingId}>
+  <div class="acct">
+    <div class="acct-text">
+      <h2 id={headingId} class="acct-title" set:html={mdInline(block.title, locale)} />
+      {block.body && <div class="acct-body" set:html={md(block.body, locale)} />}
+    </div>
+    <ul class="acct-seals">
+      {
+        SITE.trust.map((b) => (
+          <li>
+            <a class="acct-seal" href={b.href} target={b.newTab ? '_blank' : undefined} rel="noopener">
+              <span class="acct-disc">
+                {b.badge in badgeImages ? (
+                  <Image src={badgeImages[b.badge as keyof typeof badgeImages]} alt={b.alt} widths={[80, 160]} sizes="80px" loading="lazy" />
+                ) : (
+                  <img src={b.badge} alt={b.alt} width="80" height="80" loading="lazy" decoding="async" />
+                )}
+              </span>
+              <span class="acct-words">
+                <span class="acct-name">{b.name}</span>
+                <span class="acct-label">{b.label}</span>
+              </span>
+              <Icon name="external" class="acct-arrow size-5" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .acct { display: grid; gap: clamp(40px, 5vw, 72px); align-items: center; }
+  @media (min-width: 64rem) { .acct { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .acct-text { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .acct-title {
+    margin: 0; max-width: 20ch; color: var(--color-paper);
+    font-size: clamp(2rem, 1.35rem + 2.4vw, 3.375rem); line-height: 1.08; font-weight: 900;
+    text-wrap: balance; overflow-wrap: break-word;
+  }
+  .acct-body { max-width: 60ch; font-size: var(--text-lead); line-height: 1.6; color: var(--color-inspire-100); }
+  .acct-body :global(p) { margin: 0; }
+  .acct-body :global(p + p) { margin-top: 1em; }
+  .acct-body :global(a) { color: var(--color-paper); font-weight: 800; text-decoration-line: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-inspire); text-underline-offset: 3px; }
+  .acct-body :global(a:hover) { text-decoration-color: currentColor; }
+
+  .acct-seals { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid color-mix(in srgb, var(--color-paper) 22%, transparent); }
+  .acct-seals > li { border-bottom: 1px solid color-mix(in srgb, var(--color-paper) 22%, transparent); }
+  .acct-seal {
+    display: flex; align-items: center; gap: 20px; padding: 20px 4px; min-height: 44px;
+    color: var(--color-paper); text-decoration: none;
+  }
+  .acct-disc { flex: none; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 999px; background: var(--color-paper); overflow: hidden; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .acct-disc :global(img) { display: block; width: 72px; height: 72px; object-fit: contain; border-radius: 999px; }
+  .acct-words { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
+  .acct-name { font-size: 1.25rem; line-height: 1.2; font-weight: 900; }
+  .acct-label { font-size: 0.9375rem; line-height: 1.45; color: var(--color-inspire-100); }
+  .acct-arrow { flex: none; color: var(--color-inspire); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .acct-seal:hover .acct-name { text-decoration: underline; text-decoration-color: var(--color-inspire); text-underline-offset: 4px; }
+  .acct-seal:hover .acct-disc { transform: scale(1.04); }
+  .acct-seal:hover .acct-arrow { transform: translate(2px, -2px); }
+  :global([dir='rtl']) .acct-seal:hover .acct-arrow { transform: translate(-2px, -2px); }
+  @media (width < 30rem) {
+    .acct-seal { gap: 16px; }
+    .acct-disc { width: 64px; height: 64px; }
+    .acct-disc :global(img) { width: 58px; height: 58px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .acct-disc, .acct-arrow { transition: none; }
+    .acct-seal:hover .acct-disc, .acct-seal:hover .acct-arrow { transform: none; }
+  }
+</style>

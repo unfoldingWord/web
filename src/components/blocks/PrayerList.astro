@@ -7,7 +7,7 @@
 // stay hidden and the requests read as plain cards.
 import { getCollection } from 'astro:content';
 import type { Block } from '../../content.config';
-import { ui, formatDate, localizePath } from '../../i18n';
+import { ui, formatDate, localizePath, byCode } from '../../i18n';
 import { basePathFor, splitId } from '../../lib/routes';
 import { md, mdInline } from '../../lib/md';
 import Icon from '../ui/Icon.astro';
@@ -37,6 +37,13 @@ const limit = block.limit ?? 0;
 const keepEarlier = limit > 0 && onPrayPage && entries.length > limit;
 if (limit && !keepEarlier) entries = entries.slice(0, limit);
 const regions = t.regions as Record<string, string>;
+const journal = block.layout === 'journal';
+const monthFmt = new Intl.DateTimeFormat(byCode(locale).tag, { month: 'short', timeZone: 'UTC' });
+const dayFmt = new Intl.DateTimeFormat(byCode(locale).tag, { day: 'numeric', timeZone: 'UTC' });
+const yearFmt = new Intl.DateTimeFormat(byCode(locale).tag, { year: 'numeric', timeZone: 'UTC' });
+// The leaf names the year only for requests from an earlier year than the
+// newest one, so "Dec 20" is never ambiguous once the list spans a new year.
+const newestYear = entries.length ? Math.max(...entries.map(([, p]) => p.data.date.getUTCFullYear())) : 0;
 const items = entries.map(([slug, p]) => ({
   slug,
   title: p.data.title,
@@ -45,6 +52,9 @@ const items = entries.map(([slug, p]) => ({
   date: formatDate(p.data.date, locale),
   datetime: p.data.date.toISOString(),
   region: p.data.region ? (regions[p.data.region] ?? p.data.region) : undefined,
+  month: monthFmt.format(p.data.date),
+  day: dayFmt.format(p.data.date),
+  year: p.data.date.getUTCFullYear() < newestYear ? yearFmt.format(p.data.date) : undefined,
 }));
 // `i` indexes `rest`; the featured request is position 0 of the full list.
 const isEarlier = (i: number) => keepEarlier && i + 1 >= limit;
@@ -65,6 +75,82 @@ function stableId(text: string) {
 }
 ---
 
+{journal ? (
+<section class="pj bg-mist py-[var(--spacing-section)]" aria-labelledby={block.title ? headingId : undefined} data-prayer-list data-count-one={countOne} data-count-many={countMany}>
+  <div class="container-page grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+    <div class="pj-head flex flex-col gap-4">
+      {block.title && <h2 id={headingId} class="text-balance" set:html={mdInline(block.title, locale)} />}
+      {block.intro && <div class="lead flex flex-col gap-3 [&_a]:font-extrabold" set:html={md(block.intro, locale)} />}
+      <p class="pj-count inline-flex items-center gap-2 self-start font-semibold text-ocean" data-prayed-count aria-live="polite" hidden></p>
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-6">
+      {featured && (
+        <article class="pj-featured uw-grain on-dark flex flex-col gap-5 rounded-media p-[clamp(28px,4vw,52px)]" data-pray-row>
+          <p class="text-[0.9375rem] text-inspire-100">
+            <time datetime={featured.datetime}>{featured.date}</time>
+            {featured.region && <> · {featured.region}</>}
+          </p>
+          <h3 class="font-serif text-[clamp(1.875rem,1.3rem+1.8vw,2.875rem)] leading-[1.12] font-normal text-balance">
+            <a href={featured.href} class="text-white hover:text-inspire-100" set:html={mdInline(featured.title)} />
+          </h3>
+          <p class="max-w-[40rem] text-[1.1875rem] leading-[1.6] text-inspire-100">{featured.description}</p>
+          <div class="pt-2">
+            <button type="button" class="pray-toggle pray-toggle-lg" data-pray-toggle={featured.slug} aria-pressed="false" hidden>
+              <span data-off>{iPrayed}</span>
+              <span data-on hidden class="inline-flex items-center gap-2"><Icon name="check" class="size-5" />{prayed}</span>
+            </button>
+          </div>
+        </article>
+      )}
+
+      {rest.length > 0 && (
+        <ul id={listId} class="pj-list rounded-media bg-white shadow-[var(--shadow-card)]">
+          {rest.map((r, i) => (
+            <li class="pj-item" data-earlier={isEarlier(i) ? '' : undefined}>
+              <article class="pj-row" data-pray-row>
+                <div class="pj-leaf" aria-hidden="true">
+                  <span class="pj-month">{r.month}</span>
+                  <span class="pj-day">{r.day}</span>
+                  {r.year && <span class="pj-year">{r.year}</span>}
+                </div>
+                <div class="flex min-w-0 flex-col gap-2">
+                  <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <time datetime={r.datetime} class="sr-only">{r.date}</time>
+                    {r.region && <span class="chip">{r.region}</span>}
+                  </p>
+                  <h3 class="font-serif text-[1.5rem] leading-[1.2] font-normal text-balance">
+                    <a href={r.href} class="text-ocean hover:text-inspire-ink" set:html={mdInline(r.title)} />
+                  </h3>
+                  <p class="max-w-[62ch] text-ink-muted">{r.description}</p>
+                </div>
+                <div class="pj-action">
+                  <button type="button" class="pray-toggle uw-pill" data-pray-toggle={r.slug} aria-pressed="false" hidden>
+                    <span data-off>{iPrayed}</span>
+                    <span data-on hidden class="inline-flex items-center gap-1.5"><Icon name="check" class="size-4" />{prayed}</span>
+                  </button>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {keepEarlier && (
+        <div data-earlier-wrap hidden>
+          <button type="button" class="uw-btn uw-btn-secondary bg-white" data-earlier-toggle aria-expanded="false" aria-controls={listId}>{earlierLabel}</button>
+        </div>
+      )}
+
+      {showAll && (
+        <div>
+          <a href={prayHref} class="uw-btn uw-btn-secondary bg-white">{t.allPrayerRequests}</a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+) : (
 <section class="bg-mist py-[var(--spacing-section)]" aria-labelledby={block.title ? headingId : undefined} data-prayer-list data-count-one={countOne} data-count-many={countMany}>
   <div class="container-page flex flex-col gap-8">
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -142,6 +228,7 @@ function stableId(text: string) {
     }
   </div>
 </section>
+)}
 
 <style>
   .pray-toggle-lg {
@@ -159,6 +246,51 @@ function stableId(text: string) {
   }
   .pray-toggle-lg[aria-pressed='true'] { background: var(--color-paper); color: var(--color-ocean); }
   .pray-toggle-lg:focus-visible { outline-color: var(--color-paper); }
+
+  /* Journal layout */
+  @media (min-width: 64rem) {
+    .pj-head { position: sticky; inset-block-start: calc(var(--header-h, 4.5rem) + 2rem); align-self: start; }
+  }
+  .pj-item + .pj-item { border-block-start: 1px solid var(--color-line); }
+  .pj-row {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(16px, 2.5vw, 32px); row-gap: 16px;
+    padding: clamp(22px, 3vw, 36px) clamp(20px, 3vw, 40px);
+  }
+  .pj-action { grid-column: 2; }
+  @media (min-width: 48rem) {
+    .pj-row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+    .pj-action { grid-column: auto; }
+  }
+  /* The date as a small calendar leaf: a nod to the monthly calendar. */
+  .pj-leaf {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start;
+    inline-size: 4.25rem; block-size: 4.5rem; border-radius: var(--radius-input);
+    background: var(--color-inspire-50); color: var(--color-ocean); line-height: 1;
+    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pj-month { font-size: 0.8125rem; font-weight: 800; }
+  .pj-day { font-size: 1.75rem; font-weight: 900; margin-block-start: 4px; font-variant-numeric: tabular-nums; }
+  .pj-year { font-size: 0.75rem; font-weight: 700; margin-block-start: 4px; font-variant-numeric: tabular-nums; }
+  .pj-leaf:has(.pj-year) { block-size: 5.25rem; }
+  /* Phones: the leaf lies down as a small date tab above the request, so the
+     words keep the full width. */
+  @media (max-width: 47.99rem) {
+    .pj-row { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+    .pj-action { grid-column: 1; }
+    .pj-leaf { flex-direction: row; align-items: baseline; gap: 5px; inline-size: auto; block-size: auto; justify-self: start; padding: 0; background: none; color: var(--color-ink-muted); margin-block-end: -4px; }
+    .pj-month, .pj-day, .pj-year { font-size: 0.9375rem; font-weight: 700; margin: 0; }
+    .pj-leaf:has(.pj-year) { block-size: auto; }
+    .pj-row[data-prayed] .pj-leaf { background: none; color: var(--color-ocean); }
+  }
+  /* Marked as prayed: the leaf takes the deep blue, quietly. */
+  .pj-row[data-prayed] .pj-leaf { background: var(--color-ocean); color: var(--color-paper); }
+  .pj-count:not([hidden])::before {
+    content: ''; inline-size: 8px; block-size: 8px; border-radius: 999px; background: var(--color-cultivate);
+  }
+  .pj-list .uw-pill[aria-pressed='true'] { border-color: var(--color-ocean); }
+  @media (prefers-reduced-motion: reduce) {
+    .pj-leaf { transition: none; }
+  }
 </style>
 
 <script>
@@ -191,6 +323,7 @@ function stableId(text: string) {
         const on = prayed.has(b.dataset.prayToggle!);
         if (on) n++;
         b.setAttribute('aria-pressed', String(on));
+        b.closest<HTMLElement>('[data-pray-row]')?.toggleAttribute('data-prayed', on);
         b.querySelector<HTMLElement>('[data-off]')!.hidden = on;
         b.querySelector<HTMLElement>('[data-on]')!.hidden = !on;
       });

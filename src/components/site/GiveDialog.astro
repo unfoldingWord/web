@@ -1,50 +1,63 @@
 ---
-// The pop-up giving form of a portfolio page. PageTemplate adds one to every
-// page that belongs to a portfolio (`portfolio:` in the page's front matter),
-// except giving pages, which are the form already.
+// A pop-up giving form. PageTemplate adds one:
+// - to every page that belongs to a portfolio (`portfolio:` in the page's
+//   front matter), showing the portfolio's giving form (`formPage` in
+//   src/lib/portfolios.ts);
+// - to a page that names a giving page in `giveDialog:` (e.g. the Our Team
+//   page: `giveDialog: give/monthly`), showing that giving page's form.
+// Giving pages get none: they are the form already.
 //
-// A Give button inside the page (`style: give`) that goes to the portfolio's
-// giving page (`giveHref` in src/lib/portfolios.ts: the hero's Give button,
-// the closing give band) opens this dialog instead of leaving the page. Without script
-// the link simply goes to the giving page.
+// A Give button inside the page (`style: give`) that goes to that giving
+// page (the hero's Give button, the closing give band) opens this dialog
+// instead of leaving the page. Without script the link simply goes to the
+// giving page.
 //
-// The form is the Virtuous form of the portfolio's giving page (`formPage`),
-// loaded the first time the dialog opens. A portfolio with no Virtuous form
-// yet shows a sample form in its place: the same shape, with a Continue
-// button that goes on to `giveHref`. Give the portfolio a `formPage` once
-// Virtuous has its form and the sample goes away.
+// The form is the Virtuous form of the giving page itself (its giving
+// block's `formId`), never a second copy of the id, loaded the first time
+// the dialog opens. A portfolio with no Virtuous form yet shows a sample
+// form in its place: the same shape, with a Continue button that goes on to
+// `giveHref`. Give the portfolio a `formPage` once Virtuous has its form and
+// the sample goes away.
 import { getCollection } from 'astro:content';
 import { portfolio as portfolioOf, type PortfolioKey } from '../../lib/portfolios';
+import { basePathFor } from '../../lib/routes';
 import { ui, fmt, localizePath } from '../../i18n';
 import Icon from '../ui/Icon.astro';
 import VirtuousForm from '../ui/VirtuousForm.astro';
 
-interface Props {
-  portfolio: PortfolioKey;
-  locale: string;
-}
-const { portfolio, locale } = Astro.props;
+type Props =
+  | { portfolio: PortfolioKey; locale: string }
+  // A giving page's English content id (e.g. give/monthly) and the
+  // dialog's heading.
+  | { formPage: string; title?: string; locale: string };
+const props = Astro.props;
+const { locale } = props;
 const t = ui(locale);
-const pf = portfolioOf(portfolio);
-const name = (t.nav as Record<string, string>)[pf.navKey] ?? portfolio;
-const title = fmt(t.giveToPortfolio, { name });
-const giveHref = localizePath(pf.giveHref, locale);
+const pf = 'portfolio' in props ? portfolioOf(props.portfolio) : undefined;
+const name = pf ? ((t.nav as Record<string, string>)[pf.navKey] ?? pf.key) : '';
+const formPage = pf ? pf.formPage : (props as { formPage: string }).formPage;
+const title = pf ? fmt(t.giveToPortfolio, { name }) : ((props as { title?: string }).title ?? t.giveNow);
+const giveHref = localizePath(pf ? pf.giveHref : basePathFor('pages', formPage), locale);
+// One dialog per giving form; a page may have two (a portfolio's and its own).
+const key = pf ? pf.key : formPage.replace(/[^a-z0-9]+/gi, '-');
+const id = pf ? 'give-dialog' : `give-dialog-${key}`;
+const titleId = `${id}-title`;
 
 // The form id comes from the giving page itself, never from a second copy.
 let formId: string | undefined;
-if (pf.formPage) {
-  const ids = [`en/${pf.formPage}`, `en/${pf.formPage}/index`];
+if (formPage) {
+  const ids = [`en/${formPage}`, `en/${formPage}/index`];
   const page = (await getCollection('pages')).find((e) => ids.includes(e.id));
   const giving = page?.data.sections.find((s) => s.type === 'giving');
   formId = giving?.type === 'giving' ? giving.formId : undefined;
-  if (!formId) throw new Error(`portfolios.ts: formPage "${pf.formPage}" of ${portfolio} has no giving block`);
+  if (!formId) throw new Error(pf ? `portfolios.ts: formPage "${formPage}" of ${pf.key} has no giving block` : `giveDialog: "${formPage}" is not a giving page with a giving block (src/content/pages/en/${formPage}.md)`);
 }
 const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
 ---
 
-<dialog class="give-dialog" id="give-dialog" aria-labelledby="give-dialog-title" data-give-href={giveHref} data-portfolio={portfolio}>
+<dialog class="give-dialog" id={id} aria-labelledby={titleId} data-give-href={giveHref} data-portfolio={pf?.key} data-form-page={pf ? undefined : formPage}>
   <div class="give-dialog-head">
-    <h2 id="give-dialog-title" class="text-h3">{title}</h2>
+    <h2 id={titleId} class="text-h3">{title}</h2>
     <button type="button" class="give-dialog-close" data-give-close aria-label={t.giveDialogClose}>
       <Icon name="close" class="size-5" />
     </button>
@@ -112,16 +125,24 @@ const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
 </style>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>('#give-dialog');
-  if (dialog && typeof dialog.showModal === 'function') {
-    const target = new URL(dialog.dataset.giveHref ?? '', location.href).href;
+  // Every pop-up giving form on the page, by the giving page it stands for.
+  const dialogs = new Map<string, HTMLDialogElement>();
+  for (const d of document.querySelectorAll<HTMLDialogElement>('dialog.give-dialog')) {
+    if (typeof d.showModal !== 'function') continue;
+    const target = new URL(d.dataset.giveHref ?? '', location.href).href;
+    if (!dialogs.has(target)) dialogs.set(target, d);
+  }
+  if (dialogs.size) {
+    // The button that opened a dialog gets focus back when it closes.
+    const opener = new WeakMap<HTMLDialogElement, HTMLElement>();
     // In the capture phase, so no other click handler acts on the link first.
     document.addEventListener(
       'click',
       (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
-        if (!a || a.href !== target || (a.target && a.target !== '_self')) return;
+        const dialog = a ? dialogs.get(a.href) : undefined;
+        if (!a || !dialog || (a.target && a.target !== '_self')) return;
         // Inside the dialog (the sample form's Continue): let the link go,
         // closing the dialog first when it only moves within this page.
         if (dialog.contains(a)) {
@@ -132,20 +153,24 @@ const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
         // it or the Equipping Partners pill in the portfolio row.
         if (!a.closest('main') || !a.classList.contains('uw-btn-give')) return;
         e.preventDefault();
+        opener.set(dialog, a);
         dialog.showModal();
         (window as unknown as { uwLoadVirtuousForm?: (el: Element | null) => void }).uwLoadVirtuousForm?.(dialog.querySelector('.virtuous-form'));
         const w = window as unknown as { dataLayer?: unknown[] };
-        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio });
+        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio, form_page: dialog.dataset.formPage });
       },
       true,
     );
-    dialog.querySelector('[data-give-close]')?.addEventListener('click', () => dialog.close());
-    // A click on the backdrop (the dialog element itself, outside its box).
-    dialog.addEventListener('click', (e) => {
-      if (e.target !== dialog) return;
-      const r = dialog.getBoundingClientRect();
-      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (!inside) dialog.close();
-    });
+    for (const dialog of dialogs.values()) {
+      dialog.querySelector('[data-give-close]')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => opener.get(dialog)?.focus());
+      // A click on the backdrop (the dialog element itself, outside its box).
+      dialog.addEventListener('click', (e) => {
+        if (e.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dialog.close();
+      });
+    }
   }
 </script>

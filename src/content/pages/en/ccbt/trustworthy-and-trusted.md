@@ -7,8 +7,17 @@ sections:
   variant: banner
   title: A translation must be trustworthy and trusted
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: about/pastor-indonesia.jpg
+  imageAlt: A man in glasses and a pink floral shirt sits at a table by a window, reading a printed booklet with pictures
+insets:
+- type: relatedStories
+  section: How it works
+  after: 0
+  slugs: [translationcore-engine-of-a-bible-translation-revolution]
+- type: relatedStories
+  section: How it works
+  after: 4
+  slugs: [imagine-you-are-ordering-a-new-internet-connection]
 ---
 
 A translation of the Bible must be both trustworthy and trusted. Trustworthy is the objective reality of a translation that faithfully and clearly communicates the meaning of the original languages as it was communicated to the original hearers. Trusted is the lingual church’s perception of that trustworthiness, shown by their reliance on it for faith and good doctrine. If they come apart, the church leaves a text unused or relies on an unfaithful one, and checking is the church’s work.

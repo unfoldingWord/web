@@ -9,10 +9,12 @@ sections:
     variant: banner
     title: 'Church-Centric Bible Translation: questions'
     uppercase: false
-    image: what-we-do/bt-servant-banner.jpg
-    imageAlt: Close-up of a laptop keyboard lit in soft blue light
+    image: what-we-do/man-reading-book.jpg
+    imageAlt: A man’s hands rest on an open book on a wooden table
 
   - type: faq
+    # The intro already answers the first question; it opens closed.
+    openFirst: false
     intro: >-
       Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. CCBT is a subset of Church-Based Bible Translation (CBBT) in which the aim is establishing the church. It aims at formation and capacity.
     items:

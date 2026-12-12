@@ -6,7 +6,7 @@ import { indexableRoutes, absolute } from '../lib/seo-data';
 import { SITE } from '../lib/site';
 
 const SECTIONS: { title: string; match: (p: string) => boolean }[] = [
-  { title: 'About unfoldingWord', match: (p) => /^\/(about|vision-mission|statement-of-faith|our-core-values|leadership|our-team|financial-information|careers|contact)\//.test(p) },
+  { title: 'About unfoldingWord', match: (p) => /^\/(about|statement-of-faith|leadership|our-team|financial-information|careers|contact)\//.test(p) },
   { title: 'Strategy: Church-Centric Bible Translation', match: (p) => p.startsWith('/ccbt/') },
   { title: 'What we do', match: (p) => /^\/(overview|transformation|innovation|wbwn|obs|open-bible-stories|catalyzation|translationcore|bt-servant|global-regional-forums|publications)\//.test(p) },
   { title: 'For Bible translators', match: (p) => p.startsWith('/sweet-publishing/') },

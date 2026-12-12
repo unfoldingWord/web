@@ -8,8 +8,43 @@ sections:
   variant: banner
   title: What is Church-Centric Bible Translation?
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: about/ccbt-kenya.jpg
+  imageAlt: A smiling man in a red, green and black patterned shirt leans forward to listen during a gathering
+- type: topicPath
+  title: Explore the topics
+  items:
+  - href: /ccbt/church-centric-vs-bible-centric/
+  - href: /ccbt/establishing-the-church/
+  - href: /ccbt/equipping-servants/
+  - href: /ccbt/trustworthy-and-trusted/
+  - href: /ccbt/gateway-languages/
+  - href: /ccbt/open-licensed-biblical-content/
+  - href: /ccbt/how-churches-translate/
+  - href: /ccbt/strategic-overview/
+  - href: /ccbt/glossary/
+  - href: /ccbt/faq/
+insets:
+- type: figure
+  after: 1
+  video: { provider: vimeo, id: '1233404640', hash: 92b6193486, title: 3 Things Church-Centric Bible Translation Gets Right, poster: home/hero-ccbt-kenya-reading.jpg }
+  caption: 3 Things Church-Centric Bible Translation Gets Right
+- type: relatedStories
+  section: Establishing the church is the aim
+  after: 0
+  slugs: [like-the-man-from-macedonia]
+- type: relatedStories
+  section: Church-centric and Bible-centric sequences
+  after: 0
+  slugs: [the-gospel-in-five-more-languages]
+- type: sequence
+  section: Church-centric and Bible-centric sequences
+  after: 1
+  replaces: 1
+  emphasize: Church-centric
+- type: relatedStories
+  section: First the church, then translation
+  after: 0
+  slugs: [breaching-a-500-year-old-barrier]
 ---
 
 Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.

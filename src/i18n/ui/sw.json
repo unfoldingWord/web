@@ -69,6 +69,11 @@
   "giveBandBody": "Watu bilioni 1.45 bado hawana Neno la Mungu katika lugha ya moyo wao. Matoleo yako huwawezesha wapanda makanisa kukidhi mahitaji hayo milele.",
   "giveToPortfolio": "Changia {name}",
   "inThisSection": "Katika sehemu hii",
+  "onThisPage": "Katika ukurasa huu",
+  "nextInGuide": "Inayofuata katika mwongozo huu",
+  "continueGuide": "Endelea na mwongozo",
+  "fromTheField": "Kutoka maeneo ya huduma",
+  "storiesFromTheField": "Habari kutoka maeneo ya huduma",
   "footer": {
     "missionHeading": "Ili kutimiza Agizo Kuu,",
     "mission": "unfoldingWord hutoa mikakati inayoweza kupanuliwa—ikiwa ni pamoja na zana, mafunzo na teknolojia—ili kuwawezesha viongozi wa ulimwengu wanaokabiliwa na vikwazo vikubwa katika kupanda makanisa yanayostawi miongoni mwa watu wasiofikiwa zaidi.",

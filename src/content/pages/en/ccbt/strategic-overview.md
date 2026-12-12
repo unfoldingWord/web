@@ -8,8 +8,74 @@ sections:
   variant: banner
   title: unfoldingWord Strategic Overview
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: about/uganda-group.jpg
+  imageAlt: People in a classroom bow their heads in prayer, Bibles and phones resting on the desks in front of them
+insets:
+- type: relatedStories
+  section: The context
+  after: 0
+  slugs: [the-exponential-journey]
+- type: pullQuote
+  section: The context
+  after: 1
+  quote: If we were to pick a face that represents the global church today, it would not be from a Western culture.
+- type: keyPoints
+  section: The missiology
+  after: 1
+  replaces: 7
+- type: branches
+  section: The paradigm
+  after: 1
+  groups:
+  - label: Established
+    body: An outside actor owns the process.
+  - label: Emerging
+    body: The church initiates, plans, executes, and uses the outcomes. This is Church-Based Bible Translation (CBBT).
+    children:
+    - label: Church-Produced
+      body: Focused primarily on producing Scripture
+    - label: Church-Centric (CCBT)
+      body: Focused primarily on maturing the church
+      emphasis: true
+- type: sequence
+  section: The paradigm
+  after: 2
+  rows:
+  - label: Church-centric
+    steps: [Engage, Produce, Publish]
+    emphasis: true
+  - label: Bible-centric
+    steps: [Produce, Publish, Engage]
+    note: A quality Bible, as fast as possible.
+- type: relatedStories
+  section: The paradigm
+  after: 1
+  slugs: [life-change-in-southeast-asia]
+- type: keyPoints
+  section: '2030: catalytic equipping'
+  after: 2
+  replaces: 5
+  ground: mist
+- type: relatedStories
+  section: '2030: catalytic equipping'
+  slugs: [the-power-of-strategic-language-resources]
+- type: figure
+  section: '2030: catalytic equipping'
+  video: { provider: vimeo, id: '1232163754', hash: c459324393, title: Whole Bible | Whole Nation, poster: wbwn/benin.jpg }
+  caption: Whole Bible | Whole Nation
+- type: relatedStories
+  section: Where the least reached begin
+  after: 0
+  slugs: [the-lost-sheep-of-islands-asia]
+- type: figure
+  section: Where the least reached begin
+  after: 1
+  video: { provider: vimeo, id: '1232213477', hash: 10bf4c03bf, title: Open Bible Stories, poster: obs/man-reading-obs.jpg }
+  caption: unfoldingWord Open Bible Stories
+- type: relatedStories
+  section: How churches translate
+  after: 0
+  slugs: [translationcore-engine-of-a-bible-translation-revolution, translationcore-a-massive-hit-in-myanmar]
 ---
 
 unfoldingWord exists to see the church in every people group and the Bible in every language. The Grand Strategy reintegrates church expansion, theological formation, and Bible translation into a single mission. unfoldingWord catalyzes and equips church networks so they can reach the least reached in their nations, translating the Bible into their own languages as part of [establishing the church](/ccbt/establishing-the-church/).
@@ -62,7 +128,7 @@ Five key results frame the answer:
 
 **Sustainable funding.** The New Testament model of mission is built on interdependent fellowship, koinonia: giving and receiving to participate in joint work. By including the people we serve in the service itself, we honor their dignity as image-bearers and create direct feedback loops between financial partners and the global church.
 
-[Whole Bible for the Whole Nation](/ccbt/glossary/#whole-bible-for-the-whole-nation). A broad representation of the church in a nation is equipped to carry out its responsibility to steward theological formation, Scripture translation, and discipleship resource creation, both now and into the future. Outsiders may be called in to serve as peers when needed. The goal is the flourishing of the lingual churches in that nation.
+**[Whole Bible for the Whole Nation](/ccbt/glossary/#whole-bible-for-the-whole-nation).** A broad representation of the church in a nation is equipped to carry out its responsibility to steward theological formation, Scripture translation, and discipleship resource creation, both now and into the future. Outsiders may be called in to serve as peers when needed. The goal is the flourishing of the lingual churches in that nation.
 
 ## Where the least reached begin
 

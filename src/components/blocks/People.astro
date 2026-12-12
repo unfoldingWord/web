@@ -7,6 +7,10 @@
 //                 bio gets a "Read More" button that opens it in a dialog.
 //   team, list  — a compact Mist section: white rows with a round photo (or
 //                 initials), name and role.
+//   leaders     — PeopleLeaders.astro: `featured` in a large panel, the rest
+//                 as editorial rows with their bios (leadership).
+//   mosaic      — PeopleMosaic.astro: a wall of large portraits with `notes`
+//                 woven through it and a "find someone" field (our-team).
 import { getCollection } from 'astro:content';
 import type { Block } from '../../content.config';
 import { md } from '../../lib/md';
@@ -16,6 +20,8 @@ import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
+import PeopleLeaders from './PeopleLeaders.astro';
+import PeopleMosaic from './PeopleMosaic.astro';
 
 type People = Extract<Block, { type: 'people' }>;
 interface Props {
@@ -51,7 +57,11 @@ const initials = (name: string) =>
 ---
 
 {
-  compact ? (
+  block.layout === 'leaders' ? (
+    <PeopleLeaders block={block} locale={locale} people={people} />
+  ) : block.layout === 'mosaic' ? (
+    <PeopleMosaic block={block} locale={locale} people={people} />
+  ) : compact ? (
     <Section background="mist">
       <div class="flex flex-col gap-9">
         <SectionHeader title={block.title} intro={block.intro} locale={locale} />

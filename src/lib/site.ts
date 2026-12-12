@@ -123,7 +123,7 @@ export const NAV: NavItem[] = [
       { key: 'transformation', href: '/transformation/' },
       { key: 'innovation', href: '/innovation/' },
       { key: 'catalyzation', href: '/catalyzation/' },
-      { key: 'equippingPartners', href: '/give/' },
+      { key: 'equippingPartners', href: '/equipping-partners/' },
     ],
   },
   {
@@ -131,37 +131,35 @@ export const NAV: NavItem[] = [
     children: [
       { key: 'about', href: '/about/' },
       { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
-      { key: 'visionMission', href: '/vision-mission/' },
-      { key: 'coreValues', href: '/our-core-values/' },
       { key: 'statementOfFaith', href: '/statement-of-faith/' },
       { key: 'leadership', href: '/leadership/' },
+      { key: 'team', href: '/our-team/' },
       { key: 'financial', href: '/financial-information/' },
     ],
   },
   {
     key: 'getInvolved',
     children: [
-      { key: 'wbwn', href: '/transformation/' },
       { key: 'pray', href: '/pray/' },
       { key: 'giveToday', href: '/give/' },
       { key: 'monthlyGiving', href: '/give/monthly/' },
-      { key: 'staff', href: '/give/staff/' },
     ],
   },
   { key: 'contact', href: '/contact/' },
 ];
 
 // The Church-Centric Bible Translation pages, in reading order: the
-// "In this section" list beside each of them (PageTemplate.astro).
+// "In this section" list beside each of them and the "Next in this guide"
+// link that ends each one (templates/GuideArticle.astro).
 export const CCBT_SECTION: NavItem[] = [
   { key: 'ccbt', href: '/ccbt/' },
   { key: 'ccbtVs', href: '/ccbt/church-centric-vs-bible-centric/' },
-  { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
-  { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
   { key: 'establishing', href: '/ccbt/establishing-the-church/' },
   { key: 'equipping', href: '/ccbt/equipping-servants/' },
-  { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
   { key: 'trustworthy', href: '/ccbt/trustworthy-and-trusted/' },
+  { key: 'gatewayLanguages', href: '/ccbt/gateway-languages/' },
+  { key: 'openLicensed', href: '/ccbt/open-licensed-biblical-content/' },
+  { key: 'howChurchesTranslate', href: '/ccbt/how-churches-translate/' },
   { key: 'uwStrategicOverview', href: '/ccbt/strategic-overview/' },
   { key: 'glossary', href: '/ccbt/glossary/' },
   { key: 'faq', href: '/ccbt/faq/' },
@@ -182,7 +180,6 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { key: 'waysToGive', href: '/give/' },
       { key: 'giveMonthly', href: '/give/monthly/' },
       { key: 'plannedGiving', href: '/give/planned-giving/' },
-      { key: 'supportStaff', href: '/give/staff/' },
       { key: 'pray', href: '/pray/' },
       { key: 'stories', href: '/stories/' },
     ],
@@ -191,6 +188,7 @@ export const FOOTER_LINKS: FooterColumn[] = [
     key: 'about',
     links: [
       { key: 'leadership', href: '/leadership/' },
+      { key: 'team', href: '/our-team/' },
       { key: 'ccbt', href: '/ccbt/' },
       { key: 'financial', href: '/financial-information/' },
       { key: 'careers', href: '/careers/' },

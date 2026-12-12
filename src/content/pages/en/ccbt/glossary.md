@@ -7,8 +7,8 @@ sections:
   variant: banner
   title: What do the terms in Church-Centric Bible Translation mean?
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/people-reading-together.jpg
+  imageAlt: Three people sit side by side near a window, each reading an open book on their lap
 ---
 
 The terms in Church-Centric Bible Translation name the church, the translation, and the conditions that make church-led translation possible. Church-Centric Bible Translation (CCBT) is a paradigm focused on establishing a lingual church, with Bible translation as a means. The glossary distinguishes CCBT from Church-Based Bible Translation (CBBT) and Bible-Centric Bible Translation (BCBT), and it separates a trustworthy translation from a trusted one.

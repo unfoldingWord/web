@@ -1,0 +1,202 @@
+---
+// One program and the parts that nest in it (Innovation: Servant.Bible).
+// On wide screens the program's name, lead and an index of its parts hold
+// still at inline-start while the parts pass beside them; the index marks
+// the part in view. On phones the index sits under the lead as a list of
+// links. Without script the index is plain in-page links.
+//
+// Each part: a title, an optional photo or video, Markdown text, the Kindle
+// "Impact:" line, a short list of names set large (`items`), a person's own
+// words in PT Serif (`quote`) and buttons. The parts run as one list between
+// hairlines, so they read as one family rather than separate sections.
+import type { Block } from '../../content.config';
+import { md, mdInline, localizeHref } from '../../lib/md';
+import Picture from '../ui/Picture.astro';
+import Actions from '../ui/Actions.astro';
+import VideoFrame from '../ui/VideoFrame.astro';
+
+type Program = Extract<Block, { type: 'program' }>;
+interface Props {
+  block: Program;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const base = block.id ?? 'program';
+const headId = `${base}-title`;
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const parts = block.parts.map((p) => ({ ...p, anchor: p.id ?? `${base}-${slug(p.title)}` }));
+// "Impact: …" → a bold "Impact." lead-in (as in the split block).
+const impactHtml = (s: string) => {
+  const m = s.match(/^\s*([^:]{1,24}):\s*([\s\S]*)$/);
+  return m ? `<strong class="font-extrabold text-ocean">${mdInline(m[1], locale)}.</strong> ${mdInline(m[2], locale)}` : mdInline(s, locale);
+};
+---
+
+<section id={block.id} aria-labelledby={headId} class:list={['section-y', block.background === 'mist' ? 'bg-mist' : 'bg-white']} data-program>
+  <div class="container-page pg-grid">
+    <div class="pg-aside">
+      <div class="pg-sticky flex flex-col gap-6">
+        <div class="flex flex-col gap-4">
+          <h2 id={headId} class="pg-title" set:html={mdInline(block.title, locale)} />
+          {block.intro && <div class="pg-intro prose" set:html={md(block.intro, locale)} />}
+        </div>
+        <nav aria-labelledby={headId} class="pg-index">
+          <ol>
+            {
+              parts.map((p) => (
+                <li>
+                  <a href={`#${p.anchor}`} data-program-link={p.anchor}>
+                    <span class="pg-dot" aria-hidden="true" />
+                    <span class="flex min-w-0 flex-col">
+                      <span class="pg-index-name" set:html={mdInline(p.title, locale)} />
+                      {p.summary && <span class="pg-index-summary" set:html={mdInline(p.summary, locale)} />}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+        <Actions actions={block.actions} locale={locale} />
+      </div>
+    </div>
+
+    <ol class="pg-parts">
+      {
+        parts.map((p) => (
+          <li id={p.anchor} class="pg-part" data-program-part>
+            <h3 class="pg-part-title" set:html={mdInline(p.title, locale)} />
+            {p.video ? (
+              <VideoFrame provider={p.video.provider} id={p.video.id} hash={p.video.hash} title={p.video.title} poster={p.video.poster} />
+            ) : p.image ? (
+              <div class="pg-photo overflow-hidden rounded-media">
+                <Picture path={p.image} alt={p.imageAlt ?? ''} sizes="(min-width: 64rem) 720px, 100vw" class="h-full w-full object-cover" />
+              </div>
+            ) : null}
+            {p.body && <div class="pg-body prose" set:html={md(p.body, locale)} />}
+            {p.items && p.items.length > 0 && (
+              <ul class="pg-items">
+                {p.items.map((it) => (
+                  <li set:html={mdInline(it, locale)} />
+                ))}
+              </ul>
+            )}
+            {p.impact && (
+              <div class="pg-impact flex items-start gap-4 rounded-small px-6 py-5">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="mt-0.5 size-[26px] shrink-0 fill-kindle stroke-kindle" stroke-width="1.4">
+                  <path d="M12 5v14M5 12h14" fill="none" />
+                  <circle cx="12" cy="4" r="2.6" />
+                  <circle cx="12" cy="20" r="2.6" />
+                  <circle cx="4" cy="12" r="2.6" />
+                  <circle cx="20" cy="12" r="2.6" />
+                </svg>
+                <p set:html={impactHtml(p.impact)} />
+              </div>
+            )}
+            {p.quote && (
+              <figure class="pg-quote">
+                <blockquote class="font-serif text-quote text-ocean" set:html={mdInline(p.quote.text, locale)} />
+                <figcaption class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span set:html={mdInline(p.quote.attribution, locale)} />
+                  {p.quote.href && (
+                    <a href={localizeHref(p.quote.href, locale)} class="pg-quote-link">
+                      {p.quote.linkLabel ?? p.quote.href}
+                      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+            <Actions actions={p.actions} locale={locale} />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  // Mark the part in view in the index (aria-current), once per program.
+  document.querySelectorAll<HTMLElement>('[data-program]').forEach((root) => {
+    const links = new Map<string, HTMLAnchorElement>();
+    root.querySelectorAll<HTMLAnchorElement>('[data-program-link]').forEach((a) => links.set(a.dataset.programLink!, a));
+    const parts = [...root.querySelectorAll<HTMLElement>('[data-program-part]')];
+    if (!('IntersectionObserver' in window) || parts.length === 0) return;
+    const visible = new Set<string>();
+    const mark = () => {
+      const current = parts.find((p) => visible.has(p.id));
+      links.forEach((a, id) => (current && id === current.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        mark();
+      },
+      { rootMargin: '-35% 0px -55% 0px' },
+    );
+    parts.forEach((p) => io.observe(p));
+  });
+</script>
+
+<style>
+  .pg-grid { display: grid; gap: 2.5rem; }
+  .pg-title { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.875rem); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: break-word; }
+  .pg-intro { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); max-width: 34rem; margin-inline: 0; }
+
+  .pg-index ol { display: flex; flex-direction: column; border-top: 1px solid var(--color-line); }
+  .pg-index li { border-bottom: 1px solid var(--color-line); }
+  .pg-index a {
+    display: flex; align-items: flex-start; gap: 0.875rem; min-height: 44px; padding-block: 0.75rem;
+    color: var(--color-ink); text-decoration: none;
+  }
+  .pg-dot {
+    flex: none; width: 10px; height: 10px; margin-top: 0.45rem; border-radius: 50%;
+    border: 1.5px solid var(--color-ocean); opacity: 0.4;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out, background-color 200ms ease-out;
+  }
+  .pg-index-name { font-family: var(--font-heading); font-weight: 800; font-size: 1.0625rem; line-height: 1.3; color: var(--color-ocean); }
+  .pg-index-summary { font-weight: 400; font-size: 0.9375rem; line-height: 1.4; color: var(--color-ink-muted); }
+  .pg-index a:hover .pg-index-name { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; text-decoration-color: var(--pf, var(--color-inspire)); }
+  .pg-index a[aria-current='true'] .pg-dot { background: var(--pf, var(--color-inspire)); border-color: var(--pf, var(--color-inspire)); opacity: 1; transform: scale(1.3); }
+
+  .pg-parts { display: flex; flex-direction: column; min-width: 0; }
+  .pg-part { display: flex; flex-direction: column; gap: 1.5rem; padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); border-top: 1px solid var(--color-line); scroll-margin-top: calc(var(--header-h, 5rem) + 1rem); }
+  .pg-part:first-child { border-top: 0; padding-top: 0; }
+  .pg-part:last-child { padding-bottom: 0; }
+  .pg-part-title { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.08; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  .pg-photo { aspect-ratio: 16 / 9; }
+  .pg-body { max-width: 40rem; margin-inline: 0; }
+  .pg-impact { max-width: 40rem; background: var(--color-mist); }
+  :global(.bg-mist) .pg-impact { background: var(--color-paper); }
+
+  .pg-items { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .pg-items li {
+    padding: 0.875rem 1.375rem; border-radius: 999px; background: var(--pf-tint, var(--color-mist));
+    font-family: var(--font-heading); font-weight: 800; font-size: var(--text-h5); line-height: 1.25; color: var(--color-ocean);
+  }
+
+  .pg-quote { display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; padding-top: 0.5rem; }
+  .pg-quote blockquote::before { content: '\201C'; }
+  .pg-quote blockquote::after { content: '\201D'; }
+  .pg-quote figcaption { font-size: 0.9375rem; color: var(--color-ink-muted); }
+  .pg-quote-link { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 800; color: var(--color-ocean); text-underline-offset: 0.2em; }
+
+  @media (max-width: 63.99rem) {
+    .pg-index-summary { display: none; }
+  }
+  @media (min-width: 64rem) {
+    .pg-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .pg-aside { align-self: stretch; }
+  }
+  /* Held in view only where the whole column fits on screen. */
+  @media (min-width: 64rem) and (min-height: 50rem) {
+    .pg-sticky { position: sticky; top: calc(var(--header-h, 5rem) + 2rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pg-dot { transition: none; }
+  }
+</style>
