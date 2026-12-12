@@ -16,7 +16,7 @@ insets:
   slugs: [gods-initiative-in-sudan]
 ---
 
-An established church is firmly rooted and grounded in sound doctrine and characterized by faithful living, with mature leaders who can understand and defend the Word of God. That is the objective of missions in each people group. Established names sound doctrine and faithful living, planted names a new congregation, and three-self names independence from outsiders. Church-Centric Bible Translation (CCBT) treats translation as a means of establishing that church.
+An established church is firmly rooted and grounded in sound doctrine and characterized by faithful living, with mature leaders who can understand and defend the Word of God. That is the objective of missions in each people group. Established names sound doctrine and faithful living, planted names a new congregation, and three-self names independence from outsiders. [Church-Centric Bible Translation (CCBT)](/ccbt/) treats translation as a means of establishing that church.
 
 ## Definitions
 

@@ -16,7 +16,7 @@ sections:
     # The intro already answers the first question; it opens closed.
     openFirst: false
     intro: >-
-      Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. CCBT is a subset of Church-Based Bible Translation (CBBT) in which the aim is establishing the church. It aims at formation and capacity.
+      Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a [lingual church](/ccbt/glossary/#lingual-church) using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their [theological and spiritual formation](/ccbt/glossary/#theological-formation). CCBT is a subset of [Church-Based Bible Translation (CBBT)](/ccbt/glossary/#church-based-bible-translation) in which the aim is establishing the church. It aims at formation and capacity.
     items:
       - q: What is Church-Centric Bible Translation?
         a: |-
@@ -44,15 +44,15 @@ sections:
 
       - q: What is the ultimate objective of missions?
         a: |-
-          The ultimate objective of missions is the establishing of the church in each people group in sound doctrine, with mature leadership and the ability to understand the Word of God and defend sound doctrine for the glory of God. To be church-centric is to evaluate everything from the viewpoint of the needs of establishing and equipping the church (Acts 14:21–23; 15:40–41; Eph. 4:11–16). Only the church and the Word of God remain at the end of the story. See *Seven Big Rocks of “Church-Centric” Missions* and the page on [establishing the church](/ccbt/establishing-the-church/).
+          The ultimate objective of missions is the establishing of the church in each people group in sound doctrine, with mature leadership and the ability to understand the Word of God and defend sound doctrine for the glory of God. To be church-centric is to evaluate everything from the viewpoint of the needs of establishing and equipping the church (Acts 14:21–23; 15:40–41; Eph. 4:11–16). Only the church and the Word of God remain at the end of the story. See *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)* and the page on [establishing the church](/ccbt/establishing-the-church/).
 
       - q: Can a church translate the Bible into its own language?
         a: |-
-          Yes: church leaders lead the work, and believers translate into their own language as an integral part of their theological and spiritual formation. Believers still check the draft for clear, natural, accurate wording, and the church affirms it. A church bilingual in a Gateway Language uses open resources there to translate into its own language. Practical steps are on [how churches translate](/ccbt/how-churches-translate/).
+          Yes: church leaders lead the work, and believers translate into their own language as an integral part of their theological and spiritual formation. Believers still check the draft for clear, natural, accurate wording, and the church affirms it. A church bilingual in a [Gateway Language](/ccbt/gateway-languages/) uses open resources there to translate into its own language. Practical steps are on [how churches translate](/ccbt/how-churches-translate/).
 
       - q: How can a church-led translation be trustworthy?
         a: |-
-          The church that speaks the language checks the translation for wording that is clear, natural, and accurate, then affirms it. A trustworthy translation is the objective reality of a translation that faithfully and clearly communicates the meaning of the original languages as it was communicated to the original hearers in their cultural, historical, and linguistic context. Checking is the church’s work. A tool such as translationCore can help; formation and review still belong to the church. See [trustworthy and trusted](/ccbt/trustworthy-and-trusted/).
+          The church that speaks the language checks the translation for wording that is clear, natural, and accurate, then affirms it. A trustworthy translation is the objective reality of a translation that faithfully and clearly communicates the meaning of the original languages as it was communicated to the original hearers in their cultural, historical, and linguistic context. Checking is the church’s work. A tool such as [translationCore](/translationcore/) can help; formation and review still belong to the church. See [trustworthy and trusted](/ccbt/trustworthy-and-trusted/).
 
       - q: What is the difference between trustworthy and trusted?
         a: |-
@@ -60,7 +60,7 @@ sections:
 
       - q: Is CCBT just faster, cheaper translation?
         a: |-
-          CCBT aims at formation and capacity so the lingual church can produce a trustworthy Bible, other theological resources, and maintain them. Speed and cost are Bible-centric metrics. A faster draft that outruns the church’s ability to affirm it is a problem. The argument is in *Trustworthy and Trusted* and *When the Church Translates the Bible*. See [trustworthy and trusted](/ccbt/trustworthy-and-trusted/).
+          CCBT aims at formation and capacity so the lingual church can produce a trustworthy Bible, other theological resources, and maintain them. Speed and cost are Bible-centric metrics. A faster draft that outruns the church’s ability to affirm it is a problem. The argument is in *[Trustworthy and Trusted](/publications/#TRTR)* and *[When the Church Translates the Bible](/publications/#when-the-church-translates)*. See [trustworthy and trusted](/ccbt/trustworthy-and-trusted/).
 
       - q: What are the two obstacles that hinder the global church?
         a: |-
@@ -76,7 +76,7 @@ sections:
 
       - q: Why are NonCommercial or NoDerivatives licenses a problem for the church?
         a: |-
-          NonCommercial clauses block churches that sell Bibles to recover print costs or that carry on any activity a license might treat as commercial. NoDerivatives clauses block translation, adaptation, and the creation of new resources from the source. Those restrictions are legal. They do not fit a mission in which the church must translate and teach in its own language. The argument is in *Letting Go* and *A License for Freedom*. See [open-licensed biblical content](/ccbt/open-licensed-biblical-content/).
+          NonCommercial clauses block churches that sell Bibles to recover print costs or that carry on any activity a license might treat as commercial. NoDerivatives clauses block translation, adaptation, and the creation of new resources from the source. Those restrictions are legal. They do not fit a mission in which the church must translate and teach in its own language. The argument is in *[Letting Go](/publications/#letting-go)* and *A License for Freedom*. See [open-licensed biblical content](/ccbt/open-licensed-biblical-content/).
 
       - q: Why does “all rights reserved” hinder Bible translation?
         a: |-
@@ -84,11 +84,11 @@ sections:
 
       - q: What is the Christian Commons?
         a: |-
-          The Christian Commons is unrestricted biblical resources that can be legally translated, adapted, built on, revised, redistributed, and used, by anyone, without hindrance. Owners release this core of discipleship resources under open licenses, such as Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), which permit translation, adaptation, distribution, and use without prior permission or royalties. That vision is the point of *The Christian Commons* and of [open-licensed biblical content](/ccbt/open-licensed-biblical-content/). See also the [glossary](/ccbt/glossary/#christian-commons).
+          The Christian Commons is unrestricted biblical resources that can be legally translated, adapted, built on, revised, redistributed, and used, by anyone, without hindrance. Owners release this core of discipleship resources under open licenses, such as Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), which permit translation, adaptation, distribution, and use without prior permission or royalties. That vision is the point of *[The Christian Commons](/publications/#christian-commons)* and of [open-licensed biblical content](/ccbt/open-licensed-biblical-content/). See also the [glossary](/ccbt/glossary/#christian-commons).
 
       - q: What does unfoldingWord do, and what does it not do?
         a: |-
-          unfoldingWord makes open-licensed biblical content, tools, and training available in Gateway Languages so church networks can translate Scripture into their own languages as part of establishing the church. Church networks do the other-language translation, local elders lead, and the church owns the checking process. Tools it makes include translationCore, unfoldingWord Open Bible Stories, translationAcademy, unfoldingWord Literal Text and Simplified Text, and translationNotes. See [how churches translate](/ccbt/how-churches-translate/).
+          unfoldingWord makes open-licensed biblical content, tools, and training available in Gateway Languages so church networks can translate Scripture into their own languages as part of establishing the church. Church networks do the other-language translation, local elders lead, and the church owns the checking process. Tools it makes include translationCore, [unfoldingWord Open Bible Stories](/obs/), translationAcademy, unfoldingWord Literal Text and Simplified Text, and translationNotes. See [how churches translate](/ccbt/how-churches-translate/).
 
       - q: When is CCBT not the right first approach?
         a: |-
@@ -96,7 +96,7 @@ sections:
 
       - q: Does CCBT mean we no longer need Bible agencies or consultants?
         a: |-
-          Bible-centric work has served the church, and agencies remain well placed to create open resources and to train the trainers of the global church. The shift is from producing Bibles for the church to increasing the church’s capacity to translate and to remain established. Consultants and [equipping servants](/ccbt/equipping-servants/) still matter; local elders lead. *From Unreached to Established* addresses Bible agencies on that transition.
+          Bible-centric work has served the church, and agencies remain well placed to create open resources and to train the trainers of the global church. The shift is from producing Bibles for the church to increasing the church’s capacity to translate and to remain established. Consultants and [equipping servants](/ccbt/equipping-servants/) still matter; local elders lead. *[From Unreached to Established](/publications/#U2E)* addresses Bible agencies on that transition.
 
       - q: What is an equipping servant?
         a: |-
