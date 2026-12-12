@@ -131,6 +131,10 @@ grounds only). `angles: true` lays the brand's angled color layers over the phot
 photos where no face sits under the lower-left of the image. `lines` and `subtitle` show as
 lead text; `uppercase` and `divider` are no longer used.
 
+`variant: project` (the Whole Bible | Whole Nation country pages) also takes `logo`, `logoAlt` and
+`logoHref` (the program's logo on a white plate above the place name) and `donateFormId` (the
+page's Virtuous button form, opened by the first Give button; see "A campaign's Give button").
+
 A page with no hero gets a banner with its `title`; `bannerImage`/`bannerImageAlt` set its photo.
 
 ### prose — Markdown text
@@ -182,6 +186,8 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   background: white
   actions: [{ label: Learn more, href: /obs/ }]
 ```
+`logo` / `logoAlt`: a program's official logo is the heading instead of `title` (its alt text is
+read as the heading), e.g. Transformation's Whole Bible | Whole Nation section.
 
 ### stats — big numbers
 ```yaml
@@ -209,15 +215,17 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   actions: [{ label: Give, href: /give/, style: give }]
 ```
 
-**A campaign's Donate button.** Any button (`actions` in hero, prose, split, cta) can open a
-campaign's own Virtuous form, as production's "Donate Now" buttons do:
+**A campaign's Give button.** Any button (`actions` in hero, prose, split, cta) can open a
+campaign's own Virtuous "button" form in Virtuous's pop-up:
 ```yaml
 actions:
-  - { label: Donate Now, href: /give/tech/, style: give, formId: a94d830d-a3c3-42e7-9156-d91ae8b7cfc0 }
+  - { label: Give Now, href: /give/tech/, style: give, formId: a94d830d-a3c3-42e7-9156-d91ae8b7cfc0 }
 ```
 `formId` is the `data-rd` value from Virtuous's embed code — from the editor or Virtuous, never
-copied from memory or another page. The button becomes Virtuous's own button, which opens that
-form in a modal; `href` is the fallback link while it loads and wherever it cannot (previews).
+copied from memory or another page. The button stays the site's own rounded button with your
+`label` ("Give Now", not Virtuous's square "Donate Now", which is hidden); once Virtuous has
+loaded, a click opens the form in Virtuous's pop-up. `href` is where it goes until then and
+wherever the form cannot load (previews on domains Virtuous has not registered).
 When a page's design changes, keep the form id its old giving block or button used.
 
 ### video
@@ -242,6 +250,8 @@ When a page's design changes, keep the form id its old giving block or button us
   imageAlt: …
 ```
 The block renders its own `id="give-form"`, so a hero button can link to `#give-form`.
+`logo` / `logoAlt` put a program's official logo above the title (Whole Bible | Whole Nation:
+`logo: logos/wbwn-horizontal.png`, `logoAlt: Whole Bible Whole Nation`).
 
 Giving pages (`template: giving`) are checkout pages: their header has only the logo, "Secure
 giving" and the phone number, and their footer is one line with the legal links, so nothing leads
@@ -645,6 +655,66 @@ marks the part in view. Each part is a title, a photo or `video` (same fields as
       body: …
       actions:
         - { label: Give to the Greek New Testament, href: /give/gnt/, style: give }
+```
+
+### projectBrief — one project of a program (Whole Bible | Whole Nation country pages)
+The story of the project beside a column that holds still on wide screens: a person's own words,
+the prayer request and the Give button. The first paragraph of `body` is set as the lead. In
+`figures` the first item is the whole (population, drawn as a full bar); an item with
+`share: true` is drawn as its part of that bar. `note` is a quiet panel under the text (Iran:
+giving by check). `quote` comes from a story file only, word for word, with the name the story
+uses (keep "(pseudonym)" where the story says so); `prayer.id` (default `pray`) is the anchor the
+hero's "Pray for …" button links to. `donateFormId` works as on the project hero: the first Give
+button opens that Virtuous form.
+
+```yaml
+- type: projectBrief
+  title: Project Overview
+  body: |-
+    Support our church network partner’s goal of …
+
+    **Benin** has 63 people groups …
+  figuresTitle: At a Glance
+  figures:
+    - { value: 14,000,000, label: Population }
+    - { value: 2,500,000, label: People Impacted, share: true }
+    - { value: '63', label: Unreached people groups affected }
+  quote:
+    text: “Our people are story-crazy people. …”
+    name: Charles Z
+    role: Whole Bible, Whole Nation partner, Benin
+    image: home/field-charles.jpg      # optional, shown as a small round portrait
+    imageAlt: …
+    href: /stories/overcoming-obstacles-to-the-gospel-in-benin/
+    linkLabel: Read Charles’ story
+  prayer:
+    title: Pray for Benin
+    body: In Benin, many of our ministry partners …
+    href: /pray/
+    linkLabel: All prayer requests
+  actions:
+    - { label: Give Now, href: https://give.unfoldingword.org/, style: give }
+  donateFormId: …                      # the page's own form id, as on its hero
+```
+
+The country pages open with `hero` `variant: project` and the program's logo on a white plate:
+`logo: logos/wbwn-stacked.png`, `logoAlt: Whole Bible Whole Nation`, `logoHref: /transformation/`.
+Use the official logo files in `src/assets/images/logos/` (`wbwn-horizontal`, `wbwn-stacked`,
+`wbwn-mark`); never type the name as a logo. The logo's lettering is Ocean, so on a dark ground it
+always sits on its white plate.
+
+### projectFamily — the other projects of a program
+The program's logo and a heading, then a tile for each page in `pages` (its hero photo, place
+name and line, read from that page). The page showing the block is left out of its own list, so
+every country page can carry the same list. Keep Iran last (never the featured example).
+
+```yaml
+- type: projectFamily
+  title: More Whole Bible | Whole Nation projects
+  logo: logos/wbwn-horizontal.png
+  logoAlt: Whole Bible Whole Nation
+  logoHref: /transformation/
+  pages: [wbwn/benin, wbwn/sudan, wbwn/islands-asia, wbwn/chad, wbwn/se-asia, wbwn/iran]
 ```
 
 ## Guide pages (Church-Centric Bible Translation)

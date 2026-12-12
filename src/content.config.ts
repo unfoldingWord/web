@@ -41,11 +41,11 @@ const action = z.object({
   label: z.string(),
   href,
   style: z.enum(['primary', 'secondary', 'give']).default('primary'),
-  // A Donate button for one campaign: the Virtuous form id (the `data-rd`
-  // value from the editor or Virtuous, never from memory). The button is
-  // then Virtuous's own "Donate Now" button, which opens that form in a
-  // modal, as production does; `href` stays as the fallback link until it
-  // loads (and wherever it cannot: previews, no script).
+  // A Give button for one campaign: the Virtuous form id (the `data-rd`
+  // value from the editor or Virtuous, never from memory). The button stays
+  // ours (rounded, with its own label) and opens that form in Virtuous's
+  // modal once it loads (VirtuousDonate.astro); `href` is the link until
+  // then and wherever it cannot load (previews, no script).
   formId: z.string().regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/, 'A Virtuous form id is the data-rd value from the embed code, like 16dec80a-ad5e-470e-ae62-4ed13821ccca').optional(),
 });
 
@@ -104,11 +104,18 @@ const hero = z.object({
   contentPosition: z.enum(['start', 'end']).optional(),
   // banner: which part of the photo the band shows (default: the middle)
   imagePosition: z.enum(['top', 'center', 'bottom']).optional(),
-  // project: a Virtuous form id (from the editor or Virtuous) shown as
-  // Virtuous's own "Donate Now" button, which opens the form in a modal, as
-  // production does. The `actions` stay as the fallback until it loads.
+  // project: a Virtuous "button" form id (from the editor or Virtuous). The
+  // first Give button in `actions` stays ours (rounded, its own label) and
+  // opens that form in Virtuous's modal once it loads (VirtuousDonate.astro);
+  // until then it is a link to its href.
   donateFormId: z.string().optional(),
-}).refine(hasImageAlt, missingAlt);
+  // project: the program's official logo (e.g. logos/wbwn-horizontal.png)
+  // on a white plate above the place name, linking to the program
+  // (`logoHref`). Never type the program's name as a logo.
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+  logoHref: href.optional(),
+}).refine(hasImageAlt, missingAlt).refine((h) => !h.logo || Boolean(h.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
 
 const prose = z.object({
   type: z.literal('prose'),
@@ -218,7 +225,11 @@ const split = z.object({
   //   a 1200px box with 48px padding, 42px light Tech title, 16px text
   //   (open-bible-stories)
   variant: z.enum(['default', 'callout']).optional(),
-}).refine(hasImageAlt, missingAlt);
+  // A program's official logo as the heading (the h2 is the logo, its alt
+  // the heading text): Transformation's Whole Bible | Whole Nation.
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((s) => !s.logo || Boolean(s.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
 
 const stats = z.object({
   type: z.literal('stats'),
@@ -305,7 +316,11 @@ const giving = z.object({
   partnerLogoAlt: z.string().optional(),
   // landing: the Ocean "Contact Us With Questions" band under the form.
   contact: z.object({ title: z.string(), body: z.string() }).optional(),
-}).refine(hasImageAlt, missingAlt).refine((g) => !g.partnerLogo || Boolean(g.partnerLogoAlt?.trim()), { message: 'A partner logo needs partnerLogoAlt text', path: ['partnerLogoAlt'] });
+  // The program the gift goes to, as its official logo above the title
+  // (Whole Bible | Whole Nation giving pages).
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((g) => !g.logo || Boolean(g.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] }).refine((g) => !g.partnerLogo || Boolean(g.partnerLogoAlt?.trim()), { message: 'A partner logo needs partnerLogoAlt text', path: ['partnerLogoAlt'] });
 
 const faq = z.object({
   type: z.literal('faq'),
@@ -816,6 +831,62 @@ const program = z.object({
   parts: z.array(programPart).min(2),
 });
 
+// One project of a program, told as a brief (Whole Bible | Whole Nation
+// country pages): the overview text, the nation's figures (a share of the
+// first figure can be drawn as a bar), a person's own words from a story,
+// and the prayer request, with the give button. See docs/content-guide.md,
+// "projectBrief".
+const projectBrief = z.object({
+  type: z.literal('projectBrief'),
+  id: z.string().optional(),
+  title: z.string(),
+  // Markdown; the first paragraph is set as the lead.
+  body: z.string(),
+  figuresTitle: z.string().optional(),
+  // The first figure is the whole (population); an item with `share: true`
+  // is drawn as a part of it.
+  figures: z.array(z.object({ value: z.string(), label: z.string(), share: z.boolean().optional() })).max(4).default([]),
+  quote: z.object({
+    text: z.string(),
+    name: z.string(),
+    role: z.string().optional(),
+    image: imagePath.optional(),
+    imageAlt: z.string().optional(),
+    // the person's story, and its link text
+    href: href.optional(),
+    linkLabel: z.string().optional(),
+  }).refine(hasImageAlt, missingAlt).optional(),
+  prayer: z.object({
+    // in-page anchor (the hero's "Pray for …" button points here)
+    id: z.string().default('pray'),
+    title: z.string(),
+    body: z.string(),
+    href: href.optional(),
+    linkLabel: z.string().optional(),
+  }).optional(),
+  // A note under the text (Iran: giving by check only)
+  note: z.string().optional(),
+  actions: z.array(action).default([]),
+  // As on the hero: the first Give button opens this Virtuous button form.
+  donateFormId: z.string().optional(),
+});
+
+// The other projects of a program, by page (Whole Bible | Whole Nation):
+// the program's logo and a heading, then each page's hero photo, place name
+// and line. The page that shows the block is left out of its own list.
+const projectFamily = z.object({
+  type: z.literal('projectFamily'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+  logoHref: href.optional(),
+  // pages by their file name under src/content/pages/en/, e.g. wbwn/benin
+  pages: z.array(z.string()).min(2),
+  background: z.enum(['white', 'mist']).default('white'),
+}).refine((f) => !f.logo || Boolean(f.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
+
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
@@ -829,6 +900,7 @@ export const block = z.discriminatedUnion('type', [
   topicPath,
   program,
   invitation,
+  projectBrief, projectFamily,
 ]);
 export type Block = z.infer<typeof block>;
 
