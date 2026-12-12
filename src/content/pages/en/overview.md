@@ -44,7 +44,7 @@ sections:
 
       **Impact:** Church networks catalyzed to take ownership of Bible Translation.
     equipping: |-
-      Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field. The effectiveness of [Church-Centric Bible Translation](/ccbt/) (CCBT) requires the diligent nurturing of church network engagement around the globe.
+      Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field. The effectiveness of Church-Centric Bible Translation (CCBT) requires the diligent nurturing of church network engagement around the globe.
 
       **Impact:** Interdependent partnerships of families, churches, businesses and foundations working together to reach the least reached.
 
