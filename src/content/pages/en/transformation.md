@@ -46,7 +46,7 @@ sections:
         figure: '5'
         figureTone: muted
         title: new Open Bible Stories translations under way in Benin
-        body: unfoldingWord’s CCBT partners in Benin are working on five new unfoldingWord® Open Bible Stories translations (OBS). The stories are immediately used in evangelism.
+        body: unfoldingWord’s [CCBT](/ccbt/) partners in [Benin](/wbwn/benin/) are working on five new unfoldingWord® [Open Bible Stories](/obs/) translations (OBS). The stories are immediately used in evangelism.
         image: wbwn/benin.jpg
         imageAlt: A woman carrying a child on her back crosses a walled dirt courtyard in Benin while chickens forage nearby
       - label: Disciples
@@ -58,7 +58,7 @@ sections:
         figure: '234'
         figureTone: inspire
         title: unreached people groups in Islands-Asia, and church networks dedicated to reaching all of them
-        body: unfoldingWord serves a well-respected seminary and an underground Disciple Making Movement (DMM) in Islands-Asia. Both are dedicated to reaching all 234 unreached people groups and over 195 million people in their country who have not heard the gospel in their heart language.
+        body: unfoldingWord serves a well-respected seminary and an underground Disciple Making Movement (DMM) in [Islands-Asia](/wbwn/islands-asia/). Both are dedicated to reaching all 234 unreached people groups and over 195 million people in their country who have not heard the gospel in their heart language.
         image: wbwn/islands-asia.jpg
         imageAlt: A smiling woman carrying a bundle on her head leads white cattle along a dusty road
 
@@ -77,7 +77,7 @@ sections:
 
   - type: cards
     title: Where the work is happening
-    intro: unfoldingWord’s mission spans across multiple regions, each with its own unique needs. From Africa to Eurasia, you can explore the WBWN projects underway and see how your support can help establish the church in every people group and Bible in every language.
+    intro: unfoldingWord’s mission spans across multiple regions, each with its own unique needs. From Africa to Eurasia, you can explore the WBWN projects underway and see how your support can help [establish the church](/ccbt/establishing-the-church/) in every people group and Bible in every language.
     variant: tiles
     filter: true
     columns: 3
