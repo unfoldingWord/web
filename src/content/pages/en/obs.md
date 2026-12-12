@@ -4,6 +4,9 @@ description: >-
   Open Bible Stories: 50 key stories of the Bible, from Creation to Revelation, for evangelism and
   discipleship in text, audio and video, in any language, for free.
 portfolio: innovation
+# OBS is one of the Servant.Bible resources (see the Innovation page): gifts
+# on this page go to Servant.Bible, through the pop-up form of its giving page.
+giveDialog: { page: give/slr, title: Give to Servant.Bible }
 ogImage: obs/children-kenya.jpg
 redirectFrom: [/open-bible-stories/]
 sections:
@@ -16,7 +19,7 @@ sections:
     imageAlt: A group of smiling Samburu children in colorful wraps and beaded necklaces sit together on a log in rural Kenya
     actions:
       - { label: Read Open Bible Stories, href: 'https://www.openbiblestories.org', style: primary }
-      - { label: Give to Innovation, href: /give/, style: give }
+      - { label: Give to Servant.Bible, href: /give/slr/, style: give }
 
   - type: split
     id: about
@@ -72,7 +75,7 @@ sections:
   - type: giveBand
     title: Help extend the reach of Open Bible Stories
     body: Open Bible Stories can provide people who do not have Scripture in their heart language the benefit of quickly receiving an overview of the redemption story while they wait for the Bible to be translated. Please help us extend the reach of this effective resource to every language in the world.
-    action: { label: Give to Innovation, href: /give/, style: give }
+    action: { label: Give to Servant.Bible, href: /give/slr/, style: give }
     image: obs/obs-book.jpg
     imagePosition: 85% 66%
     imageAlt: A man walking across green grass carries a dark blue printed copy of Open Bible Stories from unfoldingWord in one hand

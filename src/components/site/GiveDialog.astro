@@ -14,10 +14,10 @@
 //
 // The form is the Virtuous form of the giving page itself (its giving
 // block's `formId`), never a second copy of the id, loaded the first time
-// the dialog opens. A portfolio with no Virtuous form yet shows a sample
-// form in its place: the same shape, with a Continue button that goes on to
-// `giveHref`. Give the portfolio a `formPage` once Virtuous has its form and
-// the sample goes away.
+// the dialog opens. A portfolio with no Virtuous form yet says so plainly
+// and offers one button to `giveHref` (for Innovation, Contact Us): no
+// stand-in form, so no gift lands in another fund. Give the portfolio a
+// `formPage` once Virtuous has its form and the form appears.
 import { getCollection } from 'astro:content';
 import { portfolio as portfolioOf, type PortfolioKey } from '../../lib/portfolios';
 import { basePathFor } from '../../lib/routes';
@@ -52,7 +52,6 @@ if (formPage) {
   formId = giving?.type === 'giving' ? giving.formId : undefined;
   if (!formId) throw new Error(pf ? `portfolios.ts: formPage "${formPage}" of ${pf.key} has no giving block` : `giveDialog: "${formPage}" is not a giving page with a giving block (src/content/pages/en/${formPage}.md)`);
 }
-const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
 ---
 
 <dialog class="give-dialog" id={id} aria-labelledby={titleId} data-give-href={giveHref} data-portfolio={pf?.key} data-form-page={pf ? undefined : formPage}>
@@ -66,25 +65,9 @@ const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
     formId ? (
       <VirtuousForm formId={formId} locale={locale} lazy />
     ) : (
-      <div class="give-sample">
-        <p class="give-sample-note">{fmt(t.giveDialogSample, { name })}</p>
-        <fieldset>
-          <legend>{t.giveFrequency}</legend>
-          <div class="give-sample-row">
-            <label><input type="radio" name="give-sample-frequency" checked /><span>{t.giveOnce}</span></label>
-            <label><input type="radio" name="give-sample-frequency" /><span>{t.giveMonthlyChoice}</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>{t.giveAmount}</legend>
-          <div class="give-sample-grid">
-            {amounts.map((a, i) => (
-              <label><input type="radio" name="give-sample-amount" checked={i === 1} /><span><bdi dir="ltr">{a}</bdi></span></label>
-            ))}
-            <label><input type="radio" name="give-sample-amount" /><span>{t.giveOtherAmount}</span></label>
-          </div>
-        </fieldset>
-        <a href={giveHref} class="uw-btn uw-btn-give uw-btn-lg give-sample-continue">{t.giveContinue}</a>
+      <div class="give-pending">
+        <p class="give-pending-note">{fmt(t.giveDialogPending, { name })}</p>
+        <a href={giveHref} class="uw-btn uw-btn-give uw-btn-lg give-pending-continue">{t.giveDialogContact}</a>
       </div>
     )
   }
@@ -106,22 +89,10 @@ const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
   }
   .give-dialog-close:hover { background: var(--color-mist); }
 
-  /* The sample form: the shape of a giving form, until Virtuous has one. */
-  .give-sample { display: flex; flex-direction: column; gap: 1.25rem; }
-  .give-sample-note { margin: 0; padding: 0.75rem 1rem; border-radius: var(--radius-form); background: var(--color-kindle-50); color: var(--color-ink); font-size: 0.9375rem; line-height: 1.5; }
-  .give-sample fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .give-sample legend { padding: 0; margin-bottom: 0.5rem; font-weight: 800; color: var(--color-ocean); }
-  .give-sample-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-  .give-sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-  .give-sample label { position: relative; display: block; }
-  .give-sample input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .give-sample label span {
-    display: grid; place-items: center; min-height: 52px; padding: 0.5rem; text-align: center; font-weight: 700;
-    border: 1px solid var(--color-input-border); border-radius: var(--radius-form); background: var(--color-paper); color: var(--color-ocean);
-  }
-  .give-sample input:checked + span { border-color: var(--color-ocean); background: var(--color-ocean); color: var(--color-paper); }
-  .give-sample input:focus-visible + span { outline: 3px solid var(--color-focus); outline-offset: 2px; }
-  .give-sample-continue { align-self: stretch; justify-content: center; text-align: center; }
+  /* No Virtuous form yet: a plain note and the way to give instead. */
+  .give-pending { display: flex; flex-direction: column; gap: 1.25rem; }
+  .give-pending-note { margin: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--color-ink); }
+  .give-pending-continue { align-self: stretch; justify-content: center; text-align: center; }
 </style>
 
 <script>
@@ -143,7 +114,7 @@ const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
         const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
         const dialog = a ? dialogs.get(a.href) : undefined;
         if (!a || !dialog || (a.target && a.target !== '_self')) return;
-        // Inside the dialog (the sample form's Continue): let the link go,
+        // Inside the dialog (the Contact Us button when there is no form yet): let the link go,
         // closing the dialog first when it only moves within this page.
         if (dialog.contains(a)) {
           if (a.pathname === location.pathname && a.hash) dialog.close();

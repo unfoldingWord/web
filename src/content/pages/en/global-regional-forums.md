@@ -10,8 +10,8 @@ sections:
     title: Global/Regional Forums
     lead: Every year, our hearts prepare for something remarkable.
     chips: [Worship, Learn, Train, Equip]
-    image: stories/hope-in-harrowing-times.jpg
-    imageAlt: A crowd of worshipers with hands raised high
+    image: stories/the-power-of-strategic-language-resources.jpg
+    imageAlt: Silhouetted hands of a large crowd raised toward a bright sunrise sky
     actions:
       - { label: Give to Catalyzation, href: /give/cc/, style: give }
       - { label: About Catalyzation, href: /catalyzation/, style: secondary }

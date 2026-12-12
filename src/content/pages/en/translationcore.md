@@ -4,6 +4,9 @@ description: >-
   translationCore is unfoldingWord's open-licensed, offline-capable software that lets local churches
   translate, check and publish Scripture in written and oral formats.
 portfolio: innovation
+# Gifts on this page go to Tools and Tech (translationCore, BT Servant, OCE):
+# the pop-up shows the form of the Tools and Tech giving page.
+giveDialog: { page: give/tech, title: Give to Tools and Tech }
 sections:
   - type: hero
     variant: split
@@ -18,7 +21,7 @@ sections:
       text: “When we demonstrated how they could align their translations with Burmese, we got gasps!”
     actions:
       - { label: Get translationCore, href: 'https://www.translationcore.com', style: primary }
-      - { label: Give to Innovation, href: /give/, style: give }
+      - { label: Give to Tools and Tech, href: /give/tech/, style: give }
 
   - type: split
     id: how
@@ -65,4 +68,11 @@ sections:
     title: translationCore in the field
     slugs: [imagine-you-are-ordering-a-new-internet-connection, critical-tools-for-courageous-translators, the-impossible-dream]
     background: white
+
+  - type: giveBand
+    title: Put these tools in the church’s hands
+    body: Your gifts give church-planting Bible translators the tools to draft, check, and publish Scripture for every church they launch.
+    action: { label: Give to Tools and Tech, href: /give/tech/, style: give }
+    image: give/tech-hero.jpg
+    imageAlt: Two people in brightly patterned blue, red and yellow shirts lean together and point at a tablet
 ---

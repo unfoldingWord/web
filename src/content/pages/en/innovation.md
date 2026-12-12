@@ -16,7 +16,7 @@ sections:
     image: what-we-do/couple-viewing-tablet.jpg
     imageAlt: Two people in colorful patterned African shirts looking at a tablet together, one pointing at the screen
     actions:
-      - { label: Give to Innovation, href: /give/, style: give }
+      - { label: Give to Innovation, href: /contact/, style: give }
       - { label: See the tools, href: '#tools', style: secondary }
 
   - type: portfolioNav
@@ -113,5 +113,5 @@ sections:
     image: what-we-do/men-studying-together.jpg
     imageAlt: Men sitting side by side on a bench, reading open Bibles together
     actions:
-      - { label: Give to Innovation, href: /give/, style: give }
+      - { label: Give to Innovation, href: /contact/, style: give }
 ---

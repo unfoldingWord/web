@@ -47,7 +47,7 @@ A page with a `portfolio` also gets that portfolio's **pop-up giving form**: a G
 page that links to the portfolio's giving page (the hero's button, the give band) opens the form
 over the page instead of leaving it. Which Virtuous form it shows is set per portfolio in
 `src/lib/portfolios.ts` (`formPage`, the giving page whose form it reuses). A portfolio without
-one shows a sample form until Virtuous has a form for it.
+one says online giving is not set up yet and links to its `giveHref` until Virtuous has a form for it.
 
 Any other page can carry a **pop-up giving form** of its own with `giveDialog`: the giving page
 whose Virtuous form it shows (its file name under `src/content/pages/en/`, without `.md`) and the
@@ -131,7 +131,7 @@ grounds only). `angles: true` lays the brand's angled color layers over the phot
 photos where no face sits under the lower-left of the image. `lines` and `subtitle` show as
 lead text; `uppercase` and `divider` are no longer used. A `split` hero can carry the program's
 own logo above the title: `logo: logos/translationcore.png` with `logoAlt` (translationCore, BT
-Servant), and `imageFit: whole` shows a wide product screenshot whole instead of cropping it.
+Servant), and `imageFit: whole` shows a wide product screenshot whole instead of cropping it (on phones, a tall crop of its right end, where a screenshot's phone chat sits).
 
 A page with no hero gets a banner with its `title`; `bannerImage`/`bannerImageAlt` set its photo.
 
@@ -655,15 +655,19 @@ as rows under it (no photos). Use it for the program's own site or app, not for 
 ```
 
 ### Giving on Innovation pages
-Innovation (the Innovation page, translationCore, BT Servant, Open Bible Stories) offers one
-choice: **Give to Innovation**. A Give button on these pages links to `/give/` with
-`style: give` and opens the Innovation pop-up (`giveHref` in `src/lib/portfolios.ts`). Virtuous
-has no Innovation form yet, so the pop-up shows the sample form, whose Continue goes to `/give/`.
+The Innovation page offers one choice: **Give to Innovation**, never a program inside it. Its
+Give buttons link to `/contact/` with `style: give` and open the Innovation pop-up (`giveHref`
+in `src/lib/portfolios.ts`). Virtuous has no Innovation form yet and no other form may stand in
+for it, so the pop-up says online giving to Innovation is not set up and offers Contact Us.
 When the editor has the Innovation form id: add `src/content/pages/en/give/innovation.md` (a
 giving page with that `formId`), set the portfolio's `giveHref: /give/innovation/` and
-`formPage: give/innovation`, and change these pages' Give buttons to `/give/innovation/`. The
-program campaign pages (`/give/slr/`, `/give/tech/`, `/give/gnt/`, `/give/bt/`) stay as they are
-but are not linked from Innovation pages.
+`formPage: give/innovation`, and change the Innovation page's Give buttons to
+`/give/innovation/`.
+
+The program pages keep the real form of their own giving page through `giveDialog`:
+translationCore gives to Tools and Tech (`give/tech`), BT Servant to BT Servant (`give/bt`), and
+Open Bible Stories to Servant.Bible (`give/slr`). Each carries its own `giveBand`, so the default
+"Give to Innovation" band does not appear on them.
 
 ## Guide pages (Church-Centric Bible Translation)
 

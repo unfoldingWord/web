@@ -149,7 +149,9 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
           <div class="relative min-w-0 flex-[1_1_520px]">
             {block.imageFit === 'whole' ? (
               <div class="overflow-hidden rounded-media border border-line bg-white shadow-[var(--shadow-card)]">
-                <Picture path={image} alt={imageAlt ?? ''} eager sizes="(min-width: 65rem) 50vw, 100vw" class="block h-auto w-full" />
+                {/* Phones: a tall crop toward the image's end (a screenshot's phone
+                    chat) so its text stays readable; sm and up: the whole image. */}
+                <Picture path={image} alt={imageAlt ?? ''} eager bare sizes="(min-width: 65rem) 50vw, (min-width: 40rem) 100vw, 950px" class="block h-[440px] w-full object-cover object-right sm:h-auto sm:object-contain" />
               </div>
             ) : (
               <div class="relative h-[320px] overflow-hidden rounded-media md:h-[520px]">

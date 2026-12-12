@@ -4,6 +4,9 @@ description: >-
   BT Servant is unfoldingWord's AI translation coach that helps church teams understand, translate and
   check Scripture in real time on WhatsApp and the web.
 portfolio: innovation
+# Gifts on this page go to BT Servant: the pop-up shows the form of the
+# BT Servant giving page.
+giveDialog: { page: give/bt, title: Give to BT Servant }
 sections:
   - type: hero
     variant: split
@@ -17,7 +20,7 @@ sections:
     imageFit: whole
     actions:
       - { label: Try it Now, href: 'https://www.btservant.ai/', style: primary }
-      - { label: Give to Innovation, href: /give/, style: give }
+      - { label: Give to BT Servant, href: /give/bt/, style: give }
 
   - type: split
     title: A translation coach on the phone the church already has
@@ -68,4 +71,11 @@ sections:
   - type: storyList
     title: Tools in the hands of the church
     slugs: [will-ai-eliminate-human-translators, critical-tools-for-courageous-translators, translationcore-engine-of-a-bible-translation-revolution]
+
+  - type: giveBand
+    title: Help equip disciple-makers with BT Servant
+    body: You can help equip pioneering indigenous disciple-makers with this innovative tool that makes their message accurate and effective, even in oral-only contexts.
+    action: { label: Give to BT Servant, href: /give/bt/, style: give }
+    image: give/bt-servant.jpg
+    imageAlt: BT Servant shown on a phone chat screen and in a web window, where it welcomes a user asking for help to translate John 3:16
 ---

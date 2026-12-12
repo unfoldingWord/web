@@ -90,7 +90,8 @@ const hero = z.object({
   // A person's words on a white card over the photo (product, give).
   quote: z.object({ text: z.string(), name: z.string().optional(), place: z.string().optional() }).optional(),
   // split: `whole` shows the whole image at its own shape instead of
-  // cropping it to the frame (a wide product screenshot: bt-servant).
+  // cropping it to the frame (a wide product screenshot: bt-servant). On
+  // phones it shows a tall crop of the image's right end (the phone chat).
   imageFit: z.enum(['cover', 'whole']).optional(),
   // split: the program's own logo above the title (translationCore, BT Servant).
   logo: imagePath.optional(),
