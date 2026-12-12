@@ -193,7 +193,7 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { key: 'team', href: '/our-team/' },
       { key: 'ccbt', href: '/ccbt/' },
       { key: 'financial', href: '/financial-information/' },
-      { key: 'careers', href: '/careers/' },
+      { key: 'careers', href: '/our-team/#careers' },
       { key: 'contact', href: '/contact/' },
     ],
   },

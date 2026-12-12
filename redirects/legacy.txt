@@ -49,7 +49,9 @@
 /publications/free-translate        /publications/
 /publications/the-christian-commons /publications/
 /publications/the-gateway-languages-strategy /publications/#TGLS
-/join-us                            /careers/
+/join-us                            /our-team/#careers
+/join-us/careers                    /our-team/#careers
+/careers                            /our-team/#careers
 
 # --- WordPress system URLs that disappear with WordPress ---
 /feed                       /stories/rss.xml
@@ -174,13 +176,13 @@
 /thechristiancommons                        /publications/
 /translation                                /innovation/
 /s/1-Equipping-the-Global-Church_Oakes.pdf  /publications/
-/s/NT-UST-Editor-Job-Description.pdf        /careers/
-/s/Bible-Text-Editor-and-Notes-Writer.pdf   /careers/
-/s/Job-Description-TNW_OT.pdf               /careers/
-/do-something                               /careers/
-/engage                                     /careers/
-/volunteer                                  /careers/
-/network                                    /careers/
+/s/NT-UST-Editor-Job-Description.pdf        /our-team/#careers
+/s/Bible-Text-Editor-and-Notes-Writer.pdf   /our-team/#careers
+/s/Job-Description-TNW_OT.pdf               /our-team/#careers
+/do-something                               /our-team/#careers
+/engage                                     /our-team/#careers
+/volunteer                                  /our-team/#careers
+/network                                    /our-team/#careers
 /givenow                                    /give/
 /giving                                     /give/
 /dosomething                                /give/
