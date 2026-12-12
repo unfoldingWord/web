@@ -88,15 +88,15 @@ insets:
   slugs: [translationcore-engine-of-a-bible-translation-revolution, translationcore-a-massive-hit-in-myanmar]
 ---
 
-unfoldingWord exists to see the church in every people group and the Bible in every language. The Grand Strategy reintegrates church expansion, theological formation, and Bible translation into a single mission. unfoldingWord catalyzes and equips church networks so they can reach the least reached in their nations, translating the Bible into their own languages as part of [establishing the church](/ccbt/establishing-the-church/).
+unfoldingWord exists to see the church in every people group and the Bible in every language. The [Grand Strategy](/publications/#grand-strategy) reintegrates church expansion, theological formation, and Bible translation into a single mission. unfoldingWord catalyzes and equips church networks so they can reach the least reached in their nations, translating the Bible into their own languages as part of [establishing the church](/ccbt/establishing-the-church/).
 
 ## The context
 
 Throughout the 20th century, Christian mission specialized. Whole sectors devoted themselves to evangelism alone, medical outreach alone, Bible translation alone, or church planting alone. The result: many specialists working on individual pieces, few focusing on the whole system.
 
-That specialization created an opportunity. Church-expanding movements are now reaching the least reached, and young churches of new disciples want to grow in obedience to Jesus. They need theological formation that does not pull them out of their context. They also need Bible translation integrated into that formation, because many of these churches speak languages that do not yet have Scripture.
+That specialization created an opportunity. Church-expanding movements are now reaching the least reached, and young churches of new disciples want to grow in obedience to Jesus. They need [theological formation](/ccbt/glossary/#theological-formation) that does not pull them out of their context. They also need Bible translation integrated into that formation, because many of these churches speak languages that do not yet have Scripture.
 
-The face of the global church has changed. If we were to pick a face that represents the global church today, it would not be from a Western culture. Strong churches now exist in nearly every country to which missionaries went, and the proximate church lives next to the people groups that remain unreached. The proximate church bridges the gap to the least reached.
+The face of the [global church](/ccbt/glossary/#global-church) has changed. If we were to pick a face that represents the global church today, it would not be from a Western culture. Strong churches now exist in nearly every country to which missionaries went, and the proximate church lives next to the people groups that remain unreached. The proximate church bridges the gap to the least reached.
 
 ## The missiology
 
@@ -130,7 +130,7 @@ unfoldingWord operates as a catalyst, not seeking a large footprint. The 2030 st
 
 Five key results frame the answer:
 
-**Strategic language resourcing.** The Bible Aquifer, an open platform for collating and sharing unrestricted biblical content, is stocked in all strategic languages and used by the global church in over 100 countries. Alongside illumiNations alliance partners and other organizations, unfoldingWord works to complete resource sets that give the church unrestricted access to Bible translation source and training materials.
+**Strategic language resourcing.** The Bible Aquifer, an open platform for collating and sharing unrestricted biblical content, is stocked in all [strategic languages](/innovation/#strategic-languages) and used by the global church in over 100 countries. Alongside illumiNations alliance partners and other organizations, unfoldingWord works to complete resource sets that give the church unrestricted access to Bible translation source and training materials.
 
 **First principles training.** A first-principles approach to training adapts to any cultural or linguistic context. Trainers build community, connecting networks grounded in the same foundational principles, then back off and coach as needed. Every training event is identical in the principles taught and different in their application.
 
@@ -142,13 +142,13 @@ Five key results frame the answer:
 
 ## Where the least reached begin
 
-Though the aim is the translation of the Bible, new translation teams often start with unfoldingWord Open Bible Stories (OBS). OBS provides the metanarrative of Scripture and serves as both an evangelism and early discipleship resource. Starting there gives new translators a safe way to learn basic principles and process.
+Though the aim is the translation of the Bible, new translation teams often start with [unfoldingWord Open Bible Stories (OBS)](/obs/). OBS provides the metanarrative of Scripture and serves as both an evangelism and early discipleship resource. Starting there gives new translators a safe way to learn basic principles and process.
 
 As teams translate OBS, they work through a five-fold process: interpretation, dialogue, translation, proclamation, and teaching. Once OBS is completed, teams use the same process as they translate Scripture, often beginning with formational passages chosen by individual church networks. When they are ready, they move into full Bible translation on a book-by-book basis. By that point, they have already translated significant portions of Scripture while learning the fundamental translation and exegetical principles. The church produces a translation it can stand by because it has been formed through the process. That translation is [trustworthy and trusted](/ccbt/trustworthy-and-trusted/).
 
 ## How churches translate
 
-Church networks can follow the practical sequence described in [how churches translate](/ccbt/how-churches-translate/). Leaders pray, set a goal, form a committee, and translate with the aim of a text that is clear, natural, accurate, and church-approved. Training in translationAcademy and checking tools such as translationCore support that work. The [FAQ](/ccbt/faq/) addresses common questions about the process.
+Church networks can follow the practical sequence described in [how churches translate](/ccbt/how-churches-translate/). Leaders pray, set a goal, form a committee, and translate with the aim of a text that is clear, natural, accurate, and church-approved. Training in translationAcademy and checking tools such as [translationCore](/translationcore/) support that work. The [FAQ](/ccbt/faq/) addresses common questions about the process.
 
 ## What this page does not cover
 

@@ -47,7 +47,7 @@ insets:
   slugs: [breaching-a-500-year-old-barrier]
 ---
 
-Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
+Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their [theological and spiritual formation](/ccbt/glossary/#theological-formation). The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
 
 ## Definition
 
@@ -61,7 +61,7 @@ Believers translate into their own language as part of formation. They check the
 
 ## CCBT, church-based, and Bible-centric
 
-Church-based is broader than church-centric, and a Bible-centric project can still be church-based. CCBT is a subset of Church-Based Bible Translation (CBBT): the church does the work, and the aim is [establishing the church](/ccbt/establishing-the-church/).
+Church-based is broader than church-centric, and a [Bible-centric](/ccbt/church-centric-vs-bible-centric/) project can still be church-based. CCBT is a subset of [Church-Based Bible Translation (CBBT)](/ccbt/glossary/#church-based-bible-translation): the church does the work, and the aim is [establishing the church](/ccbt/establishing-the-church/).
 
 |  | CCBT | CBBT | BCBT |
 | --- | --- | --- | --- |
@@ -95,9 +95,9 @@ In the church-centric sequence, leaders of the church engage first: they study, 
 
 ## Content, tools, and training
 
-The church translates, checks, and owns the work, and unfoldingWord makes open-licensed biblical content, tools, and training available so church networks can do that work in their own languages as part of establishing the church.
+The church translates, checks, and owns the work, and unfoldingWord makes open-licensed biblical content, tools, and training available so [church networks](/ccbt/glossary/#church-network) can do that work in their own languages as part of establishing the church.
 
-Church networks use Gateway Language resources (including unfoldingWord Literal Text and Simplified Text, translationNotes, and unfoldingWord Open Bible Stories), training in translationAcademy, and checking tools such as translationCore. The [Gateway Languages Strategy](/ccbt/gateway-languages/) addresses two obstacles the church meets: the training, exegetical resources, and tools needed to translate with excellence are available only in English, and licenses on those resources restrict who may use, translate, adapt, and redistribute them. The church retains the freedom to translate and to build further resources through [open-licensed biblical content](/ccbt/open-licensed-biblical-content/). Church networks can follow the practical sequence in [how churches translate](/ccbt/how-churches-translate/).
+Church networks use Gateway Language resources (including unfoldingWord Literal Text and Simplified Text, translationNotes, and [unfoldingWord Open Bible Stories](/obs/)), training in translationAcademy, and checking tools such as [translationCore](/translationcore/). The [Gateway Languages Strategy](/ccbt/gateway-languages/) addresses [two obstacles](/ccbt/glossary/#two-obstacles) the church meets: the training, exegetical resources, and tools needed to translate with excellence are available only in English, and licenses on those resources restrict who may use, translate, adapt, and redistribute them. The church retains the freedom to translate and to build further resources through [open-licensed biblical content](/ccbt/open-licensed-biblical-content/). Church networks can follow the practical sequence in [how churches translate](/ccbt/how-churches-translate/).
 
 ## First the church, then translation
 

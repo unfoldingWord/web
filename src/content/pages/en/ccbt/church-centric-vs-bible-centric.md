@@ -16,7 +16,7 @@ insets:
   slugs: [like-the-man-from-macedonia]
 ---
 
-Bible-Centric Bible Translation (BCBT) produces a quality translation first (Produce → Publish → Engage), led by a translation agency, with life transformation as the intended outcome. Church-Centric Bible Translation (CCBT) begins by forming the lingual church (Engage → Produce → Publish); translation is a means, led by church leaders and done by believers into their own language as part of their formation. A church-based project can still be Bible-centric.
+Bible-Centric Bible Translation (BCBT) produces a quality translation first (Produce → Publish → Engage), led by a translation agency, with life transformation as the intended outcome. [Church-Centric Bible Translation (CCBT)](/ccbt/) begins by forming the lingual church (Engage → Produce → Publish); translation is a means, led by church leaders and done by believers into their own language as part of their formation. A church-based project can still be Bible-centric.
 
 ## Definition
 
@@ -30,7 +30,7 @@ See also [Church-Centric Bible Translation](/ccbt/glossary/#church-centric-bible
 
 See also [Bible-Centric Bible Translation](/ccbt/glossary/#bible-centric-bible-translation).
 
-[Church-Based Bible Translation (CBBT)](/ccbt/glossary/#church-based-bible-translation) is a broader category: the church itself does the translation work. CCBT is a subset of CBBT in which the aim is establishing the church, and translation is a means. The church can still run a Bible-centric project, producing a quality Bible first and leaving theological formation for later. Practitioners of the wider church-based movement also gather at churchbased.bible. This hub defines the church-centric paradigm.
+[Church-Based Bible Translation (CBBT)](/ccbt/glossary/#church-based-bible-translation) is a broader category: the church itself does the translation work. CCBT is a subset of CBBT in which the aim is establishing the church, and translation is a means. The church can still run a Bible-centric project, producing a quality Bible first and leaving [theological formation](/ccbt/glossary/#theological-formation) for later. Practitioners of the wider church-based movement also gather at [churchbased.bible](https://churchbased.bible/). This hub defines the church-centric paradigm.
 
 > established church: a church that is firmly rooted and grounded in sound doctrine (orthodoxy; cf. Eph. 4:11–16; Col. 2:5–7; 1 Cor. 15:58) and is characterized by faithful living (orthopraxy; cf. Eph. 4:1; Col. 1:10; 1 Thess. 2:12). Not synonymous with a “planted” church. Not the classic three-self rubric (self-supporting, self-propagating, self-governing), which addresses independence, not doctrinal integrity.
 

@@ -28,7 +28,7 @@ Tim Jore, *[The Equipping Servants of the Early Church](/publications/#equipping
 
 The New Testament church is a multiplying familial network. Local elders shepherd churches in a place, and translocal servants move among those churches so the family stays connected, established in the faith, and able to grow.
 
-[Church-Centric Bible Translation](/ccbt/) follows that same shape, aiming at [establishing the church](/ccbt/establishing-the-church/) in sound doctrine with Bible translation as a means. The [lingual church](/ccbt/glossary/#lingual-church) still needs people who can train, resource, and encourage it for translation and theological formation. If those people take the work away, the church does not grow in capacity. Without someone to equip, the church lacks training, tools, and open resources it can use. Equipping servants build up the church so believers do the work of ministry themselves.
+[Church-Centric Bible Translation](/ccbt/) follows that same shape, aiming at [establishing the church](/ccbt/establishing-the-church/) in sound doctrine with Bible translation as a means. The [lingual church](/ccbt/glossary/#lingual-church) still needs people who can train, resource, and encourage it for translation and [theological formation](/ccbt/glossary/#theological-formation). If those people take the work away, the church does not grow in capacity. Without someone to equip, the church lacks training, tools, and open resources it can use. Equipping servants build up the church so believers do the work of ministry themselves.
 
 ## How it works
 
