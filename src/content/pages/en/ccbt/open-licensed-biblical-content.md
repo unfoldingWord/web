@@ -29,7 +29,7 @@ Churches that take up [Church-Centric Bible Translation](/ccbt/) meet [two obsta
 1. Language: the training, exegetical resources, and tools needed to translate with excellence are available only in English.
 2. Legal: licenses on those resources restrict who may use, translate, adapt, and redistribute them.
 
-Source: Tim Jore, The Gateway Languages Strategy (2017), §1.
+Source: Tim Jore, *[The Gateway Languages Strategy](/publications/#TGLS)* (2017), §1.
 
 A [Christian Commons](/ccbt/glossary/#christian-commons) is unrestricted biblical resources the church can legally translate, adapt, build on, revise, redistribute, and use, without hindrance.
 
@@ -49,7 +49,7 @@ Owners who keep a tighter license are within their legal rights, but a license w
 
 ## How it works
 
-Letting Go (2019) describes four models for meeting the church’s need for biblical content:
+*[Letting Go](/publications/#letting-go)* (2019) describes four models for meeting the church’s need for biblical content:
 
 | Model | What it is | What it costs the church |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Many publishers keep tighter licenses because they fear distortion: that someone
 
 ## Further reading
 
-- Tim Jore, [Letting Go](/publications/) (2019)
-- Tim Jore, [The Christian Commons](/publications/)
+- Tim Jore, *[Letting Go](/publications/#letting-go)* (2019)
+- Tim Jore, *[The Christian Commons](/publications/#christian-commons)*
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

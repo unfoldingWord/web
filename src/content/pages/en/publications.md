@@ -25,12 +25,12 @@ sections:
       Download [Living and Active](/wp-content/uploads/2025/09/2025-08-Living-and-Active-v1.pdf) by Jennifer Holloran, David Reeves, Sam Harrell, Tim Jore.
 
       **The People of God and the Word of God in the 3rd Millennium**: Bible societies and translation organizations were established by the church to steward the Bible on its behalf and have largely succeeded in increasing access to Scripture across languages. As the church has expanded globally and taken on more responsibility for its own translation needs, the model of external stewardship is being reconsidered. Rather than diminishing their relevance, this shift calls for these organizations to focus on equipping the church for deeper Scripture engagement. Such engagement leads to transformation, which in turn fuels greater demand for translation and access. By exploring new ministry models and embracing global collaboration, these organizations are positioned to serve the church in even more impactful ways in the years ahead.
-  - title: The Equipping Servants of the Early Church
+  - title: '<span id="equipping-servants"></span>The Equipping Servants of the Early Church'
     description: |-
       Download [The Equipping Servants of the Early Church](/wp-content/uploads/2025/12/2025-The-Equipping-Servants-of-the-Early-Church.pdf) by Tim Jore.
 
       The New Testament portrays the early church as a complex network that functioned as an extended family and was capable of rapid multiplication. In this model, pluralities of elders shepherd local networks of house churches which are, in turn, connected by the translocal ministry of influential leaders who moved between churches to strengthen, encourage, and equip believers for the work of ministry. Several of these leaders are referred to in the New Testament as “servants” (*diakonoi*) and are depicted in service to multiple localities of churches. These “equipping servants” serve interdependently with elders, ensuring the church’s unity, stability, and ability to rapidly multiply disciples. Many ecclesiastical traditions have overlooked this translocal leadership function, partly due to translation choices in most Bible translations that distinguish between an assumed “office of deacon” and the people explicitly referred to as “servants” (or “ministers”). This study addresses this misunderstanding, highlighting the biblical function of the “deacon” (*diakonos*) as a translocal equipping servant. The paper advocates for a return to the original meaning of the term and the restoration of the critically important function of the equipping servants of the church.
-  - title: When the Church Translates the Bible
+  - title: '<span id="when-the-church-translates"></span>When the Church Translates the Bible'
     description: |-
       Download [When the Church Translates the Bible](/wp-content/uploads/2025/05/When-the-Church-Translates-the-Bible-v2.pdf) by Tim Jore.
 
@@ -62,12 +62,12 @@ sections:
       Download *[From Unreached to Established](/wp-content/uploads/2025/02/From_Unreached_to_Established_Church_Cen.pdf)* by Tim Jore.
 
       *From Unreached to Established* describes the current reality regarding Bible translation by contrasting two different paradigms. The dominant paradigm of Bible translation in recent decades has been focused on the delivery of a quality product. The paper argues that this “Bible-centric” paradigm is becoming misaligned with the needs of the rapidly growing global church and is also facing a crisis due to lack of personnel to fill key quality assurance roles. The emerging “church-centric” paradigm integrates Bible translation into the process of establishing strong churches, providing improved scalability and alignment with the global church’s needs. This paradigm is shown to be facing its own crisis, due to lack of accessible resources. The paper concludes by showing how Bible agencies can help resolve this crisis by collaboratively creating these resources and training the trainers of the global church, but that doing so will require a transition from the objectives and metrics of the product-oriented, Bible-centric paradigm to the capacity-building, church-centric paradigm.
-  - title: Letting Go
+  - title: '<span id="letting-go"></span>Letting Go'
     description: |-
       Download *[Letting Go](/wp-content/uploads/2025/02/Letting_Go.pdf)* by Tim Jore.
 
       *Letting Go* describes how the rapid expansion of the global church has created an urgent need for Bible translations and biblical content that lead to sound interpretation of Scripture and formation of faithful theology in every culture and people group. The most effective means of meeting this immense need is by the collaboration of the global church in an interdependent and highly scalable manner. This requires minimizing the legal friction intrinsic to the default “all rights reserved” licensing model, by making the needed content available under open licenses. This paper addresses many of the concerns that are raised by those desiring to open license resources and describes a strategy that equips the global church for freedom.
-  - title: 'Seven Big Rocks of “Church-Centric” Missions'
+  - title: '<span id="seven-big-rocks"></span>Seven Big Rocks of “Church-Centric” Missions'
     description: |-
       Download [Seven Big Rocks of “Church-Centric” Missions](/wp-content/uploads/2024/10/Seven-Big-Rocks-of-Church-Centric-v3.pdf) by David Reeves.
 
@@ -96,7 +96,7 @@ sections:
   textSize: large
   inset: true
   items:
-  - title: The Christian Commons
+  - title: '<span id="christian-commons"></span>The Christian Commons'
     description: |-
       Download the updated second edition (2015) of *The Christian Commons* in [PDF](https://www.dropbox.com/s/q6tz691rej477cx/The%20Christian%20Commons_2.0.2.pdf?dl=1), [EPUB](https://www.dropbox.com/s/clf3zsj7wh4b59f/The-Christian-Commons-2.0.2.epub?dl=1), or [MOBI](https://www.dropbox.com/s/gzd4lpx52s9mxvd/The-Christian-Commons-2.0.2.mobi?dl=1) formats.
 

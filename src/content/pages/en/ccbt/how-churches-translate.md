@@ -30,7 +30,7 @@ In Church-Centric Bible Translation, church leaders who see the need in their la
 
 > Church-Centric Bible Translation (CCBT): a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
 >
-> Tim Jore, From Unreached to Established (2018), Glossary.
+> Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018), Glossary.
 
 That wording is the test for the steps below: the church translates, with believers working in their own language as part of [theological and spiritual formation](/ccbt/glossary/#theological-formation), still checking the draft for clear, natural, accurate wording while the church affirms it.
 
@@ -96,8 +96,8 @@ Nehemiah 8 shows what the church is after. Ezra reads the Law and the Levites ex
 ## Further reading
 
 - unfoldingWord, [Church-Centric Bible Translation: Getting Started](/wp-content/uploads/2024/10/ccbt-getting-started-rev1.pdf)
-- Tim Jore, [From Unreached to Established](/publications/#U2E) (2018)
-- Tim Jore, [Trustworthy and Trusted](/publications/#TRTR) (2017)
-- Tim Jore, [The Gateway Languages Strategy](/publications/#TGLS) (2017)
+- Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
+- Tim Jore, *[Trustworthy and Trusted](/publications/#TRTR)* (2017)
+- Tim Jore, *[The Gateway Languages Strategy](/publications/#TGLS)* (2017)
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

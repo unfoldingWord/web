@@ -22,7 +22,7 @@ An equipping servant is a proposed term for the New Testament diakonos function:
 
 > equipping servant: a proposed term for the New Testament diakonos function: translocal servants who move between churches to strengthen, encourage, and equip believers for the work of ministry, interdependent with local elders. Not the later “office of deacon” as a local board. People named diakonos in the NT include Epaphras, Tychicus, Timothy, Phoebe, Apollos, and Paul.
 
-Tim Jore, The Equipping Servants of the Early Church (2025). See also [equipping servant](/ccbt/glossary/#equipping-servant).
+Tim Jore, *[The Equipping Servants of the Early Church](/publications/#equipping-servants)* (2025). See also [equipping servant](/ccbt/glossary/#equipping-servant).
 
 ## Why it matters for the church
 
@@ -65,6 +65,6 @@ Paul also names a field of influence: he will not boast beyond the limits God as
 
 ## Further reading
 
-- Tim Jore, [The Equipping Servants of the Early Church](/publications/) (2025).
+- Tim Jore, *[The Equipping Servants of the Early Church](/publications/#equipping-servants)* (2025).
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

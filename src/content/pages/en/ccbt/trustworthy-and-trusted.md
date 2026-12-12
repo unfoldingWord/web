@@ -24,7 +24,7 @@ A translation of the Bible must be both trustworthy and trusted. Trustworthy is 
 
 ## Definition
 
-Trustworthy and Trusted (2017) distinguishes trustworthy from trusted.
+*[Trustworthy and Trusted](/publications/#TRTR)* (2017) distinguishes trustworthy from trusted.
 
 A [trustworthy translation](/ccbt/glossary/#trustworthy-translation) is:
 
@@ -82,7 +82,7 @@ No process or tool removes the need for the church’s judgment. Checkers can su
 
 ## Further reading
 
-- Tim Jore, [Trustworthy and Trusted](/publications/#TRTR) (2017)
-- Tim Jore, [When the Church Translates the Bible](/publications/) (2025)
+- Tim Jore, *[Trustworthy and Trusted](/publications/#TRTR)* (2017)
+- Tim Jore, *[When the Church Translates the Bible](/publications/#when-the-church-translates)* (2025)
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

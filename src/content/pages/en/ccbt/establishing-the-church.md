@@ -20,7 +20,7 @@ An established church is firmly rooted and grounded in sound doctrine and charac
 
 ## Definitions
 
-A few key definitions before we go any further, each of these is from Tim Jore, From Unreached to Established (2018):
+A few key definitions before we go any further, each of these is from Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018):
 
 > established church: a church that is firmly rooted and grounded in sound doctrine (orthodoxy; cf. Eph. 4:11–16; Col. 2:5–7; 1 Cor. 15:58) and is characterized by faithful living (orthopraxy; cf. Eph. 4:1; Col. 1:10; 1 Thess. 2:12). Not synonymous with a “planted” church. Not the classic three-self rubric (self-supporting, self-propagating, self-governing), which addresses independence, not doctrinal integrity.
 
@@ -80,7 +80,7 @@ Jesus sent the church to make disciples of all nations, baptizing them and teach
 
 ## Further reading
 
-- Tim Jore, [From Unreached to Established](/publications/#U2E) (2018)
-- David Reeves, [Seven Big Rocks of “Church-Centric” Missions](/publications/)
+- Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
+- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)*
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

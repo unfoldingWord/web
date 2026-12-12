@@ -88,6 +88,9 @@ sections:
       - title: Church-Centric Bible Translation
         description: A paradigm of Bible translation focused on establishing the lingual church, with translation led by church leaders as a means to that end.
         href: /ccbt/
+      - title: Publications
+        description: Papers, books and other publications from unfoldingWord on Church-Centric Bible Translation, open licensing, the Gateway Languages Strategy and more.
+        href: /publications/
   - type: cta
     variant: split
     title: You can help equip global church leaders with scalable strategies to reach the least reached and fulfill the Great Commission
