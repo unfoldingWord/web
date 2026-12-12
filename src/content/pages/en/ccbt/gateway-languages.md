@@ -20,7 +20,7 @@ insets:
   slugs: [the-power-of-strategic-language-resources]
 ---
 
-The Gateway Languages Strategy equips the global church with open-licensed content, tools, and training in about 50 Languages of Wider Communication that cover the church through multilingualism. A majority language is a Gateway Language only when the church needs it as a Language of Wider Communication. Churches bilingual in a gateway language then translate into their own languages. The strategy answers two obstacles: resources available only in English, and licenses that restrict who may use, translate, adapt, or redistribute them.
+The Gateway Languages Strategy equips the global church with [open-licensed](/ccbt/open-licensed-biblical-content/) content, tools, and training in about 50 Languages of Wider Communication that cover the church through multilingualism. A majority language is a Gateway Language only when the church needs it as a Language of Wider Communication. Churches bilingual in a gateway language then translate into their own languages. The strategy answers two obstacles: resources available only in English, and licenses that restrict who may use, translate, adapt, or redistribute them.
 
 > The Gateway Languages Strategy: equip the global church with the content, tools, and training needed for Bible translation and for creating theologically sound biblical resources, by providing them under open licenses and collaborating with church networks to translate them into the ~50 Languages of Wider Communication that cover the global church through multilingualism.
 
@@ -58,7 +58,7 @@ A majority language is a [gateway language](/ccbt/glossary/#gateway-languages) o
 The work has three movements:
 
 1. Release content, tools, and training under an [open license](/ccbt/open-licensed-biblical-content/) that lets the church use, translate, adapt, and redistribute them.
-2. Collaborate with church networks to translate those resources into the Gateway Languages.
+2. Collaborate with [church networks](/ccbt/glossary/#church-network) to translate those resources into the Gateway Languages.
 3. The church that is bilingual in a Gateway Language uses the resources and translates from the GL into its own other language.
 
 unfoldingWord helps with the first two movements by making open content and tools available in Gateway Languages. The church that is bilingual in a Gateway Language translates, checks, and owns the other-language work; unfoldingWord does not do that translation. See [how churches translate](/ccbt/how-churches-translate/) for the practical sequence.

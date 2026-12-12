@@ -20,7 +20,7 @@ insets:
   slugs: [imagine-you-are-ordering-a-new-internet-connection]
 ---
 
-A translation of the Bible must be both trustworthy and trusted. Trustworthy is the objective reality of a translation that faithfully and clearly communicates the meaning of the original languages as it was communicated to the original hearers. Trusted is the lingual church’s perception of that trustworthiness, shown by their reliance on it for faith and good doctrine. If they come apart, the church leaves a text unused or relies on an unfaithful one, and checking is the church’s work.
+A translation of the Bible must be both trustworthy and trusted. Trustworthy is the objective reality of a translation that faithfully and clearly communicates the meaning of the original languages as it was communicated to the original hearers. Trusted is the [lingual church](/ccbt/glossary/#lingual-church)’s perception of that trustworthiness, shown by their reliance on it for faith and good doctrine. If they come apart, the church leaves a text unused or relies on an unfaithful one, and checking is the church’s work.
 
 ## Definition
 
@@ -59,7 +59,7 @@ The work has two milestones. Text complete means translated text exists for a po
 
 Translators publish their best work, then revise it as the church’s capacity grows. Translators who accelerate past the church’s capacity to affirm trustworthiness leave the church unable to check the text. [Bible-centric work](/ccbt/church-centric-vs-bible-centric/) measures progress by how fast teams produce and publish a quality Bible. Church-centric work asks whether the lingual church can produce a trustworthy Bible and other theological resources, and keep them. If translators deliver a draft faster than the church can check it, they do not establish the church. The church leaves the draft unused, or trusts it too soon.
 
-The lingual church grows the ability to check through formation (sound doctrine, handling Scripture, judgment with other believers) and through tools that help compare a draft with the original languages. translationCore is one tool unfoldingWord makes for that checking, and no tool replaces the church’s judgment.
+The lingual church grows the ability to check through formation (sound doctrine, handling Scripture, judgment with other believers) and through tools that help compare a draft with the original languages. [translationCore](/translationcore/) is one tool unfoldingWord makes for that checking, and no tool replaces the church’s judgment.
 
 ## Scripture
 
