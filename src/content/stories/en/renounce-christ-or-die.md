@@ -22,4 +22,4 @@ They attempted to isolate her and warned her to renounce Christ, or they would d
 
 But Amona has more than one brother. Her step-brother is Ibrahim Abdalla. He’s a missionary with our Sudanese ministry partner, Greater Reach Alliance (GRA). Thankfully, Ibrahim managed to get her on a flight out of Ajoung Thok. GRA has admitted her to their six-month discipleship training and has taken responsibility for her well-being. They are now trusting God to provide support for her education and living costs.
 
-Like an acorn waiting for its day to sprout into a mighty oak, God’s Word in the right place at the right time has life-changing power. As you partner with unfoldingWord, you are empowering ministry partners like GRA to plant gospel acorns throughout Sudan, South Sudan, and surrounding countries.
+Like an acorn waiting for its day to sprout into a mighty oak, God’s Word in the right place at the right time has life-changing power. As you partner with unfoldingWord, you are empowering ministry partners like GRA to plant gospel acorns throughout [Sudan](/wbwn/sudan/), South Sudan, and surrounding countries.
