@@ -429,7 +429,31 @@
 /about/statement-of-faith                   /statement-of-faith/
 /about/leadership                           /leadership/
 /about/financial-information                /financial-information/
-/about/staff                                /give/
-# The Support Staff giving page was retired in December 2026.
-/give/staff                                 /give/
-/staff                                      /give/
+/about/staff                                /our-team/
+# The Support Staff giving page was retired in December 2026. Its people and
+# the invitation to partner with them through monthly giving are on Our Team.
+/give/staff                                 /our-team/
+/staff                                      /our-team/
+
+# --- Audit of 2026-12-12: the live site's sitemaps and WordPress REST API ---
+# Every published page, post, story, prayer request and Sweet Publishing book
+# already had a rule or a page; these are the addresses that still 404ed.
+# Testimonials (Jetpack "testimonial" post type, in the live sitemap). Their
+# quotes are the home page's "Voices from the field"; Birhan's is told in full
+# in his story.
+/testimonial                                /
+/testimonial/page/2                         /
+/testimonial/9771                           /
+/testimonial/amos-from-south-asia           /
+/testimonial/bobby-gruenewald-founder-ceo-youversion /
+/testimonial/charles-from-benin             /
+/testimonial/geof-morin-biblica             /
+/testimonial/john-chesnut-wycliffe-bible-translators /
+/testimonial/mart-green-founder-ceo-every-tribe-every-nation /
+/testimonial/pastor-tommy-lengkong          /
+/testimonial/roy-peterson-former-president-american-bible-society /
+/testimonial/siroos-torabi-transform-iran   /
+/testimonial/translationcore-is-amazing-software /
+/testimonial/birhan-from-islands-asia       /stories/the-crisis-in-islands-asia-bible-translation/
+# Rank Math's office-location file (local-sitemap.xml); the address is on Contact.
+/locations.kml                              /contact/
