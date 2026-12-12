@@ -1,7 +1,7 @@
 ---
-title: 'Give Now: Strategic Language Resources'
+title: 'Give Now: Servant.Bible'
 description: >-
-  Give to Strategic Language Resources, including English Book Packages, FoundationsBT, Modern Standard Arabic, Hindi and Nepali, so translators can ensure accuracy.
+  Give to Servant.Bible, including the Greek New Testament, English Book Packages, FoundationsBT, Modern Standard Arabic, Hindi and Nepali, so translators can ensure accuracy.
 template: giving
 schemaType: DonatePage
 ogImage: give/slr-hero.jpg
@@ -9,10 +9,11 @@ redirectFrom: [/giveslr/]
 sections:
   - type: giving
     variant: landing
-    title: 'Support *Strategic Language Resources*'
+    title: 'Support *Servant.Bible*'
     body: |-
       Including
 
+      - Greek New Testament
       - English Book Packages
       - Foundations of Bible Translation (FoundationsBT)
       - Modern Standard Arabic (MSA)

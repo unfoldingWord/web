@@ -47,7 +47,7 @@ sections:
         figure: '130'
         figureTone: inspire
         title: language groups now served by Birhan’s ministry, representing over 60 million people
-        body: 'His ministry uses Strategic Language Resources: translated once into a national language, then used to translate into every minority language.'
+        body: 'His ministry uses Servant.Bible resources: translated once into a national language, then used to translate into every minority language.'
         image: stories/the-lost-sheep-of-islands-asia.jpg
         imageAlt: A small wooden boat crosses calm sea at dusk, with a cloud-capped volcanic island on the horizon
         imagePosition: 62% 55%

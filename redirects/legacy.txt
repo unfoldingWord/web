@@ -23,6 +23,8 @@
 /donate                     /give/
 /tc                         /translationcore/
 /resources                  /innovation/
+/strategic-language-resources /innovation/#servant-bible
+/servant-bible              /innovation/#servant-bible
 /established                /publications/#U2E
 /trustworthy                /publications/#TRTR
 /gateway                    /publications/#TGLS
