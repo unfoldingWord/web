@@ -16,7 +16,7 @@ sections:
     image: what-we-do/couple-viewing-tablet.jpg
     imageAlt: Two people in colorful patterned African shirts looking at a tablet together, one pointing at the screen
     actions:
-      - { label: Give to Innovation, href: '#give', style: give }
+      - { label: Give to Innovation, href: /give/, style: give }
       - { label: See the tools, href: '#tools', style: secondary }
 
   - type: portfolioNav
@@ -60,8 +60,6 @@ sections:
     title: Servant.Bible
     intro: |-
       Servant.Bible is the program that holds unfoldingWord’s open-license Bible translation resources, from the Greek New Testament to Open Bible Stories. Together they are the most comprehensive, user-friendly, high-quality open-license Bible translation resources available for the church.
-    actions:
-      - { label: Give to Servant.Bible, href: /give/slr/, style: give }
     parts:
       - id: greek-new-testament
         title: Greek New Testament
@@ -72,8 +70,6 @@ sections:
           In a seminary in the U.S., a professor teaches from a $60 Greek New Testament. In rural Asia, a translator has no access to it at all. Existing critical editions are expensive and not open-licensed, choking development of new translations.
 
           This Greek New Testament is a world-class, openly licensed edition, designed to serve the global Church for generations to come. Your gift can help complete the final reviews of the remaining books, build the digital tools and apps to distribute it globally, and create a typesetting pipeline to produce print-ready Scripture.
-        actions:
-          - { label: Give to the Greek New Testament, href: /give/gnt/, style: give }
       - id: book-packages
         title: English Book Packages
         summary: Everything needed to translate one book of the Bible with excellence.
@@ -117,6 +113,5 @@ sections:
     image: what-we-do/men-studying-together.jpg
     imageAlt: Men sitting side by side on a bench, reading open Bibles together
     actions:
-      - { label: Give to Servant.Bible, href: /give/slr/, style: give, formId: c04ef3fd-ae59-4af4-931e-9d0c94672e8e }
-      - { label: Give to Tools and Technology, href: /give/tech/, style: give }
+      - { label: Give to Innovation, href: /give/, style: give }
 ---

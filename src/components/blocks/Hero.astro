@@ -135,7 +135,8 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
         <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-[22px]">
           {crumbs && <Breadcrumbs items={crumbs} locale={locale} />}
           {pfName && <div><span class:list={['pf-chip', pfClass]}>{pfName}</span></div>}
-          <h1 class="text-[clamp(36px,4.4vw,62px)] leading-[1.04]" set:html={mdInline(title, locale)} />
+          {block.logo && <Picture path={block.logo} alt={block.logoAlt ?? ''} eager sizes="64px" widths={[64, 128]} bare class="size-14 object-contain sm:size-16" />}
+          <h1 class="min-w-0 text-[clamp(36px,4.4vw,62px)] leading-[1.04] [overflow-wrap:break-word]" set:html={mdInline(title, locale)} />
           {leads.map((p) => <p class="lead max-w-[540px]" set:html={mdInline(p, locale)} />)}
           {block.chips && block.chips.length > 0 && (
             <ul class="flex flex-wrap gap-2">
@@ -146,9 +147,15 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
         </div>
         {image && (
           <div class="relative min-w-0 flex-[1_1_520px]">
-            <div class="relative h-[320px] overflow-hidden rounded-media md:h-[520px]">
-              <Picture path={image} alt={imageAlt ?? ''} eager fill sizes="(min-width: 65rem) 50vw, 100vw" class:list={['absolute inset-0', objectPos]} />
-            </div>
+            {block.imageFit === 'whole' ? (
+              <div class="overflow-hidden rounded-media border border-line bg-white shadow-[var(--shadow-card)]">
+                <Picture path={image} alt={imageAlt ?? ''} eager sizes="(min-width: 65rem) 50vw, 100vw" class="block h-auto w-full" />
+              </div>
+            ) : (
+              <div class="relative h-[320px] overflow-hidden rounded-media md:h-[520px]">
+                <Picture path={image} alt={imageAlt ?? ''} eager fill sizes="(min-width: 65rem) 50vw, 100vw" class:list={['absolute inset-0', objectPos]} />
+              </div>
+            )}
             {block.quote && (
               <figure class="absolute inset-x-5 bottom-5 rounded-small bg-white px-5 py-4">
                 <blockquote class="font-serif text-[19px] leading-[1.35] text-ocean" set:html={mdInline(block.quote.text, locale)} />

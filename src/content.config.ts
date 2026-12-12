@@ -89,6 +89,12 @@ const hero = z.object({
   angles: z.boolean().optional(),
   // A person's words on a white card over the photo (product, give).
   quote: z.object({ text: z.string(), name: z.string().optional(), place: z.string().optional() }).optional(),
+  // split: `whole` shows the whole image at its own shape instead of
+  // cropping it to the frame (a wide product screenshot: bt-servant).
+  imageFit: z.enum(['cover', 'whole']).optional(),
+  // split: the program's own logo above the title (translationCore, BT Servant).
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
   // Small outline chips under the lead ("Open-source", "Works offline").
   chips: z.array(z.string()).optional(),
   actions: z.array(action).default([]),
@@ -108,7 +114,7 @@ const hero = z.object({
   // Virtuous's own "Donate Now" button, which opens the form in a modal, as
   // production does. The `actions` stay as the fallback until it loads.
   donateFormId: z.string().optional(),
-}).refine(hasImageAlt, missingAlt);
+}).refine(hasImageAlt, missingAlt).refine((h) => !h.logo || Boolean(h.logoAlt?.trim()), { message: 'A logo needs logoAlt text', path: ['logoAlt'] });
 
 const prose = z.object({
   type: z.literal('prose'),
@@ -788,6 +794,30 @@ const program = z.object({
   parts: z.array(programPart).min(2),
 });
 
+// Where to get or use a program (translationCore, BT Servant, Open Bible
+// Stories): one destination set large as a link card, and up to three
+// quieter paths as rows under it. See docs/content-guide.md, "getStarted".
+const getStartedPath = z.object({
+  title: z.string(),
+  body: z.string().optional(),
+  href,
+  // The button text on the card, the link text on a row ("Read Open Bible Stories").
+  label: z.string(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((p) => !p.logo || Boolean(p.logoAlt?.trim()), { message: 'A logo needs logoAlt text', path: ['logoAlt'] });
+const getStarted = z.object({
+  type: z.literal('getStarted'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('mist'),
+  primary: getStartedPath,
+  more: z.array(getStartedPath).max(3).optional(),
+});
+
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
@@ -800,6 +830,7 @@ export const block = z.discriminatedUnion('type', [
   accountability, reportArchive,
   topicPath,
   program,
+  getStarted,
 ]);
 export type Block = z.infer<typeof block>;
 

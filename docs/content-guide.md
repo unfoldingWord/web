@@ -129,7 +129,9 @@ Foundations BT, Open Bible Stories) and Tools & Technology are part of Innovatio
 In a dark hero's title, `*text*` shows in Kindle and `**text**` in white (key phrases, Ocean
 grounds only). `angles: true` lays the brand's angled color layers over the photo: use it only on
 photos where no face sits under the lower-left of the image. `lines` and `subtitle` show as
-lead text; `uppercase` and `divider` are no longer used.
+lead text; `uppercase` and `divider` are no longer used. A `split` hero can carry the program's
+own logo above the title: `logo: logos/translationcore.png` with `logoAlt` (translationCore, BT
+Servant), and `imageFit: whole` shows a wide product screenshot whole instead of cropping it.
 
 A page with no hero gets a banner with its `title`; `bannerImage`/`bannerImageAlt` set its photo.
 
@@ -610,8 +612,6 @@ marks the part in view. Each part is a title, a photo or `video` (same fields as
   id: servant-bible
   title: Servant.Bible
   intro: Servant.Bible is the program that holds …
-  actions:
-    - { label: Give to Servant.Bible, href: /give/slr/, style: give }
   parts:
     - id: greek-new-testament
       title: Greek New Testament
@@ -619,9 +619,47 @@ marks the part in view. Each part is a title, a photo or `video` (same fields as
       image: what-we-do/man-reading-book.jpg
       imageAlt: …
       body: …
-      actions:
-        - { label: Give to the Greek New Testament, href: /give/gnt/, style: give }
 ```
+Innovation is given to as one fund: its program and parts carry no Give buttons of their own;
+the page's hero and closing call to action say "Give to Innovation" (see "Giving on Innovation
+pages" below).
+
+### getStarted — where to get or use a program (translationCore, BT Servant, OBS)
+`title`, `intro` (Markdown), `id`, `background` (`mist`, the default, or `white`), `primary` and
+up to three `more`. Each path is `{title, body, href, label, image, imageAlt, logo, logoAlt}`.
+`primary` is the one destination, set large as a single link card: its photo or screenshot
+beside its name, a line, and a button with `label`; an outside address also shows its domain
+(openbiblestories.org) so the reader knows they are leaving the site. `more` are quieter paths
+as rows under it (no photos). Use it for the program's own site or app, not for giving.
+
+```yaml
+- type: getStarted
+  title: How will you use Open Bible Stories?
+  intro: Open Bible Stories is being used effectively with everyone from …
+  primary:
+    title: openbiblestories.org
+    body: Read it online, download a copy, …
+    href: 'https://www.openbiblestories.org'
+    label: Read Open Bible Stories
+    image: obs/obs-website.jpg
+    imageAlt: …
+  more:
+    - title: Make something new with the illustrations
+      body: …
+      href: /sweet-publishing/
+      label: Browse the illustrations
+```
+
+### Giving on Innovation pages
+Innovation (the Innovation page, translationCore, BT Servant, Open Bible Stories) offers one
+choice: **Give to Innovation**. A Give button on these pages links to `/give/` with
+`style: give` and opens the Innovation pop-up (`giveHref` in `src/lib/portfolios.ts`). Virtuous
+has no Innovation form yet, so the pop-up shows the sample form, whose Continue goes to `/give/`.
+When the editor has the Innovation form id: add `src/content/pages/en/give/innovation.md` (a
+giving page with that `formId`), set the portfolio's `giveHref: /give/innovation/` and
+`formPage: give/innovation`, and change these pages' Give buttons to `/give/innovation/`. The
+program campaign pages (`/give/slr/`, `/give/tech/`, `/give/gnt/`, `/give/bt/`) stay as they are
+but are not linked from Innovation pages.
 
 ## Guide pages (Church-Centric Bible Translation)
 
