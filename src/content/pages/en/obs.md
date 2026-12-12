@@ -1,51 +1,82 @@
 ---
 title: Open Bible Stories (OBS)
 description: >-
-  Open Bible Stories is fifty illustrated stories from Genesis to Revelation. Download the free
-  Sweet Publishing Bible illustrations used to illustrate them.
-ogImage: obs/man-reading-obs.jpg
+  Open Bible Stories: 50 key stories of the Bible, from Creation to Revelation, for evangelism and
+  discipleship in text, audio and video, in any language, for free.
+portfolio: innovation
+# OBS is one of the Servant.Bible resources (see the Innovation page): gifts
+# on this page go to Servant.Bible, through the pop-up form of its giving page.
+giveDialog: { page: give/slr, title: Give to Servant.Bible }
+ogImage: obs/children-kenya.jpg
+redirectFrom: [/open-bible-stories/]
 sections:
   - type: hero
-    variant: banner
+    variant: split
     title: Open Bible Stories
-    subtitle: '**Bible Illustrations from Sweet Publishing**'
-    image: obs/man-reading-obs.jpg
-    imageAlt: A man in glasses and a floral shirt reads an illustrated printed copy of Open Bible Stories at a table beside a window
+    lead: '50 key stories of the Bible, from Creation to Revelation, for evangelism & discipleship, in text, audio, and video, on any mobile device, in any language, for free.'
+    chips: [Text, Audio, Video, Open-licensed]
+    image: obs/children-kenya.jpg
+    imageAlt: A group of smiling Samburu children in colorful wraps and beaded necklaces sit together on a log in rural Kenya
+    actions:
+      - { label: Read Open Bible Stories, href: 'https://www.openbiblestories.org', style: primary }
+      - { label: Give to Servant.Bible, href: /give/slr/, style: give }
+
   - type: split
+    id: about
+    title: Have you ever wanted to tell others the story of the Bible simply, accurately, and for free?
     body: |-
+      Imagine having a resource that makes it easy to explain the story of the Bible to family members, unsaved neighbors, Sunday school students, or even unreached people groups on the other side of the world. Wouldn’t it be helpful if you had an easy-to-understand, visual overview of the Bible that you could give to anyone, for free, and without restrictions?
+
       Our first open-licensed resource was Open Bible Stories (OBS). OBS is fifty carefully crafted, illustrated stories covering Genesis to Revelation. Designed as a disciple-making tool and translation primer, it touches lives around the world every day.
+    video: { provider: vimeo, id: '1232213477', hash: 10bf4c03bf, title: Open Bible Stories, poster: obs/man-reading-obs.jpg }
 
-      unfoldingWord uses the Sweet Publishing Images linked below to illustrate the fifty stories of Open Bible Stories.
-
-      Like all open-license unfoldingWord materials, you can use the images to illustrate your own discipleship materials. Just be sure to follow the terms of use listed below.
-    image: obs/obs-book.jpg
-    imageAlt: A man walking on a grassy path carries a dark blue printed copy of Open Bible Stories from unfoldingWord
-  - type: video
-    title: Open Bible Stories
-    heading: ''
-    background: ocean
-    provider: vimeo
-    id: '1232213477'
-    hash: 10bf4c03bf
-  - type: prose
-    background: mist
+  - type: split
+    title: A powerful Biblical tool you can share
     body: |-
-      **Terms of Use for these Illustrations:** The free Bible illustrations listed below are © [Sweet Publishing](https://sweetpublishing.com/) and are made available under the terms of the [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/) license. This means you are free to redistribute, adapt, and use these illustrations in your own work, provided that you
+      We think that explaining essential stories from the Bible should not need to be complicated or expensive. That is why our team of Bible translators, theologians, and Bible teachers created this visual mini-Bible. It is designed to equip people like you with a powerful biblical tool for sharing the Good News of Jesus in your own neighborhood—or around the world.
+    image: obs/children-phone.jpg
+    imageAlt: Five children crowd around a smartphone held by one of them, watching the screen together
+    imagePosition: start
+    background: mist
 
-      1\. Attribute the illustrations to Sweet Publishing with a link, where possible, to [http://sweetpublishing.com](https://sweetpublishing.com/),
+  - type: quote
+    quote: This instrument is inspired! We are sowing seeds in the hearts of Muslims and one day they will burst into life.
+    attribution: Etienne
+    role: Chad
 
-      *and*
+  - type: getStarted
+    id: use
+    title: How will you use Open Bible Stories?
+    intro: |-
+      Open Bible Stories is being used effectively with everyone from children in America to militants in the Middle East, for everything from evangelism to discipleship training.
 
-      2\. Release any derivative works (what you create with them) under the same license.
+      This is *your* resource, helping equip *you* for the work of ministry.
+    primary:
+      title: Open Bible Stories online
+      body: Read it online, download a copy, download and listen to the audio, watch the videos… or try them all!
+      href: 'https://www.openbiblestories.org'
+      label: Read Open Bible Stories
+      image: obs/obs-website.jpg
+      imageAlt: A smartphone showing an Open Bible Stories illustration of Jesus speaking to a crowd, resting on printed Open Bible Stories books with Persian text
+    more:
+      - title: Make something new with the illustrations
+        body: Open Bible Stories is illustrated with Sweet Publishing’s open-licensed Bible illustrations. Like all open-license unfoldingWord materials, you can use the images to illustrate your own discipleship materials.
+        href: /sweet-publishing/
+        label: Browse the illustrations
+      - title: Watch the videos
+        body: The stories as video, on unfoldingWord’s YouTube playlist.
+        href: 'https://www.youtube.com/playlist?list=PLa3_fZSWwn6BA0eElhJ1_xosy6P3nMeIb'
+        label: Open the playlist
 
-      *Please be sure you understand and are willing to abide by the terms of this license before using these illustrations.*
+  - type: storyList
+    title: Open Bible Stories in the field
+    slugs: [when-jeremiah-first-heard-that-his-chadian-church-planting, like-nothing-weve-ever-used, the-market-evangelist]
 
-      You may download a zip file of all the images using one of the links below:
-
-      - [High Quality](https://filedn.com/lD0GfuMvTstXgqaJfpLL87S/sweet_images/SweetPublishingBibleIllustrations.zip) – (4GB zip file)
-      - [Medium quality](https://filedn.com/lD0GfuMvTstXgqaJfpLL87S/sweet_images/SweetPublishingBibleIllustrations-610px.zip) – (440MB zip file)
-
-      The illustrations are organized by book(s) of the Bible, using a numeric code for each book (e.g. 01 is Genesis).
-  - type: sweetBooks
-    title: Illustration Files
+  - type: giveBand
+    title: Help extend the reach of Open Bible Stories
+    body: Open Bible Stories can provide people who do not have Scripture in their heart language the benefit of quickly receiving an overview of the redemption story while they wait for the Bible to be translated. Please help us extend the reach of this effective resource to every language in the world.
+    action: { label: Give to Servant.Bible, href: /give/slr/, style: give }
+    image: obs/obs-book.jpg
+    imagePosition: 85% 66%
+    imageAlt: A man walking across green grass carries a dark blue printed copy of Open Bible Stories from unfoldingWord in one hand
 ---

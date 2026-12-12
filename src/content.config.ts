@@ -89,6 +89,13 @@ const hero = z.object({
   angles: z.boolean().optional(),
   // A person's words on a white card over the photo (product, give).
   quote: z.object({ text: z.string(), name: z.string().optional(), place: z.string().optional() }).optional(),
+  // split: `whole` shows the whole image at its own shape instead of
+  // cropping it to the frame (a wide product screenshot: bt-servant). On
+  // phones it shows a tall crop of the image's right end (the phone chat).
+  imageFit: z.enum(['cover', 'whole']).optional(),
+  // split: the program's own logo above the title (translationCore, BT Servant).
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
   // Small outline chips under the lead ("Open-source", "Works offline").
   chips: z.array(z.string()).optional(),
   actions: z.array(action).default([]),
@@ -111,9 +118,8 @@ const hero = z.object({
   donateFormId: z.string().optional(),
   // project: the program's official logo (e.g. logos/wbwn-horizontal.png)
   // on a white plate above the place name, linking to the program
-  // (`logoHref`). Never type the program's name as a logo.
-  logo: imagePath.optional(),
-  logoAlt: z.string().optional(),
+  // (`logoHref`). Never type the program's name as a logo. (`logo` and
+  // `logoAlt` are declared above, with the split hero's.)
   logoHref: href.optional(),
 }).refine(hasImageAlt, missingAlt).refine((h) => !h.logo || Boolean(h.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
 
@@ -265,6 +271,9 @@ const cta = z.object({
   imageAlt: z.string().optional(),
   // legacy: the band's color
   background: z.enum(['ocean', 'black']).optional(),
+  // kindle/mist: no top padding, so the panel sits under a white section
+  // before it without the two sections' padding stacking
+  flushTop: z.boolean().optional(),
 }).refine(hasImageAlt, missingAlt).refine((c) => c.variant === 'legacy' || c.actions.length > 0, { message: 'A call to action needs at least one button in actions', path: ['actions'] });
 
 const video = z.object({
@@ -610,6 +619,8 @@ const giveBand = z.object({
   // The accountability lines under the button (ECFA, Candid, MinistryWatch).
   // false leaves them out (our-team).
   trust: z.boolean().default(true),
+  // Where the photo is cropped from, as CSS object-position (e.g. '70% 60%').
+  imagePosition: z.string().optional(),
 }).refine(hasImageAlt, missingAlt);
 
 // An invitation to join or get in touch (our-team "Careers"): a heading,
@@ -886,6 +897,29 @@ const projectFamily = z.object({
   pages: z.array(z.string()).min(2),
   background: z.enum(['white', 'mist']).default('white'),
 }).refine((f) => !f.logo || Boolean(f.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
+// Where to get or use a program (translationCore, BT Servant, Open Bible
+// Stories): one destination set large as a link card, and up to three
+// quieter paths as rows under it. See docs/content-guide.md, "getStarted".
+const getStartedPath = z.object({
+  title: z.string(),
+  body: z.string().optional(),
+  href,
+  // The button text on the card, the link text on a row ("Read Open Bible Stories").
+  label: z.string(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((p) => !p.logo || Boolean(p.logoAlt?.trim()), { message: 'A logo needs logoAlt text', path: ['logoAlt'] });
+const getStarted = z.object({
+  type: z.literal('getStarted'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('mist'),
+  primary: getStartedPath,
+  more: z.array(getStartedPath).max(3).optional(),
+});
 
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
@@ -901,6 +935,7 @@ export const block = z.discriminatedUnion('type', [
   program,
   invitation,
   projectBrief, projectFamily,
+  getStarted,
 ]);
 export type Block = z.infer<typeof block>;
 

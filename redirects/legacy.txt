@@ -186,7 +186,7 @@
 /givenow                                    /give/
 /giving                                     /give/
 /dosomething                                /give/
-/blog/bible-stories-open-ministry-doors     /open-bible-stories/
+/blog/bible-stories-open-ministry-doors     /obs/
 /home-page                                  /
 /hopefortheholidays                         /
 /infographicsignup                          /

@@ -26,7 +26,15 @@ export interface Portfolio {
 
 export const PORTFOLIOS: Portfolio[] = [
   { key: 'transformation', navKey: 'transformation', href: '/transformation/', giveHref: '/give/wbwn/', formPage: 'give/wbwn' },
-  { key: 'innovation', navKey: 'innovation', href: '/innovation/', giveHref: '/innovation/#give' },
+  // Innovation is given to as one fund ("Give to Innovation"), not per
+  // program. Virtuous has no Innovation form yet, and no other form may stand
+  // in for it (each existing one is designated to something else). Until the
+  // editor supplies one, the pop-up says online giving is not set up and
+  // sends the donor to Contact Us (giveHref). Then add a give/innovation
+  // giving page with that formId, set giveHref '/give/innovation/' and
+  // formPage 'give/innovation', and point the Give to Innovation buttons in
+  // innovation.md at /give/innovation/.
+  { key: 'innovation', navKey: 'innovation', href: '/innovation/', giveHref: '/contact/' },
   { key: 'catalyzation', navKey: 'catalyzation', href: '/catalyzation/', giveHref: '/give/cc/', formPage: 'give/cc' },
   { key: 'equipping', navKey: 'equippingPartners', href: '/equipping-partners/', giveHref: '/give/', formPage: 'give' },
 ];

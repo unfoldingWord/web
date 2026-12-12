@@ -61,6 +61,8 @@
   "giveAmount": "Amount",
   "giveOtherAmount": "Other amount",
   "giveContinue": "Continue",
+  "giveDialogPending": "Online giving to {name} is not set up yet. To give to {name}, please contact us.",
+  "giveDialogContact": "Contact Us",
   "giveBandBody": "1.45 billion people still do not have access to God’s Word in their heart language. Your gifts equip church planters to meet those needs forever.",
   "giveToPortfolio": "Give to {name}",
   "inThisSection": "In this section",

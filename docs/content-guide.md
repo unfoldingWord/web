@@ -47,7 +47,7 @@ A page with a `portfolio` also gets that portfolio's **pop-up giving form**: a G
 page that links to the portfolio's giving page (the hero's button, the give band) opens the form
 over the page instead of leaving it. Which Virtuous form it shows is set per portfolio in
 `src/lib/portfolios.ts` (`formPage`, the giving page whose form it reuses). A portfolio without
-one shows a sample form until Virtuous has a form for it.
+one says online giving is not set up yet and links to its `giveHref` until Virtuous has a form for it.
 
 Any other page can carry a **pop-up giving form** of its own with `giveDialog`: the giving page
 whose Virtuous form it shows (its file name under `src/content/pages/en/`, without `.md`) and the
@@ -129,7 +129,9 @@ Foundations BT, Open Bible Stories) and Tools & Technology are part of Innovatio
 In a dark hero's title, `*text*` shows in Kindle and `**text**` in white (key phrases, Ocean
 grounds only). `angles: true` lays the brand's angled color layers over the photo: use it only on
 photos where no face sits under the lower-left of the image. `lines` and `subtitle` show as
-lead text; `uppercase` and `divider` are no longer used.
+lead text; `uppercase` and `divider` are no longer used. A `split` hero can carry the program's
+own logo above the title: `logo: logos/translationcore.png` with `logoAlt` (translationCore, BT
+Servant), and `imageFit: whole` shows a wide product screenshot whole instead of cropping it (on phones, a tall crop of its right end, where a screenshot's phone chat sits).
 
 `variant: project` (the Whole Bible | Whole Nation country pages) also takes `logo`, `logoAlt` and
 `logoHref` (the program's logo on a white plate above the place name) and `donateFormId` (the
@@ -214,6 +216,8 @@ read as the heading), e.g. Transformation's Whole Bible | Whole Nation section.
   body: optional
   actions: [{ label: Give, href: /give/, style: give }]
 ```
+`flushTop: true` (kindle and mist) drops the band's top padding, for a panel placed right
+after another white section so the gap between them does not double.
 
 **A campaign's Give button.** Any button (`actions` in hero, prose, split, cta) can open a
 campaign's own Virtuous "button" form in Virtuous's pop-up:
@@ -514,6 +518,8 @@ page's Careers section (`/careers/` redirects to `/our-team/#careers`):
     details:
       - { label: Email, value: info@unfoldingword.org, href: "mailto:info@unfoldingword.org" }
 ```
+`imagePosition` (optional, CSS object-position such as `70% 60%`) keeps the subject in frame
+when the photo is cropped.
 
 ### logoGrid — partner logos (`title`, `body`, `titleImage`, `titleImageAlt`, `logos: [{image, alt, href}]`)
 
@@ -644,8 +650,6 @@ marks the part in view. Each part is a title, a photo or `video` (same fields as
   id: servant-bible
   title: Servant.Bible
   intro: Servant.Bible is the program that holds …
-  actions:
-    - { label: Give to Servant.Bible, href: /give/slr/, style: give }
   parts:
     - id: greek-new-testament
       title: Greek New Testament
@@ -653,9 +657,51 @@ marks the part in view. Each part is a title, a photo or `video` (same fields as
       image: what-we-do/man-reading-book.jpg
       imageAlt: …
       body: …
-      actions:
-        - { label: Give to the Greek New Testament, href: /give/gnt/, style: give }
 ```
+Innovation is given to as one fund: its program and parts carry no Give buttons of their own;
+the page's hero and closing call to action say "Give to Innovation" (see "Giving on Innovation
+pages" below).
+
+### getStarted — where to get or use a program (translationCore, BT Servant, OBS)
+`title`, `intro` (Markdown), `id`, `background` (`mist`, the default, or `white`), `primary` and
+up to three `more`. Each path is `{title, body, href, label, image, imageAlt, logo, logoAlt}`.
+`primary` is the one destination, set large as a single link card: its photo or screenshot
+beside its name, a line, and a button with `label`; an outside address also shows its domain
+(openbiblestories.org) so the reader knows they are leaving the site. `more` are quieter paths
+as rows under it (no photos). Use it for the program's own site or app, not for giving.
+
+```yaml
+- type: getStarted
+  title: How will you use Open Bible Stories?
+  intro: Open Bible Stories is being used effectively with everyone from …
+  primary:
+    title: openbiblestories.org
+    body: Read it online, download a copy, …
+    href: 'https://www.openbiblestories.org'
+    label: Read Open Bible Stories
+    image: obs/obs-website.jpg
+    imageAlt: …
+  more:
+    - title: Make something new with the illustrations
+      body: …
+      href: /sweet-publishing/
+      label: Browse the illustrations
+```
+
+### Giving on Innovation pages
+The Innovation page offers one choice: **Give to Innovation**, never a program inside it. Its
+Give buttons link to `/contact/` with `style: give` and open the Innovation pop-up (`giveHref`
+in `src/lib/portfolios.ts`). Virtuous has no Innovation form yet and no other form may stand in
+for it, so the pop-up says online giving to Innovation is not set up and offers Contact Us.
+When the editor has the Innovation form id: add `src/content/pages/en/give/innovation.md` (a
+giving page with that `formId`), set the portfolio's `giveHref: /give/innovation/` and
+`formPage: give/innovation`, and change the Innovation page's Give buttons to
+`/give/innovation/`.
+
+The program pages keep the real form of their own giving page through `giveDialog`:
+translationCore gives to Tools and Tech (`give/tech`), BT Servant to BT Servant (`give/bt`), and
+Open Bible Stories to Servant.Bible (`give/slr`). Each carries its own `giveBand`, so the default
+"Give to Innovation" band does not appear on them.
 
 ### projectBrief — one project of a program (Whole Bible | Whole Nation country pages)
 The story of the project beside a column that holds still on wide screens: a person's own words,
