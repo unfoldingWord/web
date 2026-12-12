@@ -36,7 +36,7 @@ sections:
     label: People Impacted
     share: true
   - value: '63'
-    label: Unreached people groups affected
+    label: People groups in Benin
   quote:
     text: “Our people are story-crazy people. unfoldingWord® Open Bible Stories overcomes their hostility to the message of Christ.”
     name: Charles Z

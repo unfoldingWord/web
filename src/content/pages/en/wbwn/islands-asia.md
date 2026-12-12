@@ -36,7 +36,7 @@ sections:
     label: People Impacted
     share: true
   - value: '786'
-    label: Unreached people groups affected
+    label: People groups in Islands-Asia
   quote:
     text: “It affirms that the Sea People belong to Jesus and ensures that our language will not fade into silence.”
     name: Nathaniel (pseudonym)
