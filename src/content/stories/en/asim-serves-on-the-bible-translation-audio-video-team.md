@@ -11,7 +11,7 @@ redirectFrom: [/africa/asim-serves-on-the-bible-translation-audio-video-team/]
 category: Africa
 related: [like-the-man-from-macedonia, the-exponential-journey, gods-initiative-in-sudan]
 ---
-Asim\* serves on the Bible translation audio-video team for unfoldingWord’s Whole Bible, Whole Nation partner in Sudan. They use Bible translation as part of their church-planting strategy for **133 unreached Sudanese people groups living in refugee settlements. Their Great Commission work impacts 44 million people.** Asim’s team produces audio versions of unfoldingWord® Open Bible Stories, a strategic outreach tool for oral cultures. That he is alive is a miracle; even more so, having him on the Bible translation team. \*Pseudonyms used for security
+Asim\* serves on the Bible translation audio-video team for unfoldingWord’s [Whole Bible, Whole Nation](/transformation/) partner in [Sudan](/wbwn/sudan/). They use Bible translation as part of their church-planting strategy for **133 unreached Sudanese people groups living in refugee settlements. Their Great Commission work impacts 44 million people.** Asim’s team produces audio versions of unfoldingWord® [Open Bible Stories](/obs/), a strategic outreach tool for oral cultures. That he is alive is a miracle; even more so, having him on the Bible translation team. \*Pseudonyms used for security
 
 Like many of his generation, Asim spent his early years running from the Sudanese militia. Kidnapped as a child soldier at age 11, he fled to Juba, South Sudan, living in the shadows until age 17, when soldiers pursued him back northward.
 
