@@ -16,7 +16,7 @@ Christian\* slung his satchel over his shoulder, swung his leg over his bike, an
 
 Chad has 80 distinct people groups. The problem is that most gospel presentations available to Christian are in French or Arabic, trade languages that don't connect to the heart of most of his listeners. The people like his Christian music but they don't understand the lyrics, and visiting street preachers have always needed translators.
 
-But today would be different. Christian was carrying audio versions of unfoldingWord® Open Bible Stories that our Chadian partner had translated into the languages of several Chadian unreached people groups.
+But today would be different. Christian was carrying audio versions of unfoldingWord® [Open Bible Stories](/obs/) that our Chadian partner had translated into the languages of several Chadian unreached people groups.
 
 The impact was huge! "When Muslims heard it," said Christian, "they searched the Quran for the salvation story, but they could not find it there. Now they want to know more. When backsliding Christians heard it, they wanted to go back to church!"
 
@@ -26,4 +26,4 @@ Why such a powerful impact? "For the first time, Chadian people can hear the gos
 
 One man was so moved that he said, "Now I believe you are giving us the real truth to follow. But now that I believe in Jesus, I don't want to stay here because they will persecute me. They will try to force me to worship the idol again. Please take me with you."
 
-According to Joshua Project data, our Chadian partner's current work can impact 28 of the 80 unreached people groups in Chad, representing about 7.8 million people. With your help, they want to reach all of them!
+According to Joshua Project data, our Chadian partner's current work can impact 28 of the 80 unreached people groups in [Chad](/wbwn/chad/), representing about 7.8 million people. With your help, they want to reach all of them!
