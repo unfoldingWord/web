@@ -52,7 +52,7 @@ sections:
         image: what-we-do/men-studying-together.jpg
         imageAlt: Men sitting side by side on a bench, reading open Bibles together
         body: A Book Package includes everything needed to translate one book of the Bible with excellence.
-        href: /innovation/
+        href: /innovation/#book-packages
         linkLabel: Learn more
       - title: Open Bible Stories
         image: obs/children-kenya.jpg

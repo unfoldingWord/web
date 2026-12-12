@@ -759,6 +759,35 @@ const topicPath = z.object({
   }).refine(hasImageAlt, missingAlt)).min(2),
 });
 
+// One program and the parts that nest in it (Innovation: Servant.Bible).
+// The program's name, lead and an index of its parts stay in view on wide
+// screens while the parts pass beside them; each part is a title, optional
+// photo or video, text, Impact line, a short list of names (`items`), a
+// person's words (`quote`) and buttons. See docs/content-guide.md, "program".
+const programPart = z.object({
+  id: z.string().optional(),
+  title: z.string(),
+  // one line beside the part's name in the index
+  summary: z.string().optional(),
+  body: z.string().optional(),
+  impact: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  video: z.object({ provider: z.enum(['youtube', 'vimeo']), id: z.string().regex(/^[\w-]+$/, 'Just the video id, e.g. 1232161297 — put an unlisted Vimeo video\'s h= value in `hash`'), hash: z.string().optional(), title: z.string(), poster: imagePath.optional() }).optional(),
+  items: z.array(z.string()).optional(),
+  quote: z.object({ text: z.string(), attribution: z.string(), href: href.optional(), linkLabel: z.string().optional() }).optional(),
+  actions: z.array(action).default([]),
+}).refine(hasImageAlt, missingAlt);
+const program = z.object({
+  type: z.literal('program'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('white'),
+  actions: z.array(action).default([]),
+  parts: z.array(programPart).min(2),
+});
+
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
@@ -770,6 +799,7 @@ export const block = z.discriminatedUnion('type', [
   groupPhoto,
   accountability, reportArchive,
   topicPath,
+  program,
 ]);
 export type Block = z.infer<typeof block>;
 

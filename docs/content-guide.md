@@ -57,7 +57,8 @@ headlines are Avenir Black in Ocean; no small uppercase "eyebrow" above a headli
 always Kindle; photos have rounded corners; dark heroes have a fine grain. The work is presented
 as **four portfolios**: Transformation (Cultivate), Innovation (Inspire), Catalyzation (Ocean)
 and Equipping Partners (Kindle, where-most-needed giving; never say "unrestricted" about
-giving). Strategic Language Resources and Tools & Technology are part of Innovation.
+giving). Servant.Bible (the strategic language resources: Greek New Testament, Book Packages,
+Foundations BT, Open Bible Stories) and Tools & Technology are part of Innovation.
 
 ## Writing rules
 
@@ -571,6 +572,34 @@ page's own hero title, description and hero photo unless you set `title`, `text`
   items:
   - href: /ccbt/church-centric-vs-bible-centric/
   - href: /ccbt/establishing-the-church/
+```
+
+### program — one program and the parts that nest in it (Innovation: Servant.Bible)
+`title`, `intro` (Markdown), `id`, `background` (`white` or `mist`), `actions`, and
+`parts: [{id, title, summary, body, impact, image, imageAlt, video, items, quote, actions}]`.
+On wide screens the title, intro, an index of the parts (each `title` with its one-line
+`summary`) and `actions` hold still at inline-start while the parts pass beside them; the index
+marks the part in view. Each part is a title, a photo or `video` (same fields as split), Markdown
+`body`, the "Impact:" line, `items` (a few names set large, e.g. languages), a person's own words
+(`quote: {text, attribution, href, linkLabel}`, from a content file only) and buttons. A part's
+`id` is its anchor (`/innovation/#book-packages`).
+
+```yaml
+- type: program
+  id: servant-bible
+  title: Servant.Bible
+  intro: Servant.Bible is the program that holds …
+  actions:
+    - { label: Give to Servant.Bible, href: /give/slr/, style: give }
+  parts:
+    - id: greek-new-testament
+      title: Greek New Testament
+      summary: A peer-reviewed, open-license edition of the New Testament in Greek.
+      image: what-we-do/man-reading-book.jpg
+      imageAlt: …
+      body: …
+      actions:
+        - { label: Give to the Greek New Testament, href: /give/gnt/, style: give }
 ```
 
 ## Guide pages (Church-Centric Bible Translation)

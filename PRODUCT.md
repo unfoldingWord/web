@@ -22,7 +22,7 @@ unfoldingword.org is the public website of unfoldingWord, a nonprofit that equip
 
 The local church leads Bible translation for its own people, equipped with open-licensed content, tools and training (Church-Centric Bible Translation), so the work endures after unfoldingWord steps back. (Confirmed by Jesse, 2026-12-06.)
 
-The work is presented as four portfolios: Transformation, Innovation (Tools and Technology plus Strategic Language Resources), Catalyzation, and Equipping Partners (where-most-needed giving, the default ask). Source: `src/lib/portfolios.ts`, `docs/design-system/README.md`.
+The work is presented as four portfolios: Transformation, Innovation (Tools and Technology plus Servant.Bible, the program the strategic language resources nest into), Catalyzation, and Equipping Partners (where-most-needed giving, the default ask). Source: `src/lib/portfolios.ts`, `docs/design-system/README.md`.
 
 ## Operating Context
 

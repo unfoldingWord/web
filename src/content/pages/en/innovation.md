@@ -1,10 +1,10 @@
 ---
 title: Innovation
 description: >-
-  Tools and open-licensed resources the church uses to meet its own needs for Bible translation:
-  translationCore, BT Servant, Book Packages, Foundations BT and Open Bible Stories.
+  Tools and open-licensed resources the church uses for Bible translation: translationCore,
+  BT Servant, and Servant.Bible with the Greek New Testament, Book Packages, Foundations BT and OBS.
 portfolio: innovation
-redirectFrom: [/tools-technology/, /strategic-language-resources/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
+redirectFrom: [/tools-technology/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
 sections:
   - type: hero
     variant: portfolio
@@ -55,33 +55,59 @@ sections:
       image: home/field-amos.jpg
       imageAlt: A man in a red plaid shirt with a shoulder bag standing in a sunlit city square
 
-  - type: prose
-    title: Strategic Language Resources
-    width: wide
-    body: |-
-      unfoldingWord’s Strategic Language Resources are the most comprehensive, user-friendly, high-quality open-license Bible translation resources available for the church.
+  - type: program
+    id: servant-bible
+    title: Servant.Bible
+    intro: |-
+      Servant.Bible is the program that holds unfoldingWord’s open-license Bible translation resources, from the Greek New Testament to Open Bible Stories. Together they are the most comprehensive, user-friendly, high-quality open-license Bible translation resources available for the church.
+    actions:
+      - { label: Give to Servant.Bible, href: /give/slr/, style: give }
+    parts:
+      - id: greek-new-testament
+        title: Greek New Testament
+        summary: A peer-reviewed, open-license edition of the New Testament in Greek.
+        image: what-we-do/man-reading-book.jpg
+        imageAlt: A man's hands resting on an open book on a wooden table in dim light
+        body: |-
+          In a seminary in the U.S., a professor teaches from a $60 Greek New Testament. In rural Asia, a translator has no access to it at all. Existing critical editions are expensive and not open-licensed, choking development of new translations.
 
-  - type: split
-    title: English Book Packages
-    body: |-
-      A Book Package includes everything needed to translate one book of the Bible with excellence. Each one includes a literal translation, a simplified translation, verse-by-verse notes, key term definitions, and short articles on translation issues, all linked to each other and the original languages through our translation software, [translationCore](/translationcore/). We completed all 27 New Testament Book Packages in 2023, and our team is on track to finish all Old Testament Book Packages in 2026.
-    impact: 'Impact: Translate a book package into a national language once, and use it to translate that book of the Bible into every minority language in a country.'
-    video: { provider: vimeo, id: '1232161297', hash: b9a8b8aab2, title: Book Packages, poster: what-we-do/men-studying-together.jpg }
-    background: mist
-  - type: split
-    title: Foundations BT
-    body: |-
-      Foundations BT (Foundations of Bible Translation) is a suite of resources. The suite is tailored to the needs of primarily oral language groups. It includes six videos, a simple Bible translation framework, and AI-powered access to unfoldingWord’s basic translation guides.
-    impact: 'Impact: Equipping evangelists and church planters for real-time Bible translation in oral only languages.'
-    video: { provider: vimeo, id: '1232148740', hash: b3a46ac81c, title: Foundations of Bible Translation Intro, poster: what-we-do/people-reading-together.jpg }
-    imagePosition: start
-  - type: split
-    title: Open Bible Stories
-    background: mist
-    video: { provider: vimeo, id: '1232213477', hash: 10bf4c03bf, title: Open Bible Stories, poster: obs/man-reading-obs.jpg }
-    body: |-
-      Our first open-licensed resource was [Open Bible Stories](/obs/) (OBS). OBS is fifty carefully crafted, illustrated stories covering Genesis to Revelation. Designed as a disciple-making tool and translation primer, it is one of the world’s most translated books and touches lives every day.
-    impact: 'Impact: Etienne, from Chad, says, “This instrument is inspired! We are sowing seeds in the hearts of Muslims and one day they will burst into life.”'
+          This Greek New Testament is a world-class, openly licensed edition, designed to serve the global Church for generations to come. Your gift can help complete the final reviews of the remaining books, build the digital tools and apps to distribute it globally, and create a typesetting pipeline to produce print-ready Scripture.
+        actions:
+          - { label: Give to the Greek New Testament, href: /give/gnt/, style: give }
+      - id: book-packages
+        title: English Book Packages
+        summary: Everything needed to translate one book of the Bible with excellence.
+        video: { provider: vimeo, id: '1232161297', hash: b9a8b8aab2, title: Book Packages, poster: what-we-do/men-studying-together.jpg }
+        body: |-
+          A Book Package includes everything needed to translate one book of the Bible with excellence. Each one includes a literal translation, a simplified translation, verse-by-verse notes, key term definitions, and short articles on translation issues, all linked to each other and the original languages through our translation software, [translationCore](/translationcore/). We completed all 27 New Testament Book Packages in 2023, and our team is on track to finish all Old Testament Book Packages in 2026.
+        impact: 'Impact: Translate a book package into a national language once, and use it to translate that book of the Bible into every minority language in a country.'
+        actions:
+          - { label: 'Read: All 27 New Testament Book Packages Complete', href: /stories/all-27-new-testament-book-packages-complete/, style: secondary }
+      - id: foundations-bt
+        title: Foundations BT
+        summary: Resources tailored to primarily oral language groups.
+        video: { provider: vimeo, id: '1232148740', hash: b3a46ac81c, title: Foundations of Bible Translation Intro, poster: what-we-do/people-reading-together.jpg }
+        body: |-
+          Foundations BT (Foundations of Bible Translation) is a suite of resources. The suite is tailored to the needs of primarily oral language groups. It includes six videos, a simple Bible translation framework, and AI-powered access to unfoldingWord’s basic translation guides.
+        impact: 'Impact: Equipping evangelists and church planters for real-time Bible translation in oral only languages.'
+      - id: open-bible-stories
+        title: Open Bible Stories
+        summary: Fifty illustrated stories covering Genesis to Revelation.
+        video: { provider: vimeo, id: '1232213477', hash: 10bf4c03bf, title: Open Bible Stories, poster: obs/man-reading-obs.jpg }
+        body: |-
+          Our first open-licensed resource was [Open Bible Stories](/obs/) (OBS). OBS is fifty carefully crafted, illustrated stories covering Genesis to Revelation. Designed as a disciple-making tool and translation primer, it is one of the world’s most translated books and touches lives every day.
+        impact: 'Impact: Etienne, from Chad, says, “This instrument is inspired! We are sowing seeds in the hearts of Muslims and one day they will burst into life.”'
+      - id: strategic-languages
+        title: In Strategic Languages
+        summary: Modern Standard Arabic, Hindi & Nepali, and Eurasia.
+        body: |-
+          These resources are translated once into a national language, then used to translate into every minority language. Your gifts equip church-centric Bible translators with the specialized resources they need to ensure accuracy in every translation, including:
+        items: [Modern Standard Arabic (MSA), Hindi & Nepali, Eurasia]
+        quote:
+          text: I always thought that to translate the Bible, one needed at least a basic knowledge of exegesis, theology, and many other things. But with this gem, we can now do the work that Bible translation societies do. We can involve our church in this process and win many more souls in our communities.
+          attribution: Bible translators in West Africa, after their first training with the unfoldingWord team
+          href: /stories/the-power-of-strategic-language-resources/
+          linkLabel: Read the story
 
   - type: cta
     id: give
@@ -91,6 +117,6 @@ sections:
     image: what-we-do/men-studying-together.jpg
     imageAlt: Men sitting side by side on a bench, reading open Bibles together
     actions:
-      - { label: Give to Strategic Language Resources, href: /give/slr/, style: give, formId: c04ef3fd-ae59-4af4-931e-9d0c94672e8e }
+      - { label: Give to Servant.Bible, href: /give/slr/, style: give, formId: c04ef3fd-ae59-4af4-931e-9d0c94672e8e }
       - { label: Give to Tools and Technology, href: /give/tech/, style: give }
 ---

@@ -1,6 +1,7 @@
 // The four portfolios the work is presented in (docs/design-system/README.md).
-// Strategic Language Resources and Tools and Technology both sit inside
-// Innovation. Unrestricted giving is called Equipping Partners on the public
+// Servant.Bible (the strategic language resources: Greek New Testament,
+// Book Packages, Foundations BT, Open Bible Stories) and Tools and Technology
+// both sit inside Innovation. Unrestricted giving is called Equipping Partners on the public
 // site; do not use the word "unrestricted".
 //
 // `key` is what content files write (`portfolio: innovation`); the CSS class
