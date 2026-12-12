@@ -429,7 +429,8 @@
 /about/statement-of-faith                   /statement-of-faith/
 /about/leadership                           /leadership/
 /about/financial-information                /financial-information/
-/about/staff                                /give/
-# The Support Staff giving page was retired in December 2026.
-/give/staff                                 /give/
-/staff                                      /give/
+/about/staff                                /our-team/#give-band-title
+# The Support Staff giving page was retired in December 2026; partnering
+# with the staff now happens on Our Team (its monthly giving band).
+/give/staff                                 /our-team/#give-band-title
+/staff                                      /our-team/#give-band-title

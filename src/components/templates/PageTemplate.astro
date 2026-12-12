@@ -142,4 +142,5 @@ const guideHero = guide ? (d.sections[0]?.type === 'hero' ? d.sections[0] : unde
   }
   {showGiveBand && <GiveBand block={giveBand} locale={route.locale} />}
   {pf && d.template !== 'giving' && <GiveDialog portfolio={pf} locale={route.locale} />}
+  {d.giveDialog && d.template !== 'giving' && <GiveDialog formPage={d.giveDialog.page} title={d.giveDialog.title} locale={route.locale} />}
 </Base>

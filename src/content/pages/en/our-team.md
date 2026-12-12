@@ -5,6 +5,11 @@ description: >-
   developers, trainers and administrators serving church networks worldwide.
 schemaType: AboutPage
 ogImage: people/our-team-hero.jpg
+# The Become a Monthly Partner button below opens the monthly giving page's
+# form in a pop-up (docs/content-guide.md, "Pop-up giving form").
+giveDialog:
+  page: give/monthly
+  title: Become a Monthly Partner
 sections:
   - type: hero
     variant: photo
@@ -40,4 +45,18 @@ sections:
         match: [donor, gifts, development officer, grants, marketing, digital content]
       - label: Operations
         match: [finance, financial, operating, office, human resource, program manager]
+  - type: giveBand
+    title: Partner with our staff *through monthly giving.*
+    body: >-
+      Everyone on this page serves alongside church networks as they translate the Bible and
+      train leaders for their own people. As a monthly partner, you stand with this team month
+      after month and share in what God is doing through His church.
+    action:
+      label: Become a Monthly Partner
+      href: /give/monthly/
+      style: give
+    image: about/ccbt-kenya.jpg
+    imageAlt: >-
+      A young man in a red, green and black patterned shirt leans forward at a table, smiling
+      broadly
 ---

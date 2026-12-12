@@ -900,6 +900,15 @@ const pages = defineCollection({
     portfolio: portfolioKey.optional(),
     // Leave out the closing give band the page gets by default.
     giveBand: z.boolean().default(true),
+    // A pop-up giving form on this page: the giving page whose Virtuous form
+    // it shows (its content id under src/content/pages/en/, e.g.
+    // give/monthly), and the pop-up's heading. A Give button on the page
+    // (`style: give`) that links to that giving page opens it. See
+    // docs/content-guide.md, "Pop-up giving form".
+    giveDialog: z
+      .union([z.string(), z.object({ page: z.string(), title: z.string().optional() })])
+      .transform((v) => (typeof v === 'string' ? { page: v, title: undefined } : v))
+      .optional(),
     experiment: z.string().optional(),
     variantOf: z.string().optional(),
     // Pages in a guide section (CCBT): blocks placed inside the Markdown

@@ -49,6 +49,27 @@ over the page instead of leaving it. Which Virtuous form it shows is set per por
 `src/lib/portfolios.ts` (`formPage`, the giving page whose form it reuses). A portfolio without
 one shows a sample form until Virtuous has a form for it.
 
+Any other page can carry a **pop-up giving form** of its own with `giveDialog`: the giving page
+whose Virtuous form it shows (its file name under `src/content/pages/en/`, without `.md`) and the
+pop-up's heading. A Give button on the page (`style: give`) that links to that giving page then
+opens the form over the page; without JavaScript it simply goes to the giving page. The form id
+is read from that giving page's `giving` block, so it is never copied. The Our Team page uses it
+for its monthly-partner band:
+
+```yaml
+giveDialog:
+  page: give/monthly            # the giving page whose form appears
+  title: Become a Monthly Partner   # the pop-up's heading (default: "Give now")
+sections:
+  # ...
+  - type: giveBand
+    title: Partner with our staff *through monthly giving.*
+    action: { label: Become a Monthly Partner, href: /give/monthly/, style: give }
+```
+
+`giveDialog: give/monthly` (just the page) works too. A page can have both a `portfolio` pop-up
+and its own; each Give button opens the one for the page it links to.
+
 ## Look and feel
 
 The site follows the design system in `docs/design-system/` (`README.md` is the spec). In short:
