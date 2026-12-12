@@ -6,7 +6,6 @@ description: >-
 portfolio: innovation
 # Gifts on this page go to Tools and Tech (translationCore, BT Servant, OCE):
 # the pop-up shows the form of the Tools and Tech giving page.
-giveDialog: { page: give/tech, title: Give to Tools and Tech }
 sections:
   - type: hero
     variant: split
@@ -21,7 +20,7 @@ sections:
       text: “When we demonstrated how they could align their translations with Burmese, we got gasps!”
     actions:
       - { label: Get translationCore, href: 'https://www.translationcore.com', style: primary }
-      - { label: Give to Tools and Tech, href: /give/tech/, style: give }
+      - { label: Give to translationCore, href: /give/tech/, style: give, formId: a94d830d-a3c3-42e7-9156-d91ae8b7cfc0 }
 
   - type: split
     id: how
@@ -72,7 +71,7 @@ sections:
   - type: giveBand
     title: Put these tools in the church’s hands
     body: Your gifts give church-planting Bible translators the tools to draft, check, and publish Scripture for every church they launch.
-    action: { label: Give to Tools and Tech, href: /give/tech/, style: give }
+    action: { label: Give to translationCore, href: /give/tech/, style: give }
     image: give/tech-hero.jpg
     imageAlt: Two people in brightly patterned blue, red and yellow shirts lean together and point at a tablet
 ---

@@ -6,7 +6,6 @@ description: >-
 portfolio: innovation
 # Gifts on this page go to BT Servant: the pop-up shows the form of the
 # BT Servant giving page.
-giveDialog: { page: give/bt, title: Give to BT Servant }
 sections:
   - type: hero
     variant: split
@@ -20,7 +19,7 @@ sections:
     imageFit: whole
     actions:
       - { label: Try it Now, href: 'https://www.btservant.ai/', style: primary }
-      - { label: Give to BT Servant, href: /give/bt/, style: give }
+      - { label: Give to BT Servant, href: /give/bt/, style: give, formId: 64b2fc9b-3a55-4c47-bea0-d600bf8b5ffb }
 
   - type: split
     title: A translation coach on the phone the church already has
