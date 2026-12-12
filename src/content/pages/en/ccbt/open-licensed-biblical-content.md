@@ -20,7 +20,7 @@ insets:
   slugs: [all-27-new-testament-book-packages-complete]
 ---
 
-The church needs open-licensed biblical content because all-rights-reserved, NonCommercial, and NoDerivatives terms still hinder churches that must translate and teach: all-rights-reserved withholds use until permission is granted, NoDerivatives blocks translation and adaptation, and NonCommercial blocks uses that a license treats as commercial. Copyright is a legal tool, and the question is whether those terms fit equipping every lingual church. Churches under an interdependent open model can use, translate, adapt, and share without waiting for a gatekeeper.
+The church needs open-licensed biblical content because all-rights-reserved, NonCommercial, and NoDerivatives terms still hinder churches that must translate and teach: all-rights-reserved withholds use until permission is granted, NoDerivatives blocks translation and adaptation, and NonCommercial blocks uses that a license treats as commercial. Copyright is a legal tool, and the question is whether those terms fit equipping every [lingual church](/ccbt/glossary/#lingual-church). Churches under an interdependent open model can use, translate, adapt, and share without waiting for a gatekeeper.
 
 ## Definition
 
@@ -56,7 +56,7 @@ Owners who keep a tighter license are within their legal rights, but a license w
 | Higher Law | Ignore copyright | Avoids friction. Unwise. Erodes honesty and unity. Unstable legal ground for anything built on the work. |
 | Independent | Each church creates its own resources from scratch (“reinventing the wheel”) | Highly contextual. Slow. Quality and theological reliability vary. Complex resources take years many churches do not have. |
 | Dependent | Owners remain gatekeepers; churches request permission | Some owners are generous. Every request still goes to a holder who cannot serve the world’s languages. The model is built to decrease availability. |
-| Interdependent | Content is published under an open license; anyone who finds it is already cleared to use it on those terms | Scales through church networks. Requires owners to let go of exclusive control. |
+| Interdependent | Content is published under an open license; anyone who finds it is already cleared to use it on those terms | Scales through [church networks](/ccbt/glossary/#church-network). Requires owners to let go of exclusive control. |
 
 unfoldingWord publishes original content under the interdependent model, using Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Attribution requires credit and a note of changes, and ShareAlike requires that translations and other adaptations stay under the same license, so a later owner cannot lock an open work closed and the license itself does not include NonCommercial or NoDerivatives.
 

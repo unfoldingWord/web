@@ -24,7 +24,7 @@ insets:
   slugs: [the-lost-sheep-of-islands-asia]
 ---
 
-In Church-Centric Bible Translation, church leaders who see the need in their language pray, agree on a goal, and form a committee of respected leaders who speak that language. Believers translate into their own language as part of their theological and spiritual formation. A good translation is Clear, Natural, Accurate, and Church-Approved. Many churches start with Open Bible Stories, then check as they go.
+In [Church-Centric Bible Translation](/ccbt/), church leaders who see the need in their language pray, agree on a goal, and form a committee of respected leaders who speak that language. Believers translate into their own language as part of their theological and spiritual formation. A good translation is Clear, Natural, Accurate, and Church-Approved. Many churches start with [Open Bible Stories](/obs/), then check as they go.
 
 ## Definition
 
@@ -61,7 +61,7 @@ A translation will serve that goal if it is:
 - Accurate: it faithfully portrays the original author’s intended meaning.
 - Church-Approved: the church that speaks the language affirms it.
 
-The first three without the fourth still fail the church. Church-Centric Bible Translation: Getting Started and translationAcademy use these four qualities together.
+The first three without the fourth still fail the church. [Church-Centric Bible Translation: Getting Started](/wp-content/uploads/2024/10/ccbt-getting-started-rev1.pdf) and translationAcademy use these four qualities together.
 
 ### Translate from a Gateway Language the church knows
 
