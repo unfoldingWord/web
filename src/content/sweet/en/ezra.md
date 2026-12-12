@@ -1,5 +1,5 @@
 ---
-title: Ezra — Sweet Publishing illustrations
+title: Ezra — Sweet Publishing Bible Illustrations
 description: 10 Sweet Publishing illustrations of Ezra, free to download and use in Bible translation, teaching and church resources.
 book: Ezra
 order: 15

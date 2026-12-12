@@ -1,5 +1,5 @@
 ---
-title: Mark — Sweet Publishing illustrations
+title: Mark — Sweet Publishing Bible Illustrations
 description: 288 Sweet Publishing illustrations of Mark, free to download and use in Bible translation, teaching and church resources.
 book: Mark
 order: 41

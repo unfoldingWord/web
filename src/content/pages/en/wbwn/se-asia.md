@@ -16,7 +16,7 @@ sections:
   logoHref: /transformation/
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   - label: Pray for Southeast Asia
     href: '#pray'
@@ -50,7 +50,7 @@ sections:
     linkLabel: All prayer requests
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   donateFormId: a649a17c-3314-4bc8-9308-7d9bedf725f6
 - type: storyList

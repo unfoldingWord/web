@@ -1,5 +1,5 @@
 ---
-title: 1 Chronicles — Sweet Publishing illustrations
+title: 1 Chronicles — Sweet Publishing Bible Illustrations
 description: 22 Sweet Publishing illustrations of 1 Chronicles, free to download and use in Bible translation, teaching and church resources.
 book: 1 Chronicles
 order: 13

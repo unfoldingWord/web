@@ -87,7 +87,7 @@ function stableId(text: string) {
     <div class="flex min-w-0 flex-col gap-6">
       {featured && (
         <article class="pj-featured uw-grain on-dark flex flex-col gap-5 rounded-media p-[clamp(28px,4vw,52px)]" data-pray-row>
-          <p class="text-[0.9375rem] text-inspire-100">
+          <p class="text-[0.9375rem] text-inspire-100" data-pagefind-ignore>
             <time datetime={featured.datetime}>{featured.date}</time>
             {featured.region && <> · {featured.region}</>}
           </p>
@@ -95,7 +95,7 @@ function stableId(text: string) {
             <a href={featured.href} class="text-white hover:text-inspire-100" set:html={mdInline(featured.title)} />
           </h3>
           <p class="max-w-[40rem] text-[1.1875rem] leading-[1.6] text-inspire-100">{featured.description}</p>
-          <div class="pt-2">
+          <div class="pt-2" data-pagefind-ignore>
             <button type="button" class="pray-toggle pray-toggle-lg" data-pray-toggle={featured.slug} aria-pressed="false" hidden>
               <span data-off>{iPrayed}</span>
               <span data-on hidden class="inline-flex items-center gap-2"><Icon name="check" class="size-5" />{prayed}</span>
@@ -115,7 +115,7 @@ function stableId(text: string) {
                   {r.year && <span class="pj-year">{r.year}</span>}
                 </div>
                 <div class="flex min-w-0 flex-col gap-2">
-                  <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <p class="flex flex-wrap items-center gap-x-3 gap-y-1" data-pagefind-ignore>
                     <time datetime={r.datetime} class="sr-only">{r.date}</time>
                     {r.region && <span class="chip">{r.region}</span>}
                   </p>
@@ -124,8 +124,8 @@ function stableId(text: string) {
                   </h3>
                   <p class="max-w-[62ch] text-ink-muted">{r.description}</p>
                 </div>
-                <div class="pj-action">
-                  <button type="button" class="pray-toggle uw-pill" data-pray-toggle={r.slug} aria-pressed="false" hidden>
+                <div class="pj-action" data-pagefind-ignore>
+                  <button type="button" data-pagefind-ignore class="pray-toggle uw-pill" data-pray-toggle={r.slug} aria-pressed="false" hidden>
                     <span data-off>{iPrayed}</span>
                     <span data-on hidden class="inline-flex items-center gap-1.5"><Icon name="check" class="size-4" />{prayed}</span>
                   </button>
@@ -137,13 +137,13 @@ function stableId(text: string) {
       )}
 
       {keepEarlier && (
-        <div data-earlier-wrap hidden>
+        <div data-earlier-wrap hidden data-pagefind-ignore>
           <button type="button" class="uw-btn uw-btn-secondary bg-white" data-earlier-toggle aria-expanded="false" aria-controls={listId}>{earlierLabel}</button>
         </div>
       )}
 
       {showAll && (
-        <div>
+        <div data-pagefind-ignore>
           <a href={prayHref} class="uw-btn uw-btn-secondary bg-white">{t.allPrayerRequests}</a>
         </div>
       )}
@@ -169,7 +169,7 @@ function stableId(text: string) {
       featured && (
         <article class="uw-grain on-dark flex flex-wrap items-center gap-x-14 gap-y-6 rounded-media p-[clamp(28px,4vw,48px)]">
           <div class="flex min-w-0 flex-[999_1_480px] flex-col gap-3">
-            <p class="text-[0.9375rem] text-inspire-100">
+            <p class="text-[0.9375rem] text-inspire-100" data-pagefind-ignore>
               <time datetime={featured.datetime}>{featured.date}</time>
               {featured.region && <> · {featured.region}</>}
             </p>
@@ -178,7 +178,7 @@ function stableId(text: string) {
             </h3>
             <p class="max-w-[640px] text-[1.1875rem] text-inspire-100">{featured.description}</p>
           </div>
-          <button type="button" class="pray-toggle pray-toggle-lg" data-pray-toggle={featured.slug} aria-pressed="false" hidden>
+          <button type="button" data-pagefind-ignore class="pray-toggle pray-toggle-lg" data-pray-toggle={featured.slug} aria-pressed="false" hidden>
             <span data-off>{iPrayed}</span>
             <span data-on hidden class="inline-flex items-center gap-2"><Icon name="check" class="size-5" />{prayed}</span>
           </button>
@@ -200,7 +200,7 @@ function stableId(text: string) {
                   <a href={r.href} class="text-ocean hover:text-inspire-ink" set:html={mdInline(r.title)} />
                 </h3>
                 <p class="text-ink-muted">{r.description}</p>
-                <button type="button" class="pray-toggle uw-pill mt-auto self-start" data-pray-toggle={r.slug} aria-pressed="false" hidden>
+                <button type="button" data-pagefind-ignore class="pray-toggle uw-pill mt-auto self-start" data-pray-toggle={r.slug} aria-pressed="false" hidden>
                   <span data-off>{iPrayed}</span>
                   <span data-on hidden class="inline-flex items-center gap-1.5"><Icon name="check" class="size-4" />{prayed}</span>
                 </button>
@@ -213,7 +213,7 @@ function stableId(text: string) {
 
     {
       keepEarlier && (
-        <div data-earlier-wrap hidden>
+        <div data-earlier-wrap hidden data-pagefind-ignore>
           <button type="button" class="uw-btn uw-btn-secondary bg-white" data-earlier-toggle aria-expanded="false" aria-controls={listId}>{earlierLabel}</button>
         </div>
       )
@@ -221,7 +221,7 @@ function stableId(text: string) {
 
     {
       showAll && (
-        <div>
+        <div data-pagefind-ignore>
           <a href={prayHref} class="uw-btn uw-btn-secondary bg-white">{t.allPrayerRequests}</a>
         </div>
       )

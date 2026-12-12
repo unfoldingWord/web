@@ -97,7 +97,7 @@ const quoteHtml = q ? mdInline(q.text, locale) : '';
                   {q.role && <span class="pb-quote-role" set:html={mdInline(q.role, locale)} />}
                 </figcaption>
                 {q.href && (
-                  <a href={localizeHref(q.href, locale)} class="pb-link">
+                  <a href={localizeHref(q.href, locale)} class="pb-link" data-pagefind-ignore>
                     <span set:html={mdInline(q.linkLabel ?? q.href, locale)} />
                     <Icon name="arrow-right" class="size-4 shrink-0 rtl:-scale-x-100" />
                   </a>
@@ -110,7 +110,7 @@ const quoteHtml = q ? mdInline(q.text, locale) : '';
                 <h3 id={`${p.id}-title`} class="pb-pray-title" set:html={mdInline(p.title, locale)} />
                 <div class="pb-pray-body" set:html={md(p.body, locale)} />
                 {p.href && (
-                  <a href={localizeHref(p.href, locale)} class="pb-link pb-link-dark">
+                  <a href={localizeHref(p.href, locale)} class="pb-link pb-link-dark" data-pagefind-ignore>
                     <span set:html={mdInline(p.linkLabel ?? p.href, locale)} />
                     <Icon name="arrow-right" class="size-4 shrink-0 rtl:-scale-x-100" />
                   </a>

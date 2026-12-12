@@ -1,5 +1,5 @@
 ---
-title: Judges — Sweet Publishing illustrations
+title: Judges — Sweet Publishing Bible Illustrations
 description: 70 Sweet Publishing illustrations of Judges, free to download and use in Bible translation, teaching and church resources.
 book: Judges
 order: 7

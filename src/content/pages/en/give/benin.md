@@ -17,7 +17,11 @@ sections:
 
       **YOU CAN MAKE A DIFFERENCE**
 
-      unfoldingWord’s ministry partner in Benin is ready. Your gifts can help free the Benin church from traditional dependencies ensure Bible translation accuracy and cultural acceptance leverage the latest innovations in translation technology
+      unfoldingWord’s ministry partner in Benin is ready. Your gifts can help:
+
+      - free the Benin church from traditional dependencies
+      - ensure Bible translation accuracy and cultural acceptance
+      - leverage the latest innovations in translation technology
     image: give/benin-pastor-charles.jpg
     imageAlt: A smiling man in glasses and a black, white and red patterned shirt sits in a wooden chair in front of tall windows and a potted plant
     formId: f4b1b451-979f-4903-ac4e-9e36df6d35f2

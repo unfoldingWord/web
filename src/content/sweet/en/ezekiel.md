@@ -1,5 +1,5 @@
 ---
-title: Ezekiel — Sweet Publishing illustrations
+title: Ezekiel — Sweet Publishing Bible Illustrations
 description: 12 Sweet Publishing illustrations of Ezekiel, free to download and use in Bible translation, teaching and church resources.
 book: Ezekiel
 order: 26

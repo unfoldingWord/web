@@ -123,6 +123,10 @@ if (formPage) {
         // Only the page's own Give buttons (Kindle), not the menus around
         // it or the Equipping Partners pill in the portfolio row.
         if (!a.closest('main') || !a.classList.contains('uw-btn-give')) return;
+        // A button with a Virtuous form of its own (data-vdonate: a WBWN
+        // country's Give Now) opens that form, not the portfolio's; its link
+        // to the giving page is only the fallback.
+        if (a.hasAttribute('data-vdonate')) return;
         e.preventDefault();
         opener.set(dialog, a);
         dialog.showModal();

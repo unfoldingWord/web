@@ -1,5 +1,5 @@
 ---
-title: Exodus — Sweet Publishing illustrations
+title: Exodus — Sweet Publishing Bible Illustrations
 description: 240 Sweet Publishing illustrations of Exodus, free to download and use in Bible translation, teaching and church resources.
 book: Exodus
 order: 2

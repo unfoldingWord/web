@@ -1,5 +1,5 @@
 ---
-title: John — Sweet Publishing illustrations
+title: John — Sweet Publishing Bible Illustrations
 description: 125 Sweet Publishing illustrations of John, free to download and use in Bible translation, teaching and church resources.
 book: John
 order: 43

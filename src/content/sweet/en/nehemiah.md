@@ -1,5 +1,5 @@
 ---
-title: Nehemiah — Sweet Publishing illustrations
+title: Nehemiah — Sweet Publishing Bible Illustrations
 description: 12 Sweet Publishing illustrations of Nehemiah, free to download and use in Bible translation, teaching and church resources.
 book: Nehemiah
 order: 16
