@@ -480,6 +480,30 @@ an optional `aside: {title, body}` beside them, such as terms of use. Takes an `
 ### giveBand — the closing give section
 `title`, `body`, `action`, `image`, `imageAlt`. Pages get one automatically (see above).
 `secondaryAction` adds a quieter outline button beside the first (e.g. Give monthly).
+`imageLayout: banner` runs a wide group photo across the top of the band instead of beside it
+(cropped to 3:1, so only the outer edges are trimmed; choose a photo whose faces sit in its upper
+two thirds, as it fades into the band below them). `trust: false` leaves out the accountability
+lines under the button (the Our Team page).
+
+### invitation — an invitation to join or get in touch
+A heading, the invitation set large, a line or two under it (`body`), rows of related `links`
+(`label`, `description`, `href`) and a white panel beside it (`aside`: `title`, `body` and
+`details`, each `label`, `value` and an optional `href`; `mailto:` and `tel:` links get the mail
+and phone icons). Takes an `id` and `background` (`mist`, the default, or `white`). The Our Team
+page's Careers section (`/careers/` redirects to `/our-team/#careers`):
+
+```yaml
+- type: invitation
+  id: careers
+  title: Careers
+  lead: Do you love Jesus and want to serve with ...
+  links:
+    - { label: Statement of Faith, href: /statement-of-faith/ }
+  aside:
+    title: Career Opportunities
+    details:
+      - { label: Email, value: info@unfoldingword.org, href: "mailto:info@unfoldingword.org" }
+```
 
 ### logoGrid — partner logos (`title`, `body`, `titleImage`, `titleImageAlt`, `logos: [{image, alt, href}]`)
 

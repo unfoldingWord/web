@@ -588,7 +588,35 @@ const giveBand = z.object({
   secondaryAction: action.optional(),
   image: imagePath.optional(),
   imageAlt: z.string().optional(),
+  // side: the photo beside the panel (default). banner: the photo runs the
+  //   full width above the panel, uncropped but for its outer edges (a wide
+  //   group photo, e.g. our-team), fading into the band below the faces.
+  imageLayout: z.enum(['side', 'banner']).default('side'),
+  // The accountability lines under the button (ECFA, Candid, MinistryWatch).
+  // false leaves them out (our-team).
+  trust: z.boolean().default(true),
 }).refine(hasImageAlt, missingAlt);
+
+// An invitation to join or get in touch (our-team "Careers"): a heading,
+// the invitation set large, a line or two under it, rows of related links,
+// and a panel beside it with a heading, a note and labelled details
+// (address, email, phone). Takes an `id` for in-page links.
+const invitation = z.object({
+  type: z.literal('invitation'),
+  id: z.string().optional(),
+  title: z.string(),
+  lead: z.string(),
+  body: z.string().optional(),
+  links: z.array(z.object({ label: z.string(), description: z.string().optional(), href })).default([]),
+  aside: z
+    .object({
+      title: z.string(),
+      body: z.string().optional(),
+      details: z.array(z.object({ label: z.string(), value: z.string(), href: href.optional() })).default([]),
+    })
+    .optional(),
+  background: z.enum(['white', 'mist']).default('mist'),
+});
 
 // Partner logos in a grid, with an optional alliance logo beside the title.
 const logoGrid = z.object({
@@ -800,6 +828,7 @@ export const block = z.discriminatedUnion('type', [
   accountability, reportArchive,
   topicPath,
   program,
+  invitation,
 ]);
 export type Block = z.infer<typeof block>;
 
