@@ -39,9 +39,6 @@ sections:
     title: Two kinds of forum
     background: mist
     marker: none
-    image: what-we-do/catalyst-partners.jpg
-    imageAlt: A smiling woman in a striped knit top and long necklace stands in front of bundled cane poles in a green garden
-    imagePosition: start
     items:
       - title: Regional Forums
         body: The Regional CCBT Forums strengthen and expand the global CCBT movement by equipping leaders, fostering collaboration, and accelerating progress toward bringing God’s Word to every people group. These forums serve as regional hubs where CCBT practitioners can connect, learn, and strategize together, addressing the isolation, burnout, and lack of training often faced by leaders in under-resourced or restricted areas.
@@ -49,6 +46,6 @@ sections:
         body: unfoldingWord’s annual Global Church-Centric Bible Translation (CCBT) Forum is a one-week event designed to empower global CCBT leaders by providing opportunities for connection, fellowship, relationship building, spiritual encouragement, strategic collaboration, program innovation, and building technical expertise in CCBT as we bring the Bible to every nation.
 
   - type: storyList
-    title: The church at work
+    title: Church-centric translation in the field
     slugs: [trust-god-and-get-going, the-gospel-in-five-more-languages, overcoming-obstacles-to-the-gospel-in-benin]
 ---

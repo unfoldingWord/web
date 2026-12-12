@@ -34,6 +34,7 @@ sections:
         Please be sure you understand and are willing to abide by the terms of this license before using these illustrations.
   - type: cta
     variant: mist
+    flushTop: true
     title: See them at work in Open Bible Stories
     body: unfoldingWord uses the Sweet Publishing illustrations to illustrate the fifty stories of Open Bible Stories, from Creation to Revelation.
     actions:

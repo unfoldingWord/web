@@ -210,6 +210,8 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   body: optional
   actions: [{ label: Give, href: /give/, style: give }]
 ```
+`flushTop: true` (kindle and mist) drops the band's top padding, for a panel placed right
+after another white section so the gap between them does not double.
 
 **A campaign's Donate button.** Any button (`actions` in hero, prose, split, cta) can open a
 campaign's own Virtuous form, as production's "Donate Now" buttons do:
@@ -482,6 +484,8 @@ an optional `aside: {title, body}` beside them, such as terms of use. Takes an `
 ### giveBand — the closing give section
 `title`, `body`, `action`, `image`, `imageAlt`. Pages get one automatically (see above).
 `secondaryAction` adds a quieter outline button beside the first (e.g. Give monthly).
+`imagePosition` (optional, CSS object-position such as `70% 60%`) keeps the subject in frame
+when the photo is cropped.
 
 ### logoGrid — partner logos (`title`, `body`, `titleImage`, `titleImageAlt`, `logos: [{image, alt, href}]`)
 

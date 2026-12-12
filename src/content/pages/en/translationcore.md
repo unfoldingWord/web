@@ -27,14 +27,11 @@ sections:
       translationCore, developed by unfoldingWord, represents a powerful response to one of the greatest challenges in global missions: making Bible translation accessible to the local church, especially in places where traditional approaches have fallen short.
 
       In a world where at least 6,640 languages still lack a complete Bible and 3,389 language groups have no Scripture at all, unfoldingWord has created an open-licensed suite of software tools designed specifically for under-resourced, restricted-access, and oral-preference communities. Rather than depending on high-tech infrastructure, external consultants, or constant internet connectivity, translationCore equips local churches with simple, offline-capable, and self-service tools that allow them to translate, check, and publish Scripture in both written and oral formats.
-    video: { provider: vimeo, id: '1232207539', hash: 8ae22581d9, title: Tools and Technology - translationCore, poster: what-we-do/couple-viewing-tablet.jpg }
+    video: { provider: vimeo, id: '1232207539', hash: 8ae22581d9, title: Tools and Technology - translationCore, poster: what-we-do/translationcore-banner.jpg }
 
   - type: beforeAfter
     before: { label: By hand, figure: a few verses, text: 'checked in a whole day, word by word and verse by verse' }
     after: { label: With translationCore, figure: 100 verses, text: checked per day }
-    person:
-      name: Amos
-      role: South Asian translation leader
 
   - type: quote
     quote: '"We used to check translations manually, word by word and verse by verse. Checking manually, it takes a whole day to review a few verses. With translationCore, we can check 100 verses per day."'

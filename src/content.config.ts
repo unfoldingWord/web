@@ -260,6 +260,9 @@ const cta = z.object({
   imageAlt: z.string().optional(),
   // legacy: the band's color
   background: z.enum(['ocean', 'black']).optional(),
+  // kindle/mist: no top padding, so the panel sits under a white section
+  // before it without the two sections' padding stacking
+  flushTop: z.boolean().optional(),
 }).refine(hasImageAlt, missingAlt).refine((c) => c.variant === 'legacy' || c.actions.length > 0, { message: 'A call to action needs at least one button in actions', path: ['actions'] });
 
 const video = z.object({
@@ -594,6 +597,8 @@ const giveBand = z.object({
   secondaryAction: action.optional(),
   image: imagePath.optional(),
   imageAlt: z.string().optional(),
+  // Where the photo is cropped from, as CSS object-position (e.g. '70% 60%').
+  imagePosition: z.string().optional(),
 }).refine(hasImageAlt, missingAlt);
 
 // Partner logos in a grid, with an optional alliance logo beside the title.

@@ -33,9 +33,13 @@ const action = block.action ?? { label: t.giveNow, href: '/give/', style: 'give'
   </div>
   {
     block.image && (
-      <div class="relative min-h-80 min-w-0 flex-[1_1_32.5rem] lg:min-h-140">
-        <Picture path={block.image} alt={block.imageAlt ?? ''} sizes="(min-width: 64rem) 50vw, 100vw" fill class="absolute inset-0" />
+      <div class="relative min-h-80 min-w-0 flex-[1_1_32.5rem] lg:min-h-140" style={block.imagePosition ? `--op:${block.imagePosition}` : undefined}>
+        <Picture path={block.image} alt={block.imageAlt ?? ''} sizes="(min-width: 64rem) 50vw, 100vw" fill class="give-band-img absolute inset-0" />
       </div>
     )
   }
 </section>
+
+<style>
+  :global(.give-band-img) { object-position: var(--op, 50% 50%); }
+</style>

@@ -74,5 +74,6 @@ sections:
     body: Open Bible Stories can provide people who do not have Scripture in their heart language the benefit of quickly receiving an overview of the redemption story while they wait for the Bible to be translated. Please help us extend the reach of this effective resource to every language in the world.
     action: { label: Give to Innovation, href: /give/, style: give }
     image: obs/obs-book.jpg
-    imageAlt: A man walking on a grassy path carries a dark blue printed copy of Open Bible Stories from unfoldingWord
+    imagePosition: 85% 66%
+    imageAlt: A man walking across green grass carries a dark blue printed copy of Open Bible Stories from unfoldingWord in one hand
 ---

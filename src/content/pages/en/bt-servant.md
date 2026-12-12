@@ -37,7 +37,6 @@ sections:
     background: mist
     image: what-we-do/men-studying-together.jpg
     imageAlt: Men sitting side by side on a bench, reading open Bibles together
-    imagePosition: end
     items:
       - title: Draft, check, and share Scripture
         body: Church networks can take the full process into their own hands—draft, check, and share Scripture—without waiting on a distant office. New believers can hear the Word sooner. Discipleship and church planting can grow on a foundation of Scripture in the heart language.
