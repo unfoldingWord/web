@@ -499,9 +499,16 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     // 'Stories', 'sweet-publishing' → 'Sweet publishing', 'wbwn' → 'WBWN'.
     const ACRONYMS = new Set(['wbwn', 'se', 'cc', 'bt', 'obs', 'ccbt', 'slr', 'gnt', 'oce', 'ai', 'faq', 'uw', 'ult', 'ust', 'tn', 'tq', 'tw', 'ta']);
     function label(seg: string): string {
-      const words = seg.split(/[-_]+/).filter(Boolean).map((w) => (ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w));
-      const text = words.join(' ');
-      return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+      // Path parts are mostly names (SE Asia, Sweet Publishing), so each word
+      // gets a capital, as the site's Title Case page titles do.
+      const SMALL = new Set(['a', 'an', 'and', 'of', 'the', 'to', 'in', 'vs', 'for']);
+      return seg
+        .split(/[-_]+/)
+        .filter(Boolean)
+        .map((w, i) =>
+          ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : i > 0 && SMALL.has(w) ? w : w.charAt(0).toLocaleUpperCase() + w.slice(1),
+        )
+        .join(' ');
     }
 
     function localeOf(url: string): string {
