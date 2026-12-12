@@ -11,6 +11,16 @@ sections:
   image: about/uganda-group.jpg
   imageAlt: People in a classroom bow their heads in prayer, Bibles and phones resting on the desks in front of them
 insets:
+- type: sources
+  after: 1
+  title: Read the source documents
+  body: This overview summarizes the unfoldingWord Grand Strategy. The strategy itself and the papers behind it are on the Publications page, ready to download.
+  items:
+  - { title: unfoldingWord Grand Strategy, meta: 'Version 16, 2025', href: /publications/#grand-strategy }
+  - { title: From Unreached to Established, meta: 'Tim Jore, 2018', href: /publications/#U2E }
+  - { title: When the Church Translates the Bible, meta: 'Tim Jore, 2025', href: /publications/#when-the-church-translates }
+  - { title: Seven Big Rocks of “Church-Centric” Missions, meta: David Reeves, href: /publications/#seven-big-rocks }
+  link: { label: All publications, href: /publications/ }
 - type: relatedStories
   section: The context
   after: 0
@@ -96,7 +106,7 @@ A church-centric mission evaluates everything from the viewpoint of [establishin
 
 **Complex networking.** The global church functions as an interconnected network led by leaders who lead by influence, not positional authority. Modern transportation and digital technologies have created a connected world much like Paul’s, only larger.
 
-**Apostolic-type teams.** Paul’s team included at least 69 named people. The biblical model sends multi-ethnic teams to evangelize, equip, and entrust the mission to newly formed churches. These teams pursue an integrated mission, not a singular function.
+**Equipping servants.** Paul’s team included at least 69 named people. The biblical model sends multi-ethnic [equipping servants](/ccbt/equipping-servants/) who move between churches to evangelize, equip, and entrust the mission to newly formed churches, serving interdependently with local elders. They pursue an integrated mission, not a singular function.
 
 **Unity movements.** God works most powerfully when his people come together in unity as they seek his glory and carry out his mission.
 
@@ -160,9 +170,9 @@ The Grand Strategy document itself addresses unfoldingWord’s organizational po
 ## Further reading
 
 - [unfoldingWord Grand Strategy](/publications/#grand-strategy) (v16, 2025)
-- Tim Jore, From Unreached to Established (2018)
-- Tim Jore, When the Church Translates the Bible (2025)
-- David Reeves, Seven Big Rocks of “Church-Centric” Missions
+- Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
+- Tim Jore, *[When the Church Translates the Bible](/publications/#when-the-church-translates)* (2025)
+- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)*
 
 Read the papers at [unfoldingword.org/publications](/publications/).
 

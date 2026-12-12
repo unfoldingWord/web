@@ -697,6 +697,13 @@ not a heading of the page fails the build and lists the headings.
   Give each guide page its own hero photo: it also shows on the hub's topic path and on the
   previous page's "Next in this guide" card.
 - `figure` — `image` + `imageAlt`, or `video: {provider, id, hash, title, poster}`, and `caption`.
+- `sources` — `title`, `body`, `items: [{title, href, meta}]` (one to six), `link: {label, href}`.
+  The documents a page is drawn from, as a framed panel: each item a row linking to its entry on
+  the Publications page (`/publications/#grand-strategy`, `#U2E`, `#TRTR`, `#TGLS`,
+  `#when-the-church-translates`, `#seven-big-rocks`, `#equipping-servants`, `#letting-go`,
+  `#christian-commons`), `meta` the author and year, and `link` the way to every publication. Place
+  it near the top (`section: ''`, `after: 1`) when the page summarizes a document; the "Further
+  reading" list still closes the page.
 
 ```yaml
 insets:
@@ -713,6 +720,12 @@ insets:
   section: The paradigm
   after: 1
   slugs: [life-change-in-southeast-asia]
+- type: sources           # under the opening paragraph
+  after: 1
+  title: Read the source documents
+  items:
+  - { title: unfoldingWord Grand Strategy, meta: 'Version 16, 2025', href: /publications/#grand-strategy }
+  link: { label: All publications, href: /publications/ }
 ```
 
 ## Stories

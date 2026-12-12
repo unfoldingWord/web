@@ -34,6 +34,7 @@ import Sequence from '../blocks/Sequence.astro';
 import Branches from '../blocks/Branches.astro';
 import RelatedStories from '../blocks/RelatedStories.astro';
 import Figure from '../blocks/Figure.astro';
+import Sources from '../blocks/Sources.astro';
 
 interface NavItem { key: string; href?: string }
 interface Props {
@@ -108,7 +109,7 @@ const at = (i: number, j: number) => placed.get(`${i}:${j}`) ?? [];
 // A page with a single related story keeps a margin beside the text for it
 // from 80rem; other pages (the glossary, the FAQ) centre on the measure.
 const hasNotes = insets.some((ins) => ins.type === 'relatedStories' && ins.slugs.length === 1);
-const INSET = { keyPoints: KeyPoints, pullQuote: PullQuote, sequence: Sequence, branches: Branches, relatedStories: RelatedStories, figure: Figure } as const;
+const INSET = { keyPoints: KeyPoints, pullQuote: PullQuote, sequence: Sequence, branches: Branches, relatedStories: RelatedStories, figure: Figure, sources: Sources } as const;
 // "Related pages" and "Further reading" close every page; the list leaves
 // them out.
 const toc = parts.slice(1).filter((p) => p.id && !/^(related-pages|further-reading)$/.test(p.id));

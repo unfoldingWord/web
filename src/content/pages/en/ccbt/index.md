@@ -53,7 +53,7 @@ Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focus
 
 > Church-Centric Bible Translation (CCBT): a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
 >
-> Tim Jore, From Unreached to Established (2018), Glossary.
+> Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018), Glossary.
 
 A [lingual church](/ccbt/glossary/#lingual-church) is a portion of the [global church](/ccbt/glossary/#global-church) that is linguistically homogeneous, speaking either the same language or variants that have a sufficient degree of mutual intelligibility, and including all traditions that are faithful expressions of sound doctrine (Eph. 4:1–6; 1 Tim. 6:3; Tit. 2:1). An [established church](/ccbt/glossary/#established-church) is a church that is firmly rooted and grounded in sound doctrine (orthodoxy; cf. Eph. 4:11–16) and is characterized by faithful living (orthopraxy). The term is not synonymous with a planted church, and it is not the classic three-self rubric (self-supporting, self-propagating, self-governing), which addresses independence, not doctrinal integrity.
 
@@ -117,9 +117,10 @@ Where there is no church, the biblical pattern is to preach the gospel, make dis
 
 ## Further reading
 
-- Tim Jore, From Unreached to Established (2018)
-- Tim Jore, When the Church Translates the Bible (2025)
-- David Reeves, Seven Big Rocks of “Church-Centric” Missions
+- Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
+- Tim Jore, *[When the Church Translates the Bible](/publications/#when-the-church-translates)* (2025)
+- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)*
+- [unfoldingWord Grand Strategy](/publications/#grand-strategy) (v16, 2025), summarized in the [Strategic Overview](/ccbt/strategic-overview/)
 
 All papers are available at [unfoldingword.org/publications](/publications/).
 

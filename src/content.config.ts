@@ -914,7 +914,18 @@ const figure = z.object({
   caption: z.string().optional(),
 }).refine(hasImageAlt, missingAlt).refine((f) => Boolean(f.image || f.video), { message: 'A figure needs an image or a video' });
 
-export const inset = z.discriminatedUnion('type', [keyPoints, pullQuote, sequence, branches, relatedStories, figure]);
+// The documents a page is drawn from, each linked to its entry on the
+// Publications page, with a link to every publication.
+const sources = z.object({
+  type: z.literal('sources'),
+  ...insetPlace,
+  title: z.string(),
+  body: z.string().optional(),
+  items: z.array(z.object({ title: z.string(), href: z.string(), meta: z.string().optional() })).min(1).max(6),
+  link: z.object({ label: z.string(), href: z.string() }).optional(),
+});
+
+export const inset = z.discriminatedUnion('type', [keyPoints, pullQuote, sequence, branches, relatedStories, figure, sources]);
 export type Inset = z.infer<typeof inset>;
 
 // ---------- collections ----------

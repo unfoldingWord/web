@@ -20,7 +20,7 @@ Bible-Centric Bible Translation (BCBT) produces a quality translation first (Pro
 
 ## Definition
 
-In From Unreached to Established (2018), we outline the key differences between CCBT and BCBT. These definitions comes from that paper:
+In *[From Unreached to Established](/publications/#U2E)* (2018), we outline the key differences between CCBT and BCBT. These definitions comes from that paper:
 
 > Church-Centric Bible Translation (CCBT): a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
 
@@ -50,7 +50,7 @@ Agency (who leads) and focus (what is central) are different questions. Church l
 
 ## How it works
 
-When the Church Translates the Bible contrasts two orders of work.
+*[When the Church Translates the Bible](/publications/#when-the-church-translates)* contrasts two orders of work.
 
 |  | Bible-centric | Church-centric |
 | --- | --- | --- |
@@ -84,8 +84,8 @@ John’s vision of the end is a people purchased from every tribe and language (
 ## Further reading
 
 - Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
-- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/)*
-- Tim Jore, *[When the Church Translates the Bible](/publications/)* (2025)
+- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)*
+- Tim Jore, *[When the Church Translates the Bible](/publications/#when-the-church-translates)* (2025)
 - *[churchbased.bible](https://churchbased.bible/)*: Church-Based Bible Translation movement site
 - Papers: *[unfoldingWord.org/publications](/publications/)*
 

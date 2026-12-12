@@ -24,7 +24,7 @@ The Gateway Languages Strategy equips the global church with open-licensed conte
 
 > The Gateway Languages Strategy: equip the global church with the content, tools, and training needed for Bible translation and for creating theologically sound biblical resources, by providing them under open licenses and collaborating with church networks to translate them into the ~50 Languages of Wider Communication that cover the global church through multilingualism.
 
-Tim Jore, The Gateway Languages Strategy (2017), executive summary.
+Tim Jore, *[The Gateway Languages Strategy](/publications/#TGLS)* (2017), executive summary.
 
 [Gateway languages (GLs)](/ccbt/glossary/#gateway-languages) are the smallest number of Languages of Wider Communication that covers 100% of the languages spoken collectively by the people groups of the world through patterns of multilingualism. In practice the strategy names about 50 such languages. A majority language is a Gateway Language only when the church needs it as a Language of Wider Communication.
 
@@ -81,6 +81,6 @@ If no church yet exists, evangelism and church planting come first, and an outsi
 
 ## Further reading
 
-- Tim Jore, [The Gateway Languages Strategy](/publications/#TGLS) (2017).
+- Tim Jore, *[The Gateway Languages Strategy](/publications/#TGLS)* (2017).
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.
