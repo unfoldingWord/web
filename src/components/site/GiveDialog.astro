@@ -55,7 +55,7 @@ if (formPage) {
 const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
 ---
 
-<dialog class="give-dialog" id={id} aria-labelledby={titleId} data-give-href={giveHref} data-portfolio={pf?.key} data-form-page={pf ? undefined : formPage}>
+<dialog class="give-dialog" data-pagefind-ignore id={id} aria-labelledby={titleId} data-give-href={giveHref} data-portfolio={pf?.key} data-form-page={pf ? undefined : formPage}>
   <div class="give-dialog-head">
     <h2 id={titleId} class="text-h3">{title}</h2>
     <button type="button" class="give-dialog-close" data-give-close aria-label={t.giveDialogClose}>

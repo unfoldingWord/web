@@ -71,7 +71,7 @@ const jsonLd = [
       <Breadcrumbs items={crumbs} locale={route.locale} />
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5">
         <span class="chip text-sm">{region}</span>
-        <span class="text-[0.9375rem] text-ink-muted"><time datetime={d.date.toISOString()}>{formatDate(d.date, route.locale)}</time> · {readTime}</span>
+        <span class="text-[0.9375rem] text-ink-muted" data-pagefind-ignore><time datetime={d.date.toISOString()}>{formatDate(d.date, route.locale)}</time> · {readTime}</span>
       </div>
       <h1 class="text-[clamp(2.25rem,1.2rem+3.2vw,3.75rem)] leading-[1.06]">{d.title}</h1>
       {(d.excerpt ?? d.description) && <p class="text-[1.3125rem] leading-normal text-ink-muted">{d.excerpt ?? d.description}</p>}
@@ -98,13 +98,13 @@ const jsonLd = [
           <a href={localizePath('/give/', route.locale)} class="uw-btn uw-btn-give">{t.donate}</a>
         </div>
       </div>
-      <p class="pt-6 pb-16 text-sm text-ink-muted italic md:pb-20">{security}</p>
+      <p class="pt-6 pb-16 text-sm text-ink-muted italic md:pb-20" data-pagefind-ignore>{security}</p>
     </div>
   </article>
 
   {
     related.length > 0 && (
-      <section class="bg-mist py-[var(--spacing-section)]" aria-labelledby="keep-reading">
+      <section class="bg-mist py-[var(--spacing-section)]" aria-labelledby="keep-reading" data-pagefind-ignore>
         <div class="container-page flex flex-col gap-9">
           <h2 id="keep-reading">{t.keepReading}</h2>
           <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

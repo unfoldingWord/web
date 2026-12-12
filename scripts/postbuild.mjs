@@ -128,7 +128,10 @@ writeFileSync(join(DIST, '_redirects'), header + [...staticLines, ...dynamicLine
 // of real pages — not language fallbacks, A/B variants or noindex pages.
 // Navigation inside <main> (breadcrumbs, "In this section", portfolio tabs)
 // and a guide's reading time are left out, so result excerpts start with the
-// page's own words.
+// page's own words. Components mark their own chrome data-pagefind-ignore
+// (a story's date line, security note and "Keep reading" cards, related-story
+// insets, giving-form placeholders, give dialogs). Result titles come from the
+// page's <title> (a data-pagefind-meta="title" span in Base.astro), not its <h1>.
 const notContent = ['nav', '[data-guide-nav]', '.gm-meta'];
 execFileSync(join(ROOT, 'node_modules/.bin/pagefind'), ['--site', DIST, '--silent', ...notContent.flatMap((s) => ['--exclude-selectors', s])], { stdio: 'inherit' });
 console.log(`postbuild: _redirects written — ${staticLines.length} static, ${dynamicLines.length} dynamic; ${built.size} pages built`);

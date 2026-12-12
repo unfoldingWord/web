@@ -14,8 +14,8 @@
 //
 // Without JavaScript the item is not shown (Header.astro's inline script sets
 // data-mode; no data-mode, no search): there is no static results page.
-import { ui, localizePath } from '../../i18n';
-import { fallbackAttrs } from '../../lib/site';
+import { ui, localizePath, localeCodes } from '../../i18n';
+import { fallbackAttrs, ownsUiString } from '../../lib/site';
 
 interface Props {
   locale: string;
@@ -35,7 +35,7 @@ const suggestions = [
 const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.none, loading: s.loading, unavailable: s.unavailable });
 ---
 
-<li class="nav-item nav-search" data-strings={strings}>
+<li class="nav-item nav-search" data-strings={strings} data-locales={localeCodes.join(' ')}>
   <button type="button" class="nav-top search-open" aria-expanded="false" aria-controls="site-search">
     <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
     <span class="nav-search-label">{t.search}</span>
@@ -57,6 +57,7 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
         autocapitalize="off"
         enterkeyhint="search"
         placeholder={s.placeholder}
+        lang={ownsUiString(locale, 'siteSearch.placeholder') ? undefined : 'en'}
         dir="auto"
       />
       <button type="button" class="search-close" aria-label={s.close} {...fa('close')}>
@@ -139,14 +140,33 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 800; line-height: 1.3; color: var(--color-ocean);
     overflow-wrap: break-word;
   }
-  .site-header .search-hit-excerpt {
-    font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-muted);
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  /* Where the page sits (Give › Monthly), so pages that share a title can be told apart. */
+  .site-header .search-hit-path {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; text-transform: uppercase;
+    color: var(--color-ink-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   }
-  .site-header .search-hit mark { background: var(--color-inspire-100); color: var(--color-tech); border-radius: 3px; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .site-header .search-hit-path:empty { display: none; }
+  .site-header .search-hit-excerpt {
+    --excerpt-lh: 1.5;
+    font-size: 0.9375rem; line-height: var(--excerpt-lh); color: var(--color-ink-muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    /* Clip at exactly two lines, so marks on the hidden third line cannot bleed up (taller Arabic metrics). */
+    overflow: clip; max-height: calc(2 * var(--excerpt-lh) * 1em);
+  }
+  .site-header .search-hit mark { background: var(--color-inspire-100); color: var(--color-tech); border-radius: 3px; padding: 0; line-height: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .site-header .search-hit-go { width: 20px; height: 20px; fill: none; stroke: var(--color-inspire-ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-6px); transition: opacity 0.15s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
   [dir='rtl'] .site-header .search-hit-go { transform: scaleX(-1) translateX(-6px); }
-  .site-header .search-hit:hover, .site-header .search-hit[aria-selected='true'] { background: var(--color-inspire-50); color: var(--color-tech); }
+  .site-header .search-hit:hover { background: var(--color-inspire-50); color: var(--color-tech); }
+  /* The keyboard-chosen result: a stronger fill and the site's orange focus ring, well past 3:1. */
+  .site-header .search-hit[aria-selected='true'] {
+    background: var(--color-inspire-100); color: var(--color-tech);
+    box-shadow: inset 0 0 0 3px var(--color-focus);
+  }
+  .site-header .search-hit[aria-selected='true'] mark { background: var(--color-paper); }
+  /* An English result on, say, an Arabic page is set in the Latin face, as
+     main[lang='en'] is (global.css): the Arabic face's tall metrics would
+     push the highlights out of their lines. */
+  html[data-script] .site-header .search-hit[lang='en'] { --font-sans: var(--font-sans-latin); --font-heading: var(--font-sans-latin); font-family: var(--font-sans-latin); }
   .site-header .search-hit:hover .search-hit-title, .site-header .search-hit[aria-selected='true'] .search-hit-title { color: var(--color-inspire-ink); }
   .site-header .search-hit:hover .search-hit-go, .site-header .search-hit[aria-selected='true'] .search-hit-go { opacity: 1; transform: none; }
   [dir='rtl'] .site-header .search-hit:hover .search-hit-go, [dir='rtl'] .site-header .search-hit[aria-selected='true'] .search-hit-go { transform: scaleX(-1); }
@@ -224,8 +244,9 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
 </style>
 
 <script>
-  type Hit = { url: string; title: string; excerpt: string; lang?: string };
-  type PagefindResult = { data: () => Promise<{ url: string; meta?: { title?: string }; excerpt: string; language?: string }> };
+  type Hit = { url: string; title: string; excerpt: string };
+  type PageData = { url: string; meta?: { title?: string }; excerpt: string; language?: string };
+  type PagefindResult = { data: () => Promise<PageData> };
   type Pagefind = {
     options: (o: Record<string, unknown>) => Promise<void>;
     init: () => Promise<void>;
@@ -250,6 +271,9 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     const suggest = panel.querySelector<HTMLElement>('.search-suggest')!;
     const S = JSON.parse(item.dataset.strings!) as Record<string, string>;
     const PAGE = 8;
+    const MIN = 2;
+    const CHECK = 24;
+    const LOCALES = new Set((item.dataset.locales ?? '').split(' '));
     const isBar = () => header.dataset.mode === 'bar';
     const fill = (s: string, query: string, count = 0) => s.replace('{query}', query).replace('{count}', count.toLocaleString(document.documentElement.lang || 'en'));
 
@@ -266,7 +290,9 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       if (!pagefind) {
         const src = '/pagefind/pagefind.js';
         pagefind = import(/* @vite-ignore */ src).then(async (pf: Pagefind) => {
-          await pf.options({ excerptLength: 22 });
+          // Favour whole-word matches over long words that merely start with the
+          // query ('obs' finds Open Bible Stories before 'Obstacles').
+          await pf.options({ excerptLength: 22, ranking: { termSimilarity: 6, pageLength: 0.5, termFrequency: 0.6 } });
           await pf.init();
           return pf;
         });
@@ -343,6 +369,11 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     async function run() {
       const term = input.value.trim();
       if (!term) return clear();
+      // One letter matches every word that starts with it: wait for a second.
+      if ([...term].length < MIN) {
+        clear();
+        return;
+      }
       panel.dataset.state = 'loading';
       if (!list.children.length) status.textContent = S.loading;
       let pf: Pagefind;
@@ -356,7 +387,10 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       }
       const search = await pf.debouncedSearch(term, {}, 180);
       if (search === null || input.value.trim() !== term) return; // a newer search replaced this one
-      results = search.results;
+      // A short list may be words that only share a letter with the query
+      // ('zzqxqv' finds 'Z'): load it all and keep the pages that really match.
+      results = search.results.length <= CHECK ? await relevant(search.results, term) : search.results;
+      if (input.value.trim() !== term) return;
       query = term;
       shown = 0;
       list.replaceChildren();
@@ -374,12 +408,41 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     async function showMore() {
       const batch = results.slice(shown, shown + PAGE);
       const term = query;
-      const data = await Promise.all(batch.map((r) => r.data()));
+      const data = await Promise.all(batch.map(dataOf));
       if (term !== query) return;
       const start = shown;
-      data.forEach((d, i) => list.append(hit({ url: d.url, title: d.meta?.title || d.url, excerpt: d.excerpt, lang: d.language }, start + i)));
+      data.forEach((d, i) => list.append(hit({ url: d.url, title: d.meta?.title || d.url, excerpt: d.excerpt }, start + i)));
       shown += batch.length;
       more.hidden = shown >= results.length;
+    }
+
+    const loaded = new WeakMap<PagefindResult, Promise<PageData>>();
+    function dataOf(r: PagefindResult): Promise<PageData> {
+      let d = loaded.get(r);
+      if (!d) loaded.set(r, (d = r.data()));
+      return d;
+    }
+
+    // Keep a result when a highlighted word in its excerpt shares its first
+    // three letters with a word of the query, or is itself the start of one
+    // (two letters or more: Chinese and Japanese words are short). Results
+    // with no highlight in the excerpt are kept.
+    async function relevant(all: PagefindResult[], term: string): Promise<PagefindResult[]> {
+      const words = term.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      const data = await Promise.all(all.map(dataOf));
+      return all.filter((_, i) => {
+        const marks = [...data[i].excerpt.matchAll(/<mark>(.*?)<\/mark>/g)].map((m) => m[1].toLocaleLowerCase());
+        if (!marks.length) return true;
+        return marks.some((m) =>
+          words.some((w) => {
+            const a = [...m];
+            const b = [...w];
+            let k = 0;
+            while (k < a.length && k < b.length && a[k] === b[k]) k++;
+            return k >= Math.min(3, b.length) || (k === a.length && k >= 2);
+          }),
+        );
+      });
     }
 
     function hit(h: Hit, i: number): HTMLAnchorElement {
@@ -390,22 +453,51 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       a.setAttribute('role', 'option');
       a.setAttribute('aria-selected', 'false');
       a.tabIndex = -1;
-      if (h.lang && h.lang !== document.documentElement.lang) a.lang = h.lang;
+      // A page in another language than this one (most often the English
+      // original on a translated page) says so, for its font and for screen readers.
+      const lang = localeOf(h.url);
+      if (lang !== localeOf(location.pathname)) a.lang = lang;
       a.dir = 'auto';
       const text = document.createElement('span');
       text.className = 'search-hit-text';
       const title = document.createElement('span');
       title.className = 'search-hit-title';
       title.textContent = h.title;
+      const path = document.createElement('span');
+      path.className = 'search-hit-path';
+      path.textContent = trail(h.url, h.title);
       const excerpt = document.createElement('span');
       excerpt.className = 'search-hit-excerpt';
       // Pagefind's excerpt is escaped text from our own pages with <mark> around matches.
       excerpt.innerHTML = h.excerpt;
-      text.append(title, excerpt);
+      text.append(title, path, excerpt);
       a.append(text);
       a.insertAdjacentHTML('beforeend', '<svg class="search-hit-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
       a.addEventListener('click', () => report(query, true));
       return a;
+    }
+
+    // '/fr/give/monthly/' with the title 'Give Now: Monthly Support' → 'Give':
+    // the section a page sits in, read from its address, so pages with
+    // similar titles can be told apart. The page's own slug is added when it
+    // is short and its title does not already say it ('Give › Cc').
+    function trail(url: string, title: string): string {
+      let parts: string[];
+      try {
+        parts = new URL(url, location.origin).pathname.split('/').filter(Boolean).map((p) => decodeURIComponent(p));
+      } catch {
+        return '';
+      }
+      if (parts.length && LOCALES.has(parts[0])) parts = parts.slice(1);
+      const leaf = parts.pop();
+      const squash = (x: string) => x.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      if (leaf && leaf.split('-').length <= 2 && !squash(title).includes(squash(leaf))) parts.push(leaf);
+      return parts.map((p) => p.replace(/[-_]+/g, ' ')).join(' › ');
+    }
+
+    function localeOf(url: string): string {
+      const first = new URL(url, location.origin).pathname.split('/')[1] ?? '';
+      return LOCALES.has(first) ? first : 'en';
     }
 
     function options() {

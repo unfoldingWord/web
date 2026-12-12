@@ -123,6 +123,8 @@ const graph = serializeGraph([organizationNode(), websiteNode(def.tag), ...jsonL
       )
     }
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none" data-pagefind-body={!fallback && !noindex && !experiment ? true : undefined} lang={fallback ? 'en' : undefined} dir={fallback && def.dir === 'rtl' ? 'ltr' : undefined}>
+      {/* Search results take their title from here (the page's <title> without " | unfoldingWord"), not from the <h1>, which on many pages is a split or shared heading. */}
+      <span hidden data-pagefind-meta="title" data-pagefind-ignore>{basePath === '/' ? fullTitle : title}</span>
       <slot />
     </main>
     {checkout ? <CheckoutFooter locale={locale} /> : <Footer locale={locale} basePath={basePath} />}

@@ -40,7 +40,7 @@ const title = block.title ?? (single ? t.fromTheField : t.storiesFromTheField);
 const regionName = (r: string) => (t.regions as Record<string, string>)[r] ?? r;
 ---
 
-<aside class:list={['related-stories guide-inset', single && 'guide-note', only && `guide-only-${only}`]} aria-label={title}>
+<aside class:list={['related-stories guide-inset', single && 'guide-note', only && `guide-only-${only}`]} aria-label={title} data-pagefind-ignore>
   <p class="rs-title">{title}</p>
   <ul class="rs-list">
     {
