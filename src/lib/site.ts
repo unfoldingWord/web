@@ -112,8 +112,8 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   // The header follows the menu unfoldingword.org had before November 2026
-  // (Internet Archive, 15 April to 11 October 2026): About, Get Involved,
-  // Contact Us and Give Now, plus What We Do for the four portfolios. Its
+  // (Internet Archive, 15 April to 11 October 2026): About, Get Involved
+  // (Contact Us now inside it) and Give Now, plus What We Do for the four portfolios. Its
   // For Translators menu and pages were dropped: the Innovation page
   // replaces them. Each dropdown opens with its landing page.
   {
@@ -143,9 +143,11 @@ export const NAV: NavItem[] = [
       { key: 'pray', href: '/pray/' },
       { key: 'giveToday', href: '/give/' },
       { key: 'monthlyGiving', href: '/give/monthly/' },
+      // Contact sits here rather than on the bar: getting in touch is a way
+      // to get involved, and the About menu is already long.
+      { key: 'contact', href: '/contact/' },
     ],
   },
-  { key: 'contact', href: '/contact/' },
 ];
 
 // The Church-Centric Bible Translation pages, in reading order: the

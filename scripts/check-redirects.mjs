@@ -41,9 +41,20 @@ const ids = JSON.parse(readFileSync(join(ROOT, 'redirects/wordpress-ids.json'), 
 for (const [id, target] of Object.entries(ids)) {
   if (!/^\d+$/.test(id) || !isPage(target)) bad.push(`/?p=${id} → ${target} is not a valid shortlink`);
 }
+// The old site ignored capital letters; worker/case.ts does too: a path that
+// is neither a page nor a rule is retried in lowercase. /GIVE, /S/FILE.PDF…
+// must work as well as the address as written.
+function resolveAnyCase(path) {
+  const r = resolve(path);
+  if (r.ok) return r;
+  const lower = decodeURI(path.split(/[?#]/)[0]).toLowerCase();
+  return lower !== decodeURI(path.split(/[?#]/)[0]) ? resolve(lower) : r;
+}
 for (const u of urls) {
   const r = resolve(u);
   if (!r.ok) bad.push(`${u}  ${r.how}`);
+  const upper = u.split(/[?#]/)[0].toUpperCase();
+  if (r.ok && !resolveAnyCase(upper).ok) bad.push(`${upper}  404 (capitals: no lowercase page or rule)`);
 }
 // A redirect to the top of the right page still loses the intended section.
 for (const line of readFileSync(join(ROOT, 'redirects/legacy.txt'), 'utf8').split('\n')) {
@@ -57,4 +68,4 @@ if (bad.length) {
   console.error(`check:redirects — ${bad.length} legacy URL problem(s):\n  ${bad.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`check:redirects — all ${urls.length} legacy paths and ${Object.keys(ids).length} WordPress ID targets resolve`);
+console.log(`check:redirects — all ${urls.length} legacy paths (in any capitalization) and ${Object.keys(ids).length} WordPress ID targets resolve`);

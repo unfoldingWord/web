@@ -5,7 +5,10 @@
   // those files directly (free, no Worker invocation). The Worker script in
   // worker/index.ts runs FIRST only for the paths in `run_worker_first` —
   // the homepage (WordPress ID redirects), the contact API and A/B test pages. Every
-  // other request goes straight to the static file.
+  // other request goes straight to the static file or _redirects rule; only a
+  // request that matches neither reaches the Worker (not_found_handling
+  // "none"), which redirects /Give-style capitals to the lowercase page and
+  // otherwise serves dist/404.html with a 404 status (worker/case.ts).
   //
   // KEEP IN SYNC: every active experiment's path must be listed in
   // run_worker_first. `npm run check:experiments` fails the build if not.
@@ -24,8 +27,9 @@
     "binding": "ASSETS",
     // /about -> /about/ and /about/index.html -> /about/
     "html_handling": "auto-trailing-slash",
-    // Unknown paths get dist/404.html with a real 404 status.
-    "not_found_handling": "404-page",
+    // Unknown paths go to the Worker: /Give → /give/, else dist/404.html
+    // with a real 404 status (worker/case.ts).
+    "not_found_handling": "none",
     "run_worker_first": [
       "/",
       "/api/contact",

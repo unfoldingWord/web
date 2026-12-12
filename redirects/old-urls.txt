@@ -680,3 +680,4 @@
 /tag/virtual-reality/
 /tag/woocommerce/
 /tag/worldwide/
+/search/

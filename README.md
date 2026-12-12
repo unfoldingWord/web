@@ -31,11 +31,21 @@ npm run build && npm run check && npm test
 | Blocks and templates | `src/components/blocks/`, `src/components/templates/` |
 | Every URL the site builds | `src/lib/routes.ts` (one catch-all route: `src/pages/[...path].astro`) |
 | Languages | `src/i18n/locales.mjs` (16, same as openbiblestories.org); interface strings `src/i18n/ui/<code>.json` |
-| Redirects | `redirects/legacy.txt` + each file's `redirectFrom` → `dist/_redirects` (`scripts/postbuild.mjs`); `redirects/old-urls.txt` must all resolve. WordPress numeric shortlinks use `redirects/wordpress-ids.json` in the Worker. |
+| Redirects | `redirects/legacy.txt` + each file's `redirectFrom` → `dist/_redirects` (`scripts/postbuild.mjs`); `redirects/old-urls.txt` must all resolve. WordPress numeric shortlinks use `redirects/wordpress-ids.json` in the Worker. Addresses are case-insensitive, as on the old site: see below. |
+| Site search | The header's search field (`src/components/site/HeaderSearch.astro`) with a [Pagefind](https://pagefind.app) index built after `astro build`; there is no search page (`/search/` redirects to `/`, and `?q=…` on any page opens the field with that query) |
 | SEO / AI discovery | JSON-LD (`src/lib/jsonld.ts`), sitemaps, `robots.txt`, `llms.txt`, `llms-full.txt`, `/ai/*.json`, `/.well-known/ai.txt`, `/stories/rss.xml` |
 | Analytics | GTM `GTM-KS32FPTM`, production host only — `docs/analytics.md` |
 | A/B tests | `src/data/experiments.json` + `worker/` — `docs/ab-testing.md` |
 | Images | page images in `src/assets/images/` (optimized at build); Sweet Publishing and uploads in R2 bucket `unfoldingword-media` (`src/data/media.json`, `scripts/sweet/`) |
+
+## Capital letters in addresses
+
+The WordPress site ignored capital letters, so `/Give`, `/DONATE` and `/Stories/Some-Slug` still appear on printed cards and in old emails. Workers serves a file or a `_redirects` rule only on an exact match, without running any code. A request that matches neither reaches the Worker (`wrangler.jsonc`: `not_found_handling: "none"`), and `worker/case.ts` handles it:
+
+- a path with capitals is looked up in lowercase; if that is a page or a redirect, the visitor gets **one** 301 to where it ends up, with the query string kept (`/Give?utm_source=card` → `/give/?utm_source=card`);
+- anything else gets `dist/404.html` with a 404 status, as before.
+
+`scripts/postbuild.mjs` gives every redirect whose source has capitals (`/GNYearEnd`) a lowercase twin, so any capitalization of it works, and `npm run check:redirects` checks every old URL in capitals too. Files whose real names have capitals (`/_astro/…`) are served before the Worker runs and are never touched. Try it with `npm run preview`: `/Give`, `/DONATE` and `/About-Us` redirect; `/give/` is served directly.
 
 ## Deploy
 

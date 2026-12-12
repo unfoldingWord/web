@@ -459,3 +459,8 @@
 /testimonial/birhan-from-islands-asia       /stories/the-crisis-in-islands-asia-bible-translation/
 # Rank Math's office-location file (local-sitemap.xml); the address is on Contact.
 /locations.kml                              /contact/
+
+# --- Retired pages of this site ---
+# Search lives in the header now (HeaderSearch.astro). /search/?q=… keeps its
+# query string, and ?q= on any page opens the header search with it.
+/search                     /

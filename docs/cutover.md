@@ -34,6 +34,7 @@ Keeping the nameserver move and the site switch a week apart means a mail or sub
 3. **Site domain**: Worker `unfoldingword-web` → Settings → Domains & Routes → add custom domains `unfoldingword.org` and `www.unfoldingword.org` (this replaces the WordPress records). Add a redirect `www` → apex (a `_redirects` host rule or a Cloudflare redirect rule).
 4. Check, in this order:
    - `npm run check:redirects` against production: every old URL resolves (`scripts/check-redirects.mjs` reads dist; also spot-check 20 old URLs with `curl -sI`)
+   - capital letters still work, as on the old site (README, "Capital letters in addresses"): `curl -sI https://unfoldingword.org/Give` and `/DONATE` answer 301 to `/give/`; `/give/` answers 200; `/no-such-page` answers 404 with the site's 404 page
    - a test gift on `/give/` and two other giving pages, and that it appears in Virtuous
    - GA4 Realtime shows visits; GTM Preview shows tags firing
    - the GEO audit: `uvx --from geo-optimizer-skill geo audit --url https://unfoldingword.org` ≥ 90
