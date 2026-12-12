@@ -43,6 +43,8 @@ import Accountability from './Accountability.astro';
 import ReportArchive from './ReportArchive.astro';
 import TopicPath from './TopicPath.astro';
 import Program from './Program.astro';
+import ProjectBrief from './ProjectBrief.astro';
+import ProjectFamily from './ProjectFamily.astro';
 import type { PortfolioKey } from '../../lib/portfolios';
 
 interface Props {
@@ -67,6 +69,7 @@ const C = {
   accountability: Accountability, reportArchive: ReportArchive,
   topicPath: TopicPath,
   program: Program,
+  projectBrief: ProjectBrief, projectFamily: ProjectFamily,
 } as const;
 ---
 

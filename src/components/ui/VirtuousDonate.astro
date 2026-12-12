@@ -1,0 +1,98 @@
+---
+// A campaign's Virtuous "button" form (a project hero's `donateFormId`, an
+// action's `formId`), behind OUR button.
+//
+// Virtuous draws such a form as its own square-cornered "Donate Now" button
+// (light DOM, class `rd-btn`, Inspire, label set in Virtuous) that opens the
+// form in a modal. The site's buttons are rounded pills labelled by the
+// content ("Give Now"), so the visible button is always ours:
+//
+//   <a class="uw-btn uw-btn-give" data-vdonate="<form id>" href="…">Give Now</a>
+//   <VirtuousDonate formId="<form id>" />
+//
+// This draws Virtuous's embed in a zero-height holder next to the button and,
+// once Virtuous has drawn its trigger, hides that trigger (display: none) and
+// forwards a click on our button to it, so Virtuous opens its modal exactly as
+// before. The modal itself is fixed to the viewport (or in the top layer), so
+// the zero-height holder does not clip it.
+//
+// Until the embed has drawn (slow network), and wherever it cannot load
+// (previews on domains Virtuous has not registered, no script), our button is
+// a plain link to its `href` (the giving page or give.unfoldingword.org).
+// A click another handler already took (the page's pop-up give dialog) is
+// left alone.
+import { SITE } from '../../lib/site';
+import VirtuousListener from './VirtuousListener.astro';
+
+interface Props {
+  formId: string;
+}
+const { formId } = Astro.props;
+---
+
+<div class="uw-vtrigger" data-virtuous-embed data-form-id={formId} data-embed-src={SITE.virtuousEmbedSrc} data-org-id={SITE.virtuousOrgId}>
+  <script is:inline>
+    // One embed per form, however many buttons on the page open it.
+    (function (holder) {
+      var id = holder.dataset.formId;
+      if (document.querySelector('.uw-vtrigger[data-loaded="' + id + '"]')) return;
+      holder.setAttribute('data-loaded', id);
+      var s = document.createElement('script');
+      s.src = holder.dataset.embedSrc;
+      s.defer = true;
+      s.setAttribute('data-rd', id);
+      s.setAttribute('data-organizationId', holder.dataset.orgId);
+      s.setAttribute('data-type', 'form');
+      holder.appendChild(s);
+    })(document.currentScript.parentElement);
+  </script>
+</div>
+
+<VirtuousListener />
+
+<script is:inline>
+  (function () {
+    if (window.__uwVdonate) return;
+    window.__uwVdonate = true;
+    // Virtuous's own trigger for a form: the first rd-btn it drew in the
+    // holder (the modal's buttons come after it, and only once it opens).
+    var trigger = function (id) {
+      return document.querySelector('.uw-vtrigger[data-form-id="' + id + '"] [data-uw-trigger]');
+    };
+    var tag = function () {
+      document.querySelectorAll('.uw-vtrigger').forEach(function (holder) {
+        if (holder.querySelector('[data-uw-trigger]')) return;
+        var btn = holder.querySelector('.rd-btn');
+        if (!btn) return;
+        btn.setAttribute('data-uw-trigger', '');
+        btn.setAttribute('tabindex', '-1');
+        btn.setAttribute('aria-hidden', 'true');
+        document.querySelectorAll('[data-vdonate="' + holder.dataset.formId + '"]').forEach(function (a) {
+          a.setAttribute('data-vdonate-ready', '');
+        });
+      });
+    };
+    new MutationObserver(tag).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', tag);
+    tag();
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('[data-vdonate]') : null;
+      if (!a) return;
+      var btn = trigger(a.getAttribute('data-vdonate'));
+      if (!btn) return;
+      e.preventDefault();
+      btn.click();
+    });
+  })();
+</script>
+
+<style>
+  /* Holds Virtuous's embed without taking room: its trigger button is hidden
+     (ours stands in for it), its loading shell never shows, and its modal is
+     fixed to the viewport, so nothing here needs height. No clip-path or
+     transform here: either would also clip the fixed modal. */
+  .uw-vtrigger { height: 0; overflow: hidden; }
+  .uw-vtrigger :global([data-uw-trigger]),
+  .uw-vtrigger :global([data-rd-loading-shell]) { display: none !important; }
+</style>

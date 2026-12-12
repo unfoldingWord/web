@@ -26,13 +26,11 @@
 import type { Block } from '../../content.config';
 import type { PortfolioKey } from '../../lib/portfolios';
 import { portfolio as portfolioOf } from '../../lib/portfolios';
-import { md, mdInline } from '../../lib/md';
+import { md, mdInline, localizeHref } from '../../lib/md';
 import { ui } from '../../i18n';
 import Picture from '../ui/Picture.astro';
 import Actions from '../ui/Actions.astro';
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
-import VirtuousListener from '../ui/VirtuousListener.astro';
-import { SITE } from '../../lib/site';
 import { img } from '../../lib/images';
 
 type Hero = Extract<Block, { type: 'hero' }>;
@@ -68,6 +66,9 @@ const isProject = variant === 'project';
 const place = isProject ? (block.eyebrow ?? title) : undefined;
 const serifLine = isProject ? (block.eyebrow ? title : leads[0]) : undefined;
 const restLeads = isProject && !block.eyebrow ? leads.slice(1) : leads;
+// A long place name ("Southeast Asia", "Islands-Asia") steps down a size so
+// it keeps to one or two calm lines beside the photo.
+const longPlace = !!place && place.replace(/<[^>]+>/g, '').length > 10;
 
 // Banner: an old wide strip banner (about 7:1) would be cropped to a near
 // square in the side card; it runs as a full-width strip instead.
@@ -189,10 +190,24 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
     <section class:list={['uw-grain-deep on-dark flex flex-wrap overflow-hidden', variant === 'feature' && 'mt-[var(--spacing-section)]']}>
       <div class:list={[image ? textHalf : 'container-page flex flex-col py-14 md:py-[88px]', 'gap-[22px]']}>
         {crumbs && <Breadcrumbs items={crumbs} locale={locale} onDark />}
-        {pfName && <div><span class:list={['pf-chip', pfClass]}>{pfName}</span></div>}
+        {block.logo ? (
+          <div>
+            {block.logoHref ? (
+              <a href={localizeHref(block.logoHref, locale)} class="hero-logo">
+                <Picture path={block.logo} alt={block.logoAlt ?? ''} sizes="300px" widths={[300, 600]} bare class="hero-logo-img" />
+              </a>
+            ) : (
+              <span class="hero-logo">
+                <Picture path={block.logo} alt={block.logoAlt ?? ''} sizes="300px" widths={[300, 600]} bare class="hero-logo-img" />
+              </span>
+            )}
+          </div>
+        ) : (
+          pfName && <div><span class:list={['pf-chip', pfClass]}>{pfName}</span></div>
+        )}
         {place ? (
           <>
-            <h1 class="text-[clamp(56px,8vw,120px)] leading-[0.95] tracking-[-0.02em]" set:html={mdInline(place, locale)} />
+            <h1 class:list={['leading-[0.95] tracking-[-0.02em] [overflow-wrap:break-word]', longPlace ? 'text-[clamp(48px,6.2vw,96px)]' : 'text-[clamp(56px,8vw,120px)]']} set:html={mdInline(place, locale)} />
             {serifLine && <p class="max-w-[560px] font-serif text-[clamp(22px,2.2vw,30px)] leading-[1.3] text-white" set:html={mdInline(serifLine, locale)} />}
           </>
         ) : (
@@ -200,20 +215,10 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
         )}
         {variant === 'feature' && lead && <div class="prose max-w-[600px]" set:html={md(lead, locale)} />}
         {restLeads.map((p) => <p class="lead max-w-[560px]" set:html={mdInline(p, locale)} />)}
-        {block.donateFormId ? (
-          <div id="give-form" class="uw-project-donate">
-            <Actions actions={actions} locale={locale} class="uw-donate-fallback gap-3" />
-            <div class="uw-virtuous-donate" data-virtuous-embed data-form-id={block.donateFormId}>
-              <script is:inline src={SITE.virtuousEmbedSrc} data-rd={block.donateFormId} data-organizationId={SITE.virtuousOrgId} data-type="form" defer></script>
-            </div>
-            <VirtuousListener />
-          </div>
-        ) : (
-          <Actions actions={actions} locale={locale} class="gap-3" />
-        )}
+        <Actions actions={actions} locale={locale} donateFormId={block.donateFormId} class="gap-3" />
       </div>
       {image && (
-        <div class:list={['relative h-[340px] min-w-0 flex-[1_1_520px] overflow-hidden', variant === 'ocean' ? 'md:h-[520px]' : 'md:h-[600px]', photoFirst && 'min-[65rem]:order-first']}>
+        <div class:list={['relative h-[340px] min-w-0 flex-[1_1_520px] overflow-hidden', variant === 'ocean' ? 'md:h-[520px]' : isProject ? 'md:h-auto md:min-h-[600px]' : 'md:h-[600px]', photoFirst && 'min-[65rem]:order-first']}>
           <Picture path={image} alt={imageAlt ?? ''} eager={variant !== 'feature'} fill sizes="(min-width: 65rem) 50vw, 100vw" class:list={['absolute inset-0', objectPos]} />
           {block.angles && <div class="uw-angles" style="--angle-color: var(--pf, var(--color-cultivate))" aria-hidden="true" />}
         </div>
@@ -223,6 +228,16 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
 }
 
 <style>
+  /* A program's official logo (Ocean lettering) on a white plate: the
+     lettering needs a light ground to read on the Deep Ocean panel. */
+  .hero-logo {
+    display: inline-flex; align-items: center; padding: 0.625rem 1.125rem; border-radius: var(--radius-small);
+    background: var(--color-paper); box-shadow: 0 1px 2px rgb(1 44 66 / 0.25);
+  }
+  a.hero-logo { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  a.hero-logo:hover { transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { a.hero-logo { transition: none; } a.hero-logo:hover { transform: none; } }
+  :global(.hero-logo-img) { display: block; height: clamp(2.5rem, 2.1rem + 1.2vw, 3.25rem); width: auto; }
   /* Home: the photograph at full size with the words on its calm side. The
      person stays whole and clear (no colour or text ever crosses a face):
      the photo's calm edge dissolves into the Deep Ocean ground, and the
@@ -290,26 +305,4 @@ const textHalf = 'flex min-w-0 flex-[1_1_520px] flex-col justify-center px-[var(
     :global(.hero-still-img) { animation: hero-still-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   }
   @keyframes hero-still-settle { from { transform: scale(1.05); opacity: 0.6; } }
-
-  /* Project `donateFormId`: Virtuous draws its own "Donate Now" button (it
-     opens the form in a modal). Until that button is there, and wherever the
-     form cannot load (unregistered preview domains, no script), our own
-     button stays and Virtuous's output stays hidden. */
-  .uw-virtuous-donate { display: none; }
-  .uw-project-donate.is-ready .uw-virtuous-donate { display: block; }
-  .uw-project-donate.is-ready :global(.uw-donate-fallback) { display: none; }
 </style>
-
-<script is:inline>
-  (function () {
-    var slots = document.querySelectorAll('.uw-virtuous-donate');
-    if (!slots.length) return;
-    var check = function () {
-      slots.forEach(function (el) {
-        if (el.querySelector('.rd-btn')) el.parentElement.classList.add('is-ready');
-      });
-    };
-    new MutationObserver(check).observe(document.body, { childList: true, subtree: true });
-    check();
-  })();
-</script>

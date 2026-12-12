@@ -23,6 +23,8 @@ sections:
 
   - type: split
     title: Whole Bible | Whole Nation
+    logo: logos/wbwn-horizontal.png
+    logoAlt: Whole Bible Whole Nation
     body: |-
       - Reaching isolated and unreached language groups
       - Equipping communities with the tools and training they need

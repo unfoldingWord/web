@@ -9,6 +9,8 @@ redirectFrom: [/givebenin/]
 sections:
   - type: giving
     variant: landing
+    logo: logos/wbwn-horizontal.png
+    logoAlt: Whole Bible Whole Nation
     title: 'Support *Benin<br><small>Whole Bible | Whole Nation</small>*'
     body: |-
       Our Beninese ministry partner, Ministère d’Evangélisation International (MEI), has started a Whole Bible Whole Nation program with unfoldingWord, and the doors are opening. “We are a storytelling people,” says Pastor Charles Z. “unfoldingWord Open Bible Stories (OBS) has an amazing impact among our populations.” But funding challenges are holding them back.
