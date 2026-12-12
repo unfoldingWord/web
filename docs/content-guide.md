@@ -219,7 +219,8 @@ read as the heading), e.g. Transformation's Whole Bible | Whole Nation section.
 `flushTop: true` (kindle and mist) drops the band's top padding, for a panel placed right
 after another white section so the gap between them does not double.
 
-**A campaign's Give button.** Any button (`actions` in hero, prose, split, cta) can open a
+**A campaign's Give button.** Any button (`actions` in hero, prose, split, cta, and a
+giveBand's `action` and `secondaryAction`) can open a
 campaign's own Virtuous "button" form in Virtuous's pop-up:
 ```yaml
 actions:
@@ -498,6 +499,14 @@ an optional `aside: {title, body}` beside them, such as terms of use. Takes an `
 (cropped to 3:1, so only the outer edges are trimmed; choose a photo whose faces sit in its upper
 two thirds, as it fades into the band below them). `trust: false` leaves out the accountability
 lines under the button (the Our Team page).
+`action` and `secondaryAction` take a `formId` like any button (see "A campaign's Give button"):
+on a page whose hero Give button opens a campaign's Virtuous form, give the band's Give button the
+same `formId`, so both buttons reach the same form (translationCore, BT Servant):
+```yaml
+- type: giveBand
+  title: Help equip disciple-makers with BT Servant
+  action: { label: Give to BT Servant, href: /give/bt/, style: give, formId: 64b2fc9b-3a55-4c47-bea0-d600bf8b5ffb }
+```
 
 ### invitation — an invitation to join or get in touch
 A heading, the invitation set large, a line or two under it (`body`), rows of related `links`

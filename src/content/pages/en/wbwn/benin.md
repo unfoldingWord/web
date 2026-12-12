@@ -16,7 +16,7 @@ sections:
   logoHref: /transformation/
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/benin/
     style: give
   - label: Pray for Benin
     href: '#pray'
@@ -52,7 +52,7 @@ sections:
     linkLabel: All prayer requests
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/benin/
     style: give
   donateFormId: 6ee34bdd-7424-4589-a529-0762da6e5320
 - type: storyList

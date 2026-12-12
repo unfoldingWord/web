@@ -1,5 +1,5 @@
 ---
-title: 2 Chronicles — Sweet Publishing illustrations
+title: 2 Chronicles — Sweet Publishing Bible Illustrations
 description: 29 Sweet Publishing illustrations of 2 Chronicles, free to download and use in Bible translation, teaching and church resources.
 book: 2 Chronicles
 order: 14

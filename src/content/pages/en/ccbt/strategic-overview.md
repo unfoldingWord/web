@@ -152,7 +152,7 @@ Church networks can follow the practical sequence described in [how churches tra
 
 ## What this page does not cover
 
-The Grand Strategy document itself addresses unfoldingWord’s organizational posture; it is not a full account of the broader Church-Based Bible Translation movement, which spans many organizations and is described at [churchbased.bible](https://churchbased.bible/). For the theological and missiological arguments behind each concept, see the individual papers linked below and the deeper pages in this hub.
+The Grand Strategy document itself addresses unfoldingWord’s organizational posture; it is not a full account of the broader Church-Based Bible Translation movement, which spans many organizations and is described at [churchbased.bible](https://churchbased.bible/). For the theological and missiological arguments behind each concept, see the source documents listed near the top of this page and the deeper pages in this hub.
 
 ## Related pages
 
@@ -166,14 +166,5 @@ The Grand Strategy document itself addresses unfoldingWord’s organizational po
 - [How churches translate](/ccbt/how-churches-translate/)
 - [Glossary](/ccbt/glossary/)
 - [FAQ](/ccbt/faq/)
-
-## Further reading
-
-- [unfoldingWord Grand Strategy](/publications/#grand-strategy) (v16, 2025)
-- Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
-- Tim Jore, *[When the Church Translates the Bible](/publications/#when-the-church-translates)* (2025)
-- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)*
-
-Read the papers at [unfoldingword.org/publications](/publications/).
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 25 September 2026.

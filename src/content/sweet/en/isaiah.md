@@ -1,5 +1,5 @@
 ---
-title: Isaiah — Sweet Publishing illustrations
+title: Isaiah — Sweet Publishing Bible Illustrations
 description: 5 Sweet Publishing illustrations of Isaiah, free to download and use in Bible translation, teaching and church resources.
 book: Isaiah
 order: 23

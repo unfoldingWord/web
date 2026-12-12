@@ -1,5 +1,5 @@
 ---
-title: Matthew — Sweet Publishing illustrations
+title: Matthew — Sweet Publishing Bible Illustrations
 description: 287 Sweet Publishing illustrations of Matthew, free to download and use in Bible translation, teaching and church resources.
 book: Matthew
 order: 40

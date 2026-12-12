@@ -1,5 +1,5 @@
 ---
-title: Daniel — Sweet Publishing illustrations
+title: Daniel — Sweet Publishing Bible Illustrations
 description: 44 Sweet Publishing illustrations of Daniel, free to download and use in Bible translation, teaching and church resources.
 book: Daniel
 order: 27

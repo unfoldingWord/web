@@ -1,5 +1,5 @@
 ---
-title: Deuteronomy — Sweet Publishing illustrations
+title: Deuteronomy — Sweet Publishing Bible Illustrations
 description: 26 Sweet Publishing illustrations of Deuteronomy, free to download and use in Bible translation, teaching and church resources.
 book: Deuteronomy
 order: 5

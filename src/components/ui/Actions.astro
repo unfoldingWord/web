@@ -11,14 +11,18 @@ import VirtuousDonate from './VirtuousDonate.astro';
 // (VirtuousDonate.astro); until then, and wherever the form cannot load
 // (unregistered preview domains, no script), it is a link to `href`.
 // `donateFormId` (a project hero) gives the first Give button of the row the
-// same form.
+// same form. `size="lg"` draws the large buttons (the give band).
+//
+// The row is left out of search excerpts (data-pagefind-ignore): button
+// labels are not page prose.
 interface Props {
   actions: { label: string; href: string; style?: 'primary' | 'secondary' | 'give'; formId?: string }[];
   locale: string;
   class?: string;
   donateFormId?: string;
+  size?: 'lg';
 }
-const { actions, locale, class: cls, donateFormId } = Astro.props;
+const { actions, locale, class: cls, donateFormId, size } = Astro.props;
 const isExternal = (h: string) => /^https?:\/\//.test(h);
 const firstGive = actions.findIndex((a) => (a.style ?? 'primary') === 'give');
 const formOf = (a: Props['actions'][number], i: number) => a.formId ?? (donateFormId && i === (firstGive === -1 ? 0 : firstGive) ? donateFormId : undefined);
@@ -27,13 +31,13 @@ const forms = [...new Set(actions.map(formOf).filter((f): f is string => Boolean
 
 {
   actions.length > 0 && (
-    <div class:list={['flex flex-wrap items-center gap-3', cls]}>
+    <div class:list={['flex flex-wrap items-center gap-3', cls]} data-pagefind-ignore>
       {actions.map((a, i) => {
         const formId = formOf(a, i);
         return (
           <a
             href={localizeHref(a.href, locale)}
-            class:list={['uw-btn', `uw-btn-${a.style ?? 'primary'}`]}
+            class:list={['uw-btn', size && `uw-btn-${size}`, `uw-btn-${a.style ?? 'primary'}`]}
             data-vdonate={formId}
             {...(isExternal(a.href) ? { rel: 'noopener' } : {})}
           >

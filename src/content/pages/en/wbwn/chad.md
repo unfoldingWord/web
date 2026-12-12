@@ -16,7 +16,7 @@ sections:
   logoHref: /transformation/
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   - label: Pray for Chad
     href: '#pray'
@@ -55,7 +55,7 @@ sections:
     linkLabel: All prayer requests
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   donateFormId: 71d27bd6-fc2d-48c7-84cc-c8449e5a4a60
 - type: storyList

@@ -1,5 +1,5 @@
 ---
-title: Luke — Sweet Publishing illustrations
+title: Luke — Sweet Publishing Bible Illustrations
 description: 382 Sweet Publishing illustrations of Luke, free to download and use in Bible translation, teaching and church resources.
 book: Luke
 order: 42

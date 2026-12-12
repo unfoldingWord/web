@@ -1,5 +1,5 @@
 ---
-title: Jeremiah — Sweet Publishing illustrations
+title: Jeremiah — Sweet Publishing Bible Illustrations
 description: 11 Sweet Publishing illustrations of Jeremiah, free to download and use in Bible translation, teaching and church resources.
 book: Jeremiah
 order: 24

@@ -1,5 +1,5 @@
 ---
-title: Joshua — Sweet Publishing illustrations
+title: Joshua — Sweet Publishing Bible Illustrations
 description: 100 Sweet Publishing illustrations of Joshua, free to download and use in Bible translation, teaching and church resources.
 book: Joshua
 order: 6

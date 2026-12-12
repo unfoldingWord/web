@@ -1,5 +1,5 @@
 ---
-title: Job — Sweet Publishing illustrations
+title: Job — Sweet Publishing Bible Illustrations
 description: 28 Sweet Publishing illustrations of Job, free to download and use in Bible translation, teaching and church resources.
 book: Job
 order: 18

@@ -16,7 +16,7 @@ sections:
   logoHref: /transformation/
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   - label: Pray for Sudan
     href: '#pray'
@@ -52,7 +52,7 @@ sections:
     linkLabel: All prayer requests
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   donateFormId: 477fe600-fec0-413c-b7d4-2fcc991a1f0c
 - type: storyList

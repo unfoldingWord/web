@@ -1,5 +1,5 @@
 ---
-title: Leviticus — Sweet Publishing illustrations
+title: Leviticus — Sweet Publishing Bible Illustrations
 description: 7 Sweet Publishing illustrations of Leviticus, free to download and use in Bible translation, teaching and church resources.
 book: Leviticus
 order: 3

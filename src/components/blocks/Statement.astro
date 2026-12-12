@@ -6,7 +6,7 @@
 //   points — on the Ocean grain band: the h2 beside a list of short
 //            statements in two columns. A leading "…" is set in Kindle.
 //   mission — on white, centred at full measure (no title column, to break
-//            the page's heading-beside-content rhythm): a small h2 over a
+//            the page's heading-beside-content rhythm): the h2 over a
 //            Kindle rule, then `body` as one large readable statement. **bold** is the heaviest weight and
 //            *emphasis* (a Scripture line) is set in PT Serif.
 // `id` is the section's anchor (#vision, #mission).
@@ -105,10 +105,8 @@ const point = (p: string) => {
 
   /* Mission: one centred statement, large enough to read as one. */
   .stmt-mission-grid { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .stmt-mission-title {
-    font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--color-inspire-ink);
-  }
+  /* The page's ordinary section heading (h2 size, Ocean), like Vision's. */
+  .stmt-mission-title { text-wrap: balance; overflow-wrap: break-word; max-width: 100%; }
   .stmt-mission-rule { width: 2.5rem; height: 3px; margin-block: 1.25rem clamp(1.5rem, 3vw, 2.25rem); font-size: 1rem; }
   .stmt-mission {
     max-width: 30em; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); line-height: 1.5;

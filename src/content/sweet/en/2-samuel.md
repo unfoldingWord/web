@@ -1,5 +1,5 @@
 ---
-title: 2 Samuel — Sweet Publishing illustrations
+title: 2 Samuel — Sweet Publishing Bible Illustrations
 description: 59 Sweet Publishing illustrations of 2 Samuel, free to download and use in Bible translation, teaching and church resources.
 book: 2 Samuel
 order: 10

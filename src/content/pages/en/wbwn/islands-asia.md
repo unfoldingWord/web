@@ -16,7 +16,7 @@ sections:
   logoHref: /transformation/
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   - label: Pray for Islands-Asia
     href: '#pray'
@@ -50,7 +50,7 @@ sections:
     linkLabel: All prayer requests
   actions:
   - label: Give Now
-    href: https://give.unfoldingword.org/
+    href: /give/wbwn/
     style: give
   donateFormId: d70c917d-07f8-4f5b-91a9-478e43e0ea38
 - type: storyList

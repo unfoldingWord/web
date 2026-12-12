@@ -142,7 +142,7 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
   }
   /* Where the page sits (Give › Monthly), so pages that share a title can be told apart. */
   .site-header .search-hit-path {
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; text-transform: uppercase;
+    font-size: 0.8125rem; font-weight: 600; line-height: 1.35;
     color: var(--color-ink-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   }
   .site-header .search-hit-path:empty { display: none; }
@@ -480,7 +480,7 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     // '/fr/give/monthly/' with the title 'Give Now: Monthly Support' → 'Give':
     // the section a page sits in, read from its address, so pages with
     // similar titles can be told apart. The page's own slug is added when it
-    // is short and its title does not already say it ('Give › Cc').
+    // is short and its title does not already say it ('Give › CC').
     function trail(url: string, title: string): string {
       let parts: string[];
       try {
@@ -492,7 +492,16 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       const leaf = parts.pop();
       const squash = (x: string) => x.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
       if (leaf && leaf.split('-').length <= 2 && !squash(title).includes(squash(leaf))) parts.push(leaf);
-      return parts.map((p) => p.replace(/[-_]+/g, ' ')).join(' › ');
+      return parts.map(label).join(' › ');
+    }
+
+    // An address segment as a readable label in sentence case: 'stories' →
+    // 'Stories', 'sweet-publishing' → 'Sweet publishing', 'wbwn' → 'WBWN'.
+    const ACRONYMS = new Set(['wbwn', 'se', 'cc', 'bt', 'obs', 'ccbt', 'slr', 'gnt', 'oce', 'ai', 'faq', 'uw', 'ult', 'ust', 'tn', 'tq', 'tw', 'ta']);
+    function label(seg: string): string {
+      const words = seg.split(/[-_]+/).filter(Boolean).map((w) => (ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w));
+      const text = words.join(' ');
+      return text.charAt(0).toLocaleUpperCase() + text.slice(1);
     }
 
     function localeOf(url: string): string {
