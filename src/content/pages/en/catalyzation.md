@@ -27,9 +27,9 @@ sections:
     items:
       - title: Regional Forums
         body: |-
-          **The Regional CCBT Forums** strengthen and expand the global CCBT movement by equipping leaders, fostering collaboration, and accelerating progress toward bringing God’s Word to every people group. These forums serve as regional hubs where CCBT practitioners can connect, learn, and strategize together, addressing the isolation, burnout, and lack of training often faced by leaders in under-resourced or restricted areas.
+          **The [Regional CCBT Forums](/global-regional-forums/)** strengthen and expand the global [CCBT](/ccbt/) movement by equipping leaders, fostering collaboration, and accelerating progress toward bringing God’s Word to every people group. These forums serve as regional hubs where CCBT practitioners can connect, learn, and strategize together, addressing the isolation, burnout, and lack of training often faced by leaders in under-resourced or restricted areas.
       - title: Global Forums
         body: |-
-          **unfoldingWord’s annual Global Church-Centric Bible Translation (CCBT) Forum** is a one-week event designed to empower global CCBT leaders by providing opportunities for connection, fellowship, relationship building, spiritual encouragement, strategic collaboration, program innovation, and building technical expertise in CCBT as we bring the Bible to every nation.
+          **unfoldingWord’s annual [Global Church-Centric Bible Translation (CCBT) Forum](/global-regional-forums/)** is a one-week event designed to empower global CCBT leaders by providing opportunities for connection, fellowship, relationship building, spiritual encouragement, strategic collaboration, program innovation, and building technical expertise in CCBT as we bring the Bible to every nation.
     video: { provider: vimeo, id: '1232153016', hash: da588139f7, title: 'Catalyzation: Global Forums', poster: what-we-do/adults-study-at-table.jpg }
 ---

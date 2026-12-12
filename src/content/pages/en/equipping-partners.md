@@ -27,7 +27,7 @@ sections:
     body: |-
       Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field.
 
-      The effectiveness of Church-Centric Bible Translation (CCBT) requires the diligent nurturing of church network engagement around the globe. A gift where most needed is not tied to one project, so it can reach every part of that work: [Transformation](/transformation/), [Innovation](/innovation/) and [Catalyzation](/catalyzation/).
+      The effectiveness of [Church-Centric Bible Translation (CCBT)](/ccbt/) requires the diligent nurturing of church network engagement around the globe. A gift where most needed is not tied to one project, so it can reach every part of that work: [Transformation](/transformation/), [Innovation](/innovation/) and [Catalyzation](/catalyzation/).
     impact: 'Impact: Interdependent partnerships of families, churches, businesses and foundations working together to reach the least reached.'
     image: home/hero-ccbt-kenya-reading.jpg
     imageAlt: A man in a navy blazer and patterned shirt reads a book outdoors beside a garden lawn, pink flowers in the foreground
@@ -36,7 +36,7 @@ sections:
     id: in-the-church
     title: What changes in the global church
     intro: >-
-      Your generosity equips church networks with open-licensed content, tools and training. They
+      Your generosity equips church networks with [open-licensed content](/ccbt/open-licensed-biblical-content/), tools and training. They
       translate Scripture, form disciples and take lasting ownership of the work.
     parts:
       - label: A new way
@@ -44,7 +44,7 @@ sections:
         unit: years
         figureTone: muted
         title: to finish one New Testament the traditional way. Pastor Charles asked how Benin’s 63 languages could ever be reached.
-        body: The next week he heard a presentation by unfoldingWord and realized he had found the answer. Today the church partners in Benin are nearing completion of Open Bible Stories translations into five languages, and Open Bible Stories are opening doors among people groups that had always blocked gospel messengers.
+        body: The next week he heard a presentation by unfoldingWord and realized he had found the answer. Today the church partners in [Benin](/wbwn/benin/) are nearing completion of [Open Bible Stories](/obs/) translations into five languages, and Open Bible Stories are opening doors among people groups that had always blocked gospel messengers.
         quote: '“Today, our perspective has completely changed. Now we know we can translate God’s Word more inclusively, effectively, and efficiently than before.”'
         quotePosition: after
         image: stories/the-gospel-in-five-more-languages.jpg
@@ -65,7 +65,7 @@ sections:
           - { label: Read The Impossible Dream, href: /stories/the-impossible-dream/, style: secondary }
       - label: It endures
         title: The Word goes on, heard and lived out in villages the translators have never visited
-        body: In Southeast Asia, leaders in a nearby village started a new house church and will help check the translated passages. Mr. H (pseudonym), one of the translators, says,
+        body: In [Southeast Asia](/wbwn/se-asia/), leaders in a nearby village started a new house church and will help check the translated passages. Mr. H (pseudonym), one of the translators, says,
         quote: '“I know that my children and their children will hear the Word of God in our own tongue long after I am gone.”'
         quotePosition: after
         image: what-we-do/men-studying-together.jpg
@@ -104,7 +104,7 @@ sections:
       - verse: For this ministry of service is not only supplying the needs of the saints but is also overflowing in many expressions of thanksgiving to God.
         reference: 2 Corinthians 9:12 (BSB)
         title: Thanksgiving that overflows
-        body: Generosity ends in worship. Pastor Charles says of the church partners in Benin, “We are proud to be involved and willing to make great sacrifices to make this project a reality.” We praise God for them, and for the prayers, vision and faith of the partners who share their goal of the church in every people group and the Bible in every language.
+        body: Generosity ends in worship. Pastor Charles says of the church partners in [Benin](/wbwn/benin/), “We are proud to be involved and willing to make great sacrifices to make this project a reality.” We praise God for them, and for the prayers, vision and faith of the partners who share their goal of the church in every people group and the Bible in every language.
 
   - type: storyList
     title: More from the field

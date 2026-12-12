@@ -24,7 +24,7 @@ sections:
   - type: cards
     id: tools
     title: Critical tools for Church-Centric Bible Translation
-    intro: translationCore, the BT Servant app, Foundations BT, and the tCMobile app help modern-day disciplers understand, translate, and check translations for the unreached people groups they are discipling.
+    intro: <a href="/translationcore/">translationCore</a>, the [BT Servant](/bt-servant/) app, [Foundations BT](/innovation/#foundations-bt), and the tCMobile app help modern-day disciplers understand, translate, and check translations for the unreached people groups they are discipling.
     columns: 2
     items:
       - title: translationCore® 4.0
@@ -59,7 +59,7 @@ sections:
     id: servant-bible
     title: Servant.Bible
     intro: |-
-      Servant.Bible is the program that holds unfoldingWord’s open-license Bible translation resources, from the Greek New Testament to Open Bible Stories. Together they are the most comprehensive, user-friendly, high-quality open-license Bible translation resources available for the church.
+      Servant.Bible is the program that holds unfoldingWord’s [open-license Bible translation resources](/ccbt/open-licensed-biblical-content/), from the Greek New Testament to Open Bible Stories. Together they are the most comprehensive, user-friendly, high-quality open-license Bible translation resources available for the church.
     parts:
       - id: greek-new-testament
         title: Greek New Testament
@@ -97,7 +97,7 @@ sections:
         title: In Strategic Languages
         summary: Modern Standard Arabic, Hindi & Nepali, and Eurasia.
         body: |-
-          These resources are translated once into a national language, then used to translate into every minority language. Your gifts equip church-centric Bible translators with the specialized resources they need to ensure accuracy in every translation, including:
+          These resources are translated once into a national language, then used to translate into every minority language. Your gifts equip [church-centric](/ccbt/church-centric-vs-bible-centric/) Bible translators with the specialized resources they need to ensure accuracy in every translation, including:
         items: [Modern Standard Arabic (MSA), Hindi & Nepali, Eurasia]
         quote:
           text: I always thought that to translate the Bible, one needed at least a basic knowledge of exegesis, theology, and many other things. But with this gem, we can now do the work that Bible translation societies do. We can involve our church in this process and win many more souls in our communities.
