@@ -473,7 +473,7 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     // Keep a result when a highlighted word in its excerpt shares its first
     // three letters with a word of the query, or is itself the start of one
     // (src/lib/search-match.ts). Quotes and punctuation around the words do
-    // not count, and a quoted (exact) search keeps everything Pagefind found.
+    // not count, so a quoted search is filtered the same way as an unquoted one.
     async function relevant(all: PagefindResult[], term: string): Promise<PagefindResult[]> {
       const data = await Promise.all(all.map(dataOf));
       return all.filter((_, i) => excerptMatches(data[i].excerpt, term));
