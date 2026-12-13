@@ -93,11 +93,12 @@ sections:
       href: /give/monthly/
       style: give
     # A wide group photo of our own staff, across the top of the band.
-    image: people/equipping-team.jpg
+    image: people/staff-team.jpg
     imageLayout: banner
+    imagePosition: 50% 45%
     imageAlt: >-
-      Seven members of the unfoldingWord staff, six men and one woman, stand together smiling in
-      front of a blue wall
+      About thirty members of the unfoldingWord staff stand together smiling in an office lobby,
+      between glass-walled meeting rooms marked A and B
     # No accountability lines under the button on this page.
     trust: false
 ---
