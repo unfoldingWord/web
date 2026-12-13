@@ -14,7 +14,7 @@ The URL tells you the file: `/ccbt/faq/` → `src/content/pages/en/ccbt/faq.md`;
 - Pages are a list of `sections`, each a block (`hero`, `prose`, `cards`, `giving`, `faq` …). `docs/content-guide.md` lists every block and its fields — read the block's entry before changing its structure.
 - Change only what was asked. Keep the editor's wording, applying the writing rules in `docs/content-guide.md`.
 - New images: save under `src/assets/images/<area>/` and write alt text that describes what is in the image (look at it).
-- A page that changes URL keeps the old one working: add the old URL to the page's `redirectFrom`.
+- A page that changes URL keeps the old one working: add the old URL to the page's `redirectFrom`. A page that moves or is retired also goes in `redirects/retired-pages.txt`, so its addresses in the other languages keep working (see add-redirect).
 - A new page: create the file at the path matching the URL it should have, with `title`, a 120–160 character `description`, and `sections`. Add it to the menu (`NAV` in `src/lib/site.ts`, with a label key in `src/i18n/ui/en.json` → `nav`) only if the editor asks.
 - If the page has translations (`src/content/pages/<locale>/…`), tell the editor those still show the old text and ask whether to update them (the **translate-page** skill).
 

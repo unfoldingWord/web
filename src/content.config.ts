@@ -358,7 +358,9 @@ const peopleBlock = z.object({
   notes: z.array(z.string()).optional(),
   closing: z.string().optional(),
   // mosaic: buttons that light up everyone whose role contains one of
-  // `match` (case-ignored), in place, so the rest of the wall stays in view.
+  // `match` as whole words (case-ignored: "office manager" lights up an
+  // Office Manager, never a Chief Strategy Officer), in place, so the rest of
+  // the wall stays in view.
   highlights: z.array(z.object({ label: z.string(), match: z.array(z.string()).min(1) })).optional(),
 });
 

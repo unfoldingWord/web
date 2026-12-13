@@ -34,7 +34,8 @@ sections:
         skill to that calling.
     closing: And we hold it with open hands, knowing it is God who builds His church.
     # Buttons that light up one kind of work on the wall. A person lights up
-    # when their role contains one of `match`.
+    # when their role contains one of `match` as whole words ("office manager",
+    # not the "office" in "officer").
     highlights:
       - label: Bible Translation
         match: [translation, scripture, ULT, CCBT, field]
@@ -43,7 +44,7 @@ sections:
       - label: Giving & Communications
         match: [donor, gifts, development officer, grants, marketing, digital content]
       - label: Operations
-        match: [finance, financial, operating, office, human resource, program manager]
+        match: [finance, financial, operating, office manager, human resource, program manager]
   # Careers (merged from the old /careers/ page; /careers/ redirects here).
   # Vision, mission and core values live on the About page, so they are
   # linked rather than repeated.

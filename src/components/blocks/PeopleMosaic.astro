@@ -222,6 +222,9 @@ const searchId = 'mz-find';
     const run = () => {
       const q = input.value.trim().toLowerCase();
       const match = lit?.dataset.mzChip ? lit.dataset.mzChip.split('|') : [];
+      // Whole words only: "office" must not light up every "officer", nor
+      // "ult" a "consultant". A term may be several words ("office manager").
+      const terms = match.map((m) => new RegExp(`(^|[^\\p{L}\\p{N}])${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'u'));
       grid.classList.toggle('is-finding', q.length > 0);
       grid.classList.toggle('is-lighting', match.length > 0);
       let found = 0;
@@ -229,7 +232,7 @@ const searchId = 'mz-find';
       for (const p of people) {
         const hit = !q || (p.dataset.find ?? '').includes(q);
         const role = p.dataset.role ?? '';
-        const glow = match.length > 0 && match.some((m) => role.includes(m));
+        const glow = terms.some((re) => re.test(role));
         p.classList.toggle('is-hidden', !hit);
         // Dimmed portraits are only decoration while a role is lit; they
         // hold no links, so hiding them from assistive tech is safe.
