@@ -1,6 +1,6 @@
 ---
 // The header on giving pages (template: giving): the logo, a "Secure giving"
-// mark and the phone number for questions. No menu, search or language
+// mark and the donor phone number for questions. No menu, search or language
 // switcher, so nothing leads away from the gift (as on the WordPress site,
 // where giving pages show the logo alone).
 import { Image } from 'astro:assets';
@@ -27,7 +27,7 @@ const t = ui(locale);
       </span>
       <span class="ck-phone">
         <span class="ck-q">{t.questionsCall}</span>
-        <a href={`tel:${SITE.telephone}`}><bdi dir="ltr">{SITE.telephoneDisplay}</bdi></a>
+        <a href={SITE.givingTelephoneHref}><bdi dir="ltr">{SITE.givingTelephoneDisplay}</bdi></a>
       </span>
     </div>
   </div>

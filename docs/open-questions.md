@@ -16,7 +16,7 @@ Things only someone at unfoldingWord can decide or supply. Each is safe to leave
 
 1. **Translation scope and reviewers.** Interface strings exist as drafts in all 15 languages (reviewer notes on terminology are in the migration result: Gateway languages, Catalyzation, Whole Bible | Whole Nation, Great Commission). No page bodies are translated yet.
 2. **`/obs/` vs `/open-bible-stories/`** — both built at their current URLs; which is canonical?
-3. **Phone number** — contact page and footer: 407-604-0883; careers and privacy pages: 407-900-3005. Which is current? (`src/lib/site.ts` and the two pages.)
+3. ~~**Phone number**~~ — decided: the office phone +1 407-900-3005 everywhere (footer, contact, careers, privacy, schema); giving pages use +1 407-604-0883 (giving header, donor lines, planned giving, charitable solicitation disclosures). Both live in `src/lib/site.ts`.
 4. **Email** — `info@unfoldingword.org` is on careers, privacy and now contact. Should it be in the footer and schema (`SITE.email`)?
 5. **Ad tags and a consent banner** — the GTM container appears to load Adform, The Trade Desk and Masterworks tags. Keep them? If so, is a consent banner needed?
 6. **Home page** — the old hero "Did you know?" form (Virtuous `18871070-…`) was a site-wide popup, not migrated; the home page uses the main giving form. Confirm. The partner list replaced logos with names, introduced by a sentence the agent inferred ("Through illumiNations, unfoldingWord works alongside…") — confirm, and check "United Bible Societies" and "Seed Company" were the intended names. The six hand-picked stories include "The Angry Imam" to make an even grid of six (the old carousel had five).

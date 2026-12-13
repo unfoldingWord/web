@@ -21,7 +21,7 @@ sections:
   - label: Pray for Benin
     href: '#pray'
     style: secondary
-  donateFormId: 6ee34bdd-7424-4589-a529-0762da6e5320
+  donateFormId: f4b1b451-979f-4903-ac4e-9e36df6d35f2
 - type: projectBrief
   title: Project Overview
   body: |-
@@ -55,7 +55,7 @@ sections:
   - label: Give Now
     href: /give/benin/
     style: give
-  donateFormId: 6ee34bdd-7424-4589-a529-0762da6e5320
+  donateFormId: f4b1b451-979f-4903-ac4e-9e36df6d35f2
 - type: storyList
   title: Stories from the Field
   layout: rows
