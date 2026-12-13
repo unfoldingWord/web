@@ -2,7 +2,8 @@
 // Served by Workers for any path with no asset (not_found_handling:
 // "404-page"), with a 404 status. One English page: the request's locale is
 // not known at build time. A Mist header with the title, two lines of help,
-// the way home and a search box that uses the site's Pagefind index.
+// the way home and a search box: it sends ?q= to the home page, where the
+// header search opens with the query (HeaderSearch.astro).
 import Base from '../layouts/Base.astro';
 import { ui } from '../i18n';
 const t = ui('en');
@@ -21,7 +22,7 @@ const t = ui('en');
         <a href="/" class="uw-btn uw-btn-primary">Back to Home</a>
         <a href="/contact/" class="uw-btn uw-btn-secondary">Contact us</a>
       </div>
-      <form action="/search/" method="get" class="mt-4 flex w-full max-w-[560px] flex-wrap gap-3" role="search">
+      <form action="/" method="get" class="mt-4 flex w-full max-w-[560px] flex-wrap gap-3" role="search">
         <label for="q404" class="sr-only">Search unfoldingword.org</label>
         <input id="q404" name="q" type="search" placeholder="Search unfoldingword.org" class="uw-input min-w-0 flex-[1_1_240px]" />
         <button type="submit" class="uw-btn uw-btn-primary">{t.search}</button>

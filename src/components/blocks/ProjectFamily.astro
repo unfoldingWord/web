@@ -1,0 +1,124 @@
+---
+// The other projects of a program (Whole Bible | Whole Nation): the
+// program's official logo and a heading, then each project page's hero
+// photo, place name and line, read from the pages themselves (so a photo,
+// its alt text or a line is written once, on its own page). The page that
+// shows the block is left out of its own list.
+//
+// Wide screens: one row of portrait tiles. Phones: a compact list (small
+// photo beside the name), so five projects never leave an orphan tile.
+import { getCollection } from 'astro:content';
+import type { Block } from '../../content.config';
+import { mdInline, localizeHref } from '../../lib/md';
+import { basePathFor } from '../../lib/routes';
+import { localizePath } from '../../i18n';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type ProjectFamily = Extract<Block, { type: 'projectFamily' }>;
+interface Props {
+  block: ProjectFamily;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const headId = `${block.id ?? 'projects'}-title`;
+const all = await getCollection('pages');
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const items = block.pages
+  .map((slug) => {
+    const page = all.find((e) => e.id === `${locale}/${slug}`) ?? all.find((e) => e.id === `en/${slug}`);
+    if (!page) throw new Error(`projectFamily: no page src/content/pages/en/${slug}.md`);
+    const hero = page.data.sections.find((s) => s.type === 'hero');
+    if (!hero || hero.type !== 'hero' || !hero.image) throw new Error(`projectFamily: ${slug} needs a hero with an image`);
+    const href = localizePath(basePathFor('pages', slug), locale);
+    const name = hero.variant === 'project' ? (hero.eyebrow ?? hero.title) : hero.title;
+    const line = hero.variant === 'project' && !hero.eyebrow ? hero.lead?.split(/\n\s*\n/)[0] : hero.lead;
+    return { href, name, line, image: hero.image, alt: hero.imageAlt ?? '' };
+  })
+  .filter((it) => it.href.replace(/\/?$/, '/') !== here);
+---
+
+<section id={block.id} aria-labelledby={headId} class:list={['pf section-y', block.background === 'mist' ? 'bg-mist' : 'bg-white']}>
+  <div class="container-page flex flex-col gap-10">
+    <div class="pf-head">
+      {
+        block.logo &&
+          (block.logoHref ? (
+            <a href={localizeHref(block.logoHref, locale)} class="pf-logo">
+              <Picture path={block.logo} alt={block.logoAlt ?? ''} sizes="320px" widths={[320, 640]} bare class="pf-logo-img" />
+            </a>
+          ) : (
+            <span class="pf-logo">
+              <Picture path={block.logo} alt={block.logoAlt ?? ''} sizes="320px" widths={[320, 640]} bare class="pf-logo-img" />
+            </span>
+          ))
+      }
+      <div class="flex min-w-0 flex-col gap-3">
+        <h2 id={headId} class="pf-title" set:html={mdInline(block.title, locale)} />
+        {block.intro && <p class="pf-intro" set:html={mdInline(block.intro, locale)} />}
+      </div>
+    </div>
+    <ul class="pf-list" role="list">
+      {
+        items.map((it) => (
+          <li>
+            <a href={it.href} class="pf-tile">
+              <span class="pf-photo">
+                <Picture path={it.image} alt={it.alt} sizes="(min-width: 64rem) 240px, 96px" widths={[160, 320, 480]} class="pf-img" />
+              </span>
+              <span class="pf-text">
+                <span class="pf-name" set:html={mdInline(it.name, locale)} />
+                {it.line && <span class="pf-line" set:html={mdInline(it.line, locale)} />}
+              </span>
+              <Icon name="arrow-right" class="pf-arrow size-5 shrink-0 rtl:-scale-x-100" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; }
+  .pf-logo { display: inline-flex; flex: none; }
+  :global(.pf-logo-img) { display: block; height: clamp(2.5rem, 2rem + 1.5vw, 3.5rem); width: auto; }
+  a.pf-logo { border-radius: var(--radius-input); }
+  @media (min-width: 48rem) {
+    .pf-head .pf-logo { padding-inline-end: 2.5rem; border-inline-end: 1px solid var(--color-line); }
+  }
+  .pf-title { margin: 0; font-size: var(--text-h3); line-height: var(--text-h3--line-height); overflow-wrap: break-word; }
+  .pf-intro { margin: 0; max-width: 40em; color: var(--color-ink-muted); }
+
+  /* Phones and tablets: a list of rows. */
+  .pf-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .pf-tile {
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+    padding: 0.625rem; padding-inline-end: 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-small);
+    background: var(--color-paper); color: inherit; text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s;
+  }
+  .pf-photo { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-input); background: var(--color-mist); }
+  :global(.pf-img) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .pf-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .pf-name { font-family: var(--font-heading); font-weight: 900; font-size: var(--text-h5); line-height: 1.15; color: var(--color-ocean); overflow-wrap: break-word; }
+  .pf-line { font-family: var(--font-serif); font-size: 0.9375rem; line-height: 1.4; color: var(--color-ink-muted); }
+  :global(.pf-arrow) { color: var(--color-ocean); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .pf-tile:hover { border-color: var(--color-cultivate); box-shadow: var(--shadow-card); transform: translateY(-2px); }
+  .pf-tile:hover :global(.pf-img) { transform: scale(1.03); }
+
+  /* Wide screens: one row of portrait tiles. */
+  @media (min-width: 64rem) {
+    .pf-list { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 1.25rem; }
+    .pf-tile { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 1rem; height: 100%; padding: 0; border: 0; background: none; }
+    .pf-tile:hover { box-shadow: none; }
+    .pf-photo { aspect-ratio: 4 / 5; border-radius: var(--radius-media); }
+    .pf-text { padding-inline: 0.25rem; }
+    .pf-name { font-size: var(--text-h4); }
+    :global(.pf-arrow) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-tile, :global(.pf-img), :global(.pf-arrow) { transition: none; }
+    .pf-tile:hover, .pf-tile:hover :global(.pf-img) { transform: none; }
+  }
+</style>

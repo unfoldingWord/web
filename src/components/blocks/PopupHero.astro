@@ -30,7 +30,7 @@ const o = block.original;
         <div class="ph-print">
           <img src={sweetImageUrl(o.sweetImage, 'web')} alt={o.alt} width="1280" height="925" decoding="async" fetchpriority="high" />
         </div>
-        <figcaption>
+        <figcaption data-pagefind-ignore>
           {o.href ? (
             <a href={localizeHref(o.href, locale)} set:html={mdInline(o.caption, locale)} />
           ) : (
@@ -45,7 +45,7 @@ const o = block.original;
 
       <figure class="ph-popup">
         <div class="ph-stage"><PaperStory locale={locale} /></div>
-        <figcaption set:html={mdInline(block.popupCaption, locale)} />
+        <figcaption data-pagefind-ignore set:html={mdInline(block.popupCaption, locale)} />
       </figure>
     </div>
   </div>

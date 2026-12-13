@@ -1,5 +1,5 @@
 ---
-title: The Epistles — Sweet Publishing illustrations
+title: The Epistles — Sweet Publishing Bible Illustrations
 description: 22 Sweet Publishing illustrations of The Epistles, free to download and use in Bible translation, teaching and church resources.
 book: The Epistles
 order: 54

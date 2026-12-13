@@ -12,7 +12,7 @@ redirectFrom: [/eurasia/new-believers-in-iran/]
 category: Eurasia
 related: [hundreds-of-iranians-introduced-to-christ, in-the-republic-of-iran-for-the-church-to-be-planted, i-was-a-terrible-husband-for-the-first-fifteen-years]
 ---
-Thanks to the first-ever translation of unfoldingWord® Open Bible Stories into another Iranian language, twenty people have come to Christ, and a new house church has been launched in Iran.
+Thanks to the first-ever translation of unfoldingWord® [Open Bible Stories](/obs/) into another Iranian language, twenty people have come to Christ, and a new house church has been launched in [Iran](/wbwn/iran/).
 
 While helping the translation team, a woman who speaks a hard-to-reach language read the stories and decided to follow Jesus. Then, she shared her new faith with others. Soon, her husband followed Christ. Then another friend, and another. Together, they began sharing the Bible stories with others, and they, too, felt moved to follow Jesus.
 

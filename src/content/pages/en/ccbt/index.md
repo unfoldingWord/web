@@ -8,17 +8,52 @@ sections:
   variant: banner
   title: What is Church-Centric Bible Translation?
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: about/ccbt-kenya.jpg
+  imageAlt: A smiling man in a red, green and black patterned shirt leans forward to listen during a gathering
+- type: topicPath
+  title: Explore the topics
+  items:
+  - href: /ccbt/church-centric-vs-bible-centric/
+  - href: /ccbt/establishing-the-church/
+  - href: /ccbt/equipping-servants/
+  - href: /ccbt/trustworthy-and-trusted/
+  - href: /ccbt/gateway-languages/
+  - href: /ccbt/open-licensed-biblical-content/
+  - href: /ccbt/how-churches-translate/
+  - href: /ccbt/strategic-overview/
+  - href: /ccbt/glossary/
+  - href: /ccbt/faq/
+insets:
+- type: figure
+  after: 1
+  video: { provider: vimeo, id: '1233404640', hash: 92b6193486, title: 3 Things Church-Centric Bible Translation Gets Right, poster: home/hero-ccbt-kenya-reading.jpg }
+  caption: 3 Things Church-Centric Bible Translation Gets Right
+- type: relatedStories
+  section: Establishing the church is the aim
+  after: 0
+  slugs: [like-the-man-from-macedonia]
+- type: relatedStories
+  section: Church-centric and Bible-centric sequences
+  after: 0
+  slugs: [the-gospel-in-five-more-languages]
+- type: sequence
+  section: Church-centric and Bible-centric sequences
+  after: 1
+  replaces: 1
+  emphasize: Church-centric
+- type: relatedStories
+  section: First the church, then translation
+  after: 0
+  slugs: [breaching-a-500-year-old-barrier]
 ---
 
-Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
+Church-Centric Bible Translation (CCBT) is a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their [theological and spiritual formation](/ccbt/glossary/#theological-formation). The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
 
 ## Definition
 
 > Church-Centric Bible Translation (CCBT): a paradigm of Bible translation focused on the establishing and strengthening of a lingual church using a translation process that is led by leaders of the church and done by believers translating into their own language, as an integral part of their theological and spiritual formation. The church-centric paradigm has as its focus the establishing of the church, with Bible translation as a means to that end.
 >
-> Tim Jore, From Unreached to Established (2018), Glossary.
+> Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018), Glossary.
 
 A [lingual church](/ccbt/glossary/#lingual-church) is a portion of the [global church](/ccbt/glossary/#global-church) that is linguistically homogeneous, speaking either the same language or variants that have a sufficient degree of mutual intelligibility, and including all traditions that are faithful expressions of sound doctrine (Eph. 4:1–6; 1 Tim. 6:3; Tit. 2:1). An [established church](/ccbt/glossary/#established-church) is a church that is firmly rooted and grounded in sound doctrine (orthodoxy; cf. Eph. 4:11–16) and is characterized by faithful living (orthopraxy). The term is not synonymous with a planted church, and it is not the classic three-self rubric (self-supporting, self-propagating, self-governing), which addresses independence, not doctrinal integrity.
 
@@ -26,7 +61,7 @@ Believers translate into their own language as part of formation. They check the
 
 ## CCBT, church-based, and Bible-centric
 
-Church-based is broader than church-centric, and a Bible-centric project can still be church-based. CCBT is a subset of Church-Based Bible Translation (CBBT): the church does the work, and the aim is [establishing the church](/ccbt/establishing-the-church/).
+Church-based is broader than church-centric, and a [Bible-centric](/ccbt/church-centric-vs-bible-centric/) project can still be church-based. CCBT is a subset of [Church-Based Bible Translation (CBBT)](/ccbt/glossary/#church-based-bible-translation): the church does the work, and the aim is [establishing the church](/ccbt/establishing-the-church/).
 
 |  | CCBT | CBBT | BCBT |
 | --- | --- | --- | --- |
@@ -60,9 +95,9 @@ In the church-centric sequence, leaders of the church engage first: they study, 
 
 ## Content, tools, and training
 
-The church translates, checks, and owns the work, and unfoldingWord makes open-licensed biblical content, tools, and training available so church networks can do that work in their own languages as part of establishing the church.
+The church translates, checks, and owns the work, and unfoldingWord makes open-licensed biblical content, tools, and training available so [church networks](/ccbt/glossary/#church-network) can do that work in their own languages as part of establishing the church.
 
-Church networks use Gateway Language resources (including unfoldingWord Literal Text and Simplified Text, translationNotes, and unfoldingWord Open Bible Stories), training in translationAcademy, and checking tools such as translationCore. The [Gateway Languages Strategy](/ccbt/gateway-languages/) addresses two obstacles the church meets: the training, exegetical resources, and tools needed to translate with excellence are available only in English, and licenses on those resources restrict who may use, translate, adapt, and redistribute them. The church retains the freedom to translate and to build further resources through [open-licensed biblical content](/ccbt/open-licensed-biblical-content/). Church networks can follow the practical sequence in [how churches translate](/ccbt/how-churches-translate/).
+Church networks use Gateway Language resources (including unfoldingWord Literal Text and Simplified Text, translationNotes, and [unfoldingWord Open Bible Stories](/obs/)), training in translationAcademy, and checking tools such as [translationCore](/translationcore/). The [Gateway Languages Strategy](/ccbt/gateway-languages/) addresses [two obstacles](/ccbt/glossary/#two-obstacles) the church meets: the training, exegetical resources, and tools needed to translate with excellence are available only in English, and licenses on those resources restrict who may use, translate, adapt, and redistribute them. The church retains the freedom to translate and to build further resources through [open-licensed biblical content](/ccbt/open-licensed-biblical-content/). Church networks can follow the practical sequence in [how churches translate](/ccbt/how-churches-translate/).
 
 ## First the church, then translation
 
@@ -82,9 +117,10 @@ Where there is no church, the biblical pattern is to preach the gospel, make dis
 
 ## Further reading
 
-- Tim Jore, From Unreached to Established (2018)
-- Tim Jore, When the Church Translates the Bible (2025)
-- David Reeves, Seven Big Rocks of “Church-Centric” Missions
+- Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
+- Tim Jore, *[When the Church Translates the Bible](/publications/#when-the-church-translates)* (2025)
+- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)*
+- [unfoldingWord Grand Strategy](/publications/#grand-strategy) (v16, 2025), summarized in the [Strategic Overview](/ccbt/strategic-overview/)
 
 All papers are available at [unfoldingword.org/publications](/publications/).
 

@@ -5,10 +5,11 @@ description: Make an old, short or printed web address forward to a page on the 
 
 # Add a redirect
 
-Two places, depending on what the redirect is for:
+Where it goes, depending on what the redirect is for:
 
 - **A page moved or was renamed** → add the old URL to that page's `redirectFrom` list in its content file. The redirect then lives with the page and moves with it.
 - **Anything else** (a short link for print like `/easter`, a retired page, an outside link with a typo) → add a line to `redirects/legacy.txt`: `<from> <to>` (e.g. `/easter /give/easter-2027/`). A `302` at the end makes it temporary (for a campaign link you will point somewhere else later); the default is permanent (`301`).
+- **The old address was a page of this site** (retired or moved, not just a WordPress address) → also add its English path to `redirects/retired-pages.txt`. The site built every page in all 16 languages (`/es/careers/`…), and that list gives those addresses the same redirect, each to its own language's page.
 
 Rules the build enforces (`scripts/postbuild.mjs` — it fails with the reason):
 - the target must be a page that exists (or a full `https://` URL),

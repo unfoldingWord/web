@@ -17,6 +17,8 @@ export async function getStaticPaths() {
     '/wbwn/*': ['/overview/', '/transformation/'],
     '/translationcore/': ['/overview/', '/innovation/'],
     '/bt-servant/': ['/overview/', '/innovation/'],
+    '/obs/': ['/overview/', '/innovation/'],
+    '/global-regional-forums/': ['/overview/', '/catalyzation/'],
   };
 
   const routes = await allRoutes();
@@ -48,7 +50,10 @@ export async function getStaticPaths() {
       const navName = p === '/overview/' ? ui(page.locale).nav.whatWeDo : undefined;
       crumbs.push({ name: navName || parent.entry.data.title, href: parent.path });
     }
-    crumbs.push({ name: route.entry.data.title });
+    // A Sweet Publishing book is named by its book alone ("Genesis"): the
+    // crumb before it already says Sweet Publishing.
+    const own = route.kind === 'sweet' ? (route.entry.data as { book: string }).book : route.entry.data.title;
+    crumbs.push({ name: own });
     const path = route.path === '/' ? undefined : route.path.replace(/^\/|\/$/g, '');
     return { params: { path }, props: { route: page, crumbs, experiment } };
   });

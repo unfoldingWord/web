@@ -7,11 +7,11 @@ sections:
   variant: banner
   title: What do the terms in Church-Centric Bible Translation mean?
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/people-reading-together.jpg
+  imageAlt: Three people sit side by side near a window, each reading an open book on their lap
 ---
 
-The terms in Church-Centric Bible Translation name the church, the translation, and the conditions that make church-led translation possible. Church-Centric Bible Translation (CCBT) is a paradigm focused on establishing a lingual church, with Bible translation as a means. The glossary distinguishes CCBT from Church-Based Bible Translation (CBBT) and Bible-Centric Bible Translation (BCBT), and it separates a trustworthy translation from a trusted one.
+The terms in Church-Centric Bible Translation name the church, the translation, and the conditions that make church-led translation possible. Church-Centric Bible Translation (CCBT) is a paradigm focused on establishing a lingual church, with Bible translation as a means. The glossary distinguishes CCBT from [Church-Based Bible Translation](#church-based-bible-translation) (CBBT) and [Bible-Centric Bible Translation](#bible-centric-bible-translation) (BCBT), and it separates a [trustworthy translation](#trustworthy-translation) from a [trusted](#trusted-translation) one.
 
 unfoldingWord uses these terms in the Church-Centric Bible Translation papers. CCBT is a subset of CBBT, and a trustworthy translation is distinct from a trusted one. For the paradigm itself, start at [What is Church-Centric Bible Translation?](/ccbt/).
 
@@ -89,19 +89,19 @@ The two obstacles are language and legal. Language: the training, exegetical res
 
 ## Christian Commons
 
-The Christian Commons is unrestricted biblical resources that can be legally translated, adapted, built on, revised, redistributed, and used, by anyone, without hindrance. Owners release this core of discipleship resources under open licenses, such as Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), which permit translation, adaptation, distribution, and use without prior permission or royalties. See [open-licensed biblical content](/ccbt/open-licensed-biblical-content/).
+The [Christian Commons](/publications/#christian-commons) is unrestricted biblical resources that can be legally translated, adapted, built on, revised, redistributed, and used, by anyone, without hindrance. Owners release this core of discipleship resources under open licenses, such as Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), which permit translation, adaptation, distribution, and use without prior permission or royalties. See [open-licensed biblical content](/ccbt/open-licensed-biblical-content/).
 
 ## Whole Bible for the Whole Nation
 
-Whole Bible for the Whole Nation is the aim that [church networks](#church-network) in a nation translate the whole Bible, not only a New Testament or portions, into the languages their churches need, as they establish the church among the least reached. It reintegrates church expansion, [theological formation](#theological-formation), and Bible translation, using open-licensed Gateway Language resources so the church can produce and keep the Scriptures itself.
+[Whole Bible for the Whole Nation](/transformation/) is the aim that [church networks](#church-network) in a nation translate the whole Bible, not only a New Testament or portions, into the languages their churches need, as they establish the church among the least reached. It reintegrates church expansion, [theological formation](#theological-formation), and Bible translation, using open-licensed Gateway Language resources so the church can produce and keep the Scriptures itself.
 
 ## translationCore
 
-translationCore is an open-source platform for checking and managing Bible translation projects. Translators use it to check a translation against multiple sources and the original languages, with just-in-time training that gives translators guidelines as they work. The church uses it as a tool and retains the responsibility to affirm a translation. See [trustworthy and trusted](/ccbt/trustworthy-and-trusted/).
+[translationCore](/translationcore/) is an open-source platform for checking and managing Bible translation projects. Translators use it to check a translation against multiple sources and the original languages, with just-in-time training that gives translators guidelines as they work. The church uses it as a tool and retains the responsibility to affirm a translation. See [trustworthy and trusted](/ccbt/trustworthy-and-trusted/).
 
 ## Open Bible Stories
 
-unfoldingWord Open Bible Stories is 50 key stories of the Bible, from Creation to Revelation, for evangelism and discipleship, in text, audio, and video. It increases understanding of the historical and redemptive narrative of the entire Bible. Churches start with Open Bible Stories before they draft Scripture. See [how churches translate](/ccbt/how-churches-translate/).
+unfoldingWord [Open Bible Stories](/obs/) is 50 key stories of the Bible, from Creation to Revelation, for evangelism and discipleship, in text, audio, and video. It increases understanding of the historical and redemptive narrative of the entire Bible. Churches start with Open Bible Stories before they draft Scripture. See [how churches translate](/ccbt/how-churches-translate/).
 
 ## Parachurch organization
 

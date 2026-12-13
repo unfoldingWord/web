@@ -1,0 +1,177 @@
+---
+// A guided path through a group of pages (the /ccbt/ hub): numbered stops
+// along a line, each a photo, the page's title and one line about it, the
+// whole stop one link. On a Mist ground; one column on phones, two from
+// 64rem (the path runs down the first column, then the second). Title,
+// line and photo default to the linked page's own: its hero title,
+// description and hero photo.
+import type { Block } from '../../content.config';
+import { mdInline } from '../../lib/md';
+import { routeFor } from '../../lib/routes';
+import { localizePath } from '../../i18n';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type TopicPath = Extract<Block, { type: 'topicPath' }>;
+interface Props {
+  block: TopicPath;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+
+const stops = await Promise.all(
+  block.items.map(async (it) => {
+    const route = await routeFor(it.href, locale);
+    const d = route?.entry.collection === 'pages' ? (route.entry.data as { title: string; description: string; sections: { type: string; title?: string; image?: string; imageAlt?: string }[] }) : undefined;
+    if (!d && !(it.title && it.text)) throw new Error(`topicPath: no page at ${it.href}; give the stop a title and text, or fix the link`);
+    const hero = d?.sections.find((s) => s.type === 'hero');
+    const image = it.image ?? hero?.image;
+    return {
+      href: localizePath(it.href, locale),
+      title: it.title ?? hero?.title ?? d!.title,
+      text: it.text ?? d!.description,
+      image,
+      imageAlt: it.image ? it.imageAlt : hero?.imageAlt,
+    };
+  }),
+);
+const half = Math.ceil(stops.length / 2);
+---
+
+<Section background="mist">
+  <div class="topic-path">
+    {(block.title || block.intro) && <SectionHeader title={block.title} intro={block.intro} locale={locale} class="tp-header" />}
+    <ol class="tp-list" style={`--rows: ${half}`}>
+      {
+        stops.map((s, i) => (
+          <li class:list={['tp-stop group', i === half - 1 && 'tp-colend']}>
+            <span class="tp-num" aria-hidden="true">{i + 1}</span>
+            <div class="tp-card">
+              {s.image && (
+                <div class="tp-photo">
+                  <Picture path={s.image} alt={s.imageAlt ?? ''} fill sizes="(min-width: 64rem) 168px, 112px" widths={[180, 360]} class="tp-img" />
+                </div>
+              )}
+              <div class="tp-text">
+                <a href={s.href} class="tp-link" set:html={mdInline(s.title, locale)} />
+                <p class="tp-line" set:html={mdInline(s.text, locale)} />
+              </div>
+              <Icon name="arrow-right" class="tp-arrow size-5 rtl:-scale-x-100" />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Section>
+
+<style>
+  .topic-path :global(.tp-header) { max-width: 46rem; }
+  .tp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.875rem;
+  }
+  .tp-stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.875rem;
+    align-items: center;
+  }
+  /* The path: a line through the numbers, from each stop to the next. */
+  .tp-stop::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(1.375rem - 1px);
+    top: 50%;
+    height: calc(100% + 0.875rem);
+    width: 2px;
+    background: var(--color-inspire-100);
+  }
+  .tp-stop:last-child::before { display: none; }
+  .tp-num {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-paper);
+    border: 2px solid var(--color-inspire);
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.0625rem;
+    color: var(--color-ocean);
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.2s ease-out, color 0.2s ease-out;
+  }
+  .tp-stop:hover .tp-num, .tp-stop:focus-within .tp-num { background: var(--color-ocean); border-color: var(--color-ocean); color: var(--color-paper); }
+  .tp-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.625rem;
+    padding-inline: 0.625rem 1rem;
+    background: var(--color-paper);
+    border-radius: var(--radius-card);
+    box-shadow: 0 1px 2px rgb(1 66 99 / 0.06);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .tp-stop:hover .tp-card { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .tp-photo { position: relative; width: 7rem; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-input); background: var(--color-mist); }
+  .tp-photo :global(.tp-img) { transition: transform 0.3s ease-out; }
+  .tp-stop:hover .tp-photo :global(.tp-img) { transform: scale(1.03); }
+  .tp-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .tp-link {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1.25;
+    color: var(--color-ocean);
+    text-decoration: none;
+    text-wrap: balance;
+  }
+  .tp-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .tp-link:focus-visible { outline: none; }
+  .tp-card:has(.tp-link:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .tp-line {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--color-ink-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tp-card :global(.tp-arrow) { color: var(--color-inspire-ink); transition: transform 0.2s ease-out; }
+  .tp-stop:hover .tp-card :global(.tp-arrow) { transform: translateX(3px); }
+  .tp-stop:hover .tp-link { color: var(--color-inspire-ink); }
+  @media (max-width: 30rem) {
+    .tp-card { grid-template-columns: minmax(0, 1fr) auto; }
+    .tp-photo { display: none; }
+    .tp-card { padding: 0.875rem 1rem; }
+  }
+  @media (min-width: 64rem) {
+    .tp-list {
+      grid-auto-flow: column;
+      grid-template-rows: repeat(var(--rows), auto);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+    .tp-photo { width: 10.5rem; }
+    /* Each column's path ends at its last stop. */
+    .tp-colend::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-card, .tp-stop:hover .tp-card, .tp-photo :global(.tp-img), .tp-stop:hover .tp-photo :global(.tp-img), .tp-stop:hover .tp-card :global(.tp-arrow) { transform: none; transition: none; }
+  }
+</style>

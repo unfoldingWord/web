@@ -1,5 +1,5 @@
 ---
-title: 1 Samuel — Sweet Publishing illustrations
+title: 1 Samuel — Sweet Publishing Bible Illustrations
 description: 114 Sweet Publishing illustrations of 1 Samuel, free to download and use in Bible translation, teaching and church resources.
 book: 1 Samuel
 order: 9

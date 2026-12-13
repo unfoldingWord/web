@@ -7,8 +7,13 @@ sections:
   variant: banner
   title: Equipping servants in the New Testament church
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/adults-study-at-table.jpg
+  imageAlt: Three adults write in notebooks at a shared table in a room lined with bookshelves
+insets:
+- type: relatedStories
+  section: How it works
+  after: 0
+  slugs: [the-exponential-journey]
 ---
 
 An equipping servant is a proposed term for the New Testament diakonos function: translocal servants who move between churches to strengthen, encourage, and equip believers for the work of ministry, interdependent with local elders. The later office of deacon as a local board is a different role. In Church-Centric Bible Translation, those servants equip the lingual church for translation and formation, and they leave local leadership in place.
@@ -17,13 +22,13 @@ An equipping servant is a proposed term for the New Testament diakonos function:
 
 > equipping servant: a proposed term for the New Testament diakonos function: translocal servants who move between churches to strengthen, encourage, and equip believers for the work of ministry, interdependent with local elders. Not the later “office of deacon” as a local board. People named diakonos in the NT include Epaphras, Tychicus, Timothy, Phoebe, Apollos, and Paul.
 
-Tim Jore, The Equipping Servants of the Early Church (2025). See also [equipping servant](/ccbt/glossary/#equipping-servant).
+Tim Jore, *[The Equipping Servants of the Early Church](/publications/#equipping-servants)* (2025). See also [equipping servant](/ccbt/glossary/#equipping-servant).
 
 ## Why it matters for the church
 
 The New Testament church is a multiplying familial network. Local elders shepherd churches in a place, and translocal servants move among those churches so the family stays connected, established in the faith, and able to grow.
 
-[Church-Centric Bible Translation](/ccbt/) follows that same shape, aiming at [establishing the church](/ccbt/establishing-the-church/) in sound doctrine with Bible translation as a means. The [lingual church](/ccbt/glossary/#lingual-church) still needs people who can train, resource, and encourage it for translation and theological formation. If those people take the work away, the church does not grow in capacity. Without someone to equip, the church lacks training, tools, and open resources it can use. Equipping servants build up the church so believers do the work of ministry themselves.
+[Church-Centric Bible Translation](/ccbt/) follows that same shape, aiming at [establishing the church](/ccbt/establishing-the-church/) in sound doctrine with Bible translation as a means. The [lingual church](/ccbt/glossary/#lingual-church) still needs people who can train, resource, and encourage it for translation and [theological formation](/ccbt/glossary/#theological-formation). If those people take the work away, the church does not grow in capacity. Without someone to equip, the church lacks training, tools, and open resources it can use. Equipping servants build up the church so believers do the work of ministry themselves.
 
 ## How it works
 
@@ -60,6 +65,6 @@ Paul also names a field of influence: he will not boast beyond the limits God as
 
 ## Further reading
 
-- Tim Jore, [The Equipping Servants of the Early Church](/publications/) (2025).
+- Tim Jore, *[The Equipping Servants of the Early Church](/publications/#equipping-servants)* (2025).
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

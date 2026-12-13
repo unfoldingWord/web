@@ -9,6 +9,8 @@ redirectFrom: [/givewbwn/]
 sections:
   - type: giving
     variant: landing
+    logo: logos/wbwn-horizontal.png
+    logoAlt: Whole Bible Whole Nation
     title: 'Support *Whole Bible | Whole Nation*'
     body: |-
       Including:
@@ -22,8 +24,6 @@ sections:
       - Sudan
 
       1.45 billion people worldwide need the whole Bible in their heart language. Your gifts equip the local church to penetrate that darkness.
-    image: give/wbwn-logo.png
-    imageAlt: 'Whole Bible Whole Nation logo: a navy W with an open white book page on a teal circle, beside the words Whole Bible, Whole Nation'
     formId: 38f16c88-7860-4834-ab84-4d937224bc16
     contact:
       title: Contact Us With Questions

@@ -1,0 +1,68 @@
+---
+// A short index of related pages: one full-width row per page, the title
+// large, a line about it, and an arrow (About: Leadership, Our Team,
+// Financial Information…). Each row is one link; it lifts its arrow on hover.
+import type { Block } from '../../content.config';
+import { mdInline, localizeHref } from '../../lib/md';
+import Icon from '../ui/Icon.astro';
+
+type LinkIndex = Extract<Block, { type: 'linkIndex' }>;
+interface Props {
+  block: LinkIndex;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const headId = block.id ? `${block.id}-title` : 'link-index-title';
+---
+
+<section id={block.id} aria-labelledby={headId} class:list={['section-y', block.background === 'mist' ? 'bg-mist' : 'bg-white']}>
+  <div class="container-page li-grid">
+    <div class="flex flex-col gap-3">
+      <h2 id={headId} set:html={mdInline(block.title, locale)} />
+      {block.intro && <p class="lead max-w-[30rem]" set:html={mdInline(block.intro, locale)} />}
+    </div>
+    <ul class="li-list">
+      {
+        block.items.map((it) => (
+          <li>
+            <a href={localizeHref(it.href, locale)} class="li-row">
+              <span class="li-title" set:html={mdInline(it.title, locale)} />
+              {it.description && <span class="li-desc" set:html={mdInline(it.description, locale)} />}
+              <span class="li-arrow" aria-hidden="true"><Icon name="arrow-right" class="size-5 rtl:-scale-x-100" /></span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .li-grid { display: grid; gap: 2rem; }
+  .li-list { border-bottom: 1px solid var(--color-line); }
+  .li-list > li { border-top: 1px solid var(--color-line); }
+  .li-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title arrow' 'desc arrow';
+    gap: 0.35rem 1.25rem; align-items: center; min-height: 44px; padding-block: 1.375rem;
+    color: var(--color-ink); text-decoration: none;
+  }
+  .li-title { grid-area: title; font-family: var(--font-heading); font-weight: 900; font-size: var(--text-h3); line-height: 1.2; color: var(--color-ocean); }
+  .li-desc { grid-area: desc; color: var(--color-ink-muted); max-width: 40rem; }
+  .li-arrow {
+    grid-area: arrow; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+    border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-inspire-ink);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, color 0.2s;
+  }
+  .li-row:hover .li-title { text-decoration: underline; text-decoration-color: var(--color-inspire); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .li-row:hover .li-arrow { background: var(--color-ocean); border-color: var(--color-ocean); color: var(--color-paper); transform: translateX(4px); }
+  .li-row:hover .li-arrow:dir(rtl) { transform: translateX(-4px); }
+  .li-row:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) { .li-arrow { transition: none; } .li-row:hover .li-arrow { transform: none; } }
+  @media (min-width: 48rem) {
+    .li-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; grid-template-areas: 'title desc arrow'; column-gap: 2rem; }
+  }
+  @media (min-width: 64rem) {
+    .li-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+    .li-grid > div:first-child { padding-top: 1.375rem; }
+  }
+</style>

@@ -1,0 +1,174 @@
+---
+// Where to get or use a program (translationCore, BT Servant, Open Bible
+// Stories): one destination set large, as a single link card (its photo or
+// screenshot, its name, a line and the site's address with a button), and
+// up to three quieter paths under it as rows between hairlines.
+//
+// The heading and its line sit beside the destination on wide screens and
+// above it on phones. The whole card is one link, so it lifts 2px and its
+// photo eases forward on hover; nothing moves with reduced motion.
+// An external address shows its domain (openbiblestories.org) so the reader
+// knows they are leaving the site.
+import type { Block } from '../../content.config';
+import { md, mdInline, localizeHref } from '../../lib/md';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type GetStarted = Extract<Block, { type: 'getStarted' }>;
+interface Props {
+  block: GetStarted;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+const headId = `${block.id ?? 'get-started'}-title`;
+const isExternal = (h: string) => /^https?:\/\//.test(h);
+const domain = (h: string) => {
+  try {
+    return new URL(h).hostname.replace(/^www\./, '');
+  } catch {
+    return undefined;
+  }
+};
+const linkAttrs = (h: string) => (isExternal(h) ? { href: h, rel: 'noopener' } : { href: localizeHref(h, locale) });
+const p = block.primary;
+const pDomain = isExternal(p.href) ? domain(p.href) : undefined;
+---
+
+<section id={block.id} aria-labelledby={headId} class:list={['section-y', block.background === 'white' ? 'bg-white' : 'bg-mist']}>
+  <div class="container-page gs-grid">
+    <div class="gs-head">
+      <h2 id={headId} set:html={mdInline(block.title, locale)} />
+      {block.intro && <div class="gs-intro" set:html={md(block.intro, locale)} />}
+    </div>
+
+    <div class="gs-paths">
+      <a {...linkAttrs(p.href)} class:list={['gs-primary', !p.image && 'gs-primary-plain']}>
+        {
+          p.image && (
+            <span class="gs-media">
+              <Picture path={p.image} alt={p.imageAlt ?? ''} fill sizes="(min-width: 64rem) 380px, 100vw" class="gs-img absolute inset-0" />
+            </span>
+          )
+        }
+        <span class="gs-text">
+          {
+            p.logo && (
+              <span class="gs-logo">
+                <Picture path={p.logo} alt={p.logoAlt ?? ''} sizes="48px" widths={[48, 96]} bare class="size-12 object-contain" />
+              </span>
+            )
+          }
+          <span class="gs-title" set:html={mdInline(p.title, locale)} />
+          {p.body && <span class="gs-body" set:html={mdInline(p.body, locale)} />}
+          <span class="gs-go">
+            <span class="uw-btn uw-btn-primary gs-btn">
+              {p.label}
+              <Icon name={pDomain ? 'external' : 'arrow-right'} class:list={['size-4', !pDomain && 'rtl:-scale-x-100']} />
+            </span>
+            {pDomain && <span class="gs-domain" dir="ltr">{pDomain}</span>}
+          </span>
+        </span>
+      </a>
+
+      {
+        block.more && block.more.length > 0 && (
+          <ul class="gs-more">
+            {block.more.map((m) => {
+              const d = isExternal(m.href) ? domain(m.href) : undefined;
+              return (
+                <li>
+                  <a {...linkAttrs(m.href)} class="gs-row">
+                    <span class="flex min-w-0 flex-col gap-1">
+                      <span class="gs-row-title" set:html={mdInline(m.title, locale)} />
+                      {m.body && <span class="gs-row-body" set:html={mdInline(m.body, locale)} />}
+                      <span class="gs-row-label">
+                        {m.label}
+                        {d && <span class="gs-row-domain" dir="ltr">{d}</span>}
+                      </span>
+                    </span>
+                    <span class="gs-row-arrow" aria-hidden="true">
+                      <Icon name={d ? 'external' : 'arrow-right'} class:list={['size-5', !d && 'rtl:-scale-x-100']} />
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .gs-grid { display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); }
+  .gs-head { display: flex; flex-direction: column; gap: 1rem; }
+  .gs-head h2 { overflow-wrap: break-word; min-width: 0; }
+  .gs-intro { font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-ink); max-width: 32rem; }
+  .gs-intro :global(p + p) { margin-top: 0.75rem; }
+  .gs-paths { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+
+  /* The destination: one link card. */
+  .gs-primary {
+    display: grid; overflow: hidden; border-radius: var(--radius-media);
+    background: var(--color-paper); color: var(--color-ink); text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :global(.bg-white) > .container-page .gs-primary { border: 1px solid var(--color-line); }
+  .gs-media { position: relative; display: block; min-height: 220px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-mist); }
+  .gs-media :global(img) { transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .gs-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .gs-logo { display: block; margin-bottom: 0.25rem; }
+  .gs-title { font-family: var(--font-heading); font-weight: 900; font-size: var(--text-h2); line-height: 1.1; color: var(--color-ocean); overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+  .gs-body { color: var(--color-ink); max-width: 34rem; }
+  .gs-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.75rem; }
+  .gs-btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .gs-domain { font-size: 0.9375rem; font-weight: 700; color: var(--color-inspire-ink); }
+  .gs-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-raised); }
+  .gs-primary:hover :global(.gs-img img), .gs-primary:hover .gs-media :global(img) { transform: scale(1.03); }
+  .gs-primary:hover .gs-btn { background: var(--color-ocean-700); }
+  .gs-primary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+
+  /* Quieter paths: rows between hairlines. */
+  .gs-more { border-bottom: 1px solid var(--color-line); }
+  .gs-more > li { border-top: 1px solid var(--color-line); }
+  .gs-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem;
+    min-height: 44px; padding-block: 1.25rem; color: var(--color-ink); text-decoration: none;
+  }
+  .gs-row-title { font-family: var(--font-heading); font-weight: 900; font-size: var(--text-h4); line-height: 1.2; color: var(--color-ocean); }
+  .gs-row-body { color: var(--color-ink-muted); max-width: 40rem; }
+  .gs-row-label { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin-top: 0.25rem; font-weight: 800; color: var(--color-inspire-ink); }
+  .gs-row-domain { font-weight: 600; font-size: 0.875rem; color: var(--color-ink-muted); }
+  .gs-row-arrow {
+    display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+    border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-inspire-ink);
+    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms, color 200ms;
+  }
+  .gs-row:hover .gs-row-title { text-decoration: underline; text-decoration-color: var(--color-inspire); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .gs-row:hover .gs-row-arrow { background: var(--color-ocean); border-color: var(--color-ocean); color: var(--color-paper); transform: translateX(4px); }
+  .gs-row:hover .gs-row-arrow:dir(rtl) { transform: translateX(-4px); }
+  .gs-row:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 8px; }
+
+  /* No photo: the logo on a Mist tile beside the words. */
+  .gs-primary-plain .gs-logo { display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: var(--radius-small); background: var(--color-mist); }
+  .gs-primary-plain .gs-logo :global(img) { width: 3.5rem; height: 3.5rem; }
+  @media (min-width: 40rem) {
+    .gs-primary-plain .gs-text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2rem; row-gap: 0.75rem; align-items: start; }
+    .gs-primary-plain .gs-logo { grid-row: 1 / span 3; margin-bottom: 0; }
+    .gs-primary-plain .gs-text > :not(.gs-logo) { grid-column: 2; }
+    .gs-primary-plain .gs-go { margin-top: 0.25rem; }
+    .gs-primary:not(.gs-primary-plain) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .gs-media { aspect-ratio: auto; min-height: 340px; }
+  }
+  @media (min-width: 64rem) {
+    .gs-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+    .gs-head { position: sticky; top: calc(var(--header-h, 5rem) + 2rem); padding-top: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gs-primary, .gs-media :global(img), .gs-row-arrow { transition: none; }
+    .gs-primary:hover, .gs-row:hover .gs-row-arrow { transform: none; }
+    .gs-primary:hover .gs-media :global(img) { transform: none; }
+  }
+</style>

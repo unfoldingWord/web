@@ -36,7 +36,7 @@ sections:
     innovation: |-
       **Tools and Technology.** Church networks not only have the resources to sustain their work but also the technical capabilities to innovate, adapt and grow in alignment with reaching the least reached.
 
-      **Strategic Language Resources.** Unrestricted source and training materials become widely accessible, so churches can translate and adapt them for their own contexts.
+      **Servant.Bible.** Unrestricted source and training materials become widely accessible, so churches can translate and adapt them for their own contexts.
 
       **Impact:** The church is actively creating software and using strategic language resources to meet their own needs for Bible translation and theological formation.
     catalyzation: |-

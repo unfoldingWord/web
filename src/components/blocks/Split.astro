@@ -36,7 +36,13 @@ const impactHtml = block.impact
 <Section id={id} background={block.background}>
   <div class="flex flex-wrap items-center gap-x-[72px] gap-y-10">
     <div class:list={['flex min-w-0 flex-[1_1_420px] flex-col gap-5', mediaFirst && 'min-[60rem]:order-last']}>
-      {block.title && <h2 set:html={mdInline(block.title, locale)} />}
+      {block.logo ? (
+        <h2 class="split-logo">
+          <Picture path={block.logo} alt={block.logoAlt ?? block.title ?? ''} sizes="440px" widths={[440, 880]} bare class="split-logo-img" />
+        </h2>
+      ) : (
+        block.title && <h2 set:html={mdInline(block.title, locale)} />
+      )}
       <div class="prose" set:html={md(block.body, locale)} />
       {
         block.impact && (
@@ -70,3 +76,9 @@ const impactHtml = block.impact
     }
   </div>
 </Section>
+
+<style>
+  /* A program's official logo as the section heading (Ocean lettering: light grounds only). */
+  .split-logo { margin: 0; }
+  :global(.split-logo-img) { display: block; width: min(100%, 27.5rem); height: auto; }
+</style>

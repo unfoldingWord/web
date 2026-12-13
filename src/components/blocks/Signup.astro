@@ -13,6 +13,11 @@
 // other (side by side from the tablet breakpoint, where the panel is wide
 // enough for the form's two-up name row; the embed clips a narrower form).
 // `band` puts a photo beside the text and form instead.
+// `calendar` (pray page): one Ocean panel inside a white section, the
+// invitation large at inline-start and the form on a white card at
+// inline-end. Its `fallback` link appears in the form card if the form has
+// not drawn itself after a few seconds (or without JavaScript), so the panel
+// is never an empty box.
 import type { Block } from '../../content.config';
 import { md, mdInline } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
@@ -35,7 +40,33 @@ const panel = block.background === 'white' ? 'bg-mist' : 'bg-white';
 
 <section id={block.id} class:list={['section-y', ground]}>
   {
-    block.variant === 'band' ? (
+    block.variant === 'calendar' ? (
+      <div class="container-page">
+        <div class="signup-cal uw-grain on-dark grid items-center gap-x-16 gap-y-8 rounded-media p-[clamp(24px,5vw,72px)] tablet:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div class="flex flex-col gap-4">
+            {block.title && <h2 class="text-balance" set:html={mdInline(block.title, locale)} />}
+            {block.body && <div class="lead text-inspire-100" set:html={md(block.body, locale)} />}
+          </div>
+          <div class="signup-cal-card relative min-w-0 rounded-card bg-white p-5 text-ink sm:p-8" data-signup-card>
+            <iframe
+              class="signup-frame block min-h-[199px] w-full border-0"
+              src={src}
+              title={block.title ?? 'Sign up'}
+              loading="lazy"
+              data-form={block.formId}
+              data-origin={frameOrigin}></iframe>
+            {block.fallback && (
+              <p class="signup-fallback" data-signup-fallback>
+                <a href={block.fallback.href} class="uw-btn uw-btn-primary">{block.fallback.label}</a>
+              </p>
+            )}
+            {block.fallback && (
+              <noscript><style is:inline>.signup-fallback { display: flex !important; } .signup-cal-card .signup-frame { visibility: hidden; }</style></noscript>
+            )}
+          </div>
+        </div>
+      </div>
+    ) : block.variant === 'band' ? (
       <div class="container-page grid items-center gap-x-16 gap-y-10 tablet:grid-cols-2">
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
@@ -80,13 +111,51 @@ const panel = block.background === 'white' ? 'bg-mist' : 'bg-white';
 
 <style>
   .lead :global(p + p) { margin-top: 0.6em; }
+  /* calendar: the fallback sits over the empty frame until it is needed,
+     hidden while the form may still be loading. */
+  .signup-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+  .signup-cal-card.is-fallback .signup-fallback { display: flex; }
+  .signup-cal-card.is-fallback .signup-frame { visibility: hidden; }
+  /* The card is a light ground inside the Ocean panel: its button is the
+     light-ground primary, not the on-dark one. */
+  .signup-fallback .uw-btn { background-color: var(--color-ocean); color: var(--color-paper); }
+  .signup-fallback .uw-btn:hover { background-color: var(--color-ocean-700); color: var(--color-paper); }
 </style>
 
 <script>
   window.addEventListener('message', (e) => {
     if (e.data?.type !== 'uw-embed-height') return;
     document.querySelectorAll<HTMLIFrameElement>('iframe.signup-frame').forEach((f) => {
-      if (f.contentWindow === e.source && e.origin === f.dataset.origin) f.style.height = `${Math.min(4000, Math.ceil(Number(e.data.height)))}px`;
+      if (f.contentWindow === e.source && e.origin === f.dataset.origin) {
+        const h = Math.ceil(Number(e.data.height));
+        f.style.height = `${Math.min(4000, h)}px`;
+        // A drawn form is taller than an empty host: the fallback is not needed.
+        if (h > 120) f.closest('[data-signup-card]')?.classList.add('is-ready');
+      }
     });
+  });
+  // calendar: if the form has not drawn itself after a few seconds, offer the
+  // fallback link in its place.
+  document.querySelectorAll<HTMLElement>('[data-signup-card]').forEach((card) => {
+    if (!card.querySelector('[data-signup-fallback]')) return;
+    const frame = card.querySelector('iframe');
+    let timer = 0;
+    const arm = () => {
+      if (timer) return;
+      timer = window.setTimeout(() => {
+        if (!card.classList.contains('is-ready')) card.classList.add('is-fallback');
+      }, 6000);
+    };
+    // The frame is lazy: start counting once it is near the screen.
+    if ('IntersectionObserver' in window && frame) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { arm(); io.disconnect(); }
+      }, { rootMargin: '200px' });
+      io.observe(frame);
+    } else arm();
+    const ready = new MutationObserver(() => {
+      if (card.classList.contains('is-ready')) { card.classList.remove('is-fallback'); ready.disconnect(); }
+    });
+    ready.observe(card, { attributes: true, attributeFilter: ['class'] });
   });
 </script>

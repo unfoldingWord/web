@@ -1,5 +1,5 @@
 ---
-title: Genesis — Sweet Publishing illustrations
+title: Genesis — Sweet Publishing Bible Illustrations
 description: 370 Sweet Publishing illustrations of Genesis, free to download and use in Bible translation, teaching and church resources.
 book: Genesis
 order: 1

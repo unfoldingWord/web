@@ -47,7 +47,28 @@ A page with a `portfolio` also gets that portfolio's **pop-up giving form**: a G
 page that links to the portfolio's giving page (the hero's button, the give band) opens the form
 over the page instead of leaving it. Which Virtuous form it shows is set per portfolio in
 `src/lib/portfolios.ts` (`formPage`, the giving page whose form it reuses). A portfolio without
-one shows a sample form until Virtuous has a form for it.
+one says online giving is not set up yet and links to its `giveHref` until Virtuous has a form for it.
+
+Any other page can carry a **pop-up giving form** of its own with `giveDialog`: the giving page
+whose Virtuous form it shows (its file name under `src/content/pages/en/`, without `.md`) and the
+pop-up's heading. A Give button on the page (`style: give`) that links to that giving page then
+opens the form over the page; without JavaScript it simply goes to the giving page. The form id
+is read from that giving page's `giving` block, so it is never copied. The Our Team page uses it
+for its monthly-partner band:
+
+```yaml
+giveDialog:
+  page: give/monthly            # the giving page whose form appears
+  title: Become a Monthly Partner   # the pop-up's heading (default: "Give now")
+sections:
+  # ...
+  - type: giveBand
+    title: Partner with our staff *through monthly giving.*
+    action: { label: Become a Monthly Partner, href: /give/monthly/, style: give }
+```
+
+`giveDialog: give/monthly` (just the page) works too. A page can have both a `portfolio` pop-up
+and its own; each Give button opens the one for the page it links to.
 
 ## Look and feel
 
@@ -57,7 +78,8 @@ headlines are Avenir Black in Ocean; no small uppercase "eyebrow" above a headli
 always Kindle; photos have rounded corners; dark heroes have a fine grain. The work is presented
 as **four portfolios**: Transformation (Cultivate), Innovation (Inspire), Catalyzation (Ocean)
 and Equipping Partners (Kindle, where-most-needed giving; never say "unrestricted" about
-giving). Strategic Language Resources and Tools & Technology are part of Innovation.
+giving). Servant.Bible (the strategic language resources: Greek New Testament, Book Packages,
+Foundations BT, Open Bible Stories) and Tools & Technology are part of Innovation.
 
 ## Writing rules
 
@@ -95,6 +117,7 @@ giving). Strategic Language Resources and Tools & Technology are part of Innovat
                         # | photo | project | ocean (Deep Ocean panel with the photo beside)
                         # | split | light (Mist panel, rounded photo; `chips`, `quote` over the photo)
                         # | feature | heading
+                        # | still (a quiet, wide photo with no face, fading into Deep Ocean toward the words: pray)
   eyebrow: Ways to Give # small label above the title (optional; not used by banner)
   title: Give the Gospel. Change Lives Forever.
   lead: One or two sentences under the title. # feature: the page text, in Markdown
@@ -106,7 +129,13 @@ giving). Strategic Language Resources and Tools & Technology are part of Innovat
 In a dark hero's title, `*text*` shows in Kindle and `**text**` in white (key phrases, Ocean
 grounds only). `angles: true` lays the brand's angled color layers over the photo: use it only on
 photos where no face sits under the lower-left of the image. `lines` and `subtitle` show as
-lead text; `uppercase` and `divider` are no longer used.
+lead text; `uppercase` and `divider` are no longer used. A `split` hero can carry the program's
+own logo above the title: `logo: logos/translationcore.png` with `logoAlt` (translationCore, BT
+Servant), and `imageFit: whole` shows a wide product screenshot whole instead of cropping it (on phones, a tall crop of its right end, where a screenshot's phone chat sits).
+
+`variant: project` (the Whole Bible | Whole Nation country pages) also takes `logo`, `logoAlt` and
+`logoHref` (the program's logo on a white plate above the place name) and `donateFormId` (the
+page's Virtuous button form, opened by the first Give button; see "A campaign's Give button").
 
 A page with no hero gets a banner with its `title`; `bannerImage`/`bannerImageAlt` set its photo.
 
@@ -159,6 +188,8 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   background: white
   actions: [{ label: Learn more, href: /obs/ }]
 ```
+`logo` / `logoAlt`: a program's official logo is the heading instead of `title` (its alt text is
+read as the heading), e.g. Transformation's Whole Bible | Whole Nation section.
 
 ### stats — big numbers
 ```yaml
@@ -185,16 +216,21 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   body: optional
   actions: [{ label: Give, href: /give/, style: give }]
 ```
+`flushTop: true` (kindle and mist) drops the band's top padding, for a panel placed right
+after another white section so the gap between them does not double.
 
-**A campaign's Donate button.** Any button (`actions` in hero, prose, split, cta) can open a
-campaign's own Virtuous form, as production's "Donate Now" buttons do:
+**A campaign's Give button.** Any button (`actions` in hero, prose, split, cta, and a
+giveBand's `action` and `secondaryAction`) can open a
+campaign's own Virtuous "button" form in Virtuous's pop-up:
 ```yaml
 actions:
-  - { label: Donate Now, href: /give/tech/, style: give, formId: a94d830d-a3c3-42e7-9156-d91ae8b7cfc0 }
+  - { label: Give Now, href: /give/tech/, style: give, formId: a94d830d-a3c3-42e7-9156-d91ae8b7cfc0 }
 ```
 `formId` is the `data-rd` value from Virtuous's embed code — from the editor or Virtuous, never
-copied from memory or another page. The button becomes Virtuous's own button, which opens that
-form in a modal; `href` is the fallback link while it loads and wherever it cannot (previews).
+copied from memory or another page. The button stays the site's own rounded button with your
+`label` ("Give Now", not Virtuous's square "Donate Now", which is hidden); once Virtuous has
+loaded, a click opens the form in Virtuous's pop-up. `href` is where it goes until then and
+wherever the form cannot load (previews on domains Virtuous has not registered).
 When a page's design changes, keep the form id its old giving block or button used.
 
 ### video
@@ -219,6 +255,8 @@ When a page's design changes, keep the form id its old giving block or button us
   imageAlt: …
 ```
 The block renders its own `id="give-form"`, so a hero button can link to `#give-form`.
+`logo` / `logoAlt` put a program's official logo above the title (Whole Bible | Whole Nation:
+`logo: logos/wbwn-horizontal.png`, `logoAlt: Whole Bible Whole Nation`).
 
 Giving pages (`template: giving`) are checkout pages: their header has only the logo, "Secure
 giving" and the phone number, and their footer is one line with the legal links, so nothing leads
@@ -257,6 +295,50 @@ bio: |-
 ---
 ```
 
+Two more layouts:
+
+- `leaders` (Leadership page): the person named in `featured` (their file name) opens the section
+  in a large Deep Ocean panel with the whole bio; everyone else follows as rows of portrait,
+  name, role and bio. A long bio shows its first lines and a "Read More" toggle.
+- `mosaic` (Our Team page): a wall of large portraits with name and role on each photo. `notes`
+  are short statements set as color tiles spread evenly through the wall; `closing` fills what
+  is left of the last row. A "Find someone by name or role" field filters the wall.
+  `highlights` (optional) adds buttons that light up one kind of work in place and dim everyone
+  else: a person lights up when their role contains one of the words in `match`. Without
+  JavaScript the search and buttons stay hidden and the whole wall shows. With no `title`, the
+  section gets a heading only screen readers hear ("Our people").
+
+```yaml
+- type: people
+  title: Board of Directors
+  group: board
+  layout: leaders
+  featured: david-reeves
+- type: people
+  group: staff
+  layout: mosaic
+  notes:
+    - We live across North America, Europe and South America.
+  closing: And we hold it with open hands, knowing it is God who builds His church.
+  highlights:
+    - { label: Software, match: [software, tools] }
+```
+
+### groupPhoto — a group photo with the people named
+Names the people in a group photo, left to right, as a list under the photo instead of a caption
+paragraph. `person` (a file name in `src/content/people/`) adds that person's portrait, and their
+name and role from that file when `name` or `role` is left out, so a title is kept in one place.
+```yaml
+- type: groupPhoto
+  title: Equipping Team
+  intro: optional
+  image: people/equipping-team.jpg
+  imageAlt: The seven members of the Equipping Team standing in front of a blue wall
+  members:
+    - person: sean-cooper                          # name and role from the people file
+    - { name: A Guest, role: Volunteer }           # someone without a people file
+```
+
 ### storyList / prayerList
 ```yaml
 - type: storyList
@@ -268,6 +350,9 @@ bio: |-
 - type: prayerList
   title: Pray with us
   limit: 4
+  layout: journal            # optional. cards (default): featured panel, then cards.
+                             # journal: heading beside the list, one calm row per request
+                             # with its date as a calendar leaf (the pray page)
 ```
 
 ### resources — downloads and links
@@ -310,6 +395,10 @@ without a cover share one row.
   body: Short explanation.
   formId: 48E8DDDB-DF9D-46F0-9715-9CDD48C535CA   # the data-vform value from Virtuous's embed code
   orgId: '7243'              # data-orgId (sign-up forms use 7243; giving forms use 41649)
+  variant: calendar          # optional. card (default) | band (photo beside: `image`, `imageAlt`)
+                             # | calendar (one Ocean panel, the form on a white card: the pray page)
+  fallback: { label: Contact us for the prayer calendar, href: /contact/ }
+                             # calendar: shown in the form card if the form cannot load
 ```
 
 ### trust — ECFA, Candid, MinistryWatch
@@ -405,6 +494,41 @@ an optional `aside: {title, body}` beside them, such as terms of use. Takes an `
 
 ### giveBand — the closing give section
 `title`, `body`, `action`, `image`, `imageAlt`. Pages get one automatically (see above).
+`secondaryAction` adds a quieter outline button beside the first (e.g. Give monthly).
+`imageLayout: banner` runs a wide group photo across the top of the band instead of beside it
+(cropped to 3:1, so only the outer edges are trimmed; choose a photo whose faces sit in its upper
+two thirds, as it fades into the band below them). `trust: false` leaves out the accountability
+lines under the button (the Our Team page).
+`action` and `secondaryAction` take a `formId` like any button (see "A campaign's Give button"):
+on a page whose hero Give button opens a campaign's Virtuous form, give the band's Give button the
+same `formId`, so both buttons reach the same form (translationCore, BT Servant):
+```yaml
+- type: giveBand
+  title: Help equip disciple-makers with BT Servant
+  action: { label: Give to BT Servant, href: /give/bt/, style: give, formId: 64b2fc9b-3a55-4c47-bea0-d600bf8b5ffb }
+```
+
+### invitation — an invitation to join or get in touch
+A heading, the invitation set large, a line or two under it (`body`), rows of related `links`
+(`label`, `description`, `href`) and a white panel beside it (`aside`: `title`, `body` and
+`details`, each `label`, `value` and an optional `href`; `mailto:` and `tel:` links get the mail
+and phone icons). Takes an `id` and `background` (`mist`, the default, or `white`). The Our Team
+page's Careers section (`/careers/` redirects to `/our-team/#careers`):
+
+```yaml
+- type: invitation
+  id: careers
+  title: Careers
+  lead: Do you love Jesus and want to serve with ...
+  links:
+    - { label: Statement of Faith, href: /statement-of-faith/ }
+  aside:
+    title: Career Opportunities
+    details:
+      - { label: Email, value: info@unfoldingword.org, href: "mailto:info@unfoldingword.org" }
+```
+`imagePosition` (optional, CSS object-position such as `70% 60%`) keeps the subject in frame
+when the photo is cropped.
 
 ### logoGrid — partner logos (`title`, `body`, `titleImage`, `titleImageAlt`, `logos: [{image, alt, href}]`)
 
@@ -416,6 +540,341 @@ such as a region for filter buttons), `voices` (testimonial wall) and `leaders` 
 round photos). `cards`, `cta`, `split` and `scrollStory` accept an `id` for in-page links.
 Videos (the `video` block, and `video` inside `split` or `cards`) take an optional `poster`
 photo shown behind the play button; Vimeo has no public still, so set one.
+
+### verses — Bible verses beside what they mean for the reader
+```yaml
+- type: verses
+  id: in-you                # optional anchor
+  title: What changes in you
+  intro: One or two sentences under the title.
+  image: about/uganda-group.jpg   # optional photo beside the title
+  imageAlt: What the photo shows
+  background: tint          # tint (the page's portfolio tint; Mist without one) | mist | white
+  items:
+    - verse: I planted the seed and Apollos watered it, but God made it grow.
+      reference: 1 Corinthians 3:6 (BSB)
+      title: Joining what God is already doing
+      body: A few sentences in Markdown.
+  actions: []               # optional buttons under the list
+```
+The verse is set large in PT Serif with the reference under it, the heading and text beside it
+(stacked on phones). Copy Scripture exactly from the translation named in `reference` (the site
+quotes the BSB) and write it without quotation marks; the page adds them. Used on Equipping
+Partners.
+
+### statement — a belief set as type (About: vision, mission)
+`title` (the h2), `id` (anchor, e.g. `vision`), and a `variant`:
+
+- `vision` — `lines` set very large with a short Kindle rule between them, then an optional
+  wide `image` + `imageAlt` under them.
+- `points` — the Ocean band: `title` beside `points`, short statements in two columns; a
+  leading "…" shows in Kindle.
+- `mission` (default) — `body` (Markdown) as one large centred statement under a small title
+  (no title column, so it breaks a run of side-by-side sections). `**bold**`
+  is the heaviest weight; `*emphasis*` is set in PT Serif (use it for a Scripture line).
+
+```yaml
+- type: statement
+  variant: vision
+  id: vision
+  title: Our Vision
+  lines: [The Church in Every People Group, The Bible in Every Language]
+  image: about/students-with-books.jpg
+  imageAlt: …
+```
+
+### valuesList — named statements beside one photo (core values, strategy)
+`title`, `intro`, `id`, `image`, `imageAlt`, `imagePosition` (`start` default, or `end`),
+`background` (`white` or `mist`), `items: [{title, body}]`. `marker: dots` (default) gives each
+item the four-dot marker with its own dot lit and sets the titles large (use for up to four
+values); `marker: none` gives plain question-and-answer rows. On wide screens the photo stays in
+view beside the list (shown 4:3, so a wide group photo still shows the group). With no `image`,
+the title sits above the list and each `marker: none` row sets its question beside its answer.
+
+### options — a few ways to do one thing, side by side (Planned Giving)
+Two to four ways compared in one white panel, divided by hairlines: each with the four-dot
+marker (its own dot lit), its name, what it is (`what`) and, optionally, how it works (`how`).
+On wide screens the ways sit in columns with their rows lined up; on phones they stack. `labels`
+names the two rows (leave it out for unlabelled rows). Not for steps in order (use `steps`).
+`background`: `mist` (default) or `white`. Takes an `id`.
+
+```yaml
+- type: options
+  id: ways
+  title: Ways to Give a Legacy Gift
+  intro: These options let you include … in your estate or long-term giving.
+  labels: { what: What it is, how: How it works }
+  items:
+    - title: Bequest in a will or trust
+      what: Name unfoldingWord to receive a set amount, …
+      how: A bequest can be changed during your lifetime and costs nothing to put in place.
+```
+
+### linkIndex — a short index of related pages
+`title`, `intro`, `id`, `background` (`white` or `mist`), `items: [{title, description, href}]`.
+One large row per page with an arrow; keep it to a handful of links.
+
+### accountability — the stewardship statement beside the trust seals
+`title` (set large on an Ocean band), `body` (Markdown, under it) and an optional `id`. The three
+seals (ECFA, Candid, MinistryWatch) come from `SITE.trust` in `src/lib/site.ts` and sit beside the
+text as linked rows. Used on Financial Information.
+
+### reportArchive — reports by year (Financial Information)
+```yaml
+- type: reportArchive
+  id: earlier-years          # anchor of the archive table
+  archiveTitle: Earlier Years
+  labels:                    # optional; English defaults (translate on translated pages)
+    year: Year
+    report: Annual Report
+    download: Download Annual Report
+    magazine: View Annual Report as a Magazine
+    magazineShort: Magazine
+    audit: Audited Financial Statement
+    form990: 990 Forms
+    pdf: PDF
+    none: Not published      # read to screen readers where a year has no document of that type (a dash is shown)
+  years:                     # newest first; the first year is featured
+    - year: 2025
+      title: 2025 Financials # featured year's heading (default: the year)
+      subtitle: Light in the Darkness   # optional, the report's name (PT Serif)
+      image: about/annual-report-2025.jpg
+      imageAlt: Cover of …   # required with an image
+      report: /wp-content/uploads/…pdf
+      magazine: https://heyzine.com/flip-book/…
+      audit: /wp-content/uploads/…pdf
+      form990: /wp-content/uploads/…pdf
+```
+The first year is shown large: its cover, the report and magazine as buttons and the other
+documents as rows. The rest form one table with a column per document type (a card per year on
+phones). Each year's row has the anchor `#financials-<year>` (or the year's own `id`). To add a
+new year, put it at the top of `years`; last year moves into the table by itself.
+
+### topicPath — a guided path through a group of pages (the /ccbt/ hub)
+`title`, `intro`, `items: [{href, title, text, image, imageAlt}]`. Numbered stops along a line
+on a Mist ground, one column on phones and two on wide screens. Each stop takes the linked
+page's own hero title, description and hero photo unless you set `title`, `text` or `image`.
+
+```yaml
+- type: topicPath
+  title: Explore the topics
+  items:
+  - href: /ccbt/church-centric-vs-bible-centric/
+  - href: /ccbt/establishing-the-church/
+```
+
+### program — one program and the parts that nest in it (Innovation: Servant.Bible)
+`title`, `intro` (Markdown), `id`, `background` (`white` or `mist`), `actions`, and
+`parts: [{id, title, summary, body, impact, image, imageAlt, video, items, quote, actions}]`.
+On wide screens the title, intro, an index of the parts (each `title` with its one-line
+`summary`) and `actions` hold still at inline-start while the parts pass beside them; the index
+marks the part in view. Each part is a title, a photo or `video` (same fields as split), Markdown
+`body`, the "Impact:" line, `items` (a few names set large, e.g. languages), a person's own words
+(`quote: {text, attribution, href, linkLabel}`, from a content file only) and buttons. A part's
+`id` is its anchor (`/innovation/#book-packages`).
+
+```yaml
+- type: program
+  id: servant-bible
+  title: Servant.Bible
+  intro: Servant.Bible is the program that holds …
+  parts:
+    - id: greek-new-testament
+      title: Greek New Testament
+      summary: A peer-reviewed, open-license edition of the New Testament in Greek.
+      image: what-we-do/man-reading-book.jpg
+      imageAlt: …
+      body: …
+```
+Innovation is given to as one fund: its program and parts carry no Give buttons of their own;
+the page's hero and closing call to action say "Give to Innovation" (see "Giving on Innovation
+pages" below).
+
+### getStarted — where to get or use a program (translationCore, BT Servant, OBS)
+`title`, `intro` (Markdown), `id`, `background` (`mist`, the default, or `white`), `primary` and
+up to three `more`. Each path is `{title, body, href, label, image, imageAlt, logo, logoAlt}`.
+`primary` is the one destination, set large as a single link card: its photo or screenshot
+beside its name, a line, and a button with `label`; an outside address also shows its domain
+(openbiblestories.org) so the reader knows they are leaving the site. `more` are quieter paths
+as rows under it (no photos). Use it for the program's own site or app, not for giving.
+
+```yaml
+- type: getStarted
+  title: How will you use Open Bible Stories?
+  intro: Open Bible Stories is being used effectively with everyone from …
+  primary:
+    title: openbiblestories.org
+    body: Read it online, download a copy, …
+    href: 'https://www.openbiblestories.org'
+    label: Read Open Bible Stories
+    image: obs/obs-website.jpg
+    imageAlt: …
+  more:
+    - title: Make something new with the illustrations
+      body: …
+      href: /sweet-publishing/
+      label: Browse the illustrations
+```
+
+### Giving on Innovation pages
+The Innovation page offers one choice: **Give to Innovation**, never a program inside it. Its
+Give buttons link to `/contact/` with `style: give` and open the Innovation pop-up (`giveHref`
+in `src/lib/portfolios.ts`). Virtuous has no Innovation form yet and no other form may stand in
+for it, so the pop-up says online giving to Innovation is not set up and offers Contact Us.
+When the editor has the Innovation form id: add `src/content/pages/en/give/innovation.md` (a
+giving page with that `formId`), set the portfolio's `giveHref: /give/innovation/` and
+`formPage: give/innovation`, and change the Innovation page's Give buttons to
+`/give/innovation/`.
+
+The program pages keep the real form of their own giving page through `giveDialog`:
+translationCore gives to Tools and Tech (`give/tech`), BT Servant to BT Servant (`give/bt`), and
+Open Bible Stories to Servant.Bible (`give/slr`). Each carries its own `giveBand`, so the default
+"Give to Innovation" band does not appear on them.
+
+### projectBrief — one project of a program (Whole Bible | Whole Nation country pages)
+The story of the project beside a column that holds still on wide screens: a person's own words,
+the prayer request and the Give button. The first paragraph of `body` is set as the lead. In
+`figures` the first item is the whole (population, drawn as a full bar); an item with
+`share: true` is drawn as its part of that bar. Population and people-group figures follow
+Joshua Project's country page (Population Total, People Groups Unreached) and are the same
+everywhere the page's text repeats them; `figuresSource` is a small line under the figures naming
+the source and month. People Impacted is the program's own figure. `note` is a quiet panel under the text (Iran:
+giving by check). `quote` comes from a story file only, word for word, with the name the story
+uses (keep "(pseudonym)" where the story says so); `prayer.id` (default `pray`) is the anchor the
+hero's "Pray for …" button links to. `donateFormId` works as on the project hero: the first Give
+button opens that Virtuous form.
+
+```yaml
+- type: projectBrief
+  title: Project Overview
+  body: |-
+    Support our church network partner’s goal of …
+
+    **Benin** has 62 people groups …
+  figuresTitle: At a Glance
+  figures:
+    - { value: 14,959,000, label: Population }
+    - { value: 2,500,000, label: People Impacted, share: true }
+    - { value: '11', label: Unreached people groups }
+  figuresSource: 'Population and people group figures: Joshua Project, December 2026'
+  quote:
+    text: “Our people are story-crazy people. …”
+    name: Charles Z
+    role: Whole Bible, Whole Nation partner, Benin
+    image: home/field-charles.jpg      # optional, shown as a small round portrait
+    imageAlt: …
+    href: /stories/overcoming-obstacles-to-the-gospel-in-benin/
+    linkLabel: Read Charles’ story
+  prayer:
+    title: Pray for Benin
+    body: In Benin, many of our ministry partners …
+    href: /pray/
+    linkLabel: All prayer requests
+  actions:
+    - { label: Give Now, href: https://give.unfoldingword.org/, style: give }
+  donateFormId: …                      # the page's own form id, as on its hero
+```
+
+The country pages open with `hero` `variant: project` and the program's logo on a white plate:
+`logo: logos/wbwn-stacked.png`, `logoAlt: Whole Bible Whole Nation`, `logoHref: /transformation/`.
+Use the official logo files in `src/assets/images/logos/` (`wbwn-horizontal`, `wbwn-stacked`,
+`wbwn-mark`); never type the name as a logo. The logo's lettering is Ocean, so on a dark ground it
+always sits on its white plate.
+
+### projectFamily — the other projects of a program
+The program's logo and a heading, then a tile for each page in `pages` (its hero photo, place
+name and line, read from that page). The page showing the block is left out of its own list, so
+every country page can carry the same list. Keep Iran last (never the featured example).
+
+```yaml
+- type: projectFamily
+  title: More Whole Bible | Whole Nation projects
+  logo: logos/wbwn-horizontal.png
+  logoAlt: Whole Bible Whole Nation
+  logoHref: /transformation/
+  pages: [wbwn/benin, wbwn/sudan, wbwn/islands-asia, wbwn/chad, wbwn/se-asia, wbwn/iran]
+```
+
+## Guide pages (Church-Centric Bible Translation)
+
+The pages listed in `CCBT_SECTION` (`src/lib/site.ts`, in reading order) use a reading layout
+(`src/components/templates/GuideArticle.astro`): a Deep Ocean masthead with the hero's title,
+the reading time and the hero photo (the page's `description` is not shown there: it is used for
+the meta tags, the "Explore the topics" cards and "Next in this guide", so each page opens with an
+answer-first paragraph instead); the section's pages in a rail beside the text
+(sticky from 64rem, a compact bar under the header on phones) with an "On this page" list built
+from the `##` headings; the Markdown body at a 40rem measure; and "Next in this guide" at the end.
+A `>` quote in the text shows as a Mist definition panel; tables are framed, and on phones each
+row shows as a card with its cells under their column headings; the lists under
+"Related pages" and "Further reading" show as rows of links. Other sections (a `topicPath`) render
+full width above the text; a page with no body (the FAQ) shows its blocks in the text column.
+
+### Article insets
+
+`insets:` in a guide page's front matter places blocks inside the Markdown text. Each takes
+`section` (the text of a `##` heading, or `''` for the text before the first heading) and an
+optional `after` (place it after that many paragraphs, lists, tables or `###` headings of the
+section; `0` is right under the heading). Without `after` it closes the section. A name that is
+not a heading of the page fails the build and lists the headings.
+
+- `keyPoints` — `replaces`, `title`, `ground: white | mist`. Named points (principles, key
+  results) between hairlines; on a `mist` panel it also takes the margin beside the text on wide
+  screens. Keep the points in the Markdown and set `replaces` to the number of blocks they take
+  right after `after`: a list whose items read `Name: text`, or paragraphs that open with a bold
+  name (`**Name.** text`). The inset shows them in their place, so the wording stays in the text
+  for search, AI and translation. (`items: [{title, body}]` in the front matter also works, for points that are
+  not in the text.) Leave `title` out when the sentence before already introduces the list.
+- `pullQuote` — `quote`, `source`. A line from the text set large in PT Serif. Real wording only;
+  screen readers skip it, since the line is already in the text.
+- `sequence` — `replaces: 1`, `emphasize`, `title`. Orders of work side by side. Keep the
+  Markdown table (`| Label | Step → Step → Step | note |`) and set `replaces: 1` to show it as
+  the sequence; `emphasize` names the row the page argues for (its steps are filled). (`rows:
+  [{label, steps, note, emphasis}]` also works for a sequence that is not in the text.) Each step
+  has one color on every page: Engage Kindle, Produce Cultivate, Publish Inspire.
+- `branches` — `title`, `groups: [{label, body, emphasis, children: [{label, body, emphasis}]}]`
+  (two or three groups), `caption`. A simple map of categories.
+- `relatedStories` — `slugs` (one to three story file names), `title`. One story sits in the
+  margin beside the text on wide screens, next to the text that follows it; pick stories whose
+  content shows the idea. Place it early in a section (`after: 0` or `1`), not right before a
+  `keyPoints` panel, and keep single stories a few paragraphs apart: notes that come too close
+  stack and drift away from their text. In a short closing section use two stories instead (they
+  show in the text column). A story placed right under a heading moves below the first
+  paragraph on phones and tablets, so the section still opens with its text; in the margin it
+  stays beside that first paragraph. The security phrase shows once,
+  under the first stories on the page. The margin is kept only on pages that have a single story.
+  Give each guide page its own hero photo: it also shows on the hub's topic path and on the
+  previous page's "Next in this guide" card.
+- `figure` — `image` + `imageAlt`, or `video: {provider, id, hash, title, poster}`, and `caption`.
+- `sources` — `title`, `body`, `items: [{title, href, meta}]` (one to six), `link: {label, href}`.
+  The documents a page is drawn from, as a framed panel: each item a row linking to its entry on
+  the Publications page (`/publications/#grand-strategy`, `#U2E`, `#TRTR`, `#TGLS`,
+  `#when-the-church-translates`, `#seven-big-rocks`, `#equipping-servants`, `#letting-go`,
+  `#christian-commons`), `meta` the author and year, and `link` the way to every publication. Place
+  it near the top (`section: ''`, `after: 1`) when the page summarizes a document; the "Further
+  reading" list still closes the page.
+
+```yaml
+insets:
+- type: keyPoints        # the seven bold-name paragraphs after the first paragraph
+  section: The missiology
+  after: 1
+  replaces: 7
+- type: sequence          # the Markdown table after the first paragraph
+  section: Church-centric and Bible-centric sequences
+  after: 1
+  replaces: 1
+  emphasize: Church-centric
+- type: relatedStories
+  section: The paradigm
+  after: 1
+  slugs: [life-change-in-southeast-asia]
+- type: sources           # under the opening paragraph
+  after: 1
+  title: Read the source documents
+  items:
+  - { title: unfoldingWord Grand Strategy, meta: 'Version 16, 2025', href: /publications/#grand-strategy }
+  link: { label: All publications, href: /publications/ }
+```
 
 ## Stories
 

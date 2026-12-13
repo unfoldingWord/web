@@ -1,5 +1,5 @@
 ---
-title: Ruth — Sweet Publishing illustrations
+title: Ruth — Sweet Publishing Bible Illustrations
 description: 34 Sweet Publishing illustrations of Ruth, free to download and use in Bible translation, teaching and church resources.
 book: Ruth
 order: 8

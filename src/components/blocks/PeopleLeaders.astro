@@ -1,0 +1,213 @@
+---
+// People block, layout `leaders` (leadership page): an editorial masthead.
+// The `featured` person opens the section in a Deep Ocean panel with a large
+// portrait and the whole bio. Everyone else follows as calm rows: portrait,
+// name and role, then the bio at a reading measure. A long bio shows its
+// first lines with "Read More" (script); without the script it is whole.
+import type { CollectionEntry } from 'astro:content';
+import type { Block } from '../../content.config';
+import { md, mdInline } from '../../lib/md';
+import { splitId } from '../../lib/routes';
+import { ui } from '../../i18n';
+import Section from '../ui/Section.astro';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+
+type People = Extract<Block, { type: 'people' }>;
+interface Props {
+  block: People;
+  locale: string;
+  people: CollectionEntry<'people'>[];
+}
+const { block, locale, people } = Astro.props;
+const t = ui(locale);
+const rest = (p: CollectionEntry<'people'>) => splitId(p.id).rest;
+const featured = block.featured ? people.find((p) => rest(p) === block.featured) : undefined;
+const others = people.filter((p) => p !== featured);
+const Name = block.title ? 'h3' : 'h2';
+const slug = (p: CollectionEntry<'people'>) => rest(p).replace(/[^a-z0-9-]/gi, '-');
+const portrait = (p: CollectionEntry<'people'>) => ({
+  path: p.data.boardPhoto ?? p.data.photo,
+  alt: (p.data.boardPhoto ? p.data.boardPhotoAlt : p.data.photoAlt) ?? p.data.name,
+});
+const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).map((w) => w[0]).filter((c) => /\p{L}/u.test(c)).slice(0, 2).join('').toUpperCase();
+---
+
+<Section>
+  <div class="ldr">
+    {
+      (block.title || block.intro) && (
+        <header class="ldr-head">
+          {block.title && <h2 set:html={mdInline(block.title, locale)} />}
+          {block.intro && <p class="lead" set:html={mdInline(block.intro, locale)} />}
+        </header>
+      )
+    }
+
+    {
+      featured && (() => {
+        const ph = portrait(featured);
+        return (
+          <article class="ldr-feature uw-grain-deep on-dark" aria-labelledby={`p-${slug(featured)}`}>
+            {ph.path ? (
+              <div class="ldr-feature-photo">
+                <Picture path={ph.path} alt={ph.alt} sizes="(min-width: 66rem) 460px, 100vw" widths={[400, 600, 920]} aspect="1 / 1" class="block !object-[50%_20%]" />
+              </div>
+            ) : null}
+            <div class="ldr-feature-text">
+              <div class="flex flex-col gap-1.5">
+                <Name id={`p-${slug(featured)}`} class="ldr-feature-name">{featured.data.name}</Name>
+                {featured.data.role && <p class="ldr-feature-role">{featured.data.role}</p>}
+              </div>
+              {featured.data.bio && <div class="ldr-feature-bio prose" set:html={md(featured.data.bio, locale)} />}
+            </div>
+          </article>
+        );
+      })()
+    }
+
+    <ul class="ldr-list" role="list">
+      {
+        others.map((p) => {
+          const ph = portrait(p);
+          const id = `bio-${slug(p)}`;
+          return (
+            <li class="ldr-row">
+              <article class="ldr-person" aria-labelledby={`p-${slug(p)}`}>
+                {ph.path ? (
+                  <Picture path={ph.path} alt={ph.alt} sizes="(min-width: 48rem) 200px, 112px" widths={[112, 224, 400]} aspect="4 / 5" class="ldr-photo block !object-[50%_15%]" />
+                ) : (
+                  <div aria-hidden="true" class="ldr-photo ldr-initials">{initials(p.data.name)}</div>
+                )}
+                <div class="ldr-who">
+                  <Name id={`p-${slug(p)}`} class="ldr-name">{p.data.name}</Name>
+                  {p.data.role && <p class="ldr-role">{p.data.role}</p>}
+                </div>
+                {p.data.bio && (
+                  <div class="ldr-bio-wrap">
+                    <div id={id} class="ldr-bio prose" data-bio set:html={md(p.data.bio, locale)} />
+                    <button type="button" class="ldr-toggle uw-more" aria-controls={id} aria-expanded="false" data-bio-toggle hidden data-more={t.readBio} data-less={t.showLessBio}>
+                      <span data-label>{t.readBio}</span>
+                      <Icon name="chevron-down" class="ldr-chev size-[18px]" />
+                      <span class="sr-only">: {p.data.name}</span>
+                    </button>
+                  </div>
+                )}
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .ldr { display: flex; flex-direction: column; gap: clamp(2rem, 1rem + 3vw, 3.5rem); }
+  .ldr-head { display: flex; flex-direction: column; gap: 0.75rem; max-width: 47.5rem; }
+
+  /* Featured: portrait and words side by side on a Deep Ocean panel. */
+  .ldr-feature { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: var(--radius-media); }
+  .ldr-feature-photo { min-width: 0; }
+  .ldr-feature-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ldr-feature-text { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: clamp(1.5rem, 1rem + 3vw, 4rem); min-width: 0; }
+  .ldr-feature-name { margin: 0; font-size: var(--text-h1); line-height: var(--text-h1--line-height); font-weight: 900; letter-spacing: -0.015em; overflow-wrap: break-word; }
+  .ldr-feature-role { margin: 0; font-size: var(--text-lead); font-weight: 800; color: var(--color-cultivate); }
+  .ldr-feature-bio { max-width: 38rem; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-inspire-50); }
+  @media (min-width: 48rem) {
+    .ldr-feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .ldr-feature-photo :global(picture), .ldr-feature-photo :global(img) { height: 100%; aspect-ratio: auto !important; }
+  }
+
+  /* Everyone else: rows, a hairline between them. */
+  .ldr-list { list-style: none; margin: 0; padding: 0; }
+  .ldr-row + .ldr-row { border-top: 1px solid var(--color-line); }
+  .ldr-person {
+    display: grid; column-gap: 1.25rem; row-gap: 1rem; padding-block: 1.75rem;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-areas: 'photo who' 'bio bio';
+    align-items: center;
+  }
+  .ldr-photo { grid-area: photo; width: 100%; border-radius: var(--radius-small); background: var(--color-mist); }
+  .ldr-initials { display: flex; aspect-ratio: 4 / 5; align-items: center; justify-content: center; font-size: 1.75rem; font-weight: 900; color: var(--color-ocean); background: var(--color-inspire-100); }
+  .ldr-who { grid-area: who; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .ldr-name { margin: 0; font-size: var(--text-h3); line-height: var(--text-h3--line-height); font-weight: 900; color: var(--color-ocean); overflow-wrap: break-word; }
+  .ldr-role { margin: 0; color: var(--color-ink-muted); font-weight: 600; }
+  .ldr-bio-wrap { grid-area: bio; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; min-width: 0; }
+  .ldr-bio { max-width: 68ch; }
+  .ldr-bio { --ldr-lines: 5; }
+  .ldr-bio.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ldr-lines); overflow: hidden; }
+  .ldr-toggle { min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--font-heading); font-size: 1rem; }
+  .ldr-toggle :global(.ldr-chev) { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .ldr-toggle[aria-expanded='true'] :global(.ldr-chev) { transform: rotate(180deg); }
+
+  @media (min-width: 48rem) {
+    .ldr-person {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      grid-template-areas: 'photo who' 'photo bio';
+      align-items: start; column-gap: 2rem; padding-block: 2.5rem;
+    }
+    .ldr-who { padding-top: 0.25rem; }
+  }
+  @media (min-width: 66.0625rem) {
+    .ldr-person { grid-template-columns: 12.5rem minmax(0, 17rem) minmax(0, 1fr); grid-template-areas: 'photo who bio'; column-gap: 2.5rem; }
+    .ldr-bio-wrap { padding-top: 0.35rem; }
+    /* Beside the portrait there is room for a whole short bio. */
+    .ldr-bio { --ldr-lines: 9; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ldr-toggle :global(.ldr-chev) { transition: none; }
+  }
+</style>
+
+<script>
+  // A bio longer than about five lines shows those lines and a toggle.
+  // Without this script every bio is shown whole.
+  const setup = () => {
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-bio-toggle]')) {
+      const bio = document.getElementById(btn.getAttribute('aria-controls')!);
+      if (!bio || btn.dataset.ready) continue;
+      btn.dataset.ready = '1';
+      const label = btn.querySelector('[data-label]')!;
+      // Links in the hidden lines of a clamped bio leave the tab order, so
+      // focus never lands on something the reader cannot see.
+      const guard = () => {
+        const clamped = bio.classList.contains('is-clamped');
+        const bottom = bio.getBoundingClientRect().bottom;
+        for (const a of bio.querySelectorAll<HTMLElement>('a, button, [tabindex]')) {
+          const hidden = clamped && a.getBoundingClientRect().bottom > bottom + 1;
+          if (hidden) { a.setAttribute('tabindex', '-1'); a.dataset.clampHidden = '1'; }
+          else if (a.dataset.clampHidden) { a.removeAttribute('tabindex'); delete a.dataset.clampHidden; }
+        }
+      };
+      const measure = () => {
+        if (btn.getAttribute('aria-expanded') === 'true') return;
+        bio.classList.remove('is-clamped');
+        const cs = getComputedStyle(bio);
+        const lh = parseFloat(cs.lineHeight) || 27;
+        const lines = parseFloat(cs.getPropertyValue('--ldr-lines')) || 5;
+        const long = bio.scrollHeight > lh * (lines + 1.5);
+        bio.classList.toggle('is-clamped', long);
+        btn.hidden = !long;
+        guard();
+      };
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        bio.classList.toggle('is-clamped', !open);
+        label.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+        guard();
+      });
+      measure();
+      // Re-measure when the column's width changes (not its height, which
+      // the clamp itself changes).
+      let lastW = bio.parentElement!.clientWidth;
+      new ResizeObserver(() => {
+        const w = bio.parentElement!.clientWidth;
+        if (w !== lastW) { lastW = w; measure(); }
+      }).observe(bio.parentElement!);
+    }
+  };
+  setup();
+</script>

@@ -74,7 +74,7 @@ Ocean with white text.
 ## The four portfolios
 
 The work is presented as four portfolios, replacing the five programs on the current site.
-Strategic Language Resources and Tools and Technology both sit inside Innovation. Unrestricted
+Servant.Bible (the strategic language resources) and Tools and Technology both sit inside Innovation. Unrestricted
 giving is called **Equipping Partners** on the public site; do not use the word "unrestricted".
 
 | Portfolio | Color | Text on the solid color |

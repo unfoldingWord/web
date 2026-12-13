@@ -7,12 +7,16 @@
 //      built page is served AT THE SAME URL: no redirect, no flicker, and
 //      search engines see one URL (variant pages are noindex).
 //   2. The homepage, to resolve WordPress shortlinks (/?p=… and /?page_id=…).
-//   3. /api/contact, also listed explicitly so POST reaches its handler
-//      even with the assets binding configured to serve a static 404.
+//   3. /api/contact, also listed explicitly so POST reaches its handler.
+//   4. Any path no file or _redirects rule matched (not_found_handling
+//      "none"): a path with capital letters is sent to its lowercase page, as
+//      the old site was case-insensitive; anything else gets the 404 page
+//      (worker/case.ts).
 import experiments from '../src/data/experiments.json';
 import { assign, experimentFor, COOKIE_PREFIX, type Experiment } from './ab';
 import { handleContact } from './contact';
 import { wordpressRedirect } from './wordpress';
+import { caseRedirect, notFound } from './case';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -39,7 +43,9 @@ export default {
       if (exp) return serveVariant(request, env, url, exp, forcedId);
     }
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (res.status !== 404) return res;
+    return (await caseRedirect(request, env.ASSETS)) ?? notFound(request, env.ASSETS);
   },
 } satisfies ExportedHandler<Env>;
 

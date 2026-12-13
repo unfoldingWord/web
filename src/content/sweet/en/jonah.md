@@ -1,5 +1,5 @@
 ---
-title: Jonah — Sweet Publishing illustrations
+title: Jonah — Sweet Publishing Bible Illustrations
 description: 14 Sweet Publishing illustrations of Jonah, free to download and use in Bible translation, teaching and church resources.
 book: Jonah
 order: 32

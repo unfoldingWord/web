@@ -1,5 +1,5 @@
 ---
-title: Numbers — Sweet Publishing illustrations
+title: Numbers — Sweet Publishing Bible Illustrations
 description: 23 Sweet Publishing illustrations of Numbers, free to download and use in Bible translation, teaching and church resources.
 book: Numbers
 order: 4

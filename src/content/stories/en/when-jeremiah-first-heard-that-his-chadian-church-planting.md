@@ -12,11 +12,11 @@ category: Africa
 bannerWidth: 3000
 related: [the-market-evangelist, the-gospel-in-five-more-languages, like-nothing-weve-ever-used]
 ---
-When Jeremiah\* first heard that his Chadian church-planting network needed his help translating unfoldingWord® Open Bible Stories (OBS), he was skeptical. “I thought Bible stories were for children, like the stories Grandma and Grandpa told around the fire.” But when he first read Open Bible Stories, he thought, “This is brilliant! It tells the whole Bible and the story of Christ in simple, easy-to-understand language very quickly.”
+When Jeremiah\* first heard that his Chadian church-planting network needed his help translating unfoldingWord® [Open Bible Stories](/obs/) (OBS), he was skeptical. “I thought Bible stories were for children, like the stories Grandma and Grandpa told around the fire.” But when he first read Open Bible Stories, he thought, “This is brilliant! It tells the whole Bible and the story of Christ in simple, easy-to-understand language very quickly.”
 
 \*Names changed for security.
 
-Soon, Jeremiah was translating Open Bible Stories, unfoldingWord’s Bible translation primer, into Chadian Arabic, the national Gateway Language. Now that Jeremiah’s team has translated OBS into Chadian Arabic, they have the tools to train people from all 78 of Chad’s unreached people groups to translate OBS into their languages, use them for evangelism outreach, and then move into Bible translation for their people.
+Soon, Jeremiah was translating Open Bible Stories, unfoldingWord’s Bible translation primer, into Chadian Arabic, the national [Gateway Language](/ccbt/gateway-languages/). Now that Jeremiah’s team has translated OBS into Chadian Arabic, they have the tools to train people from all 78 of Chad’s unreached people groups to translate OBS into their languages, use them for evangelism outreach, and then move into Bible translation for their people.
 
 One such unreached group\* is known for violence against Christians. Still, Jeremiah and his team took an audio-visual Open Bible Stories slide deck in that language to that group for its first community check.
 
@@ -32,4 +32,4 @@ Usually, one is cautious with such a leader, avoiding direct evangelistic messag
 
 Please pray for that king, who is now being carefully discipled by Jeremiah’s team.
 
-Want to help Jeremiah and his team do more? The Chadian Arabic Gateway Language project will equip Chadian Bible translators with the tools to translate Scripture for 78 unreached groups totaling more than nine million people.
+Want to help Jeremiah and his team do more? The [Chadian Arabic Gateway Language project](/wbwn/chad/) will equip Chadian Bible translators with the tools to translate Scripture for 78 unreached groups totaling more than nine million people.

@@ -1,5 +1,5 @@
 ---
-title: Acts — Sweet Publishing illustrations
+title: Acts — Sweet Publishing Bible Illustrations
 description: 391 Sweet Publishing illustrations of Acts, free to download and use in Bible translation, teaching and church resources.
 book: Acts
 order: 44

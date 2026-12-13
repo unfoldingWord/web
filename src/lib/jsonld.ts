@@ -49,7 +49,7 @@ export function websiteNode(lang: string): Node {
     inLanguage: lang,
     potentialAction: {
       '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/search/?q={search_term_string}` },
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/?q={search_term_string}` },
       'query-input': 'required name=search_term_string',
     },
   };

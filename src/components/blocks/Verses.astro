@@ -1,0 +1,95 @@
+---
+// Bible verses, each beside what it means for the reader: the verse in PT
+// Serif with its reference, then a short heading and a few sentences
+// (Equipping Partners: "What changes in you"). A heading and intro open the
+// section, with an optional photo beside them, and optional buttons close it.
+//
+// background: tint — the page's portfolio tint (Kindle on Equipping
+// Partners; Mist on a page without a portfolio) | mist | white.
+import type { Block } from '../../content.config';
+import type { PortfolioKey } from '../../lib/portfolios';
+import { md, mdInline } from '../../lib/md';
+import { addQuoteMarks, stripQuoteMarks } from '../../lib/quoteMarks';
+import Picture from '../ui/Picture.astro';
+import Actions from '../ui/Actions.astro';
+
+type Verses = Extract<Block, { type: 'verses' }>;
+interface Props {
+  block: Verses;
+  locale: string;
+  portfolio?: PortfolioKey;
+}
+const { block, locale, portfolio } = Astro.props;
+const tinted = block.background === 'tint' && portfolio;
+const ground = tinted ? ['verses-tint', `pf-${portfolio}`] : block.background === 'white' ? 'bg-white' : 'bg-mist';
+---
+
+<section id={block.id} class:list={['verses section-y', ground]} aria-labelledby={block.id ? `${block.id}-title` : undefined}>
+  <div class="container-page flex flex-col gap-[clamp(2.5rem,2rem+2.5vw,4.5rem)]">
+    <div class="flex flex-wrap items-end gap-x-16 gap-y-8">
+      <div class="flex min-w-0 flex-[1_1_28rem] flex-col gap-4">
+        <h2 id={block.id ? `${block.id}-title` : undefined} class="max-w-[16ch] text-[clamp(2rem,1.3rem+2.4vw,3.375rem)] leading-[1.06]" set:html={mdInline(block.title, locale)} />
+        {block.intro && <p class="lead max-w-[36rem] !text-ink" set:html={mdInline(block.intro, locale)} />}
+      </div>
+      {
+        block.image && (
+          <div class="verses-photo relative min-w-0 flex-[1_1_26rem] overflow-hidden rounded-media">
+            <Picture path={block.image} alt={block.imageAlt ?? ''} sizes="(min-width: 64rem) 560px, 100vw" widths={[560, 840, 1120]} fill class="absolute inset-0" />
+          </div>
+        )
+      }
+    </div>
+
+    <ul class="verses-list" role="list">
+      {
+        block.items.map((item) => (
+          <li class="verses-item">
+            <figure class="verses-verse flex min-w-0 flex-col gap-3.5">
+              <blockquote class="verses-text font-serif text-ocean" set:html={addQuoteMarks(mdInline(stripQuoteMarks(item.verse), locale))} />
+              <figcaption class="text-[0.9375rem] font-extrabold text-ink-muted">
+                <cite class="not-italic">{item.reference}</cite>
+              </figcaption>
+            </figure>
+            <div class="flex min-w-0 flex-col gap-3">
+              <h3 class="text-h3" set:html={mdInline(item.title, locale)} />
+              <div class="prose text-[1.0625rem] text-ink" set:html={md(item.body, locale)} />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <Actions actions={block.actions} locale={locale} class="gap-3" />
+  </div>
+</section>
+
+<style>
+  .verses-tint { background-color: var(--pf-tint); }
+  .verses-photo { aspect-ratio: 16 / 9; }
+  @media (min-width: 64rem) { .verses-photo { aspect-ratio: auto; height: 20rem; } }
+
+  .verses-list { display: flex; flex-direction: column; }
+  .verses-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem 4rem;
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-top: 1px solid color-mix(in srgb, var(--color-ocean) 18%, transparent);
+  }
+  .verses-item:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-ocean) 18%, transparent); }
+  @media (min-width: 56rem) {
+    .verses-item { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  }
+
+  /* Scripture, set larger than a person's quote: it is the reason for the section. */
+  .verses-text {
+    font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+    line-height: 1.3;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+  /* Curly marks from the component; the opening one hangs outside the text. */
+  .verses-text :global(.qm-open) { margin-inline-start: -0.42em; }
+
+  .verses h2, .verses h3 { overflow-wrap: break-word; }
+</style>

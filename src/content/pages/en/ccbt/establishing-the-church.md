@@ -7,15 +7,20 @@ sections:
   variant: banner
   title: What it means to establish the church
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: stories/overcoming-obstacles-to-the-gospel-in-benin.jpg
+  imageAlt: A man in glasses and a patterned blue shirt presses his hands together as he speaks, seated on a garden lawn
+insets:
+- type: relatedStories
+  section: Why it matters for the church
+  after: 0
+  slugs: [gods-initiative-in-sudan]
 ---
 
-An established church is firmly rooted and grounded in sound doctrine and characterized by faithful living, with mature leaders who can understand and defend the Word of God. That is the objective of missions in each people group. Established names sound doctrine and faithful living, planted names a new congregation, and three-self names independence from outsiders. Church-Centric Bible Translation (CCBT) treats translation as a means of establishing that church.
+An established church is firmly rooted and grounded in sound doctrine and characterized by faithful living, with mature leaders who can understand and defend the Word of God. That is the objective of missions in each people group. Established names sound doctrine and faithful living, planted names a new congregation, and three-self names independence from outsiders. [Church-Centric Bible Translation (CCBT)](/ccbt/) treats translation as a means of establishing that church.
 
 ## Definitions
 
-A few key definitions before we go any further, each of these is from Tim Jore, From Unreached to Established (2018):
+A few key definitions before we go any further, each of these is from Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018):
 
 > established church: a church that is firmly rooted and grounded in sound doctrine (orthodoxy; cf. Eph. 4:11–16; Col. 2:5–7; 1 Cor. 15:58) and is characterized by faithful living (orthopraxy; cf. Eph. 4:1; Col. 1:10; 1 Thess. 2:12). Not synonymous with a “planted” church. Not the classic three-self rubric (self-supporting, self-propagating, self-governing), which addresses independence, not doctrinal integrity.
 
@@ -75,7 +80,7 @@ Jesus sent the church to make disciples of all nations, baptizing them and teach
 
 ## Further reading
 
-- Tim Jore, [From Unreached to Established](/publications/#U2E) (2018)
-- David Reeves, [Seven Big Rocks of “Church-Centric” Missions](/publications/)
+- Tim Jore, *[From Unreached to Established](/publications/#U2E)* (2018)
+- David Reeves, *[Seven Big Rocks of “Church-Centric” Missions](/publications/#seven-big-rocks)*
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

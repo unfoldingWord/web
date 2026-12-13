@@ -1,0 +1,38 @@
+---
+// Article inset: a photo or a video inside the text, with an optional
+// caption. A video plays only when pressed (ui/VideoFrame.astro). Rendered
+// by templates/GuideArticle.astro.
+import type { Inset } from '../../content.config';
+import { mdInline } from '../../lib/md';
+import Picture from '../ui/Picture.astro';
+import VideoFrame from '../ui/VideoFrame.astro';
+
+type Figure = Extract<Inset, { type: 'figure' }>;
+interface Props {
+  block: Figure;
+  locale: string;
+}
+const { block, locale } = Astro.props;
+---
+
+<figure class="guide-figure guide-inset">
+  {
+    block.video ? (
+      <VideoFrame provider={block.video.provider} id={block.video.id} hash={block.video.hash} title={block.video.title} poster={block.video.poster} />
+    ) : (
+      block.image && (
+        <div class="gf-photo">
+          <Picture path={block.image} alt={block.imageAlt ?? ''} sizes="(min-width: 64rem) 640px, 100vw" widths={[480, 640, 960, 1280]} />
+        </div>
+      )
+    )
+  }
+  {block.caption && <figcaption set:html={mdInline(block.caption, locale)} />}
+</figure>
+
+<style>
+  .guide-figure { margin-block: 2.5rem; }
+  .gf-photo { overflow: hidden; border-radius: var(--radius-media); }
+  .gf-photo :global(img) { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-muted); }
+</style>

@@ -9,6 +9,7 @@ test('WordPress post and page shortlinks go straight to their migrated URLs', ()
     ['p=&page_id=13547', '/stories/life-change-in-southeast-asia/'],
     ['p=99999&page_id=14801', '/give/givingtuesday/'],
     ['post_type=prayer-request&p=14933&utm_source=bulletin', '/prayer-request/pray-for-new-believers/?utm_source=bulletin'],
+    ['page_id=12979&utm_source=email', '/about/?utm_source=email#values'],
   ]) {
     const origin = 'https://example.org';
     const response = wordpressRedirect(new URL(`/?${query}`, origin));

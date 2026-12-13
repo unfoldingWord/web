@@ -1,72 +1,52 @@
 ---
 import { localizeHref } from '../../lib/md';
-import { SITE } from '../../lib/site';
-import VirtuousListener from './VirtuousListener.astro';
+import VirtuousDonate from './VirtuousDonate.astro';
 
 // A row of design-system buttons (give, primary, secondary) that wraps on
 // phones.
 //
-// An action with a `formId` is a campaign's Donate button: Virtuous's embed
-// snippet draws its own button and opens that form in a modal. Our link (to
-// `href`) shows until Virtuous's button is there, and wherever the form
-// cannot load (unregistered preview domains, no script).
+// An action with a `formId` is a campaign's Give button for a Virtuous
+// "button" form: the button stays ours (a rounded pill with the action's
+// label) and opens that form's Virtuous modal once the embed has loaded
+// (VirtuousDonate.astro); until then, and wherever the form cannot load
+// (unregistered preview domains, no script), it is a link to `href`.
+// `donateFormId` (a project hero) gives the first Give button of the row the
+// same form. `size="lg"` draws the large buttons (the give band).
+//
+// The row is left out of search excerpts (data-pagefind-ignore): button
+// labels are not page prose.
 interface Props {
   actions: { label: string; href: string; style?: 'primary' | 'secondary' | 'give'; formId?: string }[];
   locale: string;
   class?: string;
+  donateFormId?: string;
+  size?: 'lg';
 }
-const { actions, locale, class: cls } = Astro.props;
+const { actions, locale, class: cls, donateFormId, size } = Astro.props;
 const isExternal = (h: string) => /^https?:\/\//.test(h);
-const hasForm = actions.some((a) => a.formId);
+const firstGive = actions.findIndex((a) => (a.style ?? 'primary') === 'give');
+const formOf = (a: Props['actions'][number], i: number) => a.formId ?? (donateFormId && i === (firstGive === -1 ? 0 : firstGive) ? donateFormId : undefined);
+const forms = [...new Set(actions.map(formOf).filter((f): f is string => Boolean(f)))];
 ---
 
 {
   actions.length > 0 && (
-    <div class:list={['flex flex-wrap items-center gap-3', cls]}>
-      {actions.map((a) => {
-        const link = (
-          <a href={localizeHref(a.href, locale)} class:list={['uw-btn', `uw-btn-${a.style ?? 'primary'}`, a.formId && 'uw-vdonate-fallback']} {...(isExternal(a.href) ? { rel: 'noopener' } : {})}>
+    <div class:list={['flex flex-wrap items-center gap-3', cls]} data-pagefind-ignore>
+      {actions.map((a, i) => {
+        const formId = formOf(a, i);
+        return (
+          <a
+            href={localizeHref(a.href, locale)}
+            class:list={['uw-btn', size && `uw-btn-${size}`, `uw-btn-${a.style ?? 'primary'}`]}
+            data-vdonate={formId}
+            {...(isExternal(a.href) ? { rel: 'noopener' } : {})}
+          >
             {a.label}
           </a>
-        );
-        return a.formId ? (
-          <div class="uw-vdonate" data-form-id={a.formId}>
-            {link}
-            <div class="uw-vdonate-embed" data-virtuous-embed>
-              <script is:inline src={SITE.virtuousEmbedSrc} data-rd={a.formId} data-organizationId={SITE.virtuousOrgId} data-type="form" defer></script>
-            </div>
-          </div>
-        ) : (
-          link
         );
       })}
     </div>
   )
 }
 
-{hasForm && <VirtuousListener />}
-
-{
-  hasForm && (
-    <script is:inline>
-      (function () {
-        if (window.__uwVdonate) return;
-        window.__uwVdonate = true;
-        var check = function () {
-          document.querySelectorAll('.uw-vdonate:not(.is-ready)').forEach(function (el) {
-            if (el.querySelector('.uw-vdonate-embed .rd-btn')) el.classList.add('is-ready');
-          });
-        };
-        new MutationObserver(check).observe(document.documentElement, { childList: true, subtree: true });
-        document.addEventListener('DOMContentLoaded', check);
-        check();
-      })();
-    </script>
-  )
-}
-
-<style>
-  .uw-vdonate-embed { display: none; }
-  .uw-vdonate.is-ready .uw-vdonate-embed { display: block; }
-  .uw-vdonate.is-ready .uw-vdonate-fallback { display: none; }
-</style>
+{forms.map((f) => <VirtuousDonate formId={f} />)}

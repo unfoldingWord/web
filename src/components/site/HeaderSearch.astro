@@ -1,0 +1,666 @@
+---
+// Site search in the header. The search icon opens a field in place: on the
+// bar it grows out of the icon across the menu, in the menu panel (phones,
+// tablets) it opens inside the list. Results appear under the field as you
+// type, from Pagefind's static index (built by scripts/postbuild.mjs). The
+// index's script, /pagefind/pagefind.js, loads the first time search opens,
+// so pages stay light.
+//
+// Keyboard: the field is a combobox. Arrow keys move through the results,
+// Enter opens the chosen one (or the first), Escape closes search and puts
+// focus back on the icon. ?q=… (or WordPress's ?s=…) on any page opens
+// search with that query: the WebSite SearchAction in the JSON-LD uses it,
+// and /search/ redirects to /.
+//
+// Without JavaScript the item is not shown (Header.astro's inline script sets
+// data-mode; no data-mode, no search): there is no static results page.
+import { ui, localizePath, localeCodes } from '../../i18n';
+import { fallbackAttrs, ownsUiString } from '../../lib/site';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = ui(locale);
+const s = t.siteSearch;
+const nav = t.nav as Record<string, string>;
+// A string that falls back to English reads left to right in an RTL page.
+const fa = (key: string) => fallbackAttrs(locale, `siteSearch.${key}`);
+// Where to go when nothing matches.
+const suggestions = [
+  { href: '/stories/', label: nav.stories, key: 'nav.stories' },
+  { href: '/give/', label: nav.giveToday, key: 'nav.giveToday' },
+  { href: '/contact/', label: nav.contact, key: 'nav.contact' },
+];
+const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.none, loading: s.loading, unavailable: s.unavailable });
+---
+
+<li class="nav-item nav-search" data-strings={strings} data-locales={localeCodes.join(' ')}>
+  <button type="button" class="nav-top search-open" aria-expanded="false" aria-controls="site-search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+    <span class="nav-search-label">{t.search}</span>
+  </button>
+  <div id="site-search" class="search-box" role="search" aria-label={s.label}>
+    <form class="search-form" action="/" method="get" autocomplete="off">
+      <svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <label for="site-search-input" class="sr-only">{s.label}</label>
+      <input
+        id="site-search-input"
+        class="search-input"
+        name="q"
+        type="search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="site-search-results"
+        spellcheck="false"
+        autocapitalize="off"
+        enterkeyhint="search"
+        placeholder={s.placeholder}
+        lang={ownsUiString(locale, 'siteSearch.placeholder') ? undefined : 'en'}
+        dir="auto"
+      />
+      <button type="button" class="search-close" aria-label={s.close} {...fa('close')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </form>
+    <div class="search-panel" data-state="idle">
+      <p class="search-status" role="status" aria-live="polite" {...fa('count')}></p>
+      <div id="site-search-results" class="search-results" role="listbox" aria-label={s.results} {...fa('results')}></div>
+      <button type="button" class="search-more" hidden {...fa('more')}>{s.more}</button>
+      <div class="search-suggest" hidden>
+        <p {...fa('tryAgain')}>{s.tryAgain}</p>
+        <ul>
+          {
+            suggestions.map((l) => (
+              <li>
+                <a href={localizePath(l.href, locale)} {...fallbackAttrs(locale, l.key)}>{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</li>
+
+<style is:global>
+  /* Scoped by hand to .site-header, like Header.astro. */
+  .site-header:not([data-mode]) .nav-search { display: none; } /* no JavaScript, no search */
+  .site-header .search-box { display: none; }
+  .site-header .nav-search[data-open] > .search-open { display: none; }
+  .site-header .nav-search[data-open] > .search-box { display: block; padding: 4px 0 16px; }
+
+  .site-header .search-form {
+    display: flex; align-items: center; gap: 6px;
+    min-height: 52px; padding-inline: 16px 4px;
+    background: var(--color-mist); border: 1px solid var(--color-line); border-radius: var(--radius-button);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .site-header .search-form:has(.search-input:focus) {
+    background: var(--color-paper); border-color: var(--color-ocean);
+    outline: 3px solid var(--color-focus); outline-offset: 2px;
+  }
+  .site-header .search-field-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--color-ocean); stroke-width: 2.25; stroke-linecap: round; }
+  .site-header .search-input {
+    flex: 1; min-width: 0; height: 44px; padding: 0 4px; border: 0; background: transparent;
+    font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 500; color: var(--color-tech);
+    caret-color: var(--color-inspire-ink);
+  }
+  .site-header .search-input:focus, .site-header .search-input:focus-visible { outline: none; }
+  .site-header .search-input::placeholder { color: var(--color-ink-muted); opacity: 1; }
+  .site-header .search-input::-webkit-search-cancel-button, .site-header .search-input::-webkit-search-decoration { appearance: none; }
+  .site-header .search-close {
+    display: inline-flex; flex: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 999px; color: var(--color-ocean); background: transparent;
+    transition: background-color 0.15s;
+  }
+  .site-header .search-close:hover { background: var(--color-inspire-50); }
+  .site-header .search-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; }
+
+  /* Results */
+  .site-header .search-panel[data-state='idle'] { display: none; }
+  .site-header .search-panel { padding-top: 12px; }
+  .site-header .search-status { margin: 0; padding: 0 14px 8px; font-size: 0.875rem; line-height: 1.4; color: var(--color-ink-muted); }
+  .site-header .search-status:empty { display: none; }
+  .site-header .search-panel[data-state='loading'] .search-status::before {
+    content: ''; display: inline-block; width: 0.8em; height: 0.8em; margin-inline-end: 8px; vertical-align: -0.05em;
+    border: 2px solid var(--color-inspire-100); border-top-color: var(--color-inspire-ink); border-radius: 50%;
+    animation: search-spin 0.8s linear infinite;
+  }
+  @keyframes search-spin { to { transform: rotate(360deg); } }
+  .site-header .search-results { display: flex; flex-direction: column; gap: 2px; }
+  .site-header .search-hit {
+    display: grid; grid-template-columns: minmax(0, 1fr) 20px; column-gap: 12px; align-items: center;
+    padding: 12px 14px; border-radius: var(--radius-input); text-decoration: none; color: var(--color-tech);
+    transition: background-color 0.15s;
+  }
+  .site-header .search-hit-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .site-header .search-hit-title {
+    font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 800; line-height: 1.3; color: var(--color-ocean);
+    overflow-wrap: break-word;
+  }
+  /* Where the page sits (Give › Monthly), so pages that share a title can be told apart. */
+  .site-header .search-hit-path {
+    font-size: 0.8125rem; font-weight: 600; line-height: 1.35;
+    color: var(--color-ink-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .site-header .search-hit-path:empty { display: none; }
+  .site-header .search-hit-excerpt {
+    --excerpt-lh: 1.5;
+    font-size: 0.9375rem; line-height: var(--excerpt-lh); color: var(--color-ink-muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    /* Clip at exactly two lines, so marks on the hidden third line cannot bleed up (taller Arabic metrics). */
+    overflow: clip; max-height: calc(2 * var(--excerpt-lh) * 1em);
+  }
+  .site-header .search-hit mark { background: var(--color-inspire-100); color: var(--color-tech); border-radius: 3px; padding: 0; line-height: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .site-header .search-hit-go { width: 20px; height: 20px; fill: none; stroke: var(--color-inspire-ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-6px); transition: opacity 0.15s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  [dir='rtl'] .site-header .search-hit-go { transform: scaleX(-1) translateX(-6px); }
+  .site-header .search-hit:hover { background: var(--color-inspire-50); color: var(--color-tech); }
+  /* The keyboard-chosen result: a stronger fill and the site's orange focus ring, well past 3:1. */
+  .site-header .search-hit[aria-selected='true'] {
+    background: var(--color-inspire-100); color: var(--color-tech);
+    box-shadow: inset 0 0 0 3px var(--color-focus);
+  }
+  .site-header .search-hit[aria-selected='true'] mark { background: var(--color-paper); }
+  /* An English result on, say, an Arabic page is set in the Latin face, as
+     main[lang='en'] is (global.css): the Arabic face's tall metrics would
+     push the highlights out of their lines. */
+  html[data-script] .site-header .search-hit[lang='en'] { --font-sans: var(--font-sans-latin); --font-heading: var(--font-sans-latin); font-family: var(--font-sans-latin); }
+  .site-header .search-hit:hover .search-hit-title, .site-header .search-hit[aria-selected='true'] .search-hit-title { color: var(--color-inspire-ink); }
+  .site-header .search-hit:hover .search-hit-go, .site-header .search-hit[aria-selected='true'] .search-hit-go { opacity: 1; transform: none; }
+  [dir='rtl'] .site-header .search-hit:hover .search-hit-go, [dir='rtl'] .site-header .search-hit[aria-selected='true'] .search-hit-go { transform: scaleX(-1); }
+  .site-header .search-more {
+    display: block; margin: 8px 14px 4px; min-height: 44px; padding: 8px 20px;
+    font-family: var(--font-heading); font-weight: 800; font-size: 0.9375rem; color: var(--color-ocean);
+    border: 1px solid var(--color-ocean); border-radius: var(--radius-button); background: var(--color-paper);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .site-header .search-more:hover { background: var(--color-ocean); color: var(--color-paper); }
+  .site-header .search-more[hidden], .site-header .search-suggest[hidden] { display: none; }
+  .site-header .search-suggest { padding: 0 14px 6px; }
+  .site-header .search-suggest p { margin: 0 0 10px; font-size: 0.9375rem; color: var(--color-tech); }
+  .site-header .search-suggest ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .site-header .search-suggest a {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px;
+    font-weight: 700; font-size: 0.9375rem; color: var(--color-ocean); text-decoration: none;
+    border: 1px solid var(--color-line); border-radius: var(--radius-button); background: var(--color-paper);
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .site-header .search-suggest a:hover { border-color: var(--color-ocean); background: var(--color-mist); }
+
+  /* ---- Bar: the field grows out of the icon across the menu ---- */
+  @media (min-width: 1024px) {
+    .site-header:not([data-collapsed]) .site-nav.site-nav { position: relative; }
+    .site-header:not([data-collapsed]) .nav-list > .nav-item.nav-search { position: static; }
+    .site-header:not([data-collapsed]) .nav-search[data-open] > .search-open { display: flex; }
+    .site-header:not([data-collapsed]) .nav-search > .search-box,
+    .site-header:not([data-collapsed]) .nav-search[data-open] > .search-box {
+      display: block; position: absolute; z-index: 4; top: 50%; inset-inline: -12px; padding: 0;
+      transform: translateY(-50%);
+      visibility: hidden;
+      /* Closed: only the icon's own square (set by the script) is drawn. */
+      clip-path: var(--search-from, inset(0 0 0 100% round 999px));
+      transition: clip-path 0.26s cubic-bezier(0.4, 0, 1, 1), visibility 0s 0.26s;
+    }
+    .site-header:not([data-collapsed]) .nav-search[data-open] > .search-box {
+      /* A little past the edge, so the focus ring around the field shows. */
+      visibility: visible; clip-path: inset(-6px round 999px);
+      transition: clip-path 0.46s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    }
+    /* The panel hangs below the field, so it is not clipped with it. */
+    .site-header:not([data-collapsed]) .search-box { overflow: visible; }
+    .site-header:not([data-collapsed]) .search-form { min-height: 50px; }
+    .site-header:not([data-collapsed]) .search-form > * { opacity: 0; transition: opacity 0.12s; }
+    .site-header:not([data-collapsed]) .nav-search[data-open] .search-form > * { opacity: 1; transition: opacity 0.2s 0.12s; }
+    .site-header:not([data-collapsed]) .site-nav[data-searching] .nav-list > :not(.nav-search) { opacity: 0; transition: opacity 0.15s; }
+    .site-header:not([data-collapsed]) .nav-list > :not(.nav-search) { transition: opacity 0.25s 0.1s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header .search-box, .site-header .search-form > *, .site-header .nav-list > li, .site-header .search-hit-go { transition: none !important; }
+    .site-header .search-panel[data-state='loading'] .search-status::before { animation: none; }
+  }
+</style>
+
+<style is:global>
+  /* The results panel on the bar is a card that the clip-path above would cut
+     off, so it is positioned outside the clipped box: see the script, which
+     moves .search-panel to the nav in bar mode. */
+  @media (min-width: 1024px) {
+    .site-header:not([data-collapsed]) .site-nav > .search-panel {
+      position: absolute; z-index: 5; top: calc(100% + 22px); inset-inline: -12px;
+      min-width: 0; max-height: min(70vh, calc(100dvh - var(--header-h, 69px) - 40px)); overflow-y: auto; overscroll-behavior: contain;
+      padding: 10px; background: var(--color-paper);
+      border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-raised);
+      animation: search-drop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .site-header:not([data-collapsed]) .site-nav > .search-panel .search-status { padding-top: 6px; }
+  }
+  @keyframes search-drop { from { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header .site-nav > .search-panel { animation: none !important; }
+  }
+</style>
+
+<script>
+  import { excerptMatches, queryWords } from '../../lib/search-match';
+
+  type Hit = { url: string; title: string; excerpt: string };
+  type PageData = { url: string; meta?: { title?: string }; excerpt: string; language?: string };
+  type PagefindResult = { data: () => Promise<PageData> };
+  type Pagefind = {
+    options: (o: Record<string, unknown>) => Promise<void>;
+    init: () => Promise<void>;
+    debouncedSearch: (term: string, opts?: unknown, ms?: number) => Promise<{ results: PagefindResult[] } | null>;
+  };
+
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const item = header?.querySelector<HTMLElement>('.nav-search');
+  if (header && item) setup(header, item);
+
+  function setup(header: HTMLElement, item: HTMLElement) {
+    const nav = header.querySelector<HTMLElement>('#site-nav')!;
+    const opener = item.querySelector<HTMLButtonElement>('.search-open')!;
+    const box = item.querySelector<HTMLElement>('.search-box')!;
+    const form = item.querySelector<HTMLFormElement>('.search-form')!;
+    const input = item.querySelector<HTMLInputElement>('.search-input')!;
+    const closer = item.querySelector<HTMLButtonElement>('.search-close')!;
+    const panel = item.querySelector<HTMLElement>('.search-panel')!;
+    const status = panel.querySelector<HTMLElement>('.search-status')!;
+    const list = panel.querySelector<HTMLElement>('.search-results')!;
+    const more = panel.querySelector<HTMLButtonElement>('.search-more')!;
+    const suggest = panel.querySelector<HTMLElement>('.search-suggest')!;
+    const S = JSON.parse(item.dataset.strings!) as Record<string, string>;
+    const PAGE = 8;
+    const MIN = 2;
+    const CHECK = 24;
+    const LOCALES = new Set((item.dataset.locales ?? '').split(' '));
+    const isBar = () => header.dataset.mode === 'bar';
+    const fill = (s: string, query: string, count = 0) => s.replace('{query}', query).replace('{count}', count.toLocaleString(document.documentElement.lang || 'en'));
+
+    let pagefind: Promise<Pagefind> | undefined;
+    let results: PagefindResult[] = [];
+    let shown = 0;
+    let active = -1;
+    let query = '';
+    let reported = '';
+    let reportTimer: number | undefined;
+    // Each run of the search counts up; only the latest may draw results.
+    let runs = 0;
+    // A term whose first result Enter asked for before its results were ready.
+    let goWhenReady = '';
+    const madeInert: Element[] = [];
+
+    function load(): Promise<Pagefind> {
+      if (!pagefind) {
+        const src = '/pagefind/pagefind.js';
+        pagefind = import(/* @vite-ignore */ src).then(async (pf: Pagefind) => {
+          // Favour whole-word matches over long words that merely start with the
+          // query ('obs' finds Open Bible Stories before 'Obstacles').
+          await pf.options({ excerptLength: 22, ranking: { termSimilarity: 6, pageLength: 0.5, termFrequency: 0.6 } });
+          await pf.init();
+          return pf;
+        });
+        pagefind.catch(() => (pagefind = undefined));
+      }
+      return pagefind;
+    }
+
+    // On the bar the results card hangs from the nav, outside the clipped
+    // field; in the menu panel it sits in the list under the field.
+    function placePanel() {
+      if (isBar()) nav.append(panel);
+      else box.append(panel);
+    }
+
+    function isOpen() {
+      return item.hasAttribute('data-open');
+    }
+
+    function open(initial = '') {
+      if (isOpen()) return input.focus();
+      if (isBar()) {
+        // Start the reveal from the icon's own place in the menu.
+        const b = box.getBoundingClientRect();
+        const o = opener.getBoundingClientRect();
+        box.style.setProperty('--search-from', `inset(0 ${Math.max(0, b.right - o.right)}px 0 ${Math.max(0, o.left - b.left)}px round 999px)`);
+        nav.setAttribute('data-searching', '');
+        for (const li of nav.querySelectorAll(':scope > .nav-list > li:not(.nav-search)')) {
+          if (li.hasAttribute('inert')) continue;
+          li.setAttribute('inert', '');
+          madeInert.push(li);
+        }
+      }
+      placePanel();
+      item.setAttribute('data-open', '');
+      opener.setAttribute('aria-expanded', 'true');
+      if (initial) input.value = initial;
+      input.focus({ preventScroll: true });
+      load().catch(() => {});
+      if (input.value.trim()) run();
+    }
+
+    function close(returnFocus = true) {
+      if (!isOpen()) return;
+      item.removeAttribute('data-open');
+      nav.removeAttribute('data-searching');
+      for (const el of madeInert.splice(0)) el.removeAttribute('inert');
+      opener.setAttribute('aria-expanded', 'false');
+      input.value = '';
+      clear();
+      // Leave no ?q= behind, so a reload does not reopen search.
+      const url = new URL(location.href);
+      if (url.searchParams.has('q') || url.searchParams.has('s')) {
+        url.searchParams.delete('q');
+        url.searchParams.delete('s');
+        history.replaceState(history.state, '', url);
+      }
+      if (returnFocus) opener.focus();
+    }
+
+    function clear() {
+      results = [];
+      shown = 0;
+      query = '';
+      setActive(-1);
+      list.replaceChildren();
+      status.textContent = '';
+      more.hidden = true;
+      suggest.hidden = true;
+      panel.dataset.state = 'idle';
+      input.setAttribute('aria-expanded', 'false');
+    }
+
+    // The results on show are for what is in the field now.
+    function fresh() {
+      return query !== '' && query === input.value.trim();
+    }
+
+    // ...and all of them are on show: while a search is still loading, the
+    // list can be empty or about to be replaced.
+    function ready() {
+      return fresh() && panel.dataset.state !== 'loading';
+    }
+
+    // Fewer than two letters or digits: quotes and punctuation do not count.
+    function tooShort(term: string) {
+      return [...queryWords(term).join('')].length < MIN;
+    }
+
+    // The field changed: the results on show no longer answer it, so arrow
+    // keys and Enter cannot pick them until the new ones are in.
+    function invalidate() {
+      goWhenReady = '';
+      setActive(-1);
+      more.hidden = true;
+    }
+
+    function go(target: HTMLAnchorElement | undefined) {
+      if (!target) return;
+      report(query, true);
+      location.href = target.href;
+    }
+
+    async function run() {
+      const run = ++runs;
+      const term = input.value.trim();
+      const stale = () => run !== runs || input.value.trim() !== term;
+      if (tooShort(term)) {
+        // One letter matches every word that starts with it: wait for a second.
+        goWhenReady = '';
+        return clear();
+      }
+      panel.dataset.state = 'loading';
+      if (!list.children.length) status.textContent = S.loading;
+      let pf: Pagefind;
+      try {
+        pf = await load();
+      } catch {
+        if (run !== runs) return;
+        goWhenReady = '';
+        query = '';
+        panel.dataset.state = 'error';
+        list.replaceChildren();
+        status.textContent = S.unavailable;
+        return;
+      }
+      const search = await pf.debouncedSearch(term, {}, 180);
+      if (search === null || stale()) return; // a newer search replaced this one
+      // A short list may be words that only share a letter with the query
+      // ('zzqxqv' finds 'Z'): load it all and keep the pages that really match.
+      const found = search.results.length <= CHECK ? await relevant(search.results, term) : search.results;
+      if (stale()) return;
+      results = found;
+      query = term;
+      shown = 0;
+      list.replaceChildren();
+      setActive(-1);
+      await showMore();
+      if (stale()) return;
+      // Enter was pressed for this term before its results came: go now.
+      if (goWhenReady === term) {
+        goWhenReady = '';
+        if (results.length) return go(options()[0]);
+      }
+      const n = results.length;
+      panel.dataset.state = n ? 'results' : 'empty';
+      status.textContent = fill(n === 0 ? S.none : n === 1 ? S.countOne : S.count, term, n);
+      suggest.hidden = n > 0;
+      input.setAttribute('aria-expanded', n ? 'true' : 'false');
+      report(term);
+    }
+
+    async function showMore() {
+      const batch = results.slice(shown, shown + PAGE);
+      const term = query;
+      const run = runs;
+      const data = await Promise.all(batch.map(dataOf));
+      if (term !== query || run !== runs) return;
+      const start = shown;
+      data.forEach((d, i) => list.append(hit({ url: d.url, title: d.meta?.title || d.url, excerpt: d.excerpt }, start + i)));
+      shown += batch.length;
+      more.hidden = shown >= results.length;
+    }
+
+    const loaded = new WeakMap<PagefindResult, Promise<PageData>>();
+    function dataOf(r: PagefindResult): Promise<PageData> {
+      let d = loaded.get(r);
+      if (!d) loaded.set(r, (d = r.data()));
+      return d;
+    }
+
+    // Keep a result when a highlighted word in its excerpt shares its first
+    // three letters with a word of the query, or is itself the start of one
+    // (src/lib/search-match.ts). Quotes and punctuation around the words do
+    // not count, so a quoted search is filtered the same way as an unquoted one.
+    async function relevant(all: PagefindResult[], term: string): Promise<PagefindResult[]> {
+      const data = await Promise.all(all.map(dataOf));
+      return all.filter((_, i) => excerptMatches(data[i].excerpt, term));
+    }
+
+    function hit(h: Hit, i: number): HTMLAnchorElement {
+      const a = document.createElement('a');
+      a.className = 'search-hit';
+      a.href = h.url;
+      a.id = `site-search-hit-${i}`;
+      a.setAttribute('role', 'option');
+      a.setAttribute('aria-selected', 'false');
+      a.tabIndex = -1;
+      // A page in another language than this one (most often the English
+      // original on a translated page) says so, for its font and for screen readers.
+      const lang = localeOf(h.url);
+      if (lang !== localeOf(location.pathname)) a.lang = lang;
+      a.dir = 'auto';
+      const text = document.createElement('span');
+      text.className = 'search-hit-text';
+      const title = document.createElement('span');
+      title.className = 'search-hit-title';
+      title.textContent = h.title;
+      const path = document.createElement('span');
+      path.className = 'search-hit-path';
+      path.textContent = trail(h.url, h.title);
+      const excerpt = document.createElement('span');
+      excerpt.className = 'search-hit-excerpt';
+      // Pagefind's excerpt is escaped text from our own pages with <mark> around matches.
+      excerpt.innerHTML = h.excerpt;
+      text.append(title, path, excerpt);
+      a.append(text);
+      a.insertAdjacentHTML('beforeend', '<svg class="search-hit-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+      a.addEventListener('click', () => report(query, true));
+      return a;
+    }
+
+    // '/fr/give/monthly/' with the title 'Give Now: Monthly Support' → 'Give':
+    // the section a page sits in, read from its address, so pages with
+    // similar titles can be told apart. The page's own slug is added when it
+    // is short and its title does not already say it ('Give › CC').
+    function trail(url: string, title: string): string {
+      let parts: string[];
+      try {
+        parts = new URL(url, location.origin).pathname.split('/').filter(Boolean).map((p) => decodeURIComponent(p));
+      } catch {
+        return '';
+      }
+      if (parts.length && LOCALES.has(parts[0])) parts = parts.slice(1);
+      const leaf = parts.pop();
+      const squash = (x: string) => x.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      if (leaf && leaf.split('-').length <= 2 && !squash(title).includes(squash(leaf))) parts.push(leaf);
+      return parts.map(label).join(' › ');
+    }
+
+    // An address segment as a readable label in sentence case: 'stories' →
+    // 'Stories', 'sweet-publishing' → 'Sweet publishing', 'wbwn' → 'WBWN'.
+    const ACRONYMS = new Set(['wbwn', 'se', 'cc', 'bt', 'obs', 'ccbt', 'slr', 'gnt', 'oce', 'ai', 'faq', 'uw', 'ult', 'ust', 'tn', 'tq', 'tw', 'ta']);
+    function label(seg: string): string {
+      // Path parts are mostly names (SE Asia, Sweet Publishing), so each word
+      // gets a capital, as the site's Title Case page titles do.
+      const SMALL = new Set(['a', 'an', 'and', 'of', 'the', 'to', 'in', 'vs', 'for']);
+      return seg
+        .split(/[-_]+/)
+        .filter(Boolean)
+        .map((w, i) =>
+          ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : i > 0 && SMALL.has(w) ? w : w.charAt(0).toLocaleUpperCase() + w.slice(1),
+        )
+        .join(' ');
+    }
+
+    function localeOf(url: string): string {
+      const first = new URL(url, location.origin).pathname.split('/')[1] ?? '';
+      return LOCALES.has(first) ? first : 'en';
+    }
+
+    // The results that arrow keys and Enter can pick: none while they are
+    // still for an earlier version of the query.
+    function options() {
+      return fresh() ? [...list.querySelectorAll<HTMLAnchorElement>('.search-hit')] : [];
+    }
+    function setActive(i: number) {
+      // Every result in the list, so a stale choice is cleared too.
+      const all = [...list.querySelectorAll<HTMLAnchorElement>('.search-hit')];
+      active = Math.max(-1, Math.min(i, all.length - 1));
+      all.forEach((o, j) => o.setAttribute('aria-selected', String(j === active)));
+      if (active >= 0) {
+        input.setAttribute('aria-activedescendant', all[active].id);
+        all[active].scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    // GA4's recommended `search` event, once a query has settled.
+    function report(term: string, now = false) {
+      clearTimeout(reportTimer);
+      const send = () => {
+        if (!term || term === reported) return;
+        reported = term;
+        const w = window as unknown as { dataLayer?: unknown[] };
+        (w.dataLayer = w.dataLayer || []).push({ event: 'search', search_term: term });
+      };
+      if (now) send();
+      else reportTimer = window.setTimeout(send, 1500);
+    }
+
+    opener.addEventListener('click', () => open());
+    closer.addEventListener('click', () => close());
+    input.addEventListener('input', () => {
+      invalidate();
+      run();
+    });
+    more.addEventListener('click', async () => {
+      const next = shown;
+      await showMore();
+      setActive(next);
+      input.focus();
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (ready()) return go(options()[Math.max(active, 0)]);
+      // The results for what was just typed are not in yet: go to the first
+      // of them once they are (nowhere, if there are none).
+      const term = input.value.trim();
+      if (tooShort(term)) return;
+      goWhenReady = term;
+      if (panel.dataset.state !== 'loading') run();
+    });
+    input.addEventListener('keydown', (e) => {
+      const n = options().length;
+      if (e.key === 'ArrowDown' && n) {
+        e.preventDefault();
+        setActive(active + 1 >= n ? n - 1 : active + 1);
+      } else if (e.key === 'ArrowUp' && n) {
+        e.preventDefault();
+        setActive(active - 1);
+      }
+    });
+    // Escape anywhere in search closes it (and only it: the menu stays open).
+    item.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    });
+    // On the bar, a click elsewhere or focus leaving search closes it.
+    document.addEventListener('pointerdown', (e) => {
+      if (!isOpen() || !isBar()) return;
+      const t = e.target as Node;
+      if (!item.contains(t) && !panel.contains(t)) close(false);
+    });
+    for (const el of [item, panel]) {
+      el.addEventListener('focusout', (e) => {
+        if (!isOpen() || !isBar()) return;
+        const to = e.relatedTarget as Node | null;
+        if (to && !item.contains(to) && !panel.contains(to)) close(false);
+      });
+    }
+    header.addEventListener('header:mode', () => {
+      close(false);
+      placePanel();
+    });
+    // The menu panel closing takes search with it.
+    new MutationObserver(() => {
+      if (!isBar() && nav.dataset.open !== 'true' && isOpen()) close(false);
+    }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
+    // Warm the index when someone heads for the icon.
+    opener.addEventListener('pointerenter', () => load().catch(() => {}), { once: true });
+
+    // ?q=… (the JSON-LD SearchAction, old /search/ links) or WordPress's ?s=…
+    const params = new URLSearchParams(location.search);
+    const q = (params.get('q') ?? params.get('s') ?? '').trim();
+    // After every module script has run, so the menu toggle already works.
+    const openFromUrl = () => {
+      if (!isBar() && nav.dataset.open !== 'true') header.querySelector<HTMLButtonElement>('.menu-toggle')?.click();
+      open(q);
+    };
+    if (q) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromUrl, { once: true });
+      else setTimeout(openFromUrl);
+    }
+  }
+</script>

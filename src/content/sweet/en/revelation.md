@@ -1,5 +1,5 @@
 ---
-title: Revelation — Sweet Publishing illustrations
+title: Revelation — Sweet Publishing Bible Illustrations
 description: 12 Sweet Publishing illustrations of Revelation, free to download and use in Bible translation, teaching and church resources.
 book: Revelation
 order: 66

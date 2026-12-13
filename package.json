@@ -17,7 +17,7 @@
     "check:locales": "node scripts/check-locales.mjs",
     "check:redirects": "node scripts/check-redirects.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "test": "node --test worker/*.test.mjs",
+    "test": "node --test worker/*.test.mjs src/lib/*.test.mjs",
     "geo": "uvx --from geo-optimizer-skill geo audit",
     "check:experiments": "node scripts/check-experiments.mjs",
     "embeds:upload": "wrangler r2 object put unfoldingword-media/embeds/virtuous-signup.html --file embeds/virtuous-signup.html --remote --content-type 'text/html; charset=utf-8' --cache-control 'public, max-age=300'"

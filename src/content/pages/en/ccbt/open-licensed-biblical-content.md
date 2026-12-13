@@ -7,11 +7,20 @@ sections:
   variant: banner
   title: Why the church needs open-licensed biblical content
   uppercase: false
-  image: what-we-do/bt-servant-banner.jpg
-  imageAlt: Close-up of a laptop keyboard lit in soft blue light
+  image: what-we-do/couple-viewing-tablet.jpg
+  imageAlt: Two people in bright patterned shirts look at a tablet together, one pointing at the screen
+insets:
+- type: relatedStories
+  section: Why it matters for the church
+  after: 0
+  slugs: [translationcore-engine-of-a-bible-translation-revolution]
+- type: relatedStories
+  section: How it works
+  after: 0
+  slugs: [all-27-new-testament-book-packages-complete]
 ---
 
-The church needs open-licensed biblical content because all-rights-reserved, NonCommercial, and NoDerivatives terms still hinder churches that must translate and teach: all-rights-reserved withholds use until permission is granted, NoDerivatives blocks translation and adaptation, and NonCommercial blocks uses that a license treats as commercial. Copyright is a legal tool, and the question is whether those terms fit equipping every lingual church. Churches under an interdependent open model can use, translate, adapt, and share without waiting for a gatekeeper.
+The church needs open-licensed biblical content because all-rights-reserved, NonCommercial, and NoDerivatives terms still hinder churches that must translate and teach: all-rights-reserved withholds use until permission is granted, NoDerivatives blocks translation and adaptation, and NonCommercial blocks uses that a license treats as commercial. Copyright is a legal tool, and the question is whether those terms fit equipping every [lingual church](/ccbt/glossary/#lingual-church). Churches under an interdependent open model can use, translate, adapt, and share without waiting for a gatekeeper.
 
 ## Definition
 
@@ -20,7 +29,7 @@ Churches that take up [Church-Centric Bible Translation](/ccbt/) meet [two obsta
 1. Language: the training, exegetical resources, and tools needed to translate with excellence are available only in English.
 2. Legal: licenses on those resources restrict who may use, translate, adapt, and redistribute them.
 
-Source: Tim Jore, The Gateway Languages Strategy (2017), §1.
+Source: Tim Jore, *[The Gateway Languages Strategy](/publications/#TGLS)* (2017), §1.
 
 A [Christian Commons](/ccbt/glossary/#christian-commons) is unrestricted biblical resources the church can legally translate, adapt, build on, revise, redistribute, and use, without hindrance.
 
@@ -40,14 +49,14 @@ Owners who keep a tighter license are within their legal rights, but a license w
 
 ## How it works
 
-Letting Go (2019) describes four models for meeting the church’s need for biblical content:
+*[Letting Go](/publications/#letting-go)* (2019) describes four models for meeting the church’s need for biblical content:
 
 | Model | What it is | What it costs the church |
 | --- | --- | --- |
 | Higher Law | Ignore copyright | Avoids friction. Unwise. Erodes honesty and unity. Unstable legal ground for anything built on the work. |
 | Independent | Each church creates its own resources from scratch (“reinventing the wheel”) | Highly contextual. Slow. Quality and theological reliability vary. Complex resources take years many churches do not have. |
 | Dependent | Owners remain gatekeepers; churches request permission | Some owners are generous. Every request still goes to a holder who cannot serve the world’s languages. The model is built to decrease availability. |
-| Interdependent | Content is published under an open license; anyone who finds it is already cleared to use it on those terms | Scales through church networks. Requires owners to let go of exclusive control. |
+| Interdependent | Content is published under an open license; anyone who finds it is already cleared to use it on those terms | Scales through [church networks](/ccbt/glossary/#church-network). Requires owners to let go of exclusive control. |
 
 unfoldingWord publishes original content under the interdependent model, using Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Attribution requires credit and a note of changes, and ShareAlike requires that translations and other adaptations stay under the same license, so a later owner cannot lock an open work closed and the license itself does not include NonCommercial or NoDerivatives.
 
@@ -74,7 +83,7 @@ Many publishers keep tighter licenses because they fear distortion: that someone
 
 ## Further reading
 
-- Tim Jore, [Letting Go](/publications/) (2019)
-- Tim Jore, [The Christian Commons](/publications/)
+- Tim Jore, *[Letting Go](/publications/#letting-go)* (2019)
+- Tim Jore, *[The Christian Commons](/publications/#christian-commons)*
 
 Original content © unfoldingWord, CC BY-SA 4.0. Last reviewed 27 August 2026.

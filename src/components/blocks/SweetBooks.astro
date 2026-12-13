@@ -2,6 +2,11 @@
 // Index of the Sweet Publishing illustration books, in Bible order: white
 // cards on Mist with the book's cover illustration, its name and the number
 // of illustrations. The whole card links to the book.
+//
+// There are 31 books, a prime, so no column count fills every row. Four
+// columns (wide screens) end on a row of three; on two columns the last book
+// takes the whole row as a wide card (picture beside its name), so no card
+// sits alone in half a row.
 import { getCollection } from 'astro:content';
 import type { Block } from '../../content.config';
 import { localizePath, ui, fmt } from '../../i18n';
@@ -23,7 +28,7 @@ const books = (await getCollection('sweet')).filter((b) => splitId(b.id).locale 
 <Section background="mist">
   <div class="flex flex-col gap-9">
     <SectionHeader title={block.title} locale={locale} />
-    <ul class="grid gap-6 sm:grid-cols-2 tablet:grid-cols-3">
+    <ul class="books grid gap-6 sm:grid-cols-2 tablet:grid-cols-4">
       {
         books.map((b) => {
           const cover = b.data.cover ?? b.data.chapters[0]?.images[0];
@@ -54,4 +59,7 @@ const books = (await getCollection('sweet')).filter((b) => splitId(b.id).locale 
   .book:hover .book-title a { text-decoration: underline; text-underline-offset: 3px; }
   .book:has(a:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
   .book-title a:focus-visible { outline: none; }
+  @media (min-width: 40rem) and (max-width: 66rem) {
+    .books > .book:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  }
 </style>

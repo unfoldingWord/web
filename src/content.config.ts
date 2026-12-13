@@ -41,11 +41,11 @@ const action = z.object({
   label: z.string(),
   href,
   style: z.enum(['primary', 'secondary', 'give']).default('primary'),
-  // A Donate button for one campaign: the Virtuous form id (the `data-rd`
-  // value from the editor or Virtuous, never from memory). The button is
-  // then Virtuous's own "Donate Now" button, which opens that form in a
-  // modal, as production does; `href` stays as the fallback link until it
-  // loads (and wherever it cannot: previews, no script).
+  // A Give button for one campaign: the Virtuous form id (the `data-rd`
+  // value from the editor or Virtuous, never from memory). The button stays
+  // ours (rounded, with its own label) and opens that form in Virtuous's
+  // modal once it loads (VirtuousDonate.astro); `href` is the link until
+  // then and wherever it cannot load (previews, no script).
   formId: z.string().regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/, 'A Virtuous form id is the data-rd value from the embed code, like 16dec80a-ad5e-470e-ae62-4ed13821ccca').optional(),
 });
 
@@ -73,7 +73,9 @@ const hero = z.object({
   // feature — the old post layout (forms): a black band with a 42px title and
   //   the photo in a 920px column, then `lead` as Markdown text between
   //   100px spacers
-  variant: z.enum(['photo', 'ocean', 'light', 'split', 'banner', 'project', 'heading', 'feature', 'home', 'portfolio']).default('ocean'),
+  variant: z.enum(['photo', 'ocean', 'light', 'split', 'banner', 'project', 'heading', 'feature', 'home', 'portfolio', 'still']).default('ocean'),
+  //   still — a quiet, wide photograph (no face) fading into Deep Ocean,
+  //     the words on its calm side (pray).
   // Design system (docs/design-system/):
   //   home — the photograph at full size on a Deep Ocean ground, the words
   //     on its calm side (the person stands on the right of the photo). In
@@ -87,6 +89,13 @@ const hero = z.object({
   angles: z.boolean().optional(),
   // A person's words on a white card over the photo (product, give).
   quote: z.object({ text: z.string(), name: z.string().optional(), place: z.string().optional() }).optional(),
+  // split: `whole` shows the whole image at its own shape instead of
+  // cropping it to the frame (a wide product screenshot: bt-servant). On
+  // phones it shows a tall crop of the image's right end (the phone chat).
+  imageFit: z.enum(['cover', 'whole']).optional(),
+  // split: the program's own logo above the title (translationCore, BT Servant).
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
   // Small outline chips under the lead ("Open-source", "Works offline").
   chips: z.array(z.string()).optional(),
   actions: z.array(action).default([]),
@@ -102,11 +111,17 @@ const hero = z.object({
   contentPosition: z.enum(['start', 'end']).optional(),
   // banner: which part of the photo the band shows (default: the middle)
   imagePosition: z.enum(['top', 'center', 'bottom']).optional(),
-  // project: a Virtuous form id (from the editor or Virtuous) shown as
-  // Virtuous's own "Donate Now" button, which opens the form in a modal, as
-  // production does. The `actions` stay as the fallback until it loads.
+  // project: a Virtuous "button" form id (from the editor or Virtuous). The
+  // first Give button in `actions` stays ours (rounded, its own label) and
+  // opens that form in Virtuous's modal once it loads (VirtuousDonate.astro);
+  // until then it is a link to its href.
   donateFormId: z.string().optional(),
-}).refine(hasImageAlt, missingAlt);
+  // project: the program's official logo (e.g. logos/wbwn-horizontal.png)
+  // on a white plate above the place name, linking to the program
+  // (`logoHref`). Never type the program's name as a logo. (`logo` and
+  // `logoAlt` are declared above, with the split hero's.)
+  logoHref: href.optional(),
+}).refine(hasImageAlt, missingAlt).refine((h) => !h.logo || Boolean(h.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
 
 const prose = z.object({
   type: z.literal('prose'),
@@ -216,7 +231,11 @@ const split = z.object({
   //   a 1200px box with 48px padding, 42px light Tech title, 16px text
   //   (open-bible-stories)
   variant: z.enum(['default', 'callout']).optional(),
-}).refine(hasImageAlt, missingAlt);
+  // A program's official logo as the heading (the h2 is the logo, its alt
+  // the heading text): Transformation's Whole Bible | Whole Nation.
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((s) => !s.logo || Boolean(s.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
 
 const stats = z.object({
   type: z.literal('stats'),
@@ -252,6 +271,9 @@ const cta = z.object({
   imageAlt: z.string().optional(),
   // legacy: the band's color
   background: z.enum(['ocean', 'black']).optional(),
+  // kindle/mist: no top padding, so the panel sits under a white section
+  // before it without the two sections' padding stacking
+  flushTop: z.boolean().optional(),
 }).refine(hasImageAlt, missingAlt).refine((c) => c.variant === 'legacy' || c.actions.length > 0, { message: 'A call to action needs at least one button in actions', path: ['actions'] });
 
 const video = z.object({
@@ -303,7 +325,11 @@ const giving = z.object({
   partnerLogoAlt: z.string().optional(),
   // landing: the Ocean "Contact Us With Questions" band under the form.
   contact: z.object({ title: z.string(), body: z.string() }).optional(),
-}).refine(hasImageAlt, missingAlt).refine((g) => !g.partnerLogo || Boolean(g.partnerLogoAlt?.trim()), { message: 'A partner logo needs partnerLogoAlt text', path: ['partnerLogoAlt'] });
+  // The program the gift goes to, as its official logo above the title
+  // (Whole Bible | Whole Nation giving pages).
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((g) => !g.logo || Boolean(g.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] }).refine((g) => !g.partnerLogo || Boolean(g.partnerLogoAlt?.trim()), { message: 'A partner logo needs partnerLogoAlt text', path: ['partnerLogoAlt'] });
 
 const faq = z.object({
   type: z.literal('faq'),
@@ -323,7 +349,38 @@ const peopleBlock = z.object({
   group: z.string(),
   // board: two columns of photo-beside-text cards with a "Read More" bio
   // dialog (leadership); team: four columns of photo, name and role (our-team).
-  layout: z.enum(['grid', 'list', 'board', 'team']).default('grid'),
+  layout: z.enum(['grid', 'list', 'board', 'team', 'leaders', 'mosaic']).default('grid'),
+  // leaders: the person with this file name (e.g. david-reeves) opens the
+  // section in a larger Deep Ocean panel; everyone else follows as rows.
+  featured: z.string().optional(),
+  // mosaic: short statements (Markdown) set as tiles among the portraits,
+  // spread evenly through the wall, in order; `closing` fills the last row.
+  notes: z.array(z.string()).optional(),
+  closing: z.string().optional(),
+  // mosaic: buttons that light up everyone whose role contains one of
+  // `match` as whole words (case-ignored: "office manager" lights up an
+  // Office Manager, never a Chief Strategy Officer), in place, so the rest of
+  // the wall stays in view.
+  highlights: z.array(z.object({ label: z.string(), match: z.array(z.string()).min(1) })).optional(),
+});
+
+// A group photo with the people in it named in order, from left to right
+// (leadership "Equipping Team"). `person` (a file name in src/content/people)
+// adds that person's portrait beside the name, and their name and role from
+// that file when `name` or `role` is left out, so the title lives in one place.
+const groupPhoto = z.object({
+  type: z.literal('groupPhoto'),
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  image: imagePath,
+  imageAlt: z.string().trim().min(1),
+  members: z
+    .array(
+      z
+        .object({ name: z.string().optional(), role: z.string().optional(), person: z.string().optional() })
+        .refine((m) => m.name || m.person, { message: 'Give each member a `name` or a `person`.' }),
+    )
+    .min(1),
 });
 
 const storyList = z.object({
@@ -350,6 +407,9 @@ const prayerList = z.object({
   title: z.string().optional(),
   intro: z.string().optional(),
   limit: z.number().int().positive().optional(),
+  // cards (default): featured panel, then a card grid. journal: the heading
+  // beside the list, each request a calm row with its date as a calendar leaf.
+  layout: z.enum(['cards', 'journal']).optional(),
 });
 
 const resources = z.object({
@@ -431,9 +491,12 @@ const signup = z.object({
   background: z.enum(['white', 'mist', 'ocean']).default('mist'),
   // band: production's home sign-up (Cultivate band, text and form in the
   // start half, `image` in the end half).
-  variant: z.enum(['card', 'band']).default('card'),
+  variant: z.enum(['card', 'band', 'calendar']).default('card'),
   image: imagePath.optional(),
   imageAlt: z.string().optional(),
+  // calendar: a link shown in the form panel when the form cannot load
+  // (blocked scripts, no network to Virtuous).
+  fallback: z.object({ label: z.string(), href }).optional(),
 }).refine(hasImageAlt, missingAlt);
 
 // Testimonial slider: photo beside a title and quote, one at a time.
@@ -547,9 +610,41 @@ const giveBand = z.object({
   title: z.string(),
   body: z.string().optional(),
   action: action.optional(),
+  // A second, quieter button beside the first (e.g. Give monthly).
+  secondaryAction: action.optional(),
   image: imagePath.optional(),
   imageAlt: z.string().optional(),
+  // side: the photo beside the panel (default). banner: the photo runs the
+  //   full width above the panel, uncropped but for its outer edges (a wide
+  //   group photo, e.g. our-team), fading into the band below the faces.
+  imageLayout: z.enum(['side', 'banner']).default('side'),
+  // The accountability lines under the button (ECFA, Candid, MinistryWatch).
+  // false leaves them out (our-team).
+  trust: z.boolean().default(true),
+  // Where the photo is cropped from, as CSS object-position (e.g. '70% 60%').
+  imagePosition: z.string().optional(),
 }).refine(hasImageAlt, missingAlt);
+
+// An invitation to join or get in touch (our-team "Careers"): a heading,
+// the invitation set large, a line or two under it, rows of related links,
+// and a panel beside it with a heading, a note and labelled details
+// (address, email, phone). Takes an `id` for in-page links.
+const invitation = z.object({
+  type: z.literal('invitation'),
+  id: z.string().optional(),
+  title: z.string(),
+  lead: z.string(),
+  body: z.string().optional(),
+  links: z.array(z.object({ label: z.string(), description: z.string().optional(), href })).default([]),
+  aside: z
+    .object({
+      title: z.string(),
+      body: z.string().optional(),
+      details: z.array(z.object({ label: z.string(), value: z.string(), href: href.optional() })).default([]),
+    })
+    .optional(),
+  background: z.enum(['white', 'mist']).default('mist'),
+});
 
 // Partner logos in a grid, with an optional alliance logo beside the title.
 const logoGrid = z.object({
@@ -598,14 +693,363 @@ const downloads = z.object({
   aside: z.object({ title: z.string(), body: z.string() }).optional(),
 });
 
+// Bible verses, each beside a heading and a few sentences on what it means
+// for the reader (Equipping Partners). Quote Scripture exactly, from the
+// translation named in `reference` (the site uses the BSB).
+const verses = z.object({
+  type: z.literal('verses'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  // tint: the page's portfolio tint (Mist without a portfolio)
+  background: z.enum(['tint', 'mist', 'white']).default('tint'),
+  items: z.array(z.object({
+    verse: z.string(),
+    // e.g. "Philippians 1:3–5 (BSB)"
+    reference: z.string(),
+    title: z.string(),
+    body: z.string(),
+  })).min(1),
+  actions: z.array(action).default([]),
+}).refine(hasImageAlt, missingAlt);
+
+// About: a belief set as type (docs/content-guide.md "statement").
+//   vision — `lines` very large, then an optional wide photo
+//   points — the Ocean band: `points` as short statements in two columns
+//   mission — `body` as one large statement (*emphasis* in PT Serif)
+const statement = z.object({
+  type: z.literal('statement'),
+  id: z.string().optional(),
+  title: z.string(),
+  variant: z.enum(['vision', 'points', 'mission']).default('mission'),
+  lines: z.array(z.string()).optional(),
+  points: z.array(z.string()).optional(),
+  body: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt);
+
+// Named statements beside one photo (core values, strategy).
+const valuesList = z.object({
+  type: z.literal('valuesList'),
+  id: z.string().optional(),
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  imagePosition: z.enum(['start', 'end']).default('start'),
+  background: z.enum(['white', 'mist']).default('white'),
+  // dots — the four-dot marker, one dot lit per item, large titles
+  marker: z.enum(['dots', 'none']).default('dots'),
+  items: z.array(z.object({ title: z.string(), body: z.string() })).min(2),
+}).refine(hasImageAlt, missingAlt);
+
+// A few ways to do one thing, side by side for comparison (Planned
+// Giving). `labels` names the "what" and "how" rows.
+const options = z.object({
+  type: z.literal('options'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('mist'),
+  labels: z.object({ what: z.string().optional(), how: z.string().optional() }).optional(),
+  items: z.array(z.object({ title: z.string(), what: z.string(), how: z.string().optional() })).min(2).max(4),
+});
+
+// A short index of related pages, one large row per link.
+const linkIndex = z.object({
+  type: z.literal('linkIndex'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('white'),
+  items: z.array(z.object({ title: z.string(), description: z.string().optional(), href })).min(1),
+});
+
+// Accountability: a stewardship statement beside the trust seals
+// (ECFA, Candid, MinistryWatch from SITE.trust), on an Ocean band.
+const accountability = z.object({
+  type: z.literal('accountability'),
+  id: z.string().optional(),
+  title: z.string(),
+  body: z.string().optional(),
+});
+
+// Year-by-year reports: the first year is featured (cover, report and
+// magazine buttons, the other documents), the rest form a table with one
+// column per document type. A year without a document shows a quiet dash, with `labels.none` for screen readers.
+const reportArchive = z.object({
+  type: z.literal('reportArchive'),
+  id: z.string().optional(),
+  archiveTitle: z.string().optional(),
+  labels: z.object({
+    year: z.string().default('Year'),
+    report: z.string().default('Annual Report'),
+    download: z.string().default('Download Annual Report'),
+    magazine: z.string().default('View Annual Report as a Magazine'),
+    magazineShort: z.string().default('Magazine'),
+    audit: z.string().default('Audited Financial Statement'),
+    form990: z.string().default('990 Forms'),
+    pdf: z.string().default('PDF'),
+    none: z.string().default('Not published'),
+  }).prefault({}),
+  years: z.array(
+    z.object({
+      year: z.union([z.string(), z.number()]).transform(String),
+      id: z.string().optional(),
+      title: z.string().optional(),
+      subtitle: z.string().optional(),
+      image: imagePath.optional(),
+      imageAlt: z.string().optional(),
+      report: href.optional(),
+      magazine: href.optional(),
+      audit: href.optional(),
+      form990: href.optional(),
+    }).refine(hasImageAlt, missingAlt),
+  ).min(1),
+});
+
+// A guided path through a group of pages (the /ccbt/ hub): numbered stops,
+// each a photo, title and one line. Title, line and photo default to the
+// linked page's own (its hero title, description and hero photo).
+const topicPath = z.object({
+  type: z.literal('topicPath'),
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  items: z.array(z.object({
+    href,
+    title: z.string().optional(),
+    text: z.string().optional(),
+    image: imagePath.optional(),
+    imageAlt: z.string().optional(),
+  }).refine(hasImageAlt, missingAlt)).min(2),
+});
+
+// One program and the parts that nest in it (Innovation: Servant.Bible).
+// The program's name, lead and an index of its parts stay in view on wide
+// screens while the parts pass beside them; each part is a title, optional
+// photo or video, text, Impact line, a short list of names (`items`), a
+// person's words (`quote`) and buttons. See docs/content-guide.md, "program".
+const programPart = z.object({
+  id: z.string().optional(),
+  title: z.string(),
+  // one line beside the part's name in the index
+  summary: z.string().optional(),
+  body: z.string().optional(),
+  impact: z.string().optional(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  video: z.object({ provider: z.enum(['youtube', 'vimeo']), id: z.string().regex(/^[\w-]+$/, 'Just the video id, e.g. 1232161297 — put an unlisted Vimeo video\'s h= value in `hash`'), hash: z.string().optional(), title: z.string(), poster: imagePath.optional() }).optional(),
+  items: z.array(z.string()).optional(),
+  quote: z.object({ text: z.string(), attribution: z.string(), href: href.optional(), linkLabel: z.string().optional() }).optional(),
+  actions: z.array(action).default([]),
+}).refine(hasImageAlt, missingAlt);
+const program = z.object({
+  type: z.literal('program'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('white'),
+  actions: z.array(action).default([]),
+  parts: z.array(programPart).min(2),
+});
+
+// One project of a program, told as a brief (Whole Bible | Whole Nation
+// country pages): the overview text, the nation's figures (a share of the
+// first figure can be drawn as a bar), a person's own words from a story,
+// and the prayer request, with the give button. See docs/content-guide.md,
+// "projectBrief".
+const projectBrief = z.object({
+  type: z.literal('projectBrief'),
+  id: z.string().optional(),
+  title: z.string(),
+  // Markdown; the first paragraph is set as the lead.
+  body: z.string(),
+  figuresTitle: z.string().optional(),
+  // The first figure is the whole (population); an item with `share: true`
+  // is drawn as a part of it.
+  figures: z.array(z.object({ value: z.string(), label: z.string(), share: z.boolean().optional() })).max(4).default([]),
+  // A short line under the figures naming where they come from.
+  figuresSource: z.string().optional(),
+  quote: z.object({
+    text: z.string(),
+    name: z.string(),
+    role: z.string().optional(),
+    image: imagePath.optional(),
+    imageAlt: z.string().optional(),
+    // the person's story, and its link text
+    href: href.optional(),
+    linkLabel: z.string().optional(),
+  }).refine(hasImageAlt, missingAlt).optional(),
+  prayer: z.object({
+    // in-page anchor (the hero's "Pray for …" button points here)
+    id: z.string().default('pray'),
+    title: z.string(),
+    body: z.string(),
+    href: href.optional(),
+    linkLabel: z.string().optional(),
+  }).optional(),
+  // A note under the text (Iran: giving by check only)
+  note: z.string().optional(),
+  actions: z.array(action).default([]),
+  // As on the hero: the first Give button opens this Virtuous button form.
+  donateFormId: z.string().optional(),
+});
+
+// The other projects of a program, by page (Whole Bible | Whole Nation):
+// the program's logo and a heading, then each page's hero photo, place name
+// and line. The page that shows the block is left out of its own list.
+const projectFamily = z.object({
+  type: z.literal('projectFamily'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+  logoHref: href.optional(),
+  // pages by their file name under src/content/pages/en/, e.g. wbwn/benin
+  pages: z.array(z.string()).min(2),
+  background: z.enum(['white', 'mist']).default('white'),
+}).refine((f) => !f.logo || Boolean(f.logoAlt?.trim()), { message: 'A logo needs logoAlt text (what the logo reads)', path: ['logoAlt'] });
+// Where to get or use a program (translationCore, BT Servant, Open Bible
+// Stories): one destination set large as a link card, and up to three
+// quieter paths as rows under it. See docs/content-guide.md, "getStarted".
+const getStartedPath = z.object({
+  title: z.string(),
+  body: z.string().optional(),
+  href,
+  // The button text on the card, the link text on a row ("Read Open Bible Stories").
+  label: z.string(),
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  logo: imagePath.optional(),
+  logoAlt: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((p) => !p.logo || Boolean(p.logoAlt?.trim()), { message: 'A logo needs logoAlt text', path: ['logoAlt'] });
+const getStarted = z.object({
+  type: z.literal('getStarted'),
+  id: z.string().optional(),
+  title: z.string(),
+  intro: z.string().optional(),
+  background: z.enum(['white', 'mist']).default('mist'),
+  primary: getStartedPath,
+  more: z.array(getStartedPath).max(3).optional(),
+});
+
 export const block = z.discriminatedUnion('type', [
   hero, prose, cards, split, stats, quote, cta, video, giving, faq, peopleBlock,
   storyList, prayerList, resources, steps, gallery, trust, contactForm, embed, sweetBooks, signup,
   testimonials,
   scrollStory, portfolioGrid, portfolioNav, takeaway, pillars, beforeAfter, giveBand, logoGrid,
   popupHero, downloads,
+  verses,
+  statement, valuesList, linkIndex, options,
+  groupPhoto,
+  accountability, reportArchive,
+  topicPath,
+  program,
+  invitation,
+  projectBrief, projectFamily,
+  getStarted,
 ]);
 export type Block = z.infer<typeof block>;
+
+// ---------- article insets ----------
+// Blocks placed inside the Markdown text of a reading page in a guide
+// section (the CCBT pages). `section` is the text (or id) of the `##`
+// heading they belong to ('' for the text before the first heading);
+// `after` puts them after that many paragraphs, lists or tables of the
+// section (0: right under the heading). Without `after` they close the
+// section. See docs/content-guide.md, "Article insets".
+const insetPlace = {
+  section: z.string().default(''),
+  after: z.number().int().min(0).optional(),
+};
+// A designed list of named points (principles, key results).
+const keyPoints = z.object({
+  type: z.literal('keyPoints'),
+  ...insetPlace,
+  title: z.string().optional(),
+  // Or leave items out and set `replaces`: the points are read from that
+  // many blocks of the Markdown text right after the inset (a list whose
+  // items start "Name: …", or paragraphs that start with a **bold name**),
+  // so the wording stays in the text.
+  items: z.array(z.object({ title: z.string(), body: z.string() })).min(2).optional(),
+  replaces: z.number().int().min(1).optional(),
+  // mist: on a Mist panel that also uses the margin beside the text
+  ground: z.enum(['white', 'mist']).default('white'),
+}).refine((k) => Boolean(k.items || k.replaces), { message: 'keyPoints needs items, or replaces (the number of Markdown blocks it is read from)' });
+// A line from the text, set large in PT Serif.
+const pullQuote = z.object({
+  type: z.literal('pullQuote'),
+  ...insetPlace,
+  quote: z.string(),
+  source: z.string().optional(),
+});
+// Orders of work side by side (Engage → Produce → Publish).
+const sequence = z.object({
+  type: z.literal('sequence'),
+  ...insetPlace,
+  title: z.string().optional(),
+  rows: z.array(z.object({
+    label: z.string(),
+    steps: z.array(z.string()).min(2),
+    note: z.string().optional(),
+    // the row the page argues for: filled steps
+    emphasis: z.boolean().default(false),
+  })).min(1).optional(),
+  // Or leave rows out and set `replaces: 1`: the rows are read from the
+  // Markdown table right after the inset (label | Step → Step → Step |
+  // note), so the wording stays in the text. `emphasize` names the row
+  // the page argues for.
+  replaces: z.literal(1).optional(),
+  emphasize: z.string().optional(),
+}).refine((q) => Boolean(q.rows || q.replaces), { message: 'sequence needs rows, or replaces: 1 (the Markdown table it is read from)' });
+// A simple map of categories: groups side by side, a group may split.
+const branches = z.object({
+  type: z.literal('branches'),
+  ...insetPlace,
+  title: z.string().optional(),
+  groups: z.array(z.object({
+    label: z.string(),
+    body: z.string().optional(),
+    emphasis: z.boolean().default(false),
+    children: z.array(z.object({ label: z.string(), body: z.string().optional(), emphasis: z.boolean().default(false) })).optional(),
+  })).min(2).max(3),
+  caption: z.string().optional(),
+});
+// Stories from the field that show the idea: one sits in the margin beside
+// the text on wide screens; two or three form a row.
+const relatedStories = z.object({
+  type: z.literal('relatedStories'),
+  ...insetPlace,
+  title: z.string().optional(),
+  slugs: z.array(z.string()).min(1).max(3),
+});
+// A photo or a video inside the text.
+const figure = z.object({
+  type: z.literal('figure'),
+  ...insetPlace,
+  image: imagePath.optional(),
+  imageAlt: z.string().optional(),
+  video: z.object({ provider: z.enum(['youtube', 'vimeo']), id: z.string().regex(/^[\w-]+$/, 'Just the video id, e.g. 1232161297'), hash: z.string().optional(), title: z.string(), poster: imagePath.optional() }).optional(),
+  caption: z.string().optional(),
+}).refine(hasImageAlt, missingAlt).refine((f) => Boolean(f.image || f.video), { message: 'A figure needs an image or a video' });
+
+// The documents a page is drawn from, each linked to its entry on the
+// Publications page, with a link to every publication.
+const sources = z.object({
+  type: z.literal('sources'),
+  ...insetPlace,
+  title: z.string(),
+  body: z.string().optional(),
+  items: z.array(z.object({ title: z.string(), href: z.string(), meta: z.string().optional() })).min(1).max(6),
+  link: z.object({ label: z.string(), href: z.string() }).optional(),
+});
+
+export const inset = z.discriminatedUnion('type', [keyPoints, pullQuote, sequence, branches, relatedStories, figure, sources]);
+export type Inset = z.infer<typeof inset>;
 
 // ---------- collections ----------
 const seo = {
@@ -649,8 +1093,20 @@ const pages = defineCollection({
     portfolio: portfolioKey.optional(),
     // Leave out the closing give band the page gets by default.
     giveBand: z.boolean().default(true),
+    // A pop-up giving form on this page: the giving page whose Virtuous form
+    // it shows (its content id under src/content/pages/en/, e.g.
+    // give/monthly), and the pop-up's heading. A Give button on the page
+    // (`style: give`) that links to that giving page opens it. See
+    // docs/content-guide.md, "Pop-up giving form".
+    giveDialog: z
+      .union([z.string(), z.object({ page: z.string(), title: z.string().optional() })])
+      .transform((v) => (typeof v === 'string' ? { page: v, title: undefined } : v))
+      .optional(),
     experiment: z.string().optional(),
     variantOf: z.string().optional(),
+    // Pages in a guide section (CCBT): blocks placed inside the Markdown
+    // text (see "article insets" above).
+    insets: z.array(inset).default([]),
   }),
 });
 

@@ -14,7 +14,7 @@ Before GTM loads, every page pushes to the dataLayer:
 | `page_locale` | `en`, `es`, … |
 | `experiment_id`, `experiment_variant` | only on pages in an A/B test |
 
-Other events the site pushes: `experiment_impression` (A/B), `virtuous_message` (a message arrived from a giving-form iframe, with its payload omitted), `give_dialog_open` (a visitor opened a portfolio page's pop-up giving form; `portfolio` names it), `contact_form_submit` (when the contact form is enabled).
+Other events the site pushes: `experiment_impression` (A/B), `virtuous_message` (a message arrived from a giving-form iframe, with its payload omitted), `give_dialog_open` (a visitor opened a pop-up giving form; `portfolio` names a portfolio page's form, `form_page` the giving page of a page's own `giveDialog`), `contact_form_submit` (when the contact form is enabled). The header search pushes GA4's recommended `search` event with `search_term` once a query settles (1.5 seconds without typing) or a result is chosen; searches no longer change the URL, so GA4's automatic site-search tracking (which read `/search/?q=`) no longer applies.
 
 ## Pre-cutover checklist (needs GTM and GA4 access)
 

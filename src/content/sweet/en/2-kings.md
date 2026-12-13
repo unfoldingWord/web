@@ -1,5 +1,5 @@
 ---
-title: 2 Kings — Sweet Publishing illustrations
+title: 2 Kings — Sweet Publishing Bible Illustrations
 description: 90 Sweet Publishing illustrations of 2 Kings, free to download and use in Bible translation, teaching and church resources.
 book: 2 Kings
 order: 12

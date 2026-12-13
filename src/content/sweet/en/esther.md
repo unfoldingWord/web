@@ -1,5 +1,5 @@
 ---
-title: Esther — Sweet Publishing illustrations
+title: Esther — Sweet Publishing Bible Illustrations
 description: 59 Sweet Publishing illustrations of Esther, free to download and use in Bible translation, teaching and church resources.
 book: Esther
 order: 17

@@ -32,7 +32,7 @@ const id = (block as Cta & { id?: string }).id;
       </div>
     </section>
   ) : block.variant === 'kindle' || block.variant === 'mist' ? (
-    <section id={id} class="section-y bg-white">
+    <section id={id} class:list={['section-y bg-white', block.flushTop && '!pt-0']}>
       <div class="container-page">
         <div class:list={['flex flex-wrap items-center justify-between gap-x-12 gap-y-5 rounded-media', block.variant === 'kindle' ? 'pf-equipping pf-bg px-[clamp(26px,3vw,44px)] py-8' : 'bg-mist p-8']}>
           <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-1.5">

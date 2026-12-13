@@ -1,5 +1,5 @@
 ---
-title: 1 Kings — Sweet Publishing illustrations
+title: 1 Kings — Sweet Publishing Bible Illustrations
 description: 103 Sweet Publishing illustrations of 1 Kings, free to download and use in Bible translation, teaching and church resources.
 book: 1 Kings
 order: 11

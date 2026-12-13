@@ -10,7 +10,7 @@ sections:
     variant: home
     title: Reach the unreached by *equipping the local church*
     lead: >-
-      7,145 people groups remain unreached by the gospel. You can help equip global
+      7,163 people groups remain unreached by the gospel. You can help equip global
       church leaders with scalable strategies to reach the least reached.
     image: home/hero-woman-desert.jpg
     imageAlt: A smiling young woman in a yellow head wrap and a black, yellow and orange patterned dress stands in front of a sandy desert hill
@@ -47,7 +47,7 @@ sections:
         figure: '130'
         figureTone: inspire
         title: language groups now served by Birhan’s ministry, representing over 60 million people
-        body: 'His ministry uses Strategic Language Resources: translated once into a national language, then used to translate into every minority language.'
+        body: 'His ministry uses Servant.Bible resources: translated once into a national language, then used to translate into every minority language.'
         image: stories/the-lost-sheep-of-islands-asia.jpg
         imageAlt: A small wooden boat crosses calm sea at dusk, with a cloud-capped volcanic island on the horizon
         imagePosition: 62% 55%

@@ -65,6 +65,7 @@ const titleHtml = block.title
           </div>
         )
       }
+      {block.logo && <Picture path={block.logo} alt={block.logoAlt ?? ''} sizes="360px" widths={[360, 720]} bare class="giving-logo" />}
       {block.title && <Heading class:list={['giving-title', landing ? 'text-h1' : 'text-h2']} set:html={titleHtml} />}
       {block.body && <div class="giving-body prose" set:html={md(block.body, locale)} />}
       {
@@ -109,6 +110,8 @@ const titleHtml = block.title
 
 <style>
   .giving-title { margin: 0; }
+  /* The program's official logo above the title (Ocean lettering on Mist). */
+  :global(.giving-logo) { display: block; width: min(100%, 22.5rem); height: auto; }
   /* The *em* part is the headline's second line (e.g. "Give the Gospel /
      Change lives forever"): its own line, never italic. On light grounds it
      stays Ocean and steps down in weight; Kindle only on Ocean grounds. */

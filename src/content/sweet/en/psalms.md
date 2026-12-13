@@ -1,5 +1,5 @@
 ---
-title: Psalms — Sweet Publishing illustrations
+title: Psalms — Sweet Publishing Bible Illustrations
 description: 9 Sweet Publishing illustrations of Psalms, free to download and use in Bible translation, teaching and church resources.
 book: Psalms
 order: 19
