@@ -5,7 +5,9 @@
 //   1. redirects/legacy.txt              — short links, plugin rules, system URLs
 //   2. dist/redirects.json               — every content file's `redirectFrom`
 //      (emitted by src/pages/redirects.json.ts, deleted here after use)
-//   3. category / attachment / feed patterns WordPress answered implicitly
+//   3. redirects/retired-pages.txt       — the other languages' addresses of
+//      retired pages, each given its English rule (localized)
+//   4. category / attachment / feed patterns WordPress answered implicitly
 //
 // Fails (exit 1) when a rule:
 //   - points at a site path that was not built (would be a redirect to a 404)
@@ -16,6 +18,7 @@
 import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { localeCodes, defaultLocale } from '../src/i18n/locales.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const MEDIA = JSON.parse(readFileSync(join(ROOT, 'src/data/media.json'), 'utf8')).base;
@@ -69,6 +72,29 @@ legacy.forEach((line, i) => {
 });
 // 2. content
 for (const r of manifest.redirects) add(r.from, r.to, 301, r.source);
+// 3. retired pages in every other language: every page was built at /<loc>/…
+// too (FALLBACK_PAGES), so /es/careers/ must not 404 when /careers/ is retired.
+// It takes the English rule, pointed at the same language's page when that
+// was built (else the English page), with the same #section or ?query.
+const retired = readFileSync(join(ROOT, 'redirects/retired-pages.txt'), 'utf8').split('\n');
+retired.forEach((line, i) => {
+  const s = line.trim();
+  if (!s || s.startsWith('#')) return;
+  const source = `retired-pages.txt:${i + 1}`;
+  const page = withSlash(s);
+  const rule = rules.get(page);
+  if (!rule) return errors.push(`${source}: ${page} has no English rule (add one to legacy.txt or a redirectFrom)`);
+  for (const loc of localeCodes) {
+    if (loc === defaultLocale) continue;
+    let to = rule.to;
+    if (to.startsWith('/')) {
+      const path = to.split(/[?#]/, 1)[0];
+      const localized = path === '/' ? `/${loc}/` : `/${loc}${path}`;
+      if (built.has(localized)) to = localized + to.slice(path.length);
+    }
+    add(`/${loc}${page}`, to, rule.status, `${source} (${loc})`);
+  }
+});
 
 // Validate
 for (const [from, { to, source }] of rules) {
@@ -89,14 +115,14 @@ for (const [from, rule] of [...rules]) {
   rules.set(lower, { ...rule, source: `${rule.source} (lowercase)` });
 }
 
-// 3. WordPress pattern rules (dynamic, placed last so static rules win)
+// 4. WordPress pattern rules (dynamic, placed last so static rules win)
 const dynamic = [
   // category archives: /category/africa/ → stories index
   ['/category/*', '/stories/', 301],
   // the pre-WordPress Sweet Publishing gallery (Redirection plugin rule)
   ['/resources/illustrations/sweet-publishing/*', '/sweet-publishing/', 301],
   // old tool pages (/tools/tr has its own static rule, which wins)
-  ['/tools/*', '/for-translators/tools/', 301],
+  ['/tools/*', '/innovation/', 301],
   // old region/project section addresses (404 log); specific ones are in legacy.txt
   ['/our-work/*', '/transformation/', 301],
   ['/portfolio/*', '/transformation/', 301],
@@ -110,6 +136,14 @@ const dynamic = [
   // uploads: PDFs and images are being moved to R2 (media.unfoldingword.org)
   ['/wp-content/uploads/*', `${MEDIA}/uploads/:splat`, 302], // 302 until the permanent media.unfoldingword.org address exists
 ];
+
+// A pattern's target gets the same checks: built, and not itself redirected.
+for (const [from, to] of dynamic) {
+  if (!to.startsWith('/')) continue;
+  const base = to.split(/[?#]/, 1)[0];
+  if (!isBuilt(base)) errors.push(`${from} → ${to} (pattern): target was not built`);
+  if (rules.has(base)) errors.push(`${from} → ${to} → ${rules.get(base).to} (pattern): chain; point it straight at the final page`);
+}
 
 const staticLines = [...rules].map(([from, { to, status }]) => `${from} ${to} ${status}`);
 const dynamicLines = dynamic.map(([f, t, s]) => `${f} ${t} ${s}`);

@@ -1,0 +1,19 @@
+# Pages this site once built and has retired or moved.
+#
+# Every page used to be built in all 16 languages (/es/careers/, /fr/careers/
+# and so on: English text with the interface translated, see FALLBACK_PAGES in
+# src/lib/routes.ts). When a page is retired or moved, its English address gets a rule
+# in redirects/legacy.txt or a `redirectFrom`. Add the English address here
+# too, and scripts/postbuild.mjs gives every other language's address the same
+# rule: /es/careers/ → /es/our-team/#careers (the English page when that
+# language's page was not built). The build fails if a path here has no
+# English rule.
+#
+# Format: one English path per line. Lines starting with # are comments.
+
+# Retired in December 2026 (unfoldingWord/web#6)
+/vision-mission/
+/our-core-values/
+/careers/
+/give/staff/
+/open-bible-stories/
