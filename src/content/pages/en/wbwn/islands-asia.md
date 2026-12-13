@@ -27,7 +27,7 @@ sections:
   body: |-
     Support our church network partner’s goal of providing Church-Centric Bible Translation tools to local church teams across the whole nation.
 
-    The demand for God’s Word in people’s heart languages far exceeds the capacity of traditional translation methods. unfoldingWord serves a well-respected seminary and an underground Disciple Making Movement (DMM) in Islands-Asia. Both are dedicated to reaching all 234 unreached people groups and over 195 million people in their country who have not heard the gospel in their heart language.
+    The demand for God’s Word in people’s heart languages far exceeds the capacity of traditional translation methods. unfoldingWord serves a well-respected seminary and an underground Disciple Making Movement (DMM) in Islands-Asia. Both are dedicated to reaching all 234 unreached people groups and over 196 million people in their country who have not heard the gospel in their heart language.
   figuresTitle: At a Glance
   figures:
   - value: 284,850,000
@@ -35,8 +35,9 @@ sections:
   - value: 9,900,000
     label: People Impacted
     share: true
-  - value: '786'
-    label: People groups in Islands-Asia
+  - value: '234'
+    label: Unreached people groups
+  figuresSource: 'Population and people group figures: Joshua Project, December 2026'
   quote:
     text: “It affirms that the Sea People belong to Jesus and ensures that our language will not fade into silence.”
     name: Nathaniel (pseudonym)
@@ -45,7 +46,7 @@ sections:
     linkLabel: Read the story
   prayer:
     title: Pray for Islands-Asia
-    body: Because of Church-Centric Bible Translation, a tiny people group in Islands-Asia now has the New Testament in their heart language. Rejoice! Pray that God would bring a great harvest among all of the 234 people groups of Islands-Asia.
+    body: Because of Church-Centric Bible Translation, a tiny people group in Islands-Asia now has the New Testament in their heart language. Rejoice! Pray that God would bring a great harvest among all of the 234 unreached people groups of Islands-Asia.
     href: /pray/
     linkLabel: All prayer requests
   actions:

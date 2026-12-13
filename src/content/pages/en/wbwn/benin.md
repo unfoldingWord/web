@@ -1,13 +1,13 @@
 ---
 title: Benin
-description: Reach 2.6 million people who need the gospel in Benin by helping church network partners translate Open Bible Stories used right away in evangelism.
+description: Reach 2.5 million people who need the gospel in Benin by helping church network partners translate Open Bible Stories used right away in evangelism.
 ogImage: wbwn/benin.jpg
 portfolio: transformation
 sections:
 - type: hero
   variant: project
   title: Benin
-  lead: Reach 2.6 million people who need the gospel in Benin
+  lead: Reach 2.5 million people who need the gospel in Benin
   image: banners/benin.jpg
   imageAlt: A woman walks across a dirt courtyard between brick houses and banana trees, with chickens in the foreground
   contentPosition: start
@@ -27,16 +27,17 @@ sections:
   body: |-
     Support our church network partner’s goal of providing Church-Centric Bible Translation tools to local church teams across the whole nation.
 
-    **Benin** has 63 people groups representing more than 14 million people. Twenty percent of those people groups still need to be reached. unfoldingWord’s CCBT partners in Benin are working on five new unfoldingWord® Open Bible Stories translations (OBS). The stories are immediately used in evangelism.
+    **Benin** has 62 people groups representing more than 14 million people. Eleven of those people groups still need to be reached. unfoldingWord’s CCBT partners in Benin are working on five new unfoldingWord® Open Bible Stories translations (OBS). The stories are immediately used in evangelism.
   figuresTitle: At a Glance
   figures:
-  - value: 14,000,000
+  - value: 14,959,000
     label: Population
   - value: 2,500,000
     label: People Impacted
     share: true
-  - value: '63'
-    label: People groups in Benin
+  - value: '11'
+    label: Unreached people groups
+  figuresSource: 'Population and people group figures: Joshua Project, December 2026'
   quote:
     text: “Our people are story-crazy people. unfoldingWord® Open Bible Stories overcomes their hostility to the message of Christ.”
     name: Charles Z

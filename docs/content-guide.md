@@ -735,7 +735,10 @@ Open Bible Stories to Servant.Bible (`give/slr`). Each carries its own `giveBand
 The story of the project beside a column that holds still on wide screens: a person's own words,
 the prayer request and the Give button. The first paragraph of `body` is set as the lead. In
 `figures` the first item is the whole (population, drawn as a full bar); an item with
-`share: true` is drawn as its part of that bar. `note` is a quiet panel under the text (Iran:
+`share: true` is drawn as its part of that bar. Population and people-group figures follow
+Joshua Project's country page (Population Total, People Groups Unreached) and are the same
+everywhere the page's text repeats them; `figuresSource` is a small line under the figures naming
+the source and month. People Impacted is the program's own figure. `note` is a quiet panel under the text (Iran:
 giving by check). `quote` comes from a story file only, word for word, with the name the story
 uses (keep "(pseudonym)" where the story says so); `prayer.id` (default `pray`) is the anchor the
 hero's "Pray for …" button links to. `donateFormId` works as on the project hero: the first Give
@@ -747,12 +750,13 @@ button opens that Virtuous form.
   body: |-
     Support our church network partner’s goal of …
 
-    **Benin** has 63 people groups …
+    **Benin** has 62 people groups …
   figuresTitle: At a Glance
   figures:
-    - { value: 14,000,000, label: Population }
+    - { value: 14,959,000, label: Population }
     - { value: 2,500,000, label: People Impacted, share: true }
-    - { value: '63', label: Unreached people groups affected }
+    - { value: '11', label: Unreached people groups }
+  figuresSource: 'Population and people group figures: Joshua Project, December 2026'
   quote:
     text: “Our people are story-crazy people. …”
     name: Charles Z

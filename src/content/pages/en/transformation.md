@@ -58,7 +58,7 @@ sections:
         figure: '234'
         figureTone: inspire
         title: unreached people groups in Islands-Asia, and church networks dedicated to reaching all of them
-        body: unfoldingWord serves a well-respected seminary and an underground Disciple Making Movement (DMM) in [Islands-Asia](/wbwn/islands-asia/). Both are dedicated to reaching all 234 unreached people groups and over 195 million people in their country who have not heard the gospel in their heart language.
+        body: unfoldingWord serves a well-respected seminary and an underground Disciple Making Movement (DMM) in [Islands-Asia](/wbwn/islands-asia/). Both are dedicated to reaching all 234 unreached people groups and over 196 million people in their country who have not heard the gospel in their heart language.
         image: wbwn/islands-asia.jpg
         imageAlt: A smiling woman carrying a bundle on her head leads white cattle along a dusty road
 
@@ -85,7 +85,7 @@ sections:
     items:
       - title: Benin
         label: Africa
-        body: Reach 2.6 million people who need the gospel in Benin
+        body: Reach 2.5 million people who need the gospel in Benin
         href: /wbwn/benin/
         image: wbwn/benin.jpg
         imageAlt: A woman carrying a child on her back crosses a walled dirt courtyard in Benin while chickens forage nearby
@@ -115,7 +115,7 @@ sections:
         imageAlt: A woman carrying a box on her head walks across the desert toward grazing goats, with pyramids in the haze behind
       - title: Iran
         label: Middle East
-        body: Impact 45 million people with the gospel in Iran
+        body: Impact 46.5 million people with the gospel in Iran
         href: /wbwn/iran/
         image: wbwn/iran.jpg
         imageAlt: A man in a plaid shirt looks upward in the shaded courtyard of a tiled mosque

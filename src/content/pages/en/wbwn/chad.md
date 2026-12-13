@@ -25,20 +25,21 @@ sections:
 - type: projectBrief
   title: Project Overview
   body: |-
-    Sixteen Million people live in Chad. More than two million speak something other than Chadian Arabic. They need the Bible in their language. The Chadian Gateway Language project will reach 80 unreached language groups with the Gospel.
+    Twenty-one million people live in Chad. More than two million speak something other than Chadian Arabic. They need the Bible in their language. The Chadian Gateway Language project will reach 80 unreached language groups with the Gospel.
 
     Partner with unfoldingWord and the Church Growth Project of Chad (Projet Croissance des Eglises au Tchad) or PCET, a network of 22 Chadian organizations that has united to send church planters into the remaining unreached people groups in their country.
 
     This group will translate unfoldingWord® Open Bible Stories from Chadian Arabic into ten minority languages that will impact around two million people.
   figuresTitle: At a Glance
   figures:
-  - value: 17,406,000
+  - value: 21,405,000
     label: Population
   - value: 2,039,000
     label: People Impacted
     share: true
-  - value: '80'
-    label: Unreached people groups affected
+  - value: '81'
+    label: Unreached people groups
+  figuresSource: 'Population and people group figures: Joshua Project, December 2026'
   quote:
     text: “Now they are listening to the Word of God in their heart language. We expect many perspectives to change and great things to happen.”
     name: Jeremiah

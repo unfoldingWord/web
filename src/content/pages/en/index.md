@@ -10,7 +10,7 @@ sections:
     variant: home
     title: Reach the unreached by *equipping the local church*
     lead: >-
-      7,145 people groups remain unreached by the gospel. You can help equip global
+      7,163 people groups remain unreached by the gospel. You can help equip global
       church leaders with scalable strategies to reach the least reached.
     image: home/hero-woman-desert.jpg
     imageAlt: A smiling young woman in a yellow head wrap and a black, yellow and orange patterned dress stands in front of a sandy desert hill

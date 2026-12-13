@@ -35,8 +35,9 @@ sections:
   - value: 37,500,000
     label: People Impacted
     share: true
-  - value: '63'
-    label: Unreached people groups affected
+  - value: '168'
+    label: Unreached people groups
+  figuresSource: 'Population and people group figures: Joshua Project, December 2026'
   quote:
     text: “I want to translate the Bible for my people!”
     name: Ibrahim

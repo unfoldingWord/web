@@ -8,7 +8,7 @@ sections:
 - type: hero
   variant: project
   title: Iran
-  lead: Impact 45 million people with the gospel in Iran
+  lead: Impact 46.5 million people with the gospel in Iran
   image: banners/iran.jpg
   imageAlt: A man in a plaid shirt looks up while standing in a courtyard in front of a tiled mosque
   contentPosition: end
@@ -28,13 +28,14 @@ sections:
   note: Due to banking, governmental, and corporate restrictions, unfoldingWord does not accept online donations for humanitarian relief in Iran. You may give by check to support Whole Bible | Whole Nation.
   figuresTitle: At a Glance
   figures:
-  - value: 93,060,000
+  - value: 93,025,000
     label: Population
   - value: 46,500,000
     label: People Impacted
     share: true
-  - value: '80'
-    label: Unreached people groups affected
+  - value: '85'
+    label: Unreached people groups
+  figuresSource: 'Population and people group figures: Joshua Project, December 2026'
   prayer:
     title: Pray for Iran
     body: In Iran, the risks associated with Bible translation have increased. Pray for God’s protection over our partner, Transform Iran’s translators, and fellow believers in Iran.

@@ -12,7 +12,8 @@
 // bar; a figure with `share: true` (people impacted) is drawn as its part of
 // that bar, so the scale of what remains reads at a glance. Other figures
 // are plain rows. The bars are drawn from the numbers as written; they are
-// decoration for the figures beside them (aria-hidden).
+// decoration for the figures beside them (aria-hidden). `figuresSource`, if
+// given, is a small line under the figures naming where they come from.
 import type { Block } from '../../content.config';
 import { md, mdInline, localizeHref } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
@@ -75,6 +76,7 @@ const quoteHtml = q ? mdInline(q.text, locale) : '';
                 </div>
               ))}
             </dl>
+            {block.figuresSource && <p class="pb-source" set:html={mdInline(block.figuresSource, locale)} />}
           </div>
         )
       }
@@ -155,6 +157,7 @@ const quoteHtml = q ? mdInline(q.text, locale) : '';
   .pb-figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 1.5rem; row-gap: 0.625rem; }
   .pb-figure dt { font-size: 1rem; line-height: 1.4; color: var(--color-ink-muted); font-weight: 600; }
   .pb-figure dd { margin: 0; text-align: end; }
+  .pb-source { margin: 1.5rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-muted); }
   .pb-value {
     font-family: var(--font-heading); font-weight: 900; color: var(--color-ocean); font-variant-numeric: tabular-nums lining-nums;
     font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -0.01em;

@@ -869,6 +869,8 @@ const projectBrief = z.object({
   // The first figure is the whole (population); an item with `share: true`
   // is drawn as a part of it.
   figures: z.array(z.object({ value: z.string(), label: z.string(), share: z.boolean().optional() })).max(4).default([]),
+  // A short line under the figures naming where they come from.
+  figuresSource: z.string().optional(),
   quote: z.object({
     text: z.string(),
     name: z.string(),

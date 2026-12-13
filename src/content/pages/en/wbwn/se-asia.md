@@ -36,7 +36,7 @@ sections:
     label: People Impacted
     share: true
   - value: '69'
-    label: Unreached people groups affected
+    label: Unreached people groups
   quote:
     text: “I know that my children and their children will hear the Word of God in our own tongue long after I am gone.”
     name: Mr. H (pseudonym)
