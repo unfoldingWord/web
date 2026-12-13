@@ -244,6 +244,8 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
 </style>
 
 <script>
+  import { excerptMatches } from '../../lib/search-match';
+
   type Hit = { url: string; title: string; excerpt: string };
   type PageData = { url: string; meta?: { title?: string }; excerpt: string; language?: string };
   type PagefindResult = { data: () => Promise<PageData> };
@@ -284,6 +286,10 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     let query = '';
     let reported = '';
     let reportTimer: number | undefined;
+    // Each run of the search counts up; only the latest may draw results.
+    let runs = 0;
+    // A term whose first result Enter asked for before its results were ready.
+    let goWhenReady = '';
     const madeInert: Element[] = [];
 
     function load(): Promise<Pagefind> {
@@ -366,13 +372,33 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       input.setAttribute('aria-expanded', 'false');
     }
 
+    // The results on show are for what is in the field now.
+    function fresh() {
+      return query !== '' && query === input.value.trim();
+    }
+
+    // The field changed: the results on show no longer answer it, so arrow
+    // keys and Enter cannot pick them until the new ones are in.
+    function invalidate() {
+      goWhenReady = '';
+      setActive(-1);
+      more.hidden = true;
+    }
+
+    function go(target: HTMLAnchorElement | undefined) {
+      if (!target) return;
+      report(query, true);
+      location.href = target.href;
+    }
+
     async function run() {
+      const run = ++runs;
       const term = input.value.trim();
-      if (!term) return clear();
-      // One letter matches every word that starts with it: wait for a second.
-      if ([...term].length < MIN) {
-        clear();
-        return;
+      const stale = () => run !== runs || input.value.trim() !== term;
+      if (!term || [...term].length < MIN) {
+        // One letter matches every word that starts with it: wait for a second.
+        goWhenReady = '';
+        return clear();
       }
       panel.dataset.state = 'loading';
       if (!list.children.length) status.textContent = S.loading;
@@ -380,23 +406,32 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       try {
         pf = await load();
       } catch {
+        if (run !== runs) return;
+        goWhenReady = '';
+        query = '';
         panel.dataset.state = 'error';
         list.replaceChildren();
         status.textContent = S.unavailable;
         return;
       }
       const search = await pf.debouncedSearch(term, {}, 180);
-      if (search === null || input.value.trim() !== term) return; // a newer search replaced this one
+      if (search === null || stale()) return; // a newer search replaced this one
       // A short list may be words that only share a letter with the query
       // ('zzqxqv' finds 'Z'): load it all and keep the pages that really match.
-      results = search.results.length <= CHECK ? await relevant(search.results, term) : search.results;
-      if (input.value.trim() !== term) return;
+      const found = search.results.length <= CHECK ? await relevant(search.results, term) : search.results;
+      if (stale()) return;
+      results = found;
       query = term;
       shown = 0;
       list.replaceChildren();
       setActive(-1);
       await showMore();
-      if (input.value.trim() !== term) return;
+      if (stale()) return;
+      // Enter was pressed for this term before its results came: go now.
+      if (goWhenReady === term) {
+        goWhenReady = '';
+        if (results.length) return go(options()[0]);
+      }
       const n = results.length;
       panel.dataset.state = n ? 'results' : 'empty';
       status.textContent = fill(n === 0 ? S.none : n === 1 ? S.countOne : S.count, term, n);
@@ -408,8 +443,9 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     async function showMore() {
       const batch = results.slice(shown, shown + PAGE);
       const term = query;
+      const run = runs;
       const data = await Promise.all(batch.map(dataOf));
-      if (term !== query) return;
+      if (term !== query || run !== runs) return;
       const start = shown;
       data.forEach((d, i) => list.append(hit({ url: d.url, title: d.meta?.title || d.url, excerpt: d.excerpt }, start + i)));
       shown += batch.length;
@@ -425,24 +461,11 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
 
     // Keep a result when a highlighted word in its excerpt shares its first
     // three letters with a word of the query, or is itself the start of one
-    // (two letters or more: Chinese and Japanese words are short). Results
-    // with no highlight in the excerpt are kept.
+    // (src/lib/search-match.ts). Quotes and punctuation around the words do
+    // not count, and a quoted (exact) search keeps everything Pagefind found.
     async function relevant(all: PagefindResult[], term: string): Promise<PagefindResult[]> {
-      const words = term.toLocaleLowerCase().split(/\s+/).filter(Boolean);
       const data = await Promise.all(all.map(dataOf));
-      return all.filter((_, i) => {
-        const marks = [...data[i].excerpt.matchAll(/<mark>(.*?)<\/mark>/g)].map((m) => m[1].toLocaleLowerCase());
-        if (!marks.length) return true;
-        return marks.some((m) =>
-          words.some((w) => {
-            const a = [...m];
-            const b = [...w];
-            let k = 0;
-            while (k < a.length && k < b.length && a[k] === b[k]) k++;
-            return k >= Math.min(3, b.length) || (k === a.length && k >= 2);
-          }),
-        );
-      });
+      return all.filter((_, i) => excerptMatches(data[i].excerpt, term));
     }
 
     function hit(h: Hit, i: number): HTMLAnchorElement {
@@ -516,11 +539,14 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       return LOCALES.has(first) ? first : 'en';
     }
 
+    // The results that arrow keys and Enter can pick: none while they are
+    // still for an earlier version of the query.
     function options() {
-      return [...list.querySelectorAll<HTMLAnchorElement>('.search-hit')];
+      return fresh() ? [...list.querySelectorAll<HTMLAnchorElement>('.search-hit')] : [];
     }
     function setActive(i: number) {
-      const all = options();
+      // Every result in the list, so a stale choice is cleared too.
+      const all = [...list.querySelectorAll<HTMLAnchorElement>('.search-hit')];
       active = Math.max(-1, Math.min(i, all.length - 1));
       all.forEach((o, j) => o.setAttribute('aria-selected', String(j === active)));
       if (active >= 0) {
@@ -546,7 +572,10 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
 
     opener.addEventListener('click', () => open());
     closer.addEventListener('click', () => close());
-    input.addEventListener('input', () => run());
+    input.addEventListener('input', () => {
+      invalidate();
+      run();
+    });
     more.addEventListener('click', async () => {
       const next = shown;
       await showMore();
@@ -555,11 +584,13 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const target = options()[Math.max(active, 0)];
-      if (target) {
-        report(query, true);
-        location.href = target.href;
-      }
+      if (fresh()) return go(options()[Math.max(active, 0)]);
+      // The results for what was just typed are not in yet: go to the first
+      // of them once they are (nowhere, if there are none).
+      const term = input.value.trim();
+      if ([...term].length < MIN) return;
+      goWhenReady = term;
+      if (panel.dataset.state !== 'loading') run();
     });
     input.addEventListener('keydown', (e) => {
       const n = options().length;
