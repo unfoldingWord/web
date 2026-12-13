@@ -309,5 +309,5 @@ Built on `main` (pushed to `unfoldingWord/web`), Phases 0–3 except the items m
 4. GTM container audit and GA4 custom dimensions (GTM/GA4 access) — `docs/analytics.md`.
 5. Virtuous: register the preview domain(s) so giving forms render on previews (`*.unfoldingword.workers.dev`); confirm what a completed gift reports (A/B conversion).
 6. Contact form destination (Contact Form 7 settings) — `docs/forms.md`.
-7. Phone number: the site shows both 407-604-0883 and 407-900-3005.
+7. ~~Phone number~~ — decided: office 407-900-3005 everywhere, 407-604-0883 on giving pages.
 8. Content decisions the migration surfaced — `docs/open-questions.md`.

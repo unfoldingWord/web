@@ -10,8 +10,13 @@ export const SITE = {
   ein: '14-1888977',
   foundingDate: '2013',
   email: undefined as string | undefined,
-  telephone: '+1-407-604-0883',
-  telephoneDisplay: '407.604.0883',
+  // The office phone, used everywhere except giving pages.
+  telephone: '+1-407-900-3005',
+  telephoneDisplay: '407.900.3005',
+  telephoneHref: 'tel:+14079003005',
+  // The phone for donors, shown on giving pages (the giving header).
+  givingTelephoneDisplay: '407.604.0883',
+  givingTelephoneHref: 'tel:+14076040883',
   address: {
     streetAddress: '13485 Veterans Way, Suite 460',
     addressLocality: 'Orlando',

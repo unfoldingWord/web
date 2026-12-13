@@ -34,7 +34,7 @@ const intro = enabled && block.formIntro ? block.formIntro : block.intro;
       {intro && <p class="lead" set:html={mdInline(intro, locale)} />}
       <address class="flex flex-col gap-1 not-italic text-ink">
         <span>{SITE.address.streetAddress.split(/,\s*/).map((part) => <>{part}<br /></>)}{SITE.address.addressLocality}, {SITE.address.addressRegion} {SITE.address.postalCode}</span>
-        <a href={`tel:${SITE.telephone}`} class="self-start font-extrabold text-inspire-ink hover:text-ocean">{SITE.telephoneDisplay}</a>
+        <a href={SITE.telephoneHref} class="self-start font-extrabold text-inspire-ink hover:text-ocean">{SITE.telephoneDisplay}</a>
       </address>
     </div>
     {
