@@ -15,11 +15,6 @@ export function queryWords(term: string): string[] {
   return term.split(/\s+/).map(normalizeWord).filter(Boolean);
 }
 
-/** A query in double quotes asks Pagefind for that exact phrase. */
-export function isExact(term: string): boolean {
-  return /["“”„«»]/.test(term);
-}
-
 /**
  * Whether a highlighted word shares its first three letters with a query
  * word, or is itself the start of one (two letters or more: Chinese and
@@ -36,11 +31,11 @@ export function wordMatches(mark: string, word: string): boolean {
 
 /**
  * Whether to keep a result, given its excerpt (Pagefind's HTML, with <mark>
- * around matches) and the query. A result with no highlight is kept, and so
- * is every result of an exact (quoted) search: Pagefind matched it word for word.
+ * around matches) and the query. A result with no highlight is kept.
+ * Quoted searches go through the same check: their quotes are stripped from
+ * the query words, so '"translationCore"' still matches its highlights.
  */
 export function excerptMatches(excerpt: string, term: string): boolean {
-  if (isExact(term)) return true;
   const words = queryWords(term);
   if (!words.length) return true;
   const marks = [...excerpt.matchAll(/<mark>(.*?)<\/mark>/g)].map((m) => m[1]);

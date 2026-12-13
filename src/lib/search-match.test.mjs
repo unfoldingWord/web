@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { excerptMatches, isExact, normalizeWord, queryWords, wordMatches } from './search-match.ts';
+import { excerptMatches, normalizeWord, queryWords, wordMatches } from './search-match.ts';
 
 test('quotes and punctuation are stripped from query words', () => {
   assert.deepEqual(queryWords('"translationCore"'), ['translationcore']);
@@ -23,16 +23,19 @@ test('non-Latin words survive normalization', () => {
   assert.deepEqual(queryWords('الكتاب،'), ['الكتاب']);
 });
 
-test('quoted searches are exact', () => {
-  assert.equal(isExact('"translationCore"'), true);
-  assert.equal(isExact('„Bibel“'), true);
-  assert.equal(isExact('translationCore'), false);
+test('quoted searches still drop results that do not match', () => {
+  // Curly, guillemet and unbalanced quotes are not an exact search for
+  // Pagefind, so the check must still apply to them.
+  for (const q of ['“zzqxqv”', '«zzqxqv»', '"zzqxqv', 'zzqxqv"', '"zzqxqv"', '„zzqxqv“']) {
+    assert.equal(excerptMatches('<mark>Z</mark> is a letter', q), false, q);
+  }
+  assert.equal(excerptMatches('Use <mark>translationCore</mark>', '“translationCore”'), true);
+  assert.equal(excerptMatches('The <mark>Open</mark> <mark>Bible</mark>', '"open bible"'), true);
 });
 
 test('a quoted single word keeps its results', () => {
   const excerpt = 'Download <mark>translationCore</mark> to check a translation.';
   assert.equal(excerptMatches(excerpt, '"translationCore"'), true);
-  // Even without the exact-search shortcut, the quote no longer blocks the match.
   assert.equal(wordMatches('translationCore', '"translationCore"'), true);
   assert.equal(wordMatches('translationCore.', 'translationcore'), true);
 });

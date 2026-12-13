@@ -244,7 +244,7 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
 </style>
 
 <script>
-  import { excerptMatches } from '../../lib/search-match';
+  import { excerptMatches, queryWords } from '../../lib/search-match';
 
   type Hit = { url: string; title: string; excerpt: string };
   type PageData = { url: string; meta?: { title?: string }; excerpt: string; language?: string };
@@ -377,6 +377,17 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       return query !== '' && query === input.value.trim();
     }
 
+    // ...and all of them are on show: while a search is still loading, the
+    // list can be empty or about to be replaced.
+    function ready() {
+      return fresh() && panel.dataset.state !== 'loading';
+    }
+
+    // Fewer than two letters or digits: quotes and punctuation do not count.
+    function tooShort(term: string) {
+      return [...queryWords(term).join('')].length < MIN;
+    }
+
     // The field changed: the results on show no longer answer it, so arrow
     // keys and Enter cannot pick them until the new ones are in.
     function invalidate() {
@@ -395,7 +406,7 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
       const run = ++runs;
       const term = input.value.trim();
       const stale = () => run !== runs || input.value.trim() !== term;
-      if (!term || [...term].length < MIN) {
+      if (tooShort(term)) {
         // One letter matches every word that starts with it: wait for a second.
         goWhenReady = '';
         return clear();
@@ -584,11 +595,11 @@ const strings = JSON.stringify({ count: s.count, countOne: s.countOne, none: s.n
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (fresh()) return go(options()[Math.max(active, 0)]);
+      if (ready()) return go(options()[Math.max(active, 0)]);
       // The results for what was just typed are not in yet: go to the first
       // of them once they are (nowhere, if there are none).
       const term = input.value.trim();
-      if ([...term].length < MIN) return;
+      if (tooShort(term)) return;
       goWhenReady = term;
       if (panel.dataset.state !== 'loading') run();
     });
