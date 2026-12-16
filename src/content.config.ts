@@ -307,8 +307,12 @@ const giving = z.object({
   // The Virtuous form: the `data-rd` value from the embed snippet Virtuous
   // gives you (<script src=".../embed.js" data-rd="16dec80a-…">). The
   // organization id (41649) is fixed in src/lib/site.ts. See
-  // docs/content-guide.md.
-  formId: z.string().regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/, 'A Virtuous form id is the data-rd value from the embed code, like 16dec80a-ad5e-470e-ae62-4ed13821ccca'),
+  // docs/content-guide.md. `placeholder` draws a sample form (marked as
+  // one) until Virtuous has the form; its Give now opens the general form.
+  formId: z.union([
+    z.literal('placeholder'),
+    z.string().regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/, 'A Virtuous form id is the data-rd value from the embed code, like 16dec80a-ad5e-470e-ae62-4ed13821ccca (or placeholder for a sample form)'),
+  ]),
   image: imagePath.optional(),
   imageAlt: z.string().optional(),
   // landing — the give/* landing pages: the title is the page's h1, and the

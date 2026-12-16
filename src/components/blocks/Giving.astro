@@ -3,6 +3,8 @@
 // it (<script src=".../embed.js" data-rd=… data-organizationId=…>), so the
 // form, its payment processing and its receipts are unchanged from the
 // WordPress site. Only `formId` differs between giving pages.
+// `formId: placeholder` draws a sample form instead (SampleGivingForm.astro)
+// until Virtuous has the real one.
 //
 // Layout: two columns on Mist. Start: the title, text and an optional photo.
 // End: the Virtuous form alone in a white raised card, with nothing added
@@ -31,6 +33,7 @@ import { md, mdInline } from '../../lib/md';
 import Picture from '../ui/Picture.astro';
 import TrustSeals from '../ui/TrustSeals.astro';
 import VirtuousForm from '../ui/VirtuousForm.astro';
+import SampleGivingForm from '../ui/SampleGivingForm.astro';
 
 type Giving = Extract<Block, { type: 'giving' }>;
 interface Props {
@@ -80,7 +83,7 @@ const titleHtml = block.title
 
     <div class="giving-side flex w-full min-w-0 flex-[1_1_420px] flex-col gap-7">
     <div class="giving-card flex flex-col rounded-form bg-white p-5 shadow-raised sm:p-9">
-      <VirtuousForm formId={block.formId} locale={locale} />
+      {block.formId === 'placeholder' ? <SampleGivingForm locale={locale} /> : <VirtuousForm formId={block.formId} locale={locale} />}
     </div>
     {
       landing && (

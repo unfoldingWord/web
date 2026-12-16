@@ -6,6 +6,9 @@
 // - to a page that names a giving page in `giveDialog:` (e.g. the Our Team
 //   page: `giveDialog: give/monthly`), showing that giving page's form.
 // Giving pages get none: they are the form already.
+// The header adds one more on every page but giving pages: the general
+// giving form (`formPage: give`), opened by the header's Give button
+// (`data-give-dialog` names the dialog's id).
 //
 // A Give button inside the page (`style: give`) that goes to that giving
 // page (the hero's Give button, the closing give band) opens this dialog
@@ -29,7 +32,7 @@ type Props =
   | { portfolio: PortfolioKey; locale: string }
   // A giving page's English content id (e.g. give/monthly) and the
   // dialog's heading.
-  | { formPage: string; title?: string; locale: string };
+  | { formPage: string; title?: string; locale: string; id?: string };
 const props = Astro.props;
 const { locale } = props;
 const t = ui(locale);
@@ -40,7 +43,7 @@ const title = pf ? fmt(t.giveToPortfolio, { name }) : ((props as { title?: strin
 const giveHref = localizePath(pf ? pf.giveHref : basePathFor('pages', formPage), locale);
 // One dialog per giving form; a page may have two (a portfolio's and its own).
 const key = pf ? pf.key : formPage.replace(/[^a-z0-9]+/gi, '-');
-const id = pf ? 'give-dialog' : `give-dialog-${key}`;
+const id = pf ? 'give-dialog' : ((props as { id?: string }).id ?? `give-dialog-${key}`);
 const titleId = `${id}-title`;
 
 // The form id comes from the giving page itself, never from a second copy.
@@ -49,7 +52,7 @@ if (formPage) {
   const ids = [`en/${formPage}`, `en/${formPage}/index`];
   const page = (await getCollection('pages')).find((e) => ids.includes(e.id));
   const giving = page?.data.sections.find((s) => s.type === 'giving');
-  formId = giving?.type === 'giving' ? giving.formId : undefined;
+  formId = giving?.type === 'giving' && giving.formId !== 'placeholder' ? giving.formId : undefined;
   if (!formId) throw new Error(pf ? `portfolios.ts: formPage "${formPage}" of ${pf.key} has no giving block` : `giveDialog: "${formPage}" is not a giving page with a giving block (src/content/pages/en/${formPage}.md)`);
 }
 ---
@@ -97,8 +100,12 @@ if (formPage) {
 
 <script>
   // Every pop-up giving form on the page, by the giving page it stands for.
+  // The page's own dialogs come first; the header's general one (/give/)
+  // only serves the page's Give buttons when the page has none for /give/.
   const dialogs = new Map<string, HTMLDialogElement>();
-  for (const d of document.querySelectorAll<HTMLDialogElement>('dialog.give-dialog')) {
+  const all = [...document.querySelectorAll<HTMLDialogElement>('dialog.give-dialog')];
+  const inHeader = (d: HTMLDialogElement) => !!d.closest('.site-header');
+  for (const d of [...all.filter((d) => !inHeader(d)), ...all.filter(inHeader)]) {
     if (typeof d.showModal !== 'function') continue;
     const target = new URL(d.dataset.giveHref ?? '', location.href).href;
     if (!dialogs.has(target)) dialogs.set(target, d);
@@ -112,7 +119,9 @@ if (formPage) {
       (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
-        const dialog = a ? dialogs.get(a.href) : undefined;
+        // The header's Give button names its own dialog (the general giving form).
+        const named = a?.dataset.giveDialog ? document.getElementById(a.dataset.giveDialog) : null;
+        const dialog = named instanceof HTMLDialogElement && typeof named.showModal === 'function' ? named : a ? dialogs.get(a.href) : undefined;
         if (!a || !dialog || (a.target && a.target !== '_self')) return;
         // Inside the dialog (the Contact Us button when there is no form yet): let the link go,
         // closing the dialog first when it only moves within this page.
@@ -122,7 +131,7 @@ if (formPage) {
         }
         // Only the page's own Give buttons (Kindle), not the menus around
         // it or the Equipping Partners pill in the portfolio row.
-        if (!a.closest('main') || !a.classList.contains('uw-btn-give')) return;
+        if (!named && (!a.closest('main') || !a.classList.contains('uw-btn-give'))) return;
         // A button with a Virtuous form of its own (data-vdonate: a WBWN
         // country's Give Now) opens that form, not the portfolio's; its link
         // to the giving page is only the fallback.
@@ -132,11 +141,11 @@ if (formPage) {
         dialog.showModal();
         (window as unknown as { uwLoadVirtuousForm?: (el: Element | null) => void }).uwLoadVirtuousForm?.(dialog.querySelector('.virtuous-form'));
         const w = window as unknown as { dataLayer?: unknown[] };
-        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio, form_page: dialog.dataset.formPage });
+        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio, form_page: dialog.dataset.formPage, source: named ? 'header' : 'page' });
       },
       true,
     );
-    for (const dialog of dialogs.values()) {
+    for (const dialog of all) {
       dialog.querySelector('[data-give-close]')?.addEventListener('click', () => dialog.close());
       dialog.addEventListener('close', () => opener.get(dialog)?.focus());
       // A click on the backdrop (the dialog element itself, outside its box).
