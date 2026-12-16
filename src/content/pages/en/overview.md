@@ -1,8 +1,8 @@
 ---
 title: Overview
 description: >-
-  unfoldingWord's four portfolios equip church networks to translate Scripture, form disciples and
-  take lasting ownership of the work in every people group.
+  See how unfoldingWord’s four mission priorities help local churches translate Scripture,
+  make disciples and lead this work in their own communities.
 sections:
   - type: hero
     variant: photo
@@ -18,16 +18,14 @@ sections:
 
   - type: split
     body: |-
-      Our work delivers that impact through four portfolios. Each is tied to a structured framework of ministry activities—content, tools, training, coaching, and field partnership—designed for sustainable outcomes that local churches can own and carry forward.
+      Our goal is a healthy church in every people group, growing in faith through God’s Word in their own language.
 
-      Together, these portfolios aim at one result: a healthy church in every people group, growing to maturity through the Word of God in their own language.
-
-      Each portfolio below is one part of this framework. Together they equip church networks to translate Scripture, form disciples, and take lasting ownership of the work.
+      Local churches lead the work of translating Scripture and making disciples. We partner with church networks to provide the translation resources, tools, training and coaching they need to carry that work forward.
     image: what-we-do/sudanese-man.jpg
     imageAlt: A smiling Sudanese man with a yellow scarf wrapped around his head and face, standing in a dry, open landscape
 
   - type: portfolioGrid
-    title: Our portfolios
+    title: Our Mission Priorities
     background: mist
     transformation: |-
       **Whole Bible | Whole Nation.** Churches and networks experience immediate engagement in evangelism and discipleship, resulting in new church plants, particularly among the least reached communities.
