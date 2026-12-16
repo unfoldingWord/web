@@ -55,7 +55,7 @@
   "contactFormError": "Pesan Anda tidak dapat dikirim. Silakan coba lagi, atau hubungi kami melalui telepon.",
   "giveNow": "Donasi Sekarang",
   "explore": "Jelajahi {name}",
-  "portfolios": "Portofolio",
+  "portfolios": "Pelayanan kami",
   "giveBandTitle": "Bagikan Injil. *Ubah hidup untuk selamanya.*",
   "giveBandImageAlt": "Seorang anak laki-laki berseragam sekolah kotak-kotak menoleh ke belakang sambil duduk di antara anak-anak lain",
   "giveDialogClose": "Tutup formulir donasi",
@@ -169,6 +169,7 @@
     "forTranslatorsHome": "Gambaran umum",
     "giveToday": "Berdonasi untuk kebutuhan terbesar",
     "monthlyGiving": "Donasi bulanan",
+    "plannedGiving": "Donasi terencana",
     "giveNow": "Berdonasi"
   },
   "regions": {

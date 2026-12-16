@@ -50,7 +50,7 @@
   "contactFormError": "Your message could not be sent. Please try again, or call us.",
   "giveNow": "Give now",
   "explore": "Explore {name}",
-  "portfolios": "Portfolios",
+  "portfolios": "Our Work",
   "giveBandTitle": "Give the gospel. *Change lives forever.*",
   "giveBandImageAlt": "A young boy in a checked school uniform looks back over his shoulder while seated among other children",
   "giveDialogClose": "Close the giving form",
@@ -164,6 +164,7 @@
     "forTranslatorsHome": "Overview",
     "giveToday": "Give Today",
     "monthlyGiving": "Monthly Giving",
+    "plannedGiving": "Planned Giving",
     "giveNow": "Give Now"
   },
   "regions": {

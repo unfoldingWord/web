@@ -148,6 +148,7 @@ export const NAV: NavItem[] = [
       { key: 'pray', href: '/pray/' },
       { key: 'giveToday', href: '/give/' },
       { key: 'monthlyGiving', href: '/give/monthly/' },
+      { key: 'plannedGiving', href: '/give/planned-giving/' },
       // Contact sits here rather than on the bar: getting in touch is a way
       // to get involved, and the About menu is already long.
       { key: 'contact', href: '/contact/' },
@@ -182,16 +183,6 @@ export interface FooterColumn {
 
 export const FOOTER_LINKS: FooterColumn[] = [
   {
-    key: 'getInvolved',
-    links: [
-      { key: 'waysToGive', href: '/give/' },
-      { key: 'giveMonthly', href: '/give/monthly/' },
-      { key: 'plannedGiving', href: '/give/planned-giving/' },
-      { key: 'pray', href: '/pray/' },
-      { key: 'stories', href: '/stories/' },
-    ],
-  },
-  {
     key: 'about',
     links: [
       { key: 'leadership', href: '/leadership/' },
@@ -200,6 +191,16 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { key: 'financial', href: '/financial-information/' },
       { key: 'careers', href: '/our-team/#careers' },
       { key: 'contact', href: '/contact/' },
+    ],
+  },
+  {
+    key: 'getInvolved',
+    links: [
+      { key: 'waysToGive', href: '/give/' },
+      { key: 'giveMonthly', href: '/give/monthly/' },
+      { key: 'plannedGiving', href: '/give/planned-giving/' },
+      { key: 'pray', href: '/pray/' },
+      { key: 'stories', href: '/stories/' },
     ],
   },
 ];

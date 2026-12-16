@@ -55,7 +55,7 @@
   "contactFormError": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous appeler.",
   "giveNow": "Donner maintenant",
   "explore": "Découvrir {name}",
-  "portfolios": "Portefeuilles",
+  "portfolios": "Notre travail",
   "giveBandTitle": "Offrez l’Évangile. *Changez des vies pour toujours.*",
   "giveBandImageAlt": "Un jeune garçon en uniforme scolaire à carreaux regarde par-dessus son épaule, assis parmi d’autres enfants",
   "giveDialogClose": "Fermer le formulaire de don",
@@ -169,6 +169,7 @@
     "forTranslatorsHome": "Vue d’ensemble",
     "giveToday": "Donner là où le besoin est le plus grand",
     "monthlyGiving": "Don mensuel",
+    "plannedGiving": "Dons planifiés",
     "giveNow": "Faire un don"
   },
   "regions": {
