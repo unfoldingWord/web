@@ -70,6 +70,11 @@ sections:
 `giveDialog: give/monthly` (just the page) works too. A page can have both a `portfolio` pop-up
 and its own; each Give button opens the one for the page it links to.
 
+The header's **Give Now** button always opens the general giving form (the `/give/` page's form) in
+a pop-up, on every page but giving pages. A Give button in a page (`style: give`) that links to
+`/give/` opens that same pop-up when the page has no pop-up of its own for `/give/` — this is how
+the home page's Give now buttons work.
+
 ## Look and feel
 
 The site follows the design system in `docs/design-system/` (`README.md` is the spec). In short:
@@ -255,6 +260,12 @@ When a page's design changes, keep the form id its old giving block or button us
   imageAlt: …
 ```
 The block renders its own `id="give-form"`, so a hero button can link to `#give-form`.
+
+Virtuous draws a form only once per page. The header's Give Now opens the general form (the
+`/give/` page's, `16dec80a-…`) in a pop-up on every page, so a giving block in an ordinary page
+needs a **different** form id. Until Virtuous has one, `formId: placeholder` draws a sample form,
+marked as a sample, whose Give now button opens the general form in the pop-up. The home page
+uses it for now; replace `placeholder` with the real id when Virtuous has the form.
 `logo` / `logoAlt` put a program's official logo above the title (Whole Bible | Whole Nation:
 `logo: logos/wbwn-horizontal.png`, `logoAlt: Whole Bible Whole Nation`).
 

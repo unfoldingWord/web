@@ -1,0 +1,60 @@
+---
+// A stand-in for a Virtuous form that does not exist yet (a giving block's
+// `formId: placeholder`). It has the shape of a giving form (how often,
+// amount) and says plainly that it is a sample; its Give now button links to
+// /give/, which opens the general giving form in the pop-up (GiveDialog.astro)
+// or, without script, goes to the Give page. Nothing typed here is sent
+// anywhere. Replace `placeholder` with the real form id from Virtuous.
+import { ui, localizePath } from '../../i18n';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = ui(locale);
+const amounts = ['$50', '$100', '$250', '$500', '$1,000'];
+---
+
+<div class="give-sample" data-pagefind-ignore data-sample-form>
+  <p class="give-sample-note">{t.givingFormSample}</p>
+  <fieldset>
+    <legend>{t.giveFrequency}</legend>
+    <div class="give-sample-row">
+      <label><input type="radio" name="give-sample-frequency" checked /><span>{t.giveOnce}</span></label>
+      <label><input type="radio" name="give-sample-frequency" /><span>{t.giveMonthlyChoice}</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>{t.giveAmount}</legend>
+    <div class="give-sample-grid">
+      {
+        amounts.map((a, i) => (
+          <label>
+            <input type="radio" name="give-sample-amount" checked={i === 1} />
+            <span><bdi dir="ltr">{a}</bdi></span>
+          </label>
+        ))
+      }
+      <label><input type="radio" name="give-sample-amount" /><span>{t.giveOtherAmount}</span></label>
+    </div>
+  </fieldset>
+  <a href={localizePath('/give/', locale)} class="uw-btn uw-btn-give uw-btn-lg give-sample-continue">{t.giveNow}</a>
+</div>
+
+<style>
+  .give-sample { display: flex; flex-direction: column; gap: 1.25rem; }
+  .give-sample-note { margin: 0; padding: 0.75rem 1rem; border-radius: var(--radius-form); background: var(--color-kindle-50); color: var(--color-ink); font-size: 0.9375rem; line-height: 1.5; }
+  .give-sample fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .give-sample legend { padding: 0; margin-bottom: 0.5rem; font-weight: 800; color: var(--color-ocean); }
+  .give-sample-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .give-sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .give-sample label { position: relative; display: block; }
+  .give-sample input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .give-sample label span {
+    display: grid; place-items: center; min-height: 52px; padding: 0.5rem; text-align: center; font-weight: 700;
+    border: 1px solid var(--color-input-border); border-radius: var(--radius-form); background: var(--color-paper); color: var(--color-ocean);
+  }
+  .give-sample input:checked + span { border-color: var(--color-ocean); background: var(--color-ocean); color: var(--color-paper); }
+  .give-sample input:focus-visible + span { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .give-sample-continue { align-self: stretch; justify-content: center; text-align: center; }
+</style>
