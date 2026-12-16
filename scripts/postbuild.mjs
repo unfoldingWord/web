@@ -122,11 +122,11 @@ const dynamic = [
   // the pre-WordPress Sweet Publishing gallery (Redirection plugin rule)
   ['/resources/illustrations/sweet-publishing/*', '/sweet-publishing/', 301],
   // old tool pages (/tools/tr has its own static rule, which wins)
-  ['/tools/*', '/innovation/', 301],
+  ['/tools/*', '/tools-for-translators/', 301],
   // old region/project section addresses (404 log); specific ones are in legacy.txt
-  ['/our-work/*', '/transformation/', 301],
-  ['/portfolio/*', '/transformation/', 301],
-  ['/projects/*', '/transformation/', 301],
+  ['/our-work/*', '/reach-the-unreached/', 301],
+  ['/portfolio/*', '/reach-the-unreached/', 301],
+  ['/projects/*', '/reach-the-unreached/', 301],
   // the old story index's pagination
   ['/stories-from-the-field/page/*', '/stories/', 301],
   ['/tag/*', '/stories/', 301],

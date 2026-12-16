@@ -27,7 +27,7 @@ sections:
     body: |-
       Gifts “Where Most Needed” sustain the whole system. Equipping Partners—families, churches, businesses, and foundations—provide the flexible support that keeps networks engaged, tools current, and resources moving to the field.
 
-      The effectiveness of [Church-Centric Bible Translation (CCBT)](/ccbt/) requires the diligent nurturing of church network engagement around the globe. A gift where most needed is not tied to one project, so it can reach every part of that work: [Transformation](/transformation/), [Innovation](/innovation/) and [Catalyzation](/catalyzation/).
+      The effectiveness of [Church-Centric Bible Translation (CCBT)](/ccbt/) requires the diligent nurturing of church network engagement around the globe. A gift where most needed is not tied to one project, so it can reach every part of that work: [Transformation](/reach-the-unreached/), [Innovation](/tools-for-translators/) and [Catalyzation](/train-church-leaders/).
     impact: 'Impact: Interdependent partnerships of families, churches, businesses and foundations working together to reach the least reached.'
     image: home/hero-ccbt-kenya-reading.jpg
     imageAlt: A man in a navy blazer and patterned shirt reads a book outdoors beside a garden lawn, pink flowers in the foreground

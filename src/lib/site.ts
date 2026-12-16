@@ -125,9 +125,9 @@ export const NAV: NavItem[] = [
     key: 'whatWeDo',
     children: [
       { key: 'overview', href: '/overview/' },
-      { key: 'transformation', href: '/transformation/' },
-      { key: 'innovation', href: '/innovation/' },
-      { key: 'catalyzation', href: '/catalyzation/' },
+      { key: 'transformation', href: '/reach-the-unreached/' },
+      { key: 'innovation', href: '/tools-for-translators/' },
+      { key: 'catalyzation', href: '/train-church-leaders/' },
       { key: 'equippingPartners', href: '/equipping-partners/' },
     ],
   },

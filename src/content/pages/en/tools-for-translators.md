@@ -4,7 +4,7 @@ description: >-
   Tools and open-licensed resources the church uses for Bible translation: translationCore,
   BT Servant, and Servant.Bible with the Greek New Testament, Book Packages, Foundations BT and OBS.
 portfolio: innovation
-redirectFrom: [/tools-technology/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
+redirectFrom: [/innovation/, /tools-technology/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
 sections:
   - type: hero
     variant: portfolio
@@ -24,7 +24,7 @@ sections:
   - type: cards
     id: tools
     title: Critical tools for Church-Centric Bible Translation
-    intro: <a href="/translationcore/">translationCore</a>, the [BT Servant](/bt-servant/) app, [Foundations BT](/innovation/#foundations-bt), and the tCMobile app help modern-day disciplers understand, translate, and check translations for the unreached people groups they are discipling.
+    intro: <a href="/translationcore/">translationCore</a>, the [BT Servant](/bt-servant/) app, [Foundations BT](/tools-for-translators/#foundations-bt), and the tCMobile app help modern-day disciplers understand, translate, and check translations for the unreached people groups they are discipling.
     columns: 2
     items:
       - title: translationCore® 4.0

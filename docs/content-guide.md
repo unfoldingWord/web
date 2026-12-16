@@ -76,10 +76,19 @@ The site follows the design system in `docs/design-system/` (`README.md` is the 
 headlines are Avenir Black in Ocean; no small uppercase "eyebrow" above a headline (the
 `eyebrow` field is accepted but not shown); a person's own words are PT Serif; the Give button is
 always Kindle; photos have rounded corners; dark heroes have a fine grain. The work is presented
-as **four portfolios**: Transformation (Cultivate), Innovation (Inspire), Catalyzation (Ocean)
-and Equipping Partners (Kindle, where-most-needed giving; never say "unrestricted" about
-giving). Servant.Bible (the strategic language resources: Greek New Testament, Book Packages,
-Foundations BT, Open Bible Stories) and Tools & Technology are part of Innovation.
+as **four portfolios**: Reach the Unreached (Cultivate), Tools for Translators (Inspire), Train
+Church Leaders (Ocean) and Equipping Partners (Kindle, where-most-needed giving; never say
+"unrestricted" about giving). Servant.Bible (the strategic language resources: Greek New
+Testament, Book Packages, Foundations BT, Open Bible Stories) and Tools & Technology are part of
+Tools for Translators.
+
+**Portfolio names on the site are for donors.** Internally the portfolios are Transformation,
+Innovation and Catalyzation (the impact model), and content files still use those as keys
+(`portfolio: transformation`), but no page shows those words: they are Reach the Unreached
+(`/reach-the-unreached/`), Tools for Translators (`/tools-for-translators/`) and Train Church
+Leaders (`/train-church-leaders/`). Short form, where all three are named together: **Reach,
+Resource, Train**. Write these pages in plain words a donor can picture (about an 8th-grade
+reading level): what a gift does, for whom, with local churches leading the work.
 
 ## Writing rules
 
@@ -168,7 +177,7 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   items:
     - title: Whole Bible, Whole Nation
       body: Short description.
-      href: /transformation/
+      href: /reach-the-unreached/
       linkLabel: Learn more  # optional; default "Read more"
       image: programs/wbwn.jpg
       imageAlt: …
@@ -671,7 +680,7 @@ On wide screens the title, intro, an index of the parts (each `title` with its o
 marks the part in view. Each part is a title, a photo or `video` (same fields as split), Markdown
 `body`, the "Impact:" line, `items` (a few names set large, e.g. languages), a person's own words
 (`quote: {text, attribution, href, linkLabel}`, from a content file only) and buttons. A part's
-`id` is its anchor (`/innovation/#book-packages`).
+`id` is its anchor (`/tools-for-translators/#book-packages`).
 
 ```yaml
 - type: program
@@ -722,9 +731,9 @@ Give buttons link to `/contact/` with `style: give` and open the Innovation pop-
 in `src/lib/portfolios.ts`). Virtuous has no Innovation form yet and no other form may stand in
 for it, so the pop-up says online giving to Innovation is not set up and offers Contact Us.
 When the editor has the Innovation form id: add `src/content/pages/en/give/innovation.md` (a
-giving page with that `formId`), set the portfolio's `giveHref: /give/innovation/` and
+giving page with that `formId`), set the portfolio's `giveHref: /give/tools-for-translators/` and
 `formPage: give/innovation`, and change the Innovation page's Give buttons to
-`/give/innovation/`.
+`/give/tools-for-translators/`.
 
 The program pages keep the real form of their own giving page through `giveDialog`:
 translationCore gives to Tools and Tech (`give/tech`), BT Servant to BT Servant (`give/bt`), and
@@ -776,7 +785,7 @@ button opens that Virtuous form.
 ```
 
 The country pages open with `hero` `variant: project` and the program's logo on a white plate:
-`logo: logos/wbwn-stacked.png`, `logoAlt: Whole Bible Whole Nation`, `logoHref: /transformation/`.
+`logo: logos/wbwn-stacked.png`, `logoAlt: Whole Bible Whole Nation`, `logoHref: /reach-the-unreached/`.
 Use the official logo files in `src/assets/images/logos/` (`wbwn-horizontal`, `wbwn-stacked`,
 `wbwn-mark`); never type the name as a logo. The logo's lettering is Ocean, so on a dark ground it
 always sits on its white plate.
@@ -791,7 +800,7 @@ every country page can carry the same list. Keep Iran last (never the featured e
   title: More Whole Bible | Whole Nation projects
   logo: logos/wbwn-horizontal.png
   logoAlt: Whole Bible Whole Nation
-  logoHref: /transformation/
+  logoHref: /reach-the-unreached/
   pages: [wbwn/benin, wbwn/sudan, wbwn/islands-asia, wbwn/chad, wbwn/se-asia, wbwn/iran]
 ```
 

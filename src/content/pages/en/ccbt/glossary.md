@@ -93,7 +93,7 @@ The [Christian Commons](/publications/#christian-commons) is unrestricted biblic
 
 ## Whole Bible for the Whole Nation
 
-[Whole Bible for the Whole Nation](/transformation/) is the aim that [church networks](#church-network) in a nation translate the whole Bible, not only a New Testament or portions, into the languages their churches need, as they establish the church among the least reached. It reintegrates church expansion, [theological formation](#theological-formation), and Bible translation, using open-licensed Gateway Language resources so the church can produce and keep the Scriptures itself.
+[Whole Bible for the Whole Nation](/reach-the-unreached/) is the aim that [church networks](#church-network) in a nation translate the whole Bible, not only a New Testament or portions, into the languages their churches need, as they establish the church among the least reached. It reintegrates church expansion, [theological formation](#theological-formation), and Bible translation, using open-licensed Gateway Language resources so the church can produce and keep the Scriptures itself.
 
 ## translationCore
 

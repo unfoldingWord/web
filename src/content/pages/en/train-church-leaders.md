@@ -4,6 +4,7 @@ description: >-
   unfoldingWord comes alongside global church leaders as a catalytic partner through Regional and Global
   CCBT Forums.
 portfolio: catalyzation
+redirectFrom: [/catalyzation/]
 sections:
   - type: hero
     variant: portfolio

@@ -14,7 +14,7 @@ related: [will-ai-eliminate-human-translators, the-crisis-in-islands-asia-bible-
 ---
 One of the many rewards of partnership in the [Church-Centric Bible Translation](/ccbt/) movement is having a front-row seat to remarkable advances in Bible translation brought on by empowering the global church for quality Bible translation.
 
-An essential part of that task is sharing unfoldingWord's open-license [Strategic Language Resources](/innovation/#servant-bible) (SLR) with our brothers and sisters in Christ while training them in processes that help them produce their own quality translations.
+An essential part of that task is sharing unfoldingWord's open-license [Strategic Language Resources](/tools-for-translators/#servant-bible) (SLR) with our brothers and sisters in Christ while training them in processes that help them produce their own quality translations.
 
 Our resources are available on a variety of platforms, including the recently developed Bible Well app. Here's what Bible translators from West Africa said about it after their first training session with the unfoldingWord team:
 

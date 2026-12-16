@@ -17,3 +17,8 @@
 /careers/
 /give/staff/
 /open-bible-stories/
+
+# Renamed in December 2026 for donors: the portfolio pages
+/transformation/
+/innovation/
+/catalyzation/

@@ -18,8 +18,8 @@ export const GET: APIRoute = () =>
     provider: SITE.name,
     services: [
       { name: 'Church-Centric Bible Translation strategy', url: absolute('/ccbt/'), audience: 'Church networks and Bible translation partners' },
-      { name: 'Innovation: translation tools and open-licensed resources (translationCore, BT Servant, Book Packages, Open Bible Stories)', url: absolute('/innovation/'), audience: 'Bible translators and checkers' },
-      { name: 'Whole Bible | Whole Nation', url: absolute('/transformation/'), audience: 'Partners and donors' },
+      { name: 'Tools for Translators: translation tools and open-licensed resources (translationCore, BT Servant, Book Packages, Open Bible Stories)', url: absolute('/tools-for-translators/'), audience: 'Bible translators and checkers' },
+      { name: 'Reach the Unreached: Whole Bible | Whole Nation', url: absolute('/reach-the-unreached/'), audience: 'Partners and donors' },
       { name: 'Ways to give', url: absolute('/give/'), audience: 'Donors' },
     ],
     actions: [
