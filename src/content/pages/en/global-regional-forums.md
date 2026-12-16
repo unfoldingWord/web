@@ -13,8 +13,8 @@ sections:
     image: stories/the-power-of-strategic-language-resources.jpg
     imageAlt: Silhouetted hands of a large crowd raised toward a bright sunrise sky
     actions:
-      - { label: Give to Catalyzation, href: /give/cc/, style: give }
-      - { label: About Catalyzation, href: /train-church-leaders/, style: secondary }
+      - { label: Give to Train Church Leaders, href: /give/cc/, style: give }
+      - { label: How We Train Leaders, href: /train-church-leaders/, style: secondary }
 
   - type: split
     title: A time to worship, learn, train, and equip one another
@@ -41,9 +41,9 @@ sections:
     marker: none
     items:
       - title: Regional Forums
-        body: The Regional CCBT Forums strengthen and expand the global CCBT movement by equipping leaders, fostering collaboration, and accelerating progress toward bringing God’s Word to every people group. These forums serve as regional hubs where CCBT practitioners can connect, learn, and strategize together, addressing the isolation, burnout, and lack of training often faced by leaders in under-resourced or restricted areas.
+        body: Regional Forums bring church leaders together closer to home. Many serve in places with few resources, or where following Jesus is restricted. They often work alone, wear out or lack training. At a Regional Forum they meet, learn and plan together. They grow as leaders and help more people groups get God’s Word in their own language.
       - title: Global Forums
-        body: unfoldingWord’s annual Global Church-Centric Bible Translation (CCBT) Forum is a one-week event designed to empower global CCBT leaders by providing opportunities for connection, fellowship, relationship building, spiritual encouragement, strategic collaboration, program innovation, and building technical expertise in CCBT as we bring the Bible to every nation.
+        body: Once a year, unfoldingWord hosts a one-week Global Forum for leaders in [church-centric Bible translation](/ccbt/). That is when local churches translate the Bible for their own people. At the forum, leaders build friendships, worship together and find fresh courage. They plan together, share new ideas and grow their translation skills as we bring the Bible to every nation.
 
   - type: storyList
     title: Church-centric translation in the field

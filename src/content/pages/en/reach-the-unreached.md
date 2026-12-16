@@ -1,23 +1,23 @@
 ---
-title: Transformation
+title: Reach the Unreached
 description: >-
-  Whole Bible | Whole Nation reaches unreached language groups, equips communities with tools and
-  training, and raises up local church leaders, nation by nation.
+  Through Whole Bible | Whole Nation, your gift helps local churches share God’s Word, plant churches and train leaders among unreached people.
 ogImage: wbwn/banner.jpg
 portfolio: transformation
 redirectFrom: [/transformation/, /wbwn/]
 sections:
   - type: hero
     variant: portfolio
-    title: Transformation
+    title: Reach the Unreached
     lead: >-
-      Churches and networks experience immediate engagement in evangelism and discipleship, resulting
-      in new church plants, particularly among the least reached communities.
+      Your gift puts Bible stories, Scripture and training in the hands of local believers. They
+      share God’s Word in their own language, and new churches begin among people who have waited
+      a long time to hear it.
     image: what-we-do/wbwn-program.jpg
     imageAlt: Seen from above, a group of people holding hands in prayer around a wooden table covered with open Bibles
     actions:
       - { label: Give to Whole Bible | Whole Nation, href: /give/wbwn/, style: give }
-      - { label: See the projects, href: '#projects', style: secondary }
+      - { label: See Where the Work Is, href: '#projects', style: secondary }
 
   - type: portfolioNav
 
@@ -26,12 +26,14 @@ sections:
     logo: logos/wbwn-horizontal.png
     logoAlt: Whole Bible Whole Nation
     body: |-
-      - Reaching isolated and unreached language groups
-      - Equipping communities with the tools and training they need
-      - Raising up local church leaders who can faithfully teach and multiply God’s Word
+      **Whole Bible | Whole Nation** helps local church networks bring God’s Word to every people group in their country. Their church planters already speak the language, know the culture and love their neighbors. With your help:
 
-      This is how **Whole Bible | Whole Nation** is changing the world—one language, one church, and one transformed nation at a time.
-    impact: 'Impact: Church networks are equipped and effective in reaching the least reached.'
+      - They reach people groups with no church and no Bible in their language
+      - They get the tools and training they need to translate and teach God’s Word
+      - They raise up local leaders, who then train more leaders
+
+      One language, one church and one nation at a time.
+    impact: 'Impact: Local church networks have what they need to share the gospel with unreached people, and they lead the work.'
     video:
       provider: vimeo
       id: '1232163754'
@@ -40,44 +42,52 @@ sections:
       poster: wbwn/banner.jpg
 
   - type: scrollStory
-    title: From Scripture in the heart language to new churches
+    title: From God’s Word to New Churches
     parts:
       - label: Scripture
         figure: '5'
         figureTone: muted
         title: new Open Bible Stories translations under way in Benin
-        body: unfoldingWord’s [CCBT](/ccbt/) partners in [Benin](/wbwn/benin/) are working on five new unfoldingWord® [Open Bible Stories](/obs/) translations (OBS). The stories are immediately used in evangelism.
+        body: Church partners in [Benin](/wbwn/benin/) are close to finishing unfoldingWord® [Open Bible Stories](/obs/) in five new languages. These are 50 key stories from the Bible, from Creation to Revelation. Believers use them right away to share the gospel.
         image: wbwn/benin.jpg
         imageAlt: A woman carrying a child on her back crosses a walled dirt courtyard in Benin while chickens forage nearby
       - label: Disciples
-        title: Immediate engagement in evangelism and discipleship
-        body: Equipping communities with the tools and training they need, and raising up local church leaders who can faithfully teach and multiply God’s Word.
-        image: what-we-do/adults-study-at-table.jpg
-        imageAlt: Three adults writing in notebooks at a shared table in a room lined with bookshelves
+        figure: '80'
+        figureTone: ocean
+        title: people have chosen to follow Christ after hearing Grace’s story
+        body: Grace\* first heard the name of Jesus through a closed door, while a team translated Open Bible Stories. Now she tells the story of Jesus twice a day. In twelve months she told more than 600 people. \*Pseudonym used for security.
+        quote: '“The first time I heard the name of Jesus, my soul became calm.”'
+        quotePosition: after
+        image: stories/from-street-beggar-to-bold-evangelist.jpg
+        imageAlt: A woman in a black top, seen from behind, raises both arms toward a blue sky beside a house and open fields
+        actions:
+          - { label: Read Grace’s Story, href: /stories/from-street-beggar-to-bold-evangelist/, style: secondary }
       - label: Churches
         figure: '234'
         figureTone: inspire
-        title: unreached people groups in Islands-Asia, and church networks dedicated to reaching all of them
-        body: unfoldingWord serves a well-respected seminary and an underground Disciple Making Movement (DMM) in [Islands-Asia](/wbwn/islands-asia/). Both are dedicated to reaching all 234 unreached people groups and over 196 million people in their country who have not heard the gospel in their heart language.
+        title: unreached people groups in Islands-Asia, and local believers set on reaching all of them
+        body: In [Islands-Asia](/wbwn/islands-asia/), unfoldingWord serves a well-respected seminary and a hidden network of believers who make disciples and start new churches. Both want to reach all 234 unreached people groups in their country. They also want to reach the more than 196 million people there who have not heard the gospel in their own language.
         image: wbwn/islands-asia.jpg
         imageAlt: A smiling woman carrying a bundle on her head leads white cattle along a dusty road
 
   - type: stats
     items:
       - { value: '6', label: countries and regions with Whole Bible | Whole Nation projects }
-      - { value: '2,500,000', label: people impacted in Benin }
-      - { value: '130', label: minority languages to be reached in Sudan }
+      - { value: '2,500,000', label: people in Benin who need the gospel }
+      - { value: '130', label: minority languages in Sudan to be reached with God’s Word }
 
   - type: prose
-    title: Language is the key to the heart
+    title: Why Their Own Language Matters
     body: |-
-      When a church lacks the Bible in its people’s heart language, entire nations remain in spiritual darkness—longing for the Word of God they can truly understand and embrace. Your gift to Whole Bible Whole Nation does far more than translate Scripture—it transforms lives, ignites faith, and builds thriving churches for generations to come.
+      People hear the gospel best in their own language, the one they think in, dream in and pray in. They take hold of it faster when the local church leads. When believers can read and hear God’s Word in that language, they can grow in faith, teach their children and start new churches.
 
-      By providing God’s Word in the language people dream in, think in, and pray in, you help entire communities encounter Christ’s love in a deeply personal way. You bring lasting hope, unity, and truth to places that have never had it before. Your generosity today can carry the Gospel to the most remote corners of the earth and strengthen the global Church for eternity.
+      This work is hard. Many of these church leaders serve in places of war, danger or poverty. They lead the work themselves. Local leaders train other leaders, and churches plant new churches. The goal is a church that can carry on the work for generations, with less and less need for money from outside.
+
+      When you give, you stand with these leaders. Your gift helps provide the tools, training and Bible translation resources they need to reach their own people with God’s Word.
 
   - type: cards
-    title: Where the work is happening
-    intro: unfoldingWord’s mission spans across multiple regions, each with its own unique needs. From Africa to Eurasia, you can explore the WBWN projects underway and see how your support can help [establish the church](/ccbt/establishing-the-church/) in every people group and Bible in every language.
+    title: Where the Work Is Happening
+    intro: Whole Bible | Whole Nation partners serve in Africa, Asia and the Middle East. Choose a place to meet the people there, see what the local church is doing and learn how you can pray and give to help [establish the church](/ccbt/establishing-the-church/) in every people group.
     variant: tiles
     filter: true
     columns: 3
@@ -85,43 +95,49 @@ sections:
     items:
       - title: Benin
         label: Africa
-        body: Reach 2.5 million people who need the gospel in Benin
+        body: 2.5 million people who need the gospel
         href: /wbwn/benin/
         image: wbwn/benin.jpg
         imageAlt: A woman carrying a child on her back crosses a walled dirt courtyard in Benin while chickens forage nearby
       - title: Chad
         label: Africa
-        body: Impact 2 million people with the Gospel
+        body: Minority languages spoken by about 2 million people
         href: /wbwn/chad/
         image: wbwn/chad.jpg
         imageAlt: A woman in a light gray headscarf and robe stands before a desert sand dune
       - title: Islands-Asia
         label: Asia
-        body: Impact 234 unreached people groups in Islands-Asia
+        body: 234 unreached people groups
         href: /wbwn/islands-asia/
         image: wbwn/islands-asia.jpg
         imageAlt: A smiling woman carrying a bundle on her head leads white cattle along a dusty road
       - title: Southeast Asia
         label: Asia
-        body: Impact 9 million people with the Gospel
+        body: 9 million people who need the gospel
         href: /wbwn/se-asia/
         image: wbwn/se-asia.jpg
         imageAlt: Two laughing boys splash in a forest stream, one holding a large leaf overhead
       - title: Sudan
         label: Africa
-        body: Light for 130 languages
+        body: God’s Word for 130 minority languages
         href: /wbwn/sudan/
         image: wbwn/sudan.jpg
         imageAlt: A woman carrying a box on her head walks across the desert toward grazing goats, with pyramids in the haze behind
       - title: Iran
         label: Middle East
-        body: Impact 46.5 million people with the gospel in Iran
+        body: 46.5 million people this work aims to reach
         href: /wbwn/iran/
         image: wbwn/iran.jpg
         imageAlt: A man in a plaid shirt looks upward in the shaded courtyard of a tiled mosque
 
+  - type: storyList
+    title: Stories From the Field
+    intro: Local believers tell what happens when God’s Word reaches their people in their own language.
+    slugs: [hundreds-of-iranians-introduced-to-christ, breaching-a-500-year-old-barrier, the-lost-sheep-of-islands-asia]
+    background: white
+
   - type: quote
-    quote: '"We see people coming to the Lord because they learn that God can hear their language. We''ve seen the impact and want to do every language in our nation."'
+    quote: '“We see people coming to the Lord because they learn that God can hear their language. We’ve seen the impact and want to do every language in our nation.”'
     attribution: Rev. Tut Kony
     role: Greater Reach Alliance, South Sudan
     image: home/rev-tut-kony.jpg

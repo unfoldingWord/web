@@ -1,7 +1,8 @@
 ---
-title: 'Give Now: Coaching and Catalyzation'
+title: 'Give Now: Train Church Leaders'
 description: >-
-  Give to Coaching and Catalyzation, including the Global and Regional CCBT Forums, to equip global leaders with tools, training and technology to plant churches.
+  Help train church leaders. Your gift brings them together at Global and Regional Forums and
+  pays for coaching, so they can plant churches among the unreached.
 template: giving
 schemaType: DonatePage
 ogImage: give/cc-hero.jpg
@@ -9,14 +10,15 @@ redirectFrom: [/givecc/]
 sections:
   - type: giving
     variant: landing
-    title: 'Support *Coaching & Catalyzation*'
+    title: 'Help *Train Church Leaders*'
     body: |-
-      Including
+      Your gift helps church leaders plant churches among the unreached and lead Bible translation for their own people. It supports:
 
-      - Global CCBT Forum
-      - Regional CCBT Forums
+      - The Global Forum, a yearly week of worship, training and fellowship
+      - Regional Forums, where leaders in hard places meet, learn and plan together
+      - Coaching that helps leaders train others
 
-      Your gifts equip global leaders with scalable strategies — tools, training, and technology — to plant thriving churches among the unreached.
+      Many of these leaders work alone and under pressure. Your gift helps them learn from each other and keep going.
     image: give/cc-hero.jpg
     imageAlt: Three adults sit at a library table writing in notebooks, with a tablet and headphones on the table and bookshelves behind them
     formId: 1bdcffc6-df78-41c6-b065-15a554b9a770
