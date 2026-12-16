@@ -182,16 +182,6 @@ export interface FooterColumn {
 
 export const FOOTER_LINKS: FooterColumn[] = [
   {
-    key: 'getInvolved',
-    links: [
-      { key: 'waysToGive', href: '/give/' },
-      { key: 'giveMonthly', href: '/give/monthly/' },
-      { key: 'plannedGiving', href: '/give/planned-giving/' },
-      { key: 'pray', href: '/pray/' },
-      { key: 'stories', href: '/stories/' },
-    ],
-  },
-  {
     key: 'about',
     links: [
       { key: 'leadership', href: '/leadership/' },
@@ -200,6 +190,16 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { key: 'financial', href: '/financial-information/' },
       { key: 'careers', href: '/our-team/#careers' },
       { key: 'contact', href: '/contact/' },
+    ],
+  },
+  {
+    key: 'getInvolved',
+    links: [
+      { key: 'waysToGive', href: '/give/' },
+      { key: 'giveMonthly', href: '/give/monthly/' },
+      { key: 'plannedGiving', href: '/give/planned-giving/' },
+      { key: 'pray', href: '/pray/' },
+      { key: 'stories', href: '/stories/' },
     ],
   },
 ];
