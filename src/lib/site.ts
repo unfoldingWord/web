@@ -148,6 +148,7 @@ export const NAV: NavItem[] = [
       { key: 'pray', href: '/pray/' },
       { key: 'giveToday', href: '/give/' },
       { key: 'monthlyGiving', href: '/give/monthly/' },
+      { key: 'plannedGiving', href: '/give/planned-giving/' },
       // Contact sits here rather than on the bar: getting in touch is a way
       // to get involved, and the About menu is already long.
       { key: 'contact', href: '/contact/' },
