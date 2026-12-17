@@ -225,6 +225,7 @@ read as the heading), e.g. Transformation's Whole Bible | Whole Nation section.
   body: optional
   actions: [{ label: Give, href: /give/, style: give }]
 ```
+`kindle` is a white panel outlined in Kindle orange; `mist` is a light blue panel.
 `flushTop: true` (kindle and mist) drops the band's top padding, for a panel placed right
 after another white section so the gap between them does not double.
 

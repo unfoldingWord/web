@@ -34,10 +34,10 @@ const id = (block as Cta & { id?: string }).id;
   ) : block.variant === 'kindle' || block.variant === 'mist' ? (
     <section id={id} class:list={['section-y bg-white', block.flushTop && '!pt-0']}>
       <div class="container-page">
-        <div class:list={['flex flex-wrap items-center justify-between gap-x-12 gap-y-5 rounded-media', block.variant === 'kindle' ? 'pf-equipping pf-bg px-[clamp(26px,3vw,44px)] py-8' : 'bg-mist p-8']}>
+        <div class:list={['flex flex-wrap items-center justify-between gap-x-12 gap-y-5 rounded-media', block.variant === 'kindle' ? 'pf-equipping pf-outline px-[clamp(26px,3vw,44px)] py-8' : 'bg-mist p-8']}>
           <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-1.5">
             <h2 class:list={[block.variant === 'kindle' ? 'text-[clamp(28px,2.6vw,34px)] leading-[1.1]' : 'text-h4']} set:html={mdInline(block.title, locale)} />
-            {block.body && <div class:list={['[&_p+p]:mt-2', block.variant === 'kindle' ? 'text-[19px]' : 'text-ink-muted']} set:html={md(block.body, locale)} />}
+            {block.body && <div class:list={['[&_p+p]:mt-2', block.variant === 'kindle' ? 'text-[19px] text-ink-muted' : 'text-ink-muted']} set:html={md(block.body, locale)} />}
           </div>
           <Actions actions={block.actions} locale={locale} class="gap-3" />
         </div>
