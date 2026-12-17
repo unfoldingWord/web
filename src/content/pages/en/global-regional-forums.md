@@ -41,9 +41,9 @@ sections:
     marker: none
     items:
       - title: Regional Forums
-        body: Regional Forums bring church leaders together closer to home. Many serve in places with few resources, or where following Jesus is restricted. They often work alone, wear out or lack training. At a Regional Forum they meet, learn and plan together. They grow as leaders and help more people groups get God’s Word in their own language.
+        body: At Regional Forums, church leaders gather closer to home. Many serve in places with few resources, or where following Jesus is restricted. They often work alone, wear out or lack training. At a forum they meet, learn and plan together. They grow as leaders and help more people groups get God’s Word in their own language.
       - title: Global Forums
-        body: Once a year, unfoldingWord hosts a one-week Global Forum for leaders in [church-centric Bible translation](/ccbt/). That is when local churches translate the Bible for their own people. At the forum, leaders build friendships, worship together and find fresh courage. They plan together, share new ideas and grow their translation skills as we bring the Bible to every nation.
+        body: Once a year, unfoldingWord hosts a one-week Global Forum for leaders in [church-centric Bible translation](/ccbt/). That means local churches translate the Bible for their own people. At the forum, leaders build friendships, worship together and find fresh courage. They plan together, share new ideas and grow their translation skills as we bring the Bible to every nation.
 
   - type: storyList
     title: Church-centric translation in the field

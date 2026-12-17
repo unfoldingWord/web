@@ -27,26 +27,25 @@ sections:
   - type: portfolioGrid
     title: Where Your Gift Goes
     intro: >-
-      The work has three parts: **Reach** unreached people groups, **Resource** church translators
-      with tools, and **Train** church leaders. You can give to one part, or give where most needed
-      to support all three.
+      Your gift can **Reach** unreached people groups, **Resource** church translators with tools
+      or **Train** church leaders. Give to one part, or give where most needed to support all three.
     background: mist
     transformation: |-
       Many people groups still have no church and no Bible in their language. Through Whole Bible | Whole Nation, your gift helps local church planters who already speak the language and know the culture share the gospel, plant churches and translate God’s Word into that language.
 
       **Your gift helps:** new churches take root and grow strong on the Bible in their own language.
     innovation: |-
-      Church translators need good tools. Your gift provides Bible translation software and Bible helps. Some work with no internet, and some work on a phone. Any church is free to use, change and share them.
+      Church translators need good tools. Your gift provides Bible translation software and Bible helps. Some tools work with no internet, and some work on a phone. Churches are free to use, change and share them.
 
       **Your gift helps:** churches translate the Bible and build their own resources, without waiting for outside experts.
     catalyzation: |-
       Many church leaders who translate the Bible work alone and under pressure. Your gift brings them together at Global and Regional Forums and gives them coaching. There they learn from each other and go home ready to train others.
 
-      **Your gift helps:** church leaders lead Bible translation among their own people and keep it going for years to come.
+      **Your gift helps:** church leaders lead Bible translation among their own people and keep it going for years.
     equipping: |-
-      A gift “Where Most Needed” is not tied to one project. It goes where the need is greatest right now, across Reach, Resource and Train. Equipping Partners are families, churches, businesses and foundations who give this way.
+      Families, churches, businesses and foundations who give “Where Most Needed” are our Equipping Partners. We use each gift where the need is greatest right now, across Reach, Resource and Train.
 
-      **Your gift helps:** keep the whole work moving, so church teams get steady support and Bible resources keep reaching the people who use them.
+      **Your gift helps:** give church teams steady support and keep Bible resources in the hands of the people who use them.
 
   - type: takeaway
     text: We do not replace the church. We strengthen it from within.

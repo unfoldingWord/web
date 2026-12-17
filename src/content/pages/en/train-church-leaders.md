@@ -10,8 +10,8 @@ sections:
     variant: portfolio
     title: Train Church Leaders
     lead: >-
-      Many church leaders who translate God’s Word serve in hard and dangerous places. They often work
-      alone, wear out and have little training. Your gift brings them together to learn, pray and plan,
+      Many church leaders who translate God’s Word serve in hard and dangerous places. A lot of them work
+      alone with little training and wear out. Your gift brings them together to learn, pray and plan,
       so they go home ready to train others.
     image: what-we-do/catalyzation-hero.jpg
     imageAlt: Men working together around a table with laptops and printed pages, one reading aloud from a sheet of paper
@@ -34,20 +34,20 @@ sections:
       - title: Regional Forums
         icon: users
         body: |-
-          Leaders from nearby countries meet in one place. They learn how to translate God’s Word with their own church, share what works and pray for each other. Many serve in poor or closed countries. At a [Regional Forum](/global-regional-forums/) they find they are not alone.
+          Leaders from nearby countries meet in one place. They learn how to translate God’s Word with their own church, share what works and pray for each other. Many serve in poor or closed countries, and at a [Regional Forum](/global-regional-forums/) they meet others doing the same work.
       - title: The Global Forum
         icon: map
         body: |-
-          Once a year, church leaders from many nations spend a week together at the [Global Forum](/global-regional-forums/). They worship, build friendships, plan side by side and learn the skills of [church-centric Bible translation](/ccbt/): the local church translating God’s Word for its own people.
+          Once a year, church leaders from many nations spend a week together at the [Global Forum](/global-regional-forums/). They worship, make friends and plan side by side. They also learn the skills of [church-centric Bible translation](/ccbt/), where the local church translates God’s Word for its own people.
       - title: Coaching
         icon: training
         body: |-
-          Coaches teach the same basic principles everywhere. Then they step back and help as needed, while each church network starts and grows its own translation work in its own way.
+          Coaches teach each church network the same principles. Then they step back and help as needed, while the network starts and grows its own translation work in its own way.
     video: { provider: vimeo, id: '1232153016', hash: da588139f7, title: 'Train Church Leaders: Global Forums', poster: what-we-do/adults-study-at-table.jpg }
 
   - type: scrollStory
     title: One Room, a Whole People
-    intro: What starts when church leaders meet does not stay in the room.
+    intro: Church leaders carry what they learn at a forum home to their people.
     parts:
       - label: Hope
         figure: '1'
@@ -55,7 +55,7 @@ sections:
         figureTone: ocean
         title: until the Masalit people had Bible stories in their own language
         quote: '“I can never imagine a day when the Masalit will have God’s Word in our language.”'
-        body: In 2021, leaders of a Sudanese church network met with people from unreached Sudanese people groups. One was Faheem, a high school teacher from the Masalit people. He wept when he saw a video of believers in South Asia celebrating the Bible in their own language. Just one year later, his people had [Open Bible Stories](/obs/) in Masalit. Now he is starting to translate Scripture, and five other unreached Sudanese people groups are on the same road.
+        body: In 2021, leaders of a Sudanese church network met with people from unreached Sudanese people groups. One was Faheem, a high school teacher from the Masalit people. He wept when he saw a video of believers in South Asia celebrating the Bible in their own language. One year later, his people had [Open Bible Stories](/obs/) in Masalit. Now he is starting to translate Scripture, and five other unreached Sudanese people groups are taking the same steps.
         image: stories/the-exponential-journey.jpg
         imageAlt: A smiling man with a yellow scarf wrapped around his head and over his mouth, standing in a dry, sandy landscape
         actions:
@@ -65,7 +65,7 @@ sections:
         unit: days
         figureTone: inspire
         title: of training, led by one translation team for another
-        body: A Bible translation team in Ukraine kept working under rocket attacks. They also helped lead a three-day online training on translation tools for the [Iran Whole Bible | Whole Nation](/wbwn/iran/) team. Partners who were equipped now help equip others.
+        body: A Bible translation team in Ukraine kept working under rocket attacks. They also helped lead a three-day online training on translation tools for the [Iran Whole Bible | Whole Nation](/wbwn/iran/) team. They passed on the skills others had taught them.
         image: stories/bomb-shelter-bible-translation.jpg
         imageAlt: Two men in winter jackets sitting at a makeshift table with a laptop in a concrete basement shelter
         actions:
@@ -90,18 +90,18 @@ sections:
     intro: Your gift today helps build a church that can carry this work for generations.
     items:
       - title: Leaders Who Train Others
-        body: Leaders who are trained go home and train others. The work grows by multiplying, not by adding one person at a time.
+        body: Leaders you help train go home and train others, and those leaders go on to train more.
       - title: Churches Working Together
-        body: Church networks pray, plan and learn together. In [Chad](/wbwn/chad/), a network of 22 organizations has joined hands to send church planters to the unreached people groups still left in their country.
+        body: Church networks pray, plan and learn together. In [Chad](/wbwn/chad/), a network of 22 organizations works together to send church planters to the unreached people groups still left in their country.
       - title: Churches Leading Their Own Translation
-        body: The goal is for churches in Africa, Asia and Latin America to lead their own Bible translation. Over time, they can pay for more of it themselves. One way is a [Kingdom Business](/give/kingdom-business/), a business whose profits give steady support to Bible translation.
+        body: The goal is for churches in Africa, Asia and Latin America to lead their own Bible translation. Over time, they can pay for more of it themselves. One way is a [Kingdom Business](/give/kingdom-business/), a business that gives steady support to Bible translation from its profits.
       - title: Partners for the Long Run
         body: You and your church can stand with these churches for the long run. [Give](/give/cc/), pray and learn from them.
-    takeaway: The local church leads. You stand with them.
+    takeaway: The local church leads this work, and you stand with them.
 
   - type: storyList
     title: Stories From the Field
-    intro: Church leaders tell what happened after they were trained.
+    intro: Church leaders tell what happened after their training.
     slugs: [trust-god-and-get-going, the-impossible-dream, the-gospel-in-five-more-languages]
 
   - type: giveBand

@@ -25,15 +25,15 @@ sections:
   - type: split
     title: Where Most Needed
     body: |-
-      A gift “Where Most Needed” is not tied to one project. It goes where the need is greatest right now. Equipping Partners are families, churches, businesses and foundations who give this way. Their gifts keep the whole work going. Church teams get steady support, tools stay up to date, and Bible resources keep reaching the people who use them.
+      Give “Where Most Needed” and we put your gift toward the greatest need at the time, in any part of the work. Equipping Partners are families, churches, businesses and foundations who give this way. With their gifts, church teams get steady support, tools stay up to date, and Bible resources keep reaching the people who use them.
 
-      The work has three parts, and your gift can reach all three. We call them **Reach, Resource, Train**:
+      Your gift can reach all three parts of the work, which we call **Reach, Resource, Train**:
 
       - [Reach the Unreached](/reach-the-unreached/): church planters bring God’s Word to people groups with few or no believers and no full Bible in their own language.
       - [Tools for Translators](/tools-for-translators/): church translators get tools and Bible helps they are free to use and share.
       - [Train Church Leaders](/train-church-leaders/): leaders learn together, train others and lead the work among their own people.
 
-      All three serve [Church-Centric Bible Translation](/ccbt/): local churches translating God’s Word for their own people.
+      In all three, you support [Church-Centric Bible Translation](/ccbt/), where local churches translate God’s Word for their own people.
     impact: 'Impact: Families, churches, businesses and foundations stand with local churches. Those churches carry God’s Word to people groups with few or no believers and no full Bible in their own language.'
     image: home/hero-ccbt-kenya-reading.jpg
     imageAlt: A man in a navy blazer and patterned shirt reads a book outdoors beside a garden lawn, pink flowers in the foreground
@@ -43,14 +43,14 @@ sections:
     title: What Changes in the Global Church
     intro: >-
       Your gifts give church networks [Bible resources they are free to use and share](/ccbt/open-licensed-biblical-content/),
-      along with tools and training. They translate Scripture, make disciples and lead the work for years to come.
+      along with tools and training. The networks translate Scripture, make disciples and lead the work for years to come.
     parts:
       - label: A new way
         figure: '20'
         unit: years
         figureTone: muted
         title: to finish one New Testament the traditional way. Pastor Charles asked how Benin’s 63 languages could ever be reached.
-        body: The next week he heard a talk by the unfoldingWord team and saw a way forward. Today church partners in [Benin](/wbwn/benin/) are close to finishing [Open Bible Stories](/obs/) in five languages. These Bible stories are opening doors among people groups that had always turned away those who brought the gospel.
+        body: The next week he heard a talk by the unfoldingWord team and saw a way forward. Today church partners in [Benin](/wbwn/benin/) are close to finishing [Open Bible Stories](/obs/) in five languages. With these stories, they are opening doors among people groups that had always turned away those who brought the gospel.
         quote: '“Today, our perspective has completely changed. Now we know we can translate God’s Word more inclusively, effectively, and efficiently than before.”'
         quotePosition: after
         image: stories/the-gospel-in-five-more-languages.jpg
@@ -61,7 +61,7 @@ sections:
       - label: Multiplying
         figure: '50,000+'
         figureTone: ocean
-        title: believers in house churches, cared for by a ministry in South Asia that uses each chapter as soon as it is translated
+        title: believers in house churches, cared for by a ministry in South Asia that uses each chapter as soon as its team translates it
         body: A scholar told them a translation would take 40 years. Since 2022 they have made significant progress on six New Testament translations. After training with unfoldingWord, Barnabas, a partner in that ministry, said,
         quote: '“We learned that it’s not impossible! It’s possible!”'
         quotePosition: after
@@ -102,7 +102,7 @@ sections:
       - verse: I planted the seed and Apollos watered it, but God made it grow.
         reference: 1 Corinthians 3:6 (BSB)
         title: Joining What God Is Already Doing
-        body: Church networks are already planting and watering among their own people. God gives the growth. Your gifts put tools, training and Bible resources in their hands. They are free to use and share them, so the church leads the work.
+        body: Church networks are already planting and watering among their own people. God gives the growth. Your gifts put tools, training and Bible resources in their hands, and they are free to use and share all of it, so the church leads the work.
       - verse: Not that I am seeking a gift, but I am looking for the fruit that may be credited to your account.
         reference: Philippians 4:17 (BSB)
         title: Fruit That Is Credited to You

@@ -11,8 +11,8 @@ sections:
     title: Reach the Unreached
     lead: >-
       Your gift puts Bible stories, Scripture and training in the hands of local believers. They
-      share God’s Word in their own language, and new churches begin among people who have waited
-      a long time to hear it.
+      share God’s Word in their own language and start new churches among people who have waited a
+      long time to hear it.
     image: what-we-do/wbwn-program.jpg
     imageAlt: Seen from above, a group of people holding hands in prayer around a wooden table covered with open Bibles
     actions:
@@ -26,13 +26,13 @@ sections:
     logo: logos/wbwn-horizontal.png
     logoAlt: Whole Bible Whole Nation
     body: |-
-      **Whole Bible | Whole Nation** helps local church networks bring God’s Word to every people group in their country. Their church planters already speak the language, know the culture and love their neighbors. With your help:
+      **Whole Bible | Whole Nation** helps local church networks bring God’s Word to every people group in their country. Their church planters speak the language, know the culture and love their neighbors. With your help:
 
       - They reach people groups with no church and no Bible in their language
       - They get the tools and training they need to translate and teach God’s Word
       - They raise up local leaders, who then train more leaders
 
-      One language, one church and one nation at a time.
+      They work one language, one church and one nation at a time.
     impact: 'Impact: Local church networks have what they need to share the gospel with unreached people, and they lead the work.'
     video:
       provider: vimeo
@@ -79,11 +79,11 @@ sections:
   - type: prose
     title: Why Their Own Language Matters
     body: |-
-      People hear the gospel best in their own language, the one they think in, dream in and pray in. They take hold of it faster when the local church leads. When believers can read and hear God’s Word in that language, they can grow in faith, teach their children and start new churches.
+      People hear the gospel best in their own language, the one they think in, dream in and pray in. They take hold of it faster when the local church leads. Believers who can read and hear God’s Word in that language can grow in faith, teach their children and start new churches.
 
-      This work is hard. Many of these church leaders serve in places of war, danger or poverty. They lead the work themselves. Local leaders train other leaders, and churches plant new churches. The goal is a church that can carry on the work for generations, with less and less need for money from outside.
+      This work is hard, and many of these church leaders serve in places of war, danger or poverty. They lead it themselves. Local leaders train other leaders, and churches plant new churches. Together, these leaders work toward a church that can carry on the work for generations and needs less and less money from outside.
 
-      When you give, you stand with these leaders. Your gift helps provide the tools, training and Bible translation resources they need to reach their own people with God’s Word.
+      You stand with these leaders when you give. Your gift helps provide the tools, training and Bible translation resources they need to reach their own people with God’s Word.
 
   - type: cards
     title: Where the Work Is Happening
@@ -132,7 +132,7 @@ sections:
 
   - type: storyList
     title: Stories From the Field
-    intro: Local believers tell what happens when God’s Word reaches their people in their own language.
+    intro: Local believers tell how their people respond when they hear God’s Word in their own language.
     slugs: [hundreds-of-iranians-introduced-to-christ, breaching-a-500-year-old-barrier, the-lost-sheep-of-islands-asia]
     background: white
 
