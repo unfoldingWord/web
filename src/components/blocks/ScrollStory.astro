@@ -45,7 +45,8 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
   }
   <div class="scroll-story" data-parts={block.parts.length}>
     <div class="scroll-story-pin">
-      <div class="container-page scroll-story-frame">
+      <div class="container-page scroll-story-wrap">
+      <div class="scroll-story-frame">
         <div class="scroll-story-head" aria-hidden="true">
           {block.title && <p class="scroll-story-title text-[0.9375rem] font-extrabold text-ocean" set:html={mdInline(block.title, locale)} />}
           <ol class="scroll-story-bar">
@@ -82,6 +83,7 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
           }
         </div>
       </div>
+      </div>
     </div>
   </div>
 </section>
@@ -106,10 +108,21 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
   .scroll-story-pane + .scroll-story-pane { margin-top: 88px; }
   :global(.scroll-story-img) { width: 100% !important; height: clamp(280px, 40vw, 440px) !important; object-fit: cover !important; object-position: var(--op, 50% 50%); }
 
-  /* Pinned mode (set by the script) */
-  .scroll-story[data-mode='pin'] { height: calc(var(--pane-h) * (var(--n) + 0.2)); }
-  .scroll-story[data-mode='pin'] .scroll-story-pin { position: sticky; top: var(--header-h, 0px); height: var(--pane-h); overflow: hidden; }
-  .scroll-story[data-mode='pin'] .scroll-story-frame { height: 100%; padding-block: 40px; }
+  /* Pinned mode (set by the script). The stage is a card shorter than the
+     window (--pane-h) and pinned in its middle (--pin-top), so the page
+     shows above and below it and the story reads as one section of the page. */
+  .scroll-story[data-mode='pin'] { height: calc(var(--pane-h) * (var(--n) + 0.2)); margin-bottom: var(--spacing-section); }
+  .scroll-story[data-mode='pin'] .scroll-story-pin { position: sticky; top: var(--pin-top, var(--header-h, 0px)); height: var(--pane-h); }
+  .scroll-story[data-mode='pin'] .scroll-story-wrap { height: 100%; }
+  .scroll-story[data-mode='pin'] .scroll-story-frame {
+    height: 100%; gap: 24px; padding: 28px 40px 32px; overflow: hidden;
+    background: var(--color-mist); border-radius: var(--radius-media);
+  }
+  .scroll-story[data-mode='pin'] .scroll-story-head { gap: 10px; }
+  .scroll-story[data-mode='pin'] .scroll-story-bar li { padding-top: 10px; }
+  /* Sized for the card, not the window. */
+  .scroll-story[data-mode='pin'] .uw-impact { font-size: clamp(3rem, 1.5rem + 3vw, 4.75rem); }
+  .scroll-story[data-mode='pin'] .scroll-story-heading { font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem); }
   .scroll-story[data-mode='pin'] .scroll-story-head { display: flex; }
   .scroll-story[data-mode='pin'] .scroll-story-kicker { display: none; }
   .scroll-story[data-mode='pin'] .scroll-story-panes { position: relative; flex: 1 1 auto; min-height: 0; }
@@ -126,9 +139,9 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
   }
   /* The stage: the photo fills the pane's height on the inline-end side and
      the words sit centred beside it, so the pin reads as one deliberate frame. */
-  .scroll-story[data-mode='pin'] .scroll-story-pane { flex-wrap: nowrap; align-items: stretch; }
-  .scroll-story[data-mode='pin'] .scroll-story-text { justify-content: center; }
-  .scroll-story[data-mode='pin'] .scroll-story-media { align-self: stretch; max-width: 32rem; }
+  .scroll-story[data-mode='pin'] .scroll-story-pane { flex-wrap: nowrap; align-items: stretch; gap: 56px; }
+  .scroll-story[data-mode='pin'] .scroll-story-text { justify-content: safe center; }
+  .scroll-story[data-mode='pin'] .scroll-story-media { align-self: stretch; max-width: 26rem; }
   .scroll-story[data-mode='pin'] :global(.scroll-story-img) { height: 100% !important; }
 </style>
 
@@ -146,6 +159,9 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
     // words or buttons are cut off.
     let fitKey = '';
     let fits = true;
+    // The stage's height and where it pins (set by measure).
+    let paneH = 0;
+    let pinTop = 0;
     // In pinned mode only the current part is visible, and parts without a
     // link would never take focus: each part's heading joins the tab order
     // so Tab visits part 1, 2, 3 in turn. Stacked (and no-JS) needs no stop.
@@ -165,6 +181,12 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
         b.style.setProperty('--fill', String(i < part ? 1 : i === part ? within : 0));
       });
     }
+    function place(headerH: number, h: number) {
+      paneH = h;
+      pinTop = Math.round(headerH + (window.innerHeight - headerH - h) / 2);
+      track.style.setProperty('--pane-h', `${paneH}px`);
+      track.style.setProperty('--pin-top', `${pinTop}px`);
+    }
     function measure() {
       raf = 0;
       const pin = !reduce.matches && wide.matches;
@@ -174,15 +196,25 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
         return;
       }
       // The sticky site header (Header.astro sets --header-h) sits over the
-      // top of the window: the pane pins just below it and fills the rest.
+      // top of the window. The stage starts at about three quarters of the
+      // space below it (480 to 620px), grows to fit its longest part, keeps
+      // at least 24px of page above and below, and pins in the middle.
       const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
-      const paneH = Math.max(560, window.innerHeight - headerH);
-      track.style.setProperty('--pane-h', `${paneH}px`);
+      const key = `${window.innerWidth}x${window.innerHeight}x${headerH}`;
       track.style.setProperty('--n', String(n));
       track.dataset.mode = 'pin';
-      const key = `${window.innerWidth}x${window.innerHeight}x${headerH}`;
       if (key !== fitKey) {
         fitKey = key;
+        const avail = window.innerHeight - headerH;
+        const max = avail - 48;
+        place(headerH, Math.round(Math.min(max, Math.max(480, Math.min(620, avail * 0.76)))));
+        // A taller stage can make a part taller too (its photo grows), so
+        // check again, a few times at most.
+        for (let k = 0; k < 4 && paneH < max; k++) {
+          const over = Math.max(...panes.map((pane) => pane.scrollHeight - pane.clientHeight));
+          if (over <= 1) break;
+          place(headerH, Math.min(max, paneH + Math.ceil(over)));
+        }
         fits = panes.every((pane) => pane.scrollHeight <= pane.clientHeight + 1);
       }
       if (!fits) {
@@ -193,7 +225,7 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
       focusable(true);
       const rect = track.getBoundingClientRect();
       const dist = rect.height - paneH;
-      const p = Math.max(0, Math.min(0.999, dist > 0 ? (headerH - rect.top) / dist : 0));
+      const p = Math.max(0, Math.min(0.999, dist > 0 ? (pinTop - rect.top) / dist : 0));
       const part = Math.min(n - 1, Math.floor(p * n));
       // The last part reads as complete once the scroll reaches its end.
       show(part, p >= 0.999 ? 1 : p * n - part);
@@ -208,18 +240,17 @@ const partOf = (i: number, label: string) => fmt(t.storyPartOf, { n: i + 1, coun
       if (!(e.target as HTMLElement).matches(':focus-visible')) return;
       const pane = (e.target as HTMLElement).closest<HTMLElement>('.scroll-story-pane');
       if (!pane) return;
-      const pin = track.querySelector<HTMLElement>('.scroll-story-pin');
-      if (pin) pin.scrollTop = 0;
+      // Focus inside the clipped card can scroll it: put it back.
+      const frame = track.querySelector<HTMLElement>('.scroll-story-frame');
+      if (frame) frame.scrollTop = 0;
       const i = panes.indexOf(pane);
       if (i < 0) return;
-      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
       // Already on this part with the story pinned in the window: stay put.
       const r = track.getBoundingClientRect();
-      if (pane.hasAttribute('data-current') && r.top <= headerH + 1 && r.bottom >= window.innerHeight - 1) return;
-      const paneH = parseFloat(track.style.getPropertyValue('--pane-h')) || window.innerHeight;
-      const top = track.getBoundingClientRect().top + window.scrollY;
+      if (pane.hasAttribute('data-current') && r.top <= pinTop + 1 && r.bottom >= pinTop + paneH - 1) return;
+      const top = r.top + window.scrollY;
       const dist = track.offsetHeight - paneH;
-      window.scrollTo({ top: top - headerH + ((i + 0.5) / n) * dist, behavior: 'instant' });
+      window.scrollTo({ top: top - pinTop + ((i + 0.5) / n) * dist, behavior: 'instant' });
       show(i, 0.5);
     });
     const queue = () => { if (!raf) raf = requestAnimationFrame(measure); };

@@ -129,6 +129,7 @@ export const NAV: NavItem[] = [
       { key: 'innovation', href: '/tools-for-translators/' },
       { key: 'catalyzation', href: '/train-church-leaders/' },
       { key: 'equippingPartners', href: '/equipping-partners/' },
+      { key: 'storiesFromTheField', href: '/stories/' },
     ],
   },
   {
@@ -200,7 +201,6 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { key: 'giveMonthly', href: '/give/monthly/' },
       { key: 'plannedGiving', href: '/give/planned-giving/' },
       { key: 'pray', href: '/pray/' },
-      { key: 'stories', href: '/stories/' },
     ],
   },
 ];
