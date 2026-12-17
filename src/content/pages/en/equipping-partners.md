@@ -30,7 +30,7 @@ sections:
       Your gift can reach all three parts of the work, which we call **Reach, Resource, Train**:
 
       - [Reach the Unreached](/reach-the-unreached/): church planters bring God’s Word to people groups with few or no believers and no full Bible in their own language.
-      - [Tools for Translators](/tools-for-translators/): church translators get tools and Bible helps they are free to use and share.
+      - [Tools & Technology](/tools-technology/): church translators get tools and Bible helps they are free to use and share.
       - [Train Church Leaders](/train-church-leaders/): leaders learn together, train others and lead the work among their own people.
 
       In all three, you support [Church-Centric Bible Translation](/ccbt/), where local churches translate God’s Word for their own people.

@@ -1,14 +1,14 @@
 ---
-title: Tools for Translators
+title: Tools & Technology
 description: >-
   Your gift gives church translators tools and Bible helps that churches may use and share without asking permission:
   translationCore, BT Servant, the Greek New Testament, Book Packages and more.
 portfolio: innovation
-redirectFrom: [/innovation/, /tools-technology/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
+redirectFrom: [/innovation/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
 sections:
   - type: hero
     variant: portfolio
-    title: Tools for Translators
+    title: Tools & Technology
     lead: >-
       Church translators need tools they can trust. Your gift builds them, from software that helps a team check
       its translation faster to Bible helps any church may use and share. Some tools work
@@ -16,7 +16,7 @@ sections:
     image: what-we-do/couple-viewing-tablet.jpg
     imageAlt: Two people in colorful patterned African shirts looking at a tablet together, one pointing at the screen
     actions:
-      - { label: Give to Tools for Translators, href: /contact/, style: give }
+      - { label: Give to Tools & Technology, href: /give/tech/, style: give }
       - { label: See the Tools, href: '#tools', style: secondary }
 
   - type: portfolioNav
@@ -33,7 +33,7 @@ sections:
   - type: cards
     id: tools
     title: Tools Church Translators Use
-    intro: Church translators need to understand a Bible passage, put it into their own language and then check that it is right. <a href="/translationcore/">translationCore</a>, the [BT Servant](/bt-servant/) app, [Foundations BT](/tools-for-translators/#foundations-bt) and [translationCore Mobile](/translationcore/) help teams through these steps, so they can keep working when no expert is nearby. Some of these tools work without the internet.
+    intro: Church translators need to understand a Bible passage, put it into their own language and then check that it is right. <a href="/translationcore/">translationCore</a>, the [BT Servant](/bt-servant/) app, [Foundations BT](/tools-technology/#foundations-bt) and [translationCore Mobile](/translationcore/) help teams through these steps, so they can keep working when no expert is nearby. Some of these tools work without the internet.
     columns: 2
     items:
       - title: translationCore® 4.0
@@ -109,10 +109,10 @@ sections:
   - type: cta
     id: give
     variant: ocean
-    title: Give to Tools for Translators
+    title: Give to Tools & Technology
     body: Your gift puts trusted tools and Bible helps in the hands of church translators, to use as their church needs. It also helps skilled believers in those churches build the tools their own people need.
     image: what-we-do/men-studying-together.jpg
     imageAlt: Men sitting side by side on a bench, reading open Bibles together
     actions:
-      - { label: Give to Tools for Translators, href: /contact/, style: give }
+      - { label: Give to Tools & Technology, href: /give/tech/, style: give }
 ---

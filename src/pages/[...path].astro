@@ -12,12 +12,12 @@ import experiments from '../data/experiments.json';
 export async function getStaticPaths() {
   const LOGICAL_PARENTS: Record<string, string[]> = {
     '/reach-the-unreached/': ['/overview/'],
-    '/tools-for-translators/': ['/overview/'],
+    '/tools-technology/': ['/overview/'],
     '/train-church-leaders/': ['/overview/'],
     '/wbwn/*': ['/overview/', '/reach-the-unreached/'],
-    '/translationcore/': ['/overview/', '/tools-for-translators/'],
-    '/bt-servant/': ['/overview/', '/tools-for-translators/'],
-    '/obs/': ['/overview/', '/tools-for-translators/'],
+    '/translationcore/': ['/overview/', '/tools-technology/'],
+    '/bt-servant/': ['/overview/', '/tools-technology/'],
+    '/obs/': ['/overview/', '/tools-technology/'],
     '/global-regional-forums/': ['/overview/', '/train-church-leaders/'],
   };
 

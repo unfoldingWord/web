@@ -76,16 +76,17 @@ The site follows the design system in `docs/design-system/` (`README.md` is the 
 headlines are Avenir Black in Ocean; no small uppercase "eyebrow" above a headline (the
 `eyebrow` field is accepted but not shown); a person's own words are PT Serif; the Give button is
 always Kindle; photos have rounded corners; dark heroes have a fine grain. The work is presented
-as **four portfolios**: Reach the Unreached (Cultivate), Tools for Translators (Inspire), Train
+as **four portfolios**: Reach the Unreached (Cultivate), Tools & Technology (Inspire), Train
 Church Leaders (Ocean) and Equipping Partners (Kindle, where-most-needed giving; never say
 "unrestricted" about giving). Servant.Bible (the strategic language resources: Greek New
-Testament, Book Packages, Foundations BT, Open Bible Stories) and Tools & Technology are part of
-Tools for Translators.
+Testament, Book Packages, Foundations BT, Open Bible Stories) and the translation tools
+(translationCore, BT Servant) are part of Tools & Technology. Its Give buttons use the Tools and
+Tech form on `/give/tech/`.
 
 **Portfolio names on the site are for donors.** Internally the portfolios are Transformation,
 Innovation and Catalyzation (the impact model), and content files still use those as keys
 (`portfolio: transformation`), but no page shows those words: they are Reach the Unreached
-(`/reach-the-unreached/`), Tools for Translators (`/tools-for-translators/`) and Train Church
+(`/reach-the-unreached/`), Tools & Technology (`/tools-technology/`, the live site's name and address) and Train Church
 Leaders (`/train-church-leaders/`). Short form, where all three are named together: **Reach,
 Resource, Train**. Write these pages in plain words a donor can picture (about an 8th-grade
 reading level): what a gift does, for whom, with local churches leading the work.
@@ -681,7 +682,7 @@ On wide screens the title, intro, an index of the parts (each `title` with its o
 marks the part in view. Each part is a title, a photo or `video` (same fields as split), Markdown
 `body`, the "Impact:" line, `items` (a few names set large, e.g. languages), a person's own words
 (`quote: {text, attribution, href, linkLabel}`, from a content file only) and buttons. A part's
-`id` is its anchor (`/tools-for-translators/#book-packages`).
+`id` is its anchor (`/tools-technology/#book-packages`).
 
 ```yaml
 - type: program
@@ -732,9 +733,9 @@ Give buttons link to `/contact/` with `style: give` and open the Innovation pop-
 in `src/lib/portfolios.ts`). Virtuous has no Innovation form yet and no other form may stand in
 for it, so the pop-up says online giving to Innovation is not set up and offers Contact Us.
 When the editor has the Innovation form id: add `src/content/pages/en/give/innovation.md` (a
-giving page with that `formId`), set the portfolio's `giveHref: /give/tools-for-translators/` and
+giving page with that `formId`), set the portfolio's `giveHref: /give/tools-technology/` and
 `formPage: give/innovation`, and change the Innovation page's Give buttons to
-`/give/tools-for-translators/`.
+`/give/tools-technology/`.
 
 The program pages keep the real form of their own giving page through `giveDialog`:
 translationCore gives to Tools and Tech (`give/tech`), BT Servant to BT Servant (`give/bt`), and
