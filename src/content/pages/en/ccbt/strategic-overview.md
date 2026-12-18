@@ -130,7 +130,7 @@ unfoldingWord operates as a catalyst, not seeking a large footprint. The 2030 st
 
 Five key results frame the answer:
 
-**Strategic language resourcing.** The Bible Aquifer, an open platform for collating and sharing unrestricted biblical content, is stocked in all [strategic languages](/innovation/#strategic-languages) and used by the global church in over 100 countries. Alongside illumiNations alliance partners and other organizations, unfoldingWord works to complete resource sets that give the church unrestricted access to Bible translation source and training materials.
+**Strategic language resourcing.** The Bible Aquifer, an open platform for collating and sharing unrestricted biblical content, is stocked in all [strategic languages](/tools-technology/#strategic-languages) and used by the global church in over 100 countries. Alongside illumiNations alliance partners and other organizations, unfoldingWord works to complete resource sets that give the church unrestricted access to Bible translation source and training materials.
 
 **First principles training.** A first-principles approach to training adapts to any cultural or linguistic context. Trainers build community, connecting networks grounded in the same foundational principles, then back off and coach as needed. Every training event is identical in the principles taught and different in their application.
 

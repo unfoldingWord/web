@@ -125,10 +125,11 @@ export const NAV: NavItem[] = [
     key: 'whatWeDo',
     children: [
       { key: 'overview', href: '/overview/' },
-      { key: 'transformation', href: '/transformation/' },
-      { key: 'innovation', href: '/innovation/' },
-      { key: 'catalyzation', href: '/catalyzation/' },
+      { key: 'transformation', href: '/reach-the-unreached/' },
+      { key: 'innovation', href: '/tools-technology/' },
+      { key: 'catalyzation', href: '/train-church-leaders/' },
       { key: 'equippingPartners', href: '/equipping-partners/' },
+      { key: 'storiesFromTheField', href: '/stories/' },
     ],
   },
   {
@@ -200,7 +201,6 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { key: 'giveMonthly', href: '/give/monthly/' },
       { key: 'plannedGiving', href: '/give/planned-giving/' },
       { key: 'pray', href: '/pray/' },
-      { key: 'stories', href: '/stories/' },
     ],
   },
 ];

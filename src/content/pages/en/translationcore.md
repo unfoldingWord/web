@@ -56,7 +56,7 @@ sections:
     more:
       - title: English Book Packages
         body: Everything needed to translate one book of the Bible with excellence, linked to each other and the original languages through translationCore.
-        href: /innovation/#book-packages
+        href: /tools-technology/#book-packages
         label: See the Book Packages
       - title: BT Servant
         body: A multilingual, AI-powered assistant that meets translators where they already work—including WhatsApp.

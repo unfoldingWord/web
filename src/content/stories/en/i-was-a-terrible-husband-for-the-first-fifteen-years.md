@@ -13,7 +13,7 @@ related: [hundreds-of-iranians-introduced-to-christ, in-the-republic-of-iran-for
 ---
 “I was a terrible husband for the first fifteen years of our marriage. Every weekend, I would get drunk, abuse my wife, and ridicule her. We mistreated each other terribly,” said Siroos. “But God amazingly changed all that.”
 
-Siroos Torabi is the Bible translation team leader for [Transform Iran](/wbwn/iran/), unfoldingWord’s Iranian [Whole Bible, Whole Nation](/transformation/) partner. Gratitude for how the Word of God saved his marriage drives his passion for Bible translation.
+Siroos Torabi is the Bible translation team leader for [Transform Iran](/wbwn/iran/), unfoldingWord’s Iranian [Whole Bible, Whole Nation](/reach-the-unreached/) partner. Gratitude for how the Word of God saved his marriage drives his passion for Bible translation.
 
 The Ayatollah had just taken over Iran; the Torabis’ three children were young. Knowing they had no future under the Islamic Republic, Siroos decided to leave. A friend advised, “The best way is to claim you are a Christian convert from Islam seeking asylum. But you need to know something about the religion. Go to this church in Tehran and ask them to baptize you.” When Siroos went to the church, they handed him a Farsi New Testament and said, “Go home and read this and come back.”
 

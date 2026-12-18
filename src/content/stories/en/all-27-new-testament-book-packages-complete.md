@@ -13,7 +13,7 @@ related: [the-crisis-in-islands-asia-bible-translation, hundreds-of-iranians-int
 ---
 It used to take western experts at least 20 years to translate the New Testament into a Bible-less language. Now, every bilingual church-planting network has access to the [open-license](/ccbt/open-licensed-biblical-content/) English tools they need to translate everything from Matthew to Revelation quickly and accurately.
 
-Translating the Bible is an intimidating task for people groups with minimal linguistic and theological education. unfoldingWord created the [Book Package system](/innovation/#book-packages) to empower national translators. It lowers the intimidation level while ensuring quality and increasing translation speed. unfoldingWord's content team began working on the Book Package system in 2019 and completed the full New Testament set in February 2023. The team is now dedicating itself to the equally urgent need to complete all the Old Testament Book Packages.
+Translating the Bible is an intimidating task for people groups with minimal linguistic and theological education. unfoldingWord created the [Book Package system](/tools-technology/#book-packages) to empower national translators. It lowers the intimidation level while ensuring quality and increasing translation speed. unfoldingWord's content team began working on the Book Package system in 2019 and completed the full New Testament set in February 2023. The team is now dedicating itself to the equally urgent need to complete all the Old Testament Book Packages.
 
 What is a Book Package and how do they help Bible translators? We asked Dr. Perry Oakes, leader of the team that creates unfoldingWord's open-licensed Bible translation resources, to explain.
 
