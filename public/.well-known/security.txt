@@ -1,9 +1,0 @@
-# security.txt for unfoldingword.org (RFC 9116, https://www.rfc-editor.org/rfc/rfc9116)
-# To report a security problem with an unfoldingWord website or service,
-# email the address below. Please don't publish details until we have replied.
-#
-# Expires must be less than a year away: update it every year (next: by November 2027).
-Contact: mailto:security@unfoldingword.org
-Expires: 2027-12-01T00:00:00.000Z
-Preferred-Languages: en
-Canonical: https://unfoldingword.org/.well-known/security.txt
