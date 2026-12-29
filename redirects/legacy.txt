@@ -23,7 +23,6 @@
 /donate                     /give/
 /tc                         /translationcore/
 /resources                  /innovation/
-/strategic-language-resources /innovation/#servant-bible
 /servant-bible              /innovation/#servant-bible
 /established                /publications/#U2E
 /trustworthy                /publications/#TRTR
@@ -205,7 +204,7 @@
 /publications/from-unreached-to-established /publications/#U2E
 /whole-bible-page                           /transformation/
 /uncategorized/gods-initiative-in-sudan     /stories/gods-initiative-in-sudan/
-/for-translators/tools/content              /innovation/
+/for-translators/tools/content              /for-translators/content/
 /GN-OCT25                                   /give/?utm_campaign=GoodNews2025&utm_medium=QR&utm_source=OCT25-01-QR
 /GN-OCT25WEB                                /give/?utm_campaign=GoodNews2025&utm_medium=Website&utm_source=OCT25-01-WEB
 /brmc26                                     /give/?segment=AN26EV2

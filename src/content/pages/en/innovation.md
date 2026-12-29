@@ -4,7 +4,6 @@ description: >-
   Tools and open-licensed resources the church uses for Bible translation: translationCore,
   BT Servant, and Servant.Bible with the Greek New Testament, Book Packages, Foundations BT and OBS.
 portfolio: innovation
-redirectFrom: [/tools-technology/, /for-translators/, /for-translators/content/, /for-translators/tools/, /for-translators/training/]
 sections:
   - type: hero
     variant: portfolio

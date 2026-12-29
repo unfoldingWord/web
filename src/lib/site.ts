@@ -116,19 +116,29 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  // The header follows the menu unfoldingword.org had before November 2026
-  // (Internet Archive, 15 April to 11 October 2026): About, Get Involved
-  // (Contact Us now inside it) and Give Now, plus What We Do for the four portfolios. Its
-  // For Translators menu and pages were dropped: the Innovation page
-  // replaces them. Each dropdown opens with its landing page.
+  // What We Do follows the What We Do menu on unfoldingword.org as of
+  // December 2026, item for item, with For Translators as a flyout. The
+  // portfolio pages (Transformation, Innovation, Equipping Partners) are still
+  // built but are not in the menu.
   {
     key: 'whatWeDo',
     children: [
       { key: 'overview', href: '/overview/' },
-      { key: 'transformation', href: '/transformation/' },
-      { key: 'innovation', href: '/innovation/' },
+      { key: 'wbwnMenu', href: '/wbwn/' },
+      { key: 'tools', href: '/tools-technology/' },
+      { key: 'slrMenu', href: '/strategic-language-resources/' },
+      { key: 'obs', href: '/obs/' },
       { key: 'catalyzation', href: '/catalyzation/' },
-      { key: 'equippingPartners', href: '/equipping-partners/' },
+      { key: 'storiesFromTheField', href: '/stories/' },
+      {
+        key: 'forTranslators',
+        href: '/for-translators/',
+        children: [
+          { key: 'content', href: '/for-translators/content/' },
+          { key: 'translatorTools', href: '/for-translators/tools/' },
+          { key: 'training', href: '/for-translators/training/' },
+        ],
+      },
     ],
   },
   {

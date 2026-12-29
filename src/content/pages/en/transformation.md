@@ -5,7 +5,6 @@ description: >-
   training, and raises up local church leaders, nation by nation.
 ogImage: wbwn/banner.jpg
 portfolio: transformation
-redirectFrom: [/wbwn/]
 sections:
   - type: hero
     variant: portfolio
