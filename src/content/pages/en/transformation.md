@@ -16,7 +16,7 @@ sections:
     image: what-we-do/wbwn-program.jpg
     imageAlt: Seen from above, a group of people holding hands in prayer around a wooden table covered with open Bibles
     actions:
-      - { label: Give to Whole Bible | Whole Nation, href: /give/wbwn/, style: give }
+      - { label: Give to Transformation, href: /give/wbwn/, style: give }
       - { label: See Where the Work Is, href: '#projects', style: secondary }
 
   - type: portfolioNav
