@@ -1,0 +1,36 @@
+# security.txt must carry an Expires date less than a year away. Each build
+# sets it a year ahead (src/pages/.well-known/security.txt.ts), so it only goes
+# stale if the site stops being deployed. This monthly check fails, and GitHub
+# emails about the failed run, when the live file has under 90 days left.
+# Fix: redeploy main (any merged pull request does it).
+name: security.txt expiry
+
+on:
+  schedule:
+    - cron: '17 9 3 * *' # 09:17 UTC on the 3rd of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the deployed security.txt
+        env:
+          # The production Worker; it serves main before and after the
+          # unfoldingword.org cutover.
+          URL: https://unfoldingword-web.unfoldingword.workers.dev/.well-known/security.txt
+          MIN_DAYS: 90
+        run: |
+          body=$(curl -fsS "$URL")
+          expires=$(printf '%s\n' "$body" | sed -n 's/^Expires: *//p' | head -1)
+          if [ -z "$expires" ]; then echo "::error::No Expires line in $URL"; exit 1; fi
+          days=$(( ( $(date -d "$expires" +%s) - $(date +%s) ) / 86400 ))
+          echo "Expires $expires ($days days from now)"
+          if [ "$days" -lt "$MIN_DAYS" ]; then
+            echo "::error::security.txt expires in $days days. Redeploy main to renew it."
+            exit 1
+          fi

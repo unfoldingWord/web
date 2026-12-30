@@ -5,6 +5,10 @@ description: >-
   people. The church is changed, and so are the partners who stand with it.
 ogImage: give/thank-you-child.jpg
 portfolio: equipping
+# The Give monthly buttons open the monthly giving page's form in a pop-up.
+giveDialog:
+  page: give/monthly
+  title: Give monthly
 sections:
   - type: hero
     variant: portfolio
