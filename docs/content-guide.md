@@ -263,9 +263,11 @@ The block renders its own `id="give-form"`, so a hero button can link to `#give-
 
 Virtuous draws a form only once per page. The header's Give Now opens the general form (the
 `/give/` page's, `16dec80a-…`) in a pop-up on every page, so a giving block in an ordinary page
-needs a **different** form id. Until Virtuous has one, `formId: placeholder` draws a sample form,
-marked as a sample, whose Give now button opens the general form in the pop-up. The home page
-uses it for now; replace `placeholder` with the real id when Virtuous has the form.
+needs a **different** form id. The home page has its own: `fa60c4fd-…`, a copy of the general form
+("Home Page - Where Needed Most Donation Form Embed" in Virtuous Raise). A change made to one of
+the two forms in Virtuous does not reach the other. Until Virtuous has a form for a page,
+`formId: placeholder` draws a sample form, marked as a sample, whose Give now button opens the
+general form in the pop-up.
 `logo` / `logoAlt` put a program's official logo above the title (Whole Bible | Whole Nation:
 `logo: logos/wbwn-horizontal.png`, `logoAlt: Whole Bible Whole Nation`).
 

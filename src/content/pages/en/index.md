@@ -59,10 +59,11 @@ sections:
     title: Give the Gospel *Change lives forever*
     body: |-
       Birhan’s people waited 170 years for a Bible in their heart language. Now they are on the way to translating God’s Word for themselves. Your gifts equip church leaders like him to meet those needs forever.
-    # Sample form until Virtuous has the home page's own form: the general form
-    # (16dec80a-…, the /give/ page's) opens in the pop-up, and Virtuous draws a
-    # form only once per page, so this section needs a different one.
-    formId: placeholder
+    # The home page's own form ("Home Page - Where Needed Most Donation Form
+    # Embed" in Virtuous Raise), a copy of the general form. Not the general form
+    # itself (16dec80a-…, the /give/ page's): that one opens in the pop-up, and
+    # Virtuous draws a form only once per page.
+    formId: fa60c4fd-09ab-4abe-96f4-1f7f1cdb8f23
     image: what-we-do/catalyzation-hero.jpg
     imageAlt: Men working together around a table with laptops and printed pages, one reading aloud from a sheet of paper
 
