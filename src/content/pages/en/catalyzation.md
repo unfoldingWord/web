@@ -1,14 +1,14 @@
 ---
-title: Train Church Leaders
+title: Catalyzation
 description: >-
   Your gift brings church leaders who translate the Bible together to learn, pray and plan, so they
   go home ready to train others and reach their own people.
 portfolio: catalyzation
-redirectFrom: [/catalyzation/]
+redirectFrom: [/train-church-leaders/]
 sections:
   - type: hero
     variant: portfolio
-    title: Train Church Leaders
+    title: Catalyzation
     lead: >-
       Many church leaders who translate God’s Word serve in hard and dangerous places. A lot of them work
       alone with little training and wear out. Your gift brings them together to learn, pray and plan,
@@ -16,7 +16,7 @@ sections:
     image: what-we-do/catalyzation-hero.jpg
     imageAlt: Men working together around a table with laptops and printed pages, one reading aloud from a sheet of paper
     actions:
-      - { label: Give to Train Church Leaders, href: /give/cc/, style: give }
+      - { label: Give to Catalyzation, href: /give/cc/, style: give }
       - { label: About the Forums, href: /global-regional-forums/, style: secondary }
 
   - type: portfolioNav
@@ -43,7 +43,7 @@ sections:
         icon: training
         body: |-
           Coaches teach each church network the same principles. Then they step back and help as needed, while the network starts and grows its own translation work in its own way.
-    video: { provider: vimeo, id: '1232153016', hash: da588139f7, title: 'Train Church Leaders: Global Forums', poster: what-we-do/adults-study-at-table.jpg }
+    video: { provider: vimeo, id: '1232153016', hash: da588139f7, title: 'Catalyzation: Global Forums', poster: what-we-do/adults-study-at-table.jpg }
 
   - type: scrollStory
     title: One Room, a Whole People
@@ -107,7 +107,7 @@ sections:
   - type: giveBand
     title: Help Church Leaders *Train Others*
     body: Your gift brings church leaders together to learn, pray and plan. They go home ready to train others and reach their own people with God’s Word.
-    action: { label: Give to Train Church Leaders, href: /give/cc/, style: give }
+    action: { label: Give to Catalyzation, href: /give/cc/, style: give }
     secondaryAction: { label: About the Forums, href: /global-regional-forums/ }
     image: stories/translationcore-a-massive-hit-in-myanmar.jpg
     imageAlt: Five Burmese translators lean in together around a laptop at a training workshop while others work in the background

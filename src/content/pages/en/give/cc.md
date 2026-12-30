@@ -1,5 +1,5 @@
 ---
-title: 'Give Now: Train Church Leaders'
+title: 'Give Now: Catalyzation'
 description: >-
   Help train church leaders. Your gift brings them together at Global and Regional Forums and
   pays for coaching, so they can plant churches among the unreached.
@@ -10,7 +10,7 @@ redirectFrom: [/givecc/]
 sections:
   - type: giving
     variant: landing
-    title: 'Help *Train Church Leaders*'
+    title: 'Support *Catalyzation*'
     body: |-
       Your gift helps church leaders plant churches among the unreached and lead Bible translation for their own people. It supports:
 

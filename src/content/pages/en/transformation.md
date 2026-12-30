@@ -1,14 +1,14 @@
 ---
-title: Reach the Unreached
+title: Transformation
 description: >-
   Through Whole Bible | Whole Nation, your gift helps local churches share God’s Word, plant churches and train leaders among unreached people.
 ogImage: wbwn/banner.jpg
 portfolio: transformation
-redirectFrom: [/transformation/, /wbwn/]
+redirectFrom: [/reach-the-unreached/, /wbwn/]
 sections:
   - type: hero
     variant: portfolio
-    title: Reach the Unreached
+    title: Transformation
     lead: >-
       Your gift puts Bible stories, Scripture and training in the hands of local believers. They
       share God’s Word in their own language and start new churches among people who have waited a

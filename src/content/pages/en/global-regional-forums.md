@@ -13,8 +13,8 @@ sections:
     image: stories/the-power-of-strategic-language-resources.jpg
     imageAlt: Silhouetted hands of a large crowd raised toward a bright sunrise sky
     actions:
-      - { label: Give to Train Church Leaders, href: /give/cc/, style: give }
-      - { label: How We Train Leaders, href: /train-church-leaders/, style: secondary }
+      - { label: Give to Catalyzation, href: /give/cc/, style: give }
+      - { label: How We Train Leaders, href: /catalyzation/, style: secondary }
 
   - type: split
     title: A time to worship, learn, train, and equip one another

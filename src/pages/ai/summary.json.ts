@@ -22,7 +22,7 @@ export const GET: APIRoute = () =>
       about: absolute('/about/'),
       strategy: absolute('/ccbt/'),
       programs: absolute('/overview/'),
-      innovation: absolute('/tools-technology/'),
+      innovation: absolute('/innovation/'),
       stories: absolute('/stories/'),
       give: absolute('/give/'),
       faq: absolute('/ccbt/faq/'),

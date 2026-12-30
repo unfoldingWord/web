@@ -83,20 +83,19 @@ The site follows the design system in `docs/design-system/` (`README.md` is the 
 headlines are Avenir Black in Ocean; no small uppercase "eyebrow" above a headline (the
 `eyebrow` field is accepted but not shown); a person's own words are PT Serif; the Give button is
 always Kindle; photos have rounded corners; dark heroes have a fine grain. The work is presented
-as **four portfolios**: Reach the Unreached (Cultivate), Tools & Technology (Inspire), Train
-Church Leaders (Ocean) and Equipping Partners (Kindle, where-most-needed giving; never say
+as **four portfolios**: Transformation (Cultivate), Innovation (Inspire), Catalyzation
+(Ocean) and Equipping Partners (Kindle, where-most-needed giving; never say
 "unrestricted" about giving). Servant.Bible (the strategic language resources: Greek New
 Testament, Book Packages, Foundations BT, Open Bible Stories) and the translation tools
-(translationCore, BT Servant) are part of Tools & Technology. Its Give buttons use the Tools and
+(translationCore, BT Servant) are part of Innovation. Its Give buttons use the Tools and
 Tech form on `/give/tech/`.
 
-**Portfolio names on the site are for donors.** Internally the portfolios are Transformation,
-Innovation and Catalyzation (the impact model), and content files still use those as keys
-(`portfolio: transformation`), but no page shows those words: they are Reach the Unreached
-(`/reach-the-unreached/`), Tools & Technology (`/tools-technology/`, the live site's name and address) and Train Church
-Leaders (`/train-church-leaders/`). Short form, where all three are named together: **Reach,
-Resource, Train**. Write these pages in plain words a donor can picture (about an 8th-grade
-reading level): what a gift does, for whom, with local churches leading the work.
+**Portfolio names.** The site uses the impact model's names, the same words content files use as
+keys (`portfolio: transformation`): Transformation (`/transformation/`), Innovation
+(`/innovation/`) and Catalyzation (`/catalyzation/`). The names alone tell a donor little, so say
+what each does close by, in plain words (about an 8th-grade reading level): Transformation reaches
+unreached people groups, Innovation gives church translators tools, Catalyzation trains church
+leaders. Local churches lead the work.
 
 ## Writing rules
 
@@ -185,7 +184,7 @@ text-heading look (28px, dark, not blue), as on the statement of faith.
   items:
     - title: Whole Bible, Whole Nation
       body: Short description.
-      href: /reach-the-unreached/
+      href: /transformation/
       linkLabel: Learn more  # optional; default "Read more"
       image: programs/wbwn.jpg
       imageAlt: …
@@ -697,7 +696,7 @@ On wide screens the title, intro, an index of the parts (each `title` with its o
 marks the part in view. Each part is a title, a photo or `video` (same fields as split), Markdown
 `body`, the "Impact:" line, `items` (a few names set large, e.g. languages), a person's own words
 (`quote: {text, attribution, href, linkLabel}`, from a content file only) and buttons. A part's
-`id` is its anchor (`/tools-technology/#book-packages`).
+`id` is its anchor (`/innovation/#book-packages`).
 
 ```yaml
 - type: program
@@ -712,9 +711,9 @@ marks the part in view. Each part is a title, a photo or `video` (same fields as
       imageAlt: …
       body: …
 ```
-Tools & Technology is given to as one fund: its program and parts carry no Give buttons of their
-own; the page's hero and closing call to action say "Give to Tools & Technology" (see "Giving on
-Tools & Technology pages" below).
+Innovation is given to as one fund: its program and parts carry no Give buttons of their
+own; the page's hero and closing call to action say "Give to Innovation" (see "Giving on
+Innovation pages" below).
 
 ### getStarted — where to get or use a program (translationCore, BT Servant, OBS)
 `title`, `intro` (Markdown), `id`, `background` (`mist`, the default, or `white`), `primary` and
@@ -742,15 +741,15 @@ as rows under it (no photos). Use it for the program's own site or app, not for 
       label: Browse the illustrations
 ```
 
-### Giving on Tools & Technology pages
-The Tools & Technology page offers one choice: **Give to Tools & Technology**, never a program
+### Giving on Innovation pages
+The Innovation page offers one choice: **Give to Innovation**, never a program
 inside it. Its Give buttons link to `/give/tech/` with `style: give` and open that page's Tools
 and Tech form in the portfolio's pop-up (`giveHref` and `formPage` in `src/lib/portfolios.ts`).
 
 The program pages keep the real form of their own giving page through `giveDialog`:
 translationCore gives to Tools and Tech (`give/tech`), BT Servant to BT Servant (`give/bt`), and
 Open Bible Stories to Servant.Bible (`give/slr`). Each carries its own `giveBand`, so the default
-"Give to Tools & Technology" band does not appear on them.
+"Give to Innovation" band does not appear on them.
 
 ### projectBrief — one project of a program (Whole Bible | Whole Nation country pages)
 The story of the project beside a column that holds still on wide screens: a person's own words,
@@ -797,7 +796,7 @@ button opens that Virtuous form.
 ```
 
 The country pages open with `hero` `variant: project` and the program's logo on a white plate:
-`logo: logos/wbwn-stacked.png`, `logoAlt: Whole Bible Whole Nation`, `logoHref: /reach-the-unreached/`.
+`logo: logos/wbwn-stacked.png`, `logoAlt: Whole Bible Whole Nation`, `logoHref: /transformation/`.
 Use the official logo files in `src/assets/images/logos/` (`wbwn-horizontal`, `wbwn-stacked`,
 `wbwn-mark`); never type the name as a logo. The logo's lettering is Ocean, so on a dark ground it
 always sits on its white plate.
@@ -812,7 +811,7 @@ every country page can carry the same list. Keep Iran last (never the featured e
   title: More Whole Bible | Whole Nation projects
   logo: logos/wbwn-horizontal.png
   logoAlt: Whole Bible Whole Nation
-  logoHref: /reach-the-unreached/
+  logoHref: /transformation/
   pages: [wbwn/benin, wbwn/sudan, wbwn/islands-asia, wbwn/chad, wbwn/se-asia, wbwn/iran]
 ```
 

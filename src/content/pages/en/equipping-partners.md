@@ -31,11 +31,11 @@ sections:
     body: |-
       Give “Where Most Needed” and we put your gift toward the greatest need at the time, in any part of the work. Equipping Partners are families, churches, businesses and foundations who give this way. With their gifts, church teams get steady support, tools stay up to date, and Bible resources keep reaching the people who use them.
 
-      Your gift can reach all three parts of the work, which we call **Reach, Resource, Train**:
+      Your gift can reach all three parts of the work, which we call **Transformation, Innovation and Catalyzation**:
 
-      - [Reach the Unreached](/reach-the-unreached/): church planters bring God’s Word to people groups with few or no believers and no full Bible in their own language.
-      - [Tools & Technology](/tools-technology/): church translators get tools and Bible helps they are free to use and share.
-      - [Train Church Leaders](/train-church-leaders/): leaders learn together, train others and lead the work among their own people.
+      - [Transformation](/transformation/): church planters bring God’s Word to people groups with few or no believers and no full Bible in their own language.
+      - [Innovation](/innovation/): church translators get tools and Bible helps they are free to use and share.
+      - [Catalyzation](/catalyzation/): leaders learn together, train others and lead the work among their own people.
 
       In all three, you support [Church-Centric Bible Translation](/ccbt/), where local churches translate God’s Word for their own people.
     impact: 'Impact: Families, churches, businesses and foundations stand with local churches. Those churches carry God’s Word to people groups with few or no believers and no full Bible in their own language.'
