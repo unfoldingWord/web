@@ -127,7 +127,7 @@ const graph = serializeGraph([organizationNode(), websiteNode(def.tag), ...jsonL
       <span hidden data-pagefind-meta="title" data-pagefind-ignore>{basePath === '/' ? fullTitle : title}</span>
       <slot />
     </main>
-    {checkout ? <CheckoutFooter locale={locale} /> : <Footer locale={locale} basePath={basePath} />}
+    {checkout ? <CheckoutFooter locale={locale} /> : <Footer locale={locale} />}
     {!checkout && <ScrollTop locale={locale} />}
   </body>
 </html>

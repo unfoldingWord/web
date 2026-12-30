@@ -15,7 +15,7 @@ sections:
     image: home/hero-woman-desert.jpg
     imageAlt: A smiling young woman in a yellow head wrap and a black, yellow and orange patterned dress stands in front of a sandy desert hill
     actions:
-      - { label: Give now, href: '#give-form', style: give }
+      - { label: Give now, href: /give/, style: give }
       - { label: See one story, href: '#one-story', style: secondary }
 
   - type: scrollStory
@@ -52,14 +52,18 @@ sections:
         imageAlt: A small wooden boat crosses calm sea at dusk, with a cloud-capped volcanic island on the horizon
         imagePosition: 62% 55%
         actions:
-          - { label: Partner with leaders like Birhan, href: '#give-form', style: give }
+          - { label: Partner with leaders like Birhan, href: /give/, style: give }
           - { label: Read the story, href: /stories/the-crisis-in-islands-asia-bible-translation/, style: secondary }
 
   - type: giving
     title: Give the Gospel *Change lives forever*
     body: |-
       Birhan’s people waited 170 years for a Bible in their heart language. Now they are on the way to translating God’s Word for themselves. Your gifts equip church leaders like him to meet those needs forever.
-    formId: 16dec80a-ad5e-470e-ae62-4ed13821ccca
+    # The home page's own form ("Home Page - Where Needed Most Donation Form
+    # Embed" in Virtuous Raise), a copy of the general form. Not the general form
+    # itself (16dec80a-…, the /give/ page's): that one opens in the pop-up, and
+    # Virtuous draws a form only once per page.
+    formId: fa60c4fd-09ab-4abe-96f4-1f7f1cdb8f23
     image: what-we-do/catalyzation-hero.jpg
     imageAlt: Men working together around a table with laptops and printed pages, one reading aloud from a sheet of paper
 
@@ -67,7 +71,7 @@ sections:
     title: What your partnership equips
     equipping: Gifts “Where Most Needed” sustain the whole system. Families, churches, businesses, and foundations provide the flexible support that keeps networks engaged, tools current, and resources moving to the field.
 
-    equippingHref: '#give-form'
+    equippingHref: /give/
     equippingAction: Give where most needed
     lines:
       transformation: Church networks reaching their whole nation with the whole Bible
@@ -201,7 +205,7 @@ sections:
   - type: giveBand
     title: Become an Equipping Partner
     body: 1.45 billion people still do not have access to God’s Word in their heart language. Your gifts equip church planters to meet those needs forever.
-    action: { label: Give now, href: '#give-form', style: give }
+    action: { label: Give now, href: /give/, style: give }
     image: what-we-do/adults-study-at-table.jpg
     imageAlt: Three adults writing in notebooks at a shared table in a room lined with bookshelves
 ---

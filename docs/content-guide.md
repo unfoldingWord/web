@@ -70,6 +70,13 @@ sections:
 `giveDialog: give/monthly` (just the page) works too. A page can have both a `portfolio` pop-up
 and its own; each Give button opens the one for the page it links to.
 
+The header's **Give Now** button always opens the general giving form (the `/give/` page's form) in
+a pop-up, on every page but giving pages. So does the footer's Give now, and any button in a page
+that links to `/give/` (on the home page: Give now, "Give where most needed" and the others), unless
+the page has a pop-up of its own for `/give/`. A button to another giving page (`/give/monthly/`)
+opens a pop-up only when the page names that giving page in `giveDialog`; Equipping Partners does so
+for Give monthly. Link every Give button to its giving page, never to `#give-form`.
+
 ## Look and feel
 
 The site follows the design system in `docs/design-system/` (`README.md` is the spec). In short:
@@ -124,7 +131,7 @@ Foundations BT, Open Bible Stories) and Tools & Technology are part of Innovatio
   image: give/hero.jpg  # banner, feature, project and photo show it
   imageAlt: Church leaders studying a translated Bible together in Chad
   actions:
-    - { label: Give Now, href: '#give-form', style: give }   # style: primary | secondary | give
+    - { label: Give Now, href: /give/, style: give }   # style: primary | secondary | give
 ```
 In a dark hero's title, `*text*` shows in Kindle and `**text**` in white (key phrases, Ocean
 grounds only). `angles: true` lays the brand's angled color layers over the photo: use it only on
@@ -254,7 +261,15 @@ When a page's design changes, keep the form id its old giving block or button us
   image: give/side.jpg       # optional, shown beside the form on large screens
   imageAlt: …
 ```
-The block renders its own `id="give-form"`, so a hero button can link to `#give-form`.
+The block renders its own `id="give-form"`. Give buttons open the pop-up, not this section.
+
+Virtuous draws a form only once per page. The header's Give Now opens the general form (the
+`/give/` page's, `16dec80a-…`) in a pop-up on every page, so a giving block in an ordinary page
+needs a **different** form id. The home page has its own: `fa60c4fd-…`, a copy of the general form
+("Home Page - Where Needed Most Donation Form Embed" in Virtuous Raise). A change made to one of
+the two forms in Virtuous does not reach the other. Until Virtuous has a form for a page,
+`formId: placeholder` draws a sample form, marked as a sample, whose Give now button opens the
+general form in the pop-up.
 `logo` / `logoAlt` put a program's official logo above the title (Whole Bible | Whole Nation:
 `logo: logos/wbwn-horizontal.png`, `logoAlt: Whole Bible Whole Nation`).
 
@@ -451,7 +466,7 @@ Visitors who prefer reduced motion, and narrow screens, see the parts stacked. A
 ### portfolioGrid — the four portfolios
 Text per portfolio (`transformation`, `innovation`, `catalyzation`, `equipping`), optional
 `title`, `intro`, `background: mist`, `equippingAction` (button label), `equippingHref`
-(on a page with a giving form, `'#give-form'`) and `lines` (a plain one-line meaning under each
+(`/give/` opens the pop-up giving form) and `lines` (a plain one-line meaning under each
 portfolio name: `lines: { transformation: …, innovation: …, catalyzation: …, equipping: … }`).
 Names, colors and links come from `src/lib/portfolios.ts`.
 
