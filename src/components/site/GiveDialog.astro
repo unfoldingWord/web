@@ -10,7 +10,7 @@
 // giving form (`formPage: give`), opened by the header's Give button
 // (`data-give-dialog` names the dialog's id).
 //
-// A Give button in the page or the footer (`style: give`, or any button that
+// A Give button in the page (`style: give`, or any button that
 // links to a giving page) that goes to that giving page (the hero's Give
 // button, the closing give band) opens this dialog instead of leaving the
 // page. Without script the link simply goes to the
@@ -19,7 +19,7 @@
 // The form is the Virtuous form of the giving page itself (its giving
 // block's `formId`), never a second copy of the id, loaded the first time
 // the dialog opens. A portfolio with no Virtuous form yet says so plainly
-// and offers one button to `giveHref` (for Innovation, Contact Us): no
+// and offers one button to `giveHref` (Contact Us): no
 // stand-in form, so no gift lands in another fund. Give the portfolio a
 // `formPage` once Virtuous has its form and the form appears.
 import { getCollection } from 'astro:content';
@@ -140,12 +140,11 @@ if (formPage) {
           if (a.pathname === location.pathname && a.hash) dialog.close();
           return;
         }
-        // Only Give buttons in the page and the footer: the Kindle ones and any
+        // Only Give buttons in the page: the Kindle ones and any
         // other button to a giving page ("Give monthly"). Not text links or
-        // menus, nor another button to a giveHref that is no giving page
-        // (Innovation's /contact/).
+        // menus, nor another button to a giveHref that is no giving page.
         const isGive = a.classList.contains('uw-btn-give') || (a.classList.contains('uw-btn') && a.pathname.includes('/give/'));
-        if (!named && (!a.closest('main, footer') || !isGive)) return;
+        if (!named && (!a.closest('main') || !isGive)) return;
         // A button with a Virtuous form of its own (data-vdonate: a WBWN
         // country's Give Now) opens that form, not the portfolio's; its link
         // to the giving page is only the fallback.
@@ -158,7 +157,7 @@ if (formPage) {
         shown.showModal();
         (window as unknown as { uwLoadVirtuousForm?: (el: Element | null) => void }).uwLoadVirtuousForm?.(formIn(shown));
         const w = window as unknown as { dataLayer?: unknown[] };
-        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio, form_page: dialog.dataset.formPage, source: named ? 'header' : a.closest('footer') ? 'footer' : 'page' });
+        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio, form_page: dialog.dataset.formPage, source: named ? 'header' : 'page' });
       },
       true,
     );

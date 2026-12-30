@@ -4,7 +4,7 @@ description: >-
   Open Bible Stories: 50 key stories of the Bible, from Creation to Revelation, for evangelism and
   discipleship in text, audio and video, in any language, for free.
 portfolio: innovation
-# OBS is one of the Servant.Bible resources (see the Innovation page): gifts
+# OBS is one of the Servant.Bible resources (see the Tools & Technology page): gifts
 # on this page go to Servant.Bible, through the pop-up form of its giving page.
 giveDialog: { page: give/slr, title: Give to Servant.Bible }
 ogImage: obs/children-kenya.jpg

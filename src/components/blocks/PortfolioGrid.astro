@@ -53,13 +53,13 @@ const ep = portfolio('equipping');
         ))
       }
     </ul>
-    <div class="pf-equipping pf-bg flex flex-wrap items-center justify-between gap-x-12 gap-y-5 rounded-media px-[clamp(1.625rem,3vw,2.75rem)] py-8">
+    <div class="pf-equipping pf-outline flex flex-wrap items-center justify-between gap-x-12 gap-y-5 rounded-media px-[clamp(1.625rem,3vw,2.75rem)] py-8">
       <div class="flex min-w-0 flex-[1_1_32rem] flex-col gap-1.5">
         <h3 class="text-[2.125rem] leading-tight">{nav[ep.navKey]}</h3>
-        {block.lines?.equipping && <p class="text-[1.1875rem] font-semibold">{block.lines.equipping}</p>}
-        {block.equipping && <div class="prose max-w-[45rem] text-[1.1875rem]" set:html={md(block.equipping, locale)} />}
+        {block.lines?.equipping && <p class="text-[1.1875rem] font-semibold text-ocean">{block.lines.equipping}</p>}
+        {block.equipping && <div class="prose max-w-[45rem] text-[1.1875rem] text-ink-muted" set:html={md(block.equipping, locale)} />}
       </div>
-      <a href={block.equippingHref ? localizeHref(block.equippingHref, locale) : localizePath(ep.href, locale)} class="uw-btn uw-btn-primary uw-btn-lg max-w-full whitespace-normal sm:shrink-0">{block.equippingAction}</a>
+      <a href={block.equippingHref ? localizeHref(block.equippingHref, locale) : localizePath(ep.href, locale)} class="uw-btn uw-btn-give uw-btn-lg max-w-full whitespace-normal sm:shrink-0">{block.equippingAction}</a>
     </div>
   </div>
 </section>

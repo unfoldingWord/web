@@ -11,14 +11,14 @@ import experiments from '../data/experiments.json';
 
 export async function getStaticPaths() {
   const LOGICAL_PARENTS: Record<string, string[]> = {
-    '/transformation/': ['/overview/'],
-    '/innovation/': ['/overview/'],
-    '/catalyzation/': ['/overview/'],
-    '/wbwn/*': ['/overview/', '/transformation/'],
-    '/translationcore/': ['/overview/', '/innovation/'],
-    '/bt-servant/': ['/overview/', '/innovation/'],
-    '/obs/': ['/overview/', '/innovation/'],
-    '/global-regional-forums/': ['/overview/', '/catalyzation/'],
+    '/reach-the-unreached/': ['/overview/'],
+    '/tools-technology/': ['/overview/'],
+    '/train-church-leaders/': ['/overview/'],
+    '/wbwn/*': ['/overview/', '/reach-the-unreached/'],
+    '/translationcore/': ['/overview/', '/tools-technology/'],
+    '/bt-servant/': ['/overview/', '/tools-technology/'],
+    '/obs/': ['/overview/', '/tools-technology/'],
+    '/global-regional-forums/': ['/overview/', '/train-church-leaders/'],
   };
 
   const routes = await allRoutes();

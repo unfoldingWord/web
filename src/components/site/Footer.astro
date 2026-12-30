@@ -1,7 +1,7 @@
 ---
 // Site footer on a grainy Deep Ocean ground: the reversed logo, the
-// tagline, a Give button and the social links; three link columns in
-// header order (What We Do, About, Get Involved); then the accountability seals,
+// tagline and the social links (no Give button: the header's is enough);
+// three link columns in header order (What We Do, About, Get Involved); then the accountability seals,
 // address and phone, the copyright and legal links, and the security phrase.
 import { Image } from 'astro:assets';
 import logo from '../../assets/brand/uw-logo-reversed.png';
@@ -15,9 +15,6 @@ interface Props {
   locale: string;
 }
 const { locale } = Astro.props;
-// Opens the general giving form in the pop-up (GiveDialog.astro); the link
-// is only the fallback without script.
-const giveHref = localizePath('/give/', locale);
 const t = ui(locale);
 const nav = t.nav as Record<string, string>;
 const footer = t.footer as Record<string, string>;
@@ -32,7 +29,15 @@ const tagline = (footer.tagline ?? '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter
 );
 
 const columns = [
-  { key: 'whatWeDo', links: PORTFOLIOS.map((p) => ({ label: nav[p.navKey] ?? p.key, href: p.href, attrs: fa(`nav.${p.navKey}`) })) },
+  // The same links, in the same order, as the menu's What We Do.
+  {
+    key: 'whatWeDo',
+    links: [
+      { label: nav.overview ?? 'Overview', href: '/overview/', attrs: fa('nav.overview') },
+      ...PORTFOLIOS.map((p) => ({ label: nav[p.navKey] ?? p.key, href: p.href, attrs: fa(`nav.${p.navKey}`) })),
+      { label: nav.storiesFromTheField ?? 'Stories from the Field', href: '/stories/', attrs: fa('nav.storiesFromTheField') },
+    ],
+  },
   ...FOOTER_LINKS.map((c) => ({
     key: c.key,
     links: c.links.map((l) => {
@@ -90,9 +95,6 @@ const legal = [
         <p class="ft-tagline">
           <span {...fa('footer.tagline')}>{tagline.map((p) => (p.cls ? <span class={p.cls}>{p.text}</span> : p.text))}</span>
         </p>
-        <div>
-          <a href={giveHref} class="uw-btn uw-btn-give"><span {...fa('giveNow')}>{t.giveNow}</span></a>
-        </div>
         <ul class="ft-social" aria-label={footer.social}>
           {
             socials.map((s) => (

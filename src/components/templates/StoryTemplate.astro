@@ -37,7 +37,7 @@ const words = (entry.body ?? '').replace(/<[^>]+>/g, ' ').replace(/[#>*_`[\]()!-
 const minutes = Math.max(1, Math.round(words / 230));
 const readTime = fmt(t.minuteRead, { n: minutes });
 
-const PF_NAMES: Record<string, string> = { transformation: 'Transformation', innovation: 'Innovation', catalyzation: 'Catalyzation', equippingPartners: 'Equipping Partners' };
+const PF_NAMES: Record<string, string> = { transformation: 'Reach the Unreached', innovation: 'Tools & Technology', catalyzation: 'Train Church Leaders', equippingPartners: 'Equipping Partners' };
 const pf = d.portfolio ? portfolio(d.portfolio) : undefined;
 const pfName = pf ? ((t.nav as Record<string, string>)[pf.navKey] ?? PF_NAMES[pf.navKey]) : undefined;
 const security = t.footer.security;

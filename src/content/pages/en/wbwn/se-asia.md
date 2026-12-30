@@ -13,7 +13,7 @@ sections:
   contentPosition: end
   logo: logos/wbwn-stacked.png
   logoAlt: Whole Bible Whole Nation
-  logoHref: /transformation/
+  logoHref: /reach-the-unreached/
   actions:
   - label: Give Now
     href: /give/wbwn/
@@ -63,6 +63,6 @@ sections:
   title: More Whole Bible | Whole Nation projects
   logo: logos/wbwn-horizontal.png
   logoAlt: Whole Bible Whole Nation
-  logoHref: /transformation/
+  logoHref: /reach-the-unreached/
   pages: [wbwn/benin, wbwn/sudan, wbwn/islands-asia, wbwn/chad, wbwn/se-asia, wbwn/iran]
 ---
