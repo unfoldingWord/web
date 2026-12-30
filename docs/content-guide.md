@@ -71,9 +71,11 @@ sections:
 and its own; each Give button opens the one for the page it links to.
 
 The header's **Give Now** button always opens the general giving form (the `/give/` page's form) in
-a pop-up, on every page but giving pages. A Give button in a page (`style: give`) that links to
-`/give/` opens that same pop-up when the page has no pop-up of its own for `/give/` — this is how
-the home page's Give now buttons work.
+a pop-up, on every page but giving pages. So does the footer's Give now, and any button in a page
+that links to `/give/` (on the home page: Give now, "Give where most needed" and the others), unless
+the page has a pop-up of its own for `/give/`. A button to another giving page (`/give/monthly/`)
+opens a pop-up only when the page names that giving page in `giveDialog`; Equipping Partners does so
+for Give monthly. Link every Give button to its giving page, never to `#give-form`.
 
 ## Look and feel
 
@@ -129,7 +131,7 @@ Foundations BT, Open Bible Stories) and Tools & Technology are part of Innovatio
   image: give/hero.jpg  # banner, feature, project and photo show it
   imageAlt: Church leaders studying a translated Bible together in Chad
   actions:
-    - { label: Give Now, href: '#give-form', style: give }   # style: primary | secondary | give
+    - { label: Give Now, href: /give/, style: give }   # style: primary | secondary | give
 ```
 In a dark hero's title, `*text*` shows in Kindle and `**text**` in white (key phrases, Ocean
 grounds only). `angles: true` lays the brand's angled color layers over the photo: use it only on
@@ -259,7 +261,7 @@ When a page's design changes, keep the form id its old giving block or button us
   image: give/side.jpg       # optional, shown beside the form on large screens
   imageAlt: …
 ```
-The block renders its own `id="give-form"`, so a hero button can link to `#give-form`.
+The block renders its own `id="give-form"`. Give buttons open the pop-up, not this section.
 
 Virtuous draws a form only once per page. The header's Give Now opens the general form (the
 `/give/` page's, `16dec80a-…`) in a pop-up on every page, so a giving block in an ordinary page
@@ -464,7 +466,7 @@ Visitors who prefer reduced motion, and narrow screens, see the parts stacked. A
 ### portfolioGrid — the four portfolios
 Text per portfolio (`transformation`, `innovation`, `catalyzation`, `equipping`), optional
 `title`, `intro`, `background: mist`, `equippingAction` (button label), `equippingHref`
-(on a page with a giving form, `'#give-form'`) and `lines` (a plain one-line meaning under each
+(`/give/` opens the pop-up giving form) and `lines` (a plain one-line meaning under each
 portfolio name: `lines: { transformation: …, innovation: …, catalyzation: …, equipping: … }`).
 Names, colors and links come from `src/lib/portfolios.ts`.
 

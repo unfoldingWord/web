@@ -10,9 +10,10 @@
 // giving form (`formPage: give`), opened by the header's Give button
 // (`data-give-dialog` names the dialog's id).
 //
-// A Give button inside the page (`style: give`) that goes to that giving
-// page (the hero's Give button, the closing give band) opens this dialog
-// instead of leaving the page. Without script the link simply goes to the
+// A Give button in the page or the footer (`style: give`, or any button that
+// links to a giving page) that goes to that giving page (the hero's Give
+// button, the closing give band) opens this dialog instead of leaving the
+// page. Without script the link simply goes to the
 // giving page.
 //
 // The form is the Virtuous form of the giving page itself (its giving
@@ -101,7 +102,7 @@ if (formPage) {
 <script>
   // Every pop-up giving form on the page, by the giving page it stands for.
   // The page's own dialogs come first; the header's general one (/give/)
-  // only serves the page's Give buttons when the page has none for /give/.
+  // only serves the other Give buttons when the page has none for /give/.
   const dialogs = new Map<string, HTMLDialogElement>();
   const all = [...document.querySelectorAll<HTMLDialogElement>('dialog.give-dialog')];
   const inHeader = (d: HTMLDialogElement) => !!d.closest('.site-header');
@@ -113,6 +114,16 @@ if (formPage) {
   if (dialogs.size) {
     // The button that opened a dialog gets focus back when it closes.
     const opener = new WeakMap<HTMLDialogElement, HTMLElement>();
+    // Virtuous draws a form only once per page. Two dialogs can share a form
+    // (Equipping Partners' own and the header's): the one that loaded it first
+    // then serves both, under the heading of the one asked for.
+    const formIn = (d: HTMLDialogElement) => d.querySelector<HTMLElement>('.virtuous-form');
+    const heading = (d: HTMLDialogElement) => d.querySelector('.give-dialog-head h2');
+    const headings = new Map(all.map((d) => [d, heading(d)?.textContent ?? '']));
+    const drawnIn = (d: HTMLDialogElement) => {
+      const id = formIn(d)?.dataset.formId;
+      return (id && all.find((o) => formIn(o)?.dataset.formId === id && formIn(o)?.dataset.loaded)) || d;
+    };
     // In the capture phase, so no other click handler acts on the link first.
     document.addEventListener(
       'click',
@@ -129,19 +140,25 @@ if (formPage) {
           if (a.pathname === location.pathname && a.hash) dialog.close();
           return;
         }
-        // Only the page's own Give buttons (Kindle), not the menus around
-        // it or the Equipping Partners pill in the portfolio row.
-        if (!named && (!a.closest('main') || !a.classList.contains('uw-btn-give'))) return;
+        // Only Give buttons in the page and the footer: the Kindle ones and any
+        // other button to a giving page ("Give monthly"). Not text links or
+        // menus, nor another button to a giveHref that is no giving page
+        // (Innovation's /contact/).
+        const isGive = a.classList.contains('uw-btn-give') || (a.classList.contains('uw-btn') && a.pathname.includes('/give/'));
+        if (!named && (!a.closest('main, footer') || !isGive)) return;
         // A button with a Virtuous form of its own (data-vdonate: a WBWN
         // country's Give Now) opens that form, not the portfolio's; its link
         // to the giving page is only the fallback.
         if (a.hasAttribute('data-vdonate')) return;
         e.preventDefault();
-        opener.set(dialog, a);
-        dialog.showModal();
-        (window as unknown as { uwLoadVirtuousForm?: (el: Element | null) => void }).uwLoadVirtuousForm?.(dialog.querySelector('.virtuous-form'));
+        const shown = drawnIn(dialog);
+        const h = heading(shown);
+        if (h) h.textContent = headings.get(dialog) ?? '';
+        opener.set(shown, a);
+        shown.showModal();
+        (window as unknown as { uwLoadVirtuousForm?: (el: Element | null) => void }).uwLoadVirtuousForm?.(formIn(shown));
         const w = window as unknown as { dataLayer?: unknown[] };
-        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio, form_page: dialog.dataset.formPage, source: named ? 'header' : 'page' });
+        (w.dataLayer ??= []).push({ event: 'give_dialog_open', portfolio: dialog.dataset.portfolio, form_page: dialog.dataset.formPage, source: named ? 'header' : a.closest('footer') ? 'footer' : 'page' });
       },
       true,
     );

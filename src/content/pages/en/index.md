@@ -71,7 +71,7 @@ sections:
     title: What your partnership equips
     equipping: Gifts “Where Most Needed” sustain the whole system. Families, churches, businesses, and foundations provide the flexible support that keeps networks engaged, tools current, and resources moving to the field.
 
-    equippingHref: '#give-form'
+    equippingHref: /give/
     equippingAction: Give where most needed
     lines:
       transformation: Church networks reaching their whole nation with the whole Bible

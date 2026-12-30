@@ -13,15 +13,11 @@ import { ui, localizePath, fmt } from '../../i18n';
 
 interface Props {
   locale: string;
-  /** Path without locale prefix; read from the URL when not given. */
-  basePath?: string;
 }
 const { locale } = Astro.props;
-// On the home page the giving form is on the page itself: Give now goes
-// there, the same place as every give button in the page.
-const here = Astro.url.pathname.replace(/\/?$/, '/');
-const isHome = Astro.props.basePath !== undefined ? Astro.props.basePath === '/' : here === localizePath('/', locale);
-const giveHref = isHome ? '#give-form' : localizePath('/give/', locale);
+// Opens the general giving form in the pop-up (GiveDialog.astro); the link
+// is only the fallback without script.
+const giveHref = localizePath('/give/', locale);
 const t = ui(locale);
 const nav = t.nav as Record<string, string>;
 const footer = t.footer as Record<string, string>;
