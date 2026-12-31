@@ -27,8 +27,9 @@ sections:
   - type: portfolioGrid
     title: Where Your Gift Goes
     intro: >-
-      Your gift can **Reach** unreached people groups, **Resource** church translators with tools
-      or **Train** church leaders. Give to one part, or give where most needed to support all three.
+      **Transformation** reaches unreached people groups, **Innovation** gives church translators
+      tools and **Catalyzation** trains church leaders. Give to one part, or give where most needed
+      to support all three.
     background: mist
     transformation: |-
       Many people groups still have no church and no Bible in their language. Through Whole Bible | Whole Nation, your gift helps local church planters who already speak the language and know the culture share the gospel, plant churches and translate God’s Word into that language.
@@ -43,7 +44,7 @@ sections:
 
       **Your gift helps:** church leaders lead Bible translation among their own people and keep it going for years.
     equipping: |-
-      Families, churches, businesses and foundations who give “Where Most Needed” are our Equipping Partners. We use each gift where the need is greatest right now, across Reach, Resource and Train.
+      Families, churches, businesses and foundations who give [Where Most Needed](/where-most-needed/) support all of this work. We use each gift where the need is greatest right now, across Transformation, Innovation and Catalyzation.
 
       **Your gift helps:** give church teams steady support and keep Bible resources in the hands of the people who use them.
 

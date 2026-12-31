@@ -1,10 +1,11 @@
 ---
-title: Equipping Partners
+title: Where Most Needed
 description: >-
   Give where most needed and stand with church networks as they translate God’s Word for their own
   people. The church is changed, and so are the partners who stand with it.
 ogImage: give/thank-you-child.jpg
 portfolio: equipping
+redirectFrom: [/equipping-partners/]
 # The Give monthly buttons open the monthly giving page's form in a pop-up.
 giveDialog:
   page: give/monthly
@@ -12,7 +13,7 @@ giveDialog:
 sections:
   - type: hero
     variant: portfolio
-    title: Equipping Partners
+    title: Where Most Needed
     lead: >-
       Give where most needed and you stand beside church leaders as they bring God’s Word to their
       own people, in their own language. The church is changed, and so are the partners who
@@ -27,15 +28,15 @@ sections:
   - type: portfolioNav
 
   - type: split
-    title: Where Most Needed
+    title: How We Use Your Gift
     body: |-
-      Give “Where Most Needed” and we put your gift toward the greatest need at the time, in any part of the work. Equipping Partners are families, churches, businesses and foundations who give this way. With their gifts, church teams get steady support, tools stay up to date, and Bible resources keep reaching the people who use them.
+      Give “Where Most Needed” and we put your gift toward the greatest need at the time, in any part of the work. Families, churches, businesses and foundations give this way. With their gifts, church teams get steady support, tools stay up to date, and Bible resources keep reaching the people who use them.
 
-      Your gift can reach all three parts of the work, which we call **Reach, Resource, Train**:
+      Your gift can reach all three parts of the work, which we call **Transformation, Innovation and Catalyzation**:
 
-      - [Reach the Unreached](/reach-the-unreached/): church planters bring God’s Word to people groups with few or no believers and no full Bible in their own language.
-      - [Tools & Technology](/tools-technology/): church translators get tools and Bible helps they are free to use and share.
-      - [Train Church Leaders](/train-church-leaders/): leaders learn together, train others and lead the work among their own people.
+      - [Transformation](/transformation/): church planters bring God’s Word to people groups with few or no believers and no full Bible in their own language.
+      - [Innovation](/innovation/): church translators get tools and Bible helps they are free to use and share.
+      - [Catalyzation](/catalyzation/): leaders learn together, train others and lead the work among their own people.
 
       In all three, you support [Church-Centric Bible Translation](/ccbt/), where local churches translate God’s Word for their own people.
     impact: 'Impact: Families, churches, businesses and foundations stand with local churches. Those churches carry God’s Word to people groups with few or no believers and no full Bible in their own language.'
@@ -102,7 +103,7 @@ sections:
       - verse: I thank my God every time I remember you. In every prayer for all of you, I always pray with joy, because of your partnership in the gospel from the first day until now
         reference: Philippians 1:3–5 (BSB)
         title: Partners in the Gospel
-        body: Paul wrote these words to a church that gave and prayed alongside him. Equipping Partners walk alongside church leaders in the same way, over years and through every stage of the work, in prayer as well as in giving. The [monthly prayer calendar](/pray/) brings requests from the field, so you can pray for what your gifts make possible.
+        body: Paul wrote these words to a church that gave and prayed alongside him. People who give where most needed walk alongside church leaders in the same way, over years and through every stage of the work, in prayer as well as in giving. The [monthly prayer calendar](/pray/) brings requests from the field, so you can pray for what your gifts make possible.
       - verse: I planted the seed and Apollos watered it, but God made it grow.
         reference: 1 Corinthians 3:6 (BSB)
         title: Joining What God Is Already Doing
@@ -123,7 +124,7 @@ sections:
     background: white
 
   - type: giveBand
-    title: Become an Equipping Partner
+    title: Meet the Greatest Need
     body: 1.45 billion people still do not have access to God’s Word in their heart language. Your gifts equip church planters to meet those needs forever.
     action: { label: Give Where Most Needed, href: /give/, style: give }
     secondaryAction: { label: Give Monthly, href: /give/monthly/, style: secondary }

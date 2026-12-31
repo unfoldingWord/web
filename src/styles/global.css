@@ -273,7 +273,7 @@
   .pf-bg { background-color: var(--pf); color: var(--pf-fg); }
   /* A lighter portfolio panel: white, outlined in the portfolio color, with
      the page's own text colors. Used where a full color panel is too loud
-     (the Equipping Partners band under the portfolio tiles). */
+     (the Where Most Needed band under the portfolio tiles). */
   .pf-outline { background-color: var(--color-paper); border: 3px solid var(--pf); }
   .pf-bg :where(h1, h2, h3, p, dt, dd, a:not(.uw-btn)) { color: var(--pf-fg); }
   .pf-chip {

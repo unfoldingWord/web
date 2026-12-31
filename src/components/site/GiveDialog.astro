@@ -40,7 +40,8 @@ const t = ui(locale);
 const pf = 'portfolio' in props ? portfolioOf(props.portfolio) : undefined;
 const name = pf ? ((t.nav as Record<string, string>)[pf.navKey] ?? pf.key) : '';
 const formPage = pf ? pf.formPage : (props as { formPage: string }).formPage;
-const title = pf ? fmt(t.giveToPortfolio, { name }) : ((props as { title?: string }).title ?? t.giveNow);
+// "Give to Where Most Needed" is no sentence, so that portfolio has its own.
+const title = pf ? (pf.key === 'equipping' ? t.nav.giveWhereNeeded : fmt(t.giveToPortfolio, { name })) : ((props as { title?: string }).title ?? t.giveNow);
 const giveHref = localizePath(pf ? pf.giveHref : basePathFor('pages', formPage), locale);
 // One dialog per giving form; a page may have two (a portfolio's and its own).
 const key = pf ? pf.key : formPage.replace(/[^a-z0-9]+/gi, '-');
@@ -115,7 +116,7 @@ if (formPage) {
     // The button that opened a dialog gets focus back when it closes.
     const opener = new WeakMap<HTMLDialogElement, HTMLElement>();
     // Virtuous draws a form only once per page. Two dialogs can share a form
-    // (Equipping Partners' own and the header's): the one that loaded it first
+    // (the Where Most Needed page's own and the header's): the one that loaded it first
     // then serves both, under the heading of the one asked for.
     const formIn = (d: HTMLDialogElement) => d.querySelector<HTMLElement>('.virtuous-form');
     const heading = (d: HTMLDialogElement) => d.querySelector('.give-dialog-head h2');

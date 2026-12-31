@@ -18,7 +18,8 @@
 /give/staff/
 /open-bible-stories/
 
-# Renamed in December 2026 for donors: the portfolio pages
-/transformation/
-/innovation/
-/catalyzation/
+# Portfolio pages under their earlier names (unfoldingWord/web#9)
+/reach-the-unreached/
+/tools-technology/
+/train-church-leaders/
+/equipping-partners/
