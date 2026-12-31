@@ -72,7 +72,7 @@ sections:
     equipping: Gifts “Where Most Needed” sustain the whole system. Families, churches, businesses, and foundations provide the flexible support that keeps networks engaged, tools current, and resources moving to the field.
 
     equippingHref: /give/
-    equippingAction: Give where most needed
+    equippingAction: Give Where Most Needed
     lines:
       transformation: Church networks reaching their whole nation with the whole Bible
       innovation: Tools and open resources the church translates with
@@ -203,7 +203,7 @@ sections:
     imageAlt: A hand rests on a red and yellow patterned book held at a woman's side, while schoolchildren in uniforms stand arm in arm on a red dirt yard behind her
 
   - type: giveBand
-    title: Become an Equipping Partner
+    title: Give Where Most Needed
     body: 1.45 billion people still do not have access to God’s Word in their heart language. Your gifts equip church planters to meet those needs forever.
     action: { label: Give now, href: /give/, style: give }
     image: what-we-do/adults-study-at-table.jpg

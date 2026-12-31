@@ -44,7 +44,7 @@ sections:
 
       **Your gift helps:** church leaders lead Bible translation among their own people and keep it going for years.
     equipping: |-
-      Families, churches, businesses and foundations who give “Where Most Needed” are our Equipping Partners. We use each gift where the need is greatest right now, across Transformation, Innovation and Catalyzation.
+      Families, churches, businesses and foundations who give [Where Most Needed](/where-most-needed/) support all of this work. We use each gift where the need is greatest right now, across Transformation, Innovation and Catalyzation.
 
       **Your gift helps:** give church teams steady support and keep Bible resources in the hands of the people who use them.
 

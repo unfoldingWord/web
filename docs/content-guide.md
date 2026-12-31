@@ -72,9 +72,9 @@ and its own; each Give button opens the one for the page it links to.
 
 The header's **Give Now** button always opens the general giving form (the `/give/` page's form) in
 a pop-up, on every page but giving pages (the footer has no Give button). So does any button in a page
-that links to `/give/` (on the home page: Give now, "Give where most needed" and the others), unless
+that links to `/give/` (on the home page: Give now, "Give Where Most Needed" and the others), unless
 the page has a pop-up of its own for `/give/`. A button to another giving page (`/give/monthly/`)
-opens a pop-up only when the page names that giving page in `giveDialog`; Equipping Partners does so
+opens a pop-up only when the page names that giving page in `giveDialog`; Where Most Needed does so
 for Give monthly. Link every Give button to its giving page, never to `#give-form`.
 
 ## Look and feel
@@ -84,7 +84,7 @@ headlines are Avenir Black in Ocean; no small uppercase "eyebrow" above a headli
 `eyebrow` field is accepted but not shown); a person's own words are PT Serif; the Give button is
 always Kindle; photos have rounded corners; dark heroes have a fine grain. The work is presented
 as **four portfolios**: Transformation (Cultivate), Innovation (Inspire), Catalyzation
-(Ocean) and Equipping Partners (Kindle, where-most-needed giving; never say
+(Ocean) and Where Most Needed (Kindle, giving to the greatest need; never say
 "unrestricted" about giving). Servant.Bible (the strategic language resources: Greek New
 Testament, Book Packages, Foundations BT, Open Bible Stories) and the translation tools
 (translationCore, BT Servant) are part of Innovation. Its Give buttons use the Tools and
@@ -96,6 +96,12 @@ keys (`portfolio: transformation`): Transformation (`/transformation/`), Innovat
 what each does close by, in plain words (about an 8th-grade reading level): Transformation reaches
 unreached people groups, Innovation gives church translators tools, Catalyzation trains church
 leaders. Local churches lead the work.
+
+The fourth is Where Most Needed (`/where-most-needed/`, `portfolio: equipping` in content files).
+Until December 2026 it was called Equipping Partners; do not use that name. "Where Most Needed" says
+how a gift is given, not who gives it, so write "Give Where Most Needed" (never "Give to Where Most
+Needed") and "people who give where most needed". Use capitals for the name, in headings and buttons,
+and small letters inside a sentence.
 
 ## Writing rules
 

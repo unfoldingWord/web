@@ -75,22 +75,22 @@ Ocean with white text.
 
 The work is presented as four portfolios, replacing the five programs on the current site.
 Servant.Bible (the strategic language resources) and Tools and Technology both sit inside Innovation. Unrestricted
-giving is called **Equipping Partners** on the public site; do not use the word "unrestricted".
+giving is called **Where Most Needed** on the public site; do not use the word "unrestricted".
 
 | Portfolio | Color | Text on the solid color |
 |---|---|---|
 | Transformation | Cultivate `#70C9CC` (tint `#E2F4F5`) | Ocean or Tech |
 | Innovation | Inspire `#31ADE3` (tint `#D6EFFA`) | Large white headings only; small labels use Inspire ink on white |
 | Catalyzation | Ocean `#014263` (tint `#CCD9E0`) | White |
-| Equipping Partners | Kindle `#E59D33` (tint `#FAEBD6`) | Tech or Ocean |
+| Where Most Needed | Kindle `#E59D33` (tint `#FAEBD6`) | Tech or Ocean |
 
-Equipping Partners is Kindle on purpose: it matches the Give button, so the default ask on
+Where Most Needed is Kindle on purpose: it matches the Give button, so the default ask on
 every page points to where-most-needed giving. It is the default designation on the giving form.
 
 The portfolio color appears on a portfolio page's hero panel and number band, on its tile in
 `PortfolioGrid`, and as a small label on stories, projects and product pages.
 
-Only Transformation has a full page design. Innovation, Catalyzation and Equipping Partners
+Only Transformation has a full page design. Innovation, Catalyzation and Where Most Needed
 follow the same template in their own colors.
 
 ## Rules from the brand book (2026)
@@ -150,5 +150,5 @@ and write alt text from looking at each image.
 
 ## Not designed yet
 
-Innovation, Catalyzation and Equipping Partners portfolio pages; Sweet Publishing book
+Innovation, Catalyzation and Where Most Needed portfolio pages; Sweet Publishing book
 gallery; contact page; search; 404; dedicated phone layouts; right-to-left locales.

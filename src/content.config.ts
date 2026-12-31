@@ -564,7 +564,7 @@ const scrollStory = z.object({
 });
 
 // The four portfolios as tiles (Transformation, Innovation, Catalyzation)
-// and the Equipping Partners panel. Text is per page; names, colors and
+// and the Where Most Needed panel. Text is per page; names, colors and
 // links come from src/lib/portfolios.ts.
 const portfolioGrid = z.object({
   type: z.literal('portfolioGrid'),
@@ -575,7 +575,7 @@ const portfolioGrid = z.object({
   innovation: z.string().optional(),
   catalyzation: z.string().optional(),
   equipping: z.string(),
-  equippingAction: z.string().default('Become an Equipping Partner'),
+  equippingAction: z.string().default('Give Where Most Needed'),
   equippingHref: href.optional(),
   // A plain one-line meaning under each portfolio name, for donors.
   lines: z.object({ transformation: z.string().optional(), innovation: z.string().optional(), catalyzation: z.string().optional(), equipping: z.string().optional() }).optional(),
@@ -698,7 +698,7 @@ const downloads = z.object({
 });
 
 // Bible verses, each beside a heading and a few sentences on what it means
-// for the reader (Equipping Partners). Quote Scripture exactly, from the
+// for the reader (Where Most Needed). Quote Scripture exactly, from the
 // translation named in `reference` (the site uses the BSB).
 const verses = z.object({
   type: z.literal('verses'),

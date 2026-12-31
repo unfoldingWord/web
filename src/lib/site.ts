@@ -128,7 +128,7 @@ export const NAV: NavItem[] = [
       { key: 'transformation', href: '/transformation/' },
       { key: 'innovation', href: '/innovation/' },
       { key: 'catalyzation', href: '/catalyzation/' },
-      { key: 'equippingPartners', href: '/equipping-partners/' },
+      { key: 'equippingPartners', href: '/where-most-needed/' },
       { key: 'storiesFromTheField', href: '/stories/' },
     ],
   },

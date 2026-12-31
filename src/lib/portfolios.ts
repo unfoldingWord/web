@@ -1,11 +1,12 @@
 // The four portfolios the work is presented in (docs/design-system/README.md).
 // Servant.Bible (the strategic language resources: Greek New Testament,
 // Book Packages, Foundations BT, Open Bible Stories) and Tools and Technology
-// both sit inside Innovation. Unrestricted giving is called Equipping Partners on the public
+// both sit inside Innovation. Unrestricted giving is called Where Most Needed on the public
 // site; do not use the word "unrestricted".
 //
 // The site shows the impact model's names, the same words as the keys
-// (src/i18n/ui/*.json → nav).
+// (src/i18n/ui/*.json → nav), but for `equipping`, which it calls Where Most
+// Needed (Equipping Partners before December 2026).
 //
 // `key` is what content files write (`portfolio: innovation`); the CSS class
 // `pf-<key>` sets the portfolio color (src/styles/global.css).
@@ -34,7 +35,7 @@ export const PORTFOLIOS: Portfolio[] = [
   // in December 2026.
   { key: 'innovation', navKey: 'innovation', href: '/innovation/', giveHref: '/give/tech/', formPage: 'give/tech' },
   { key: 'catalyzation', navKey: 'catalyzation', href: '/catalyzation/', giveHref: '/give/cc/', formPage: 'give/cc' },
-  { key: 'equipping', navKey: 'equippingPartners', href: '/equipping-partners/', giveHref: '/give/', formPage: 'give' },
+  { key: 'equipping', navKey: 'equippingPartners', href: '/where-most-needed/', giveHref: '/give/', formPage: 'give' },
 ];
 
 export const portfolio = (key: PortfolioKey) => PORTFOLIOS.find((p) => p.key === key)!;
